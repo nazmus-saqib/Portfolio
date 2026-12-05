@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { careerStops, formatTenure } from '../src/content.js';
 
-const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Dynamic Infotech', 'UPS & Staples', 'Identify BDA'];
-const journeyCompanies = ['Identify BDA', 'UPS & Staples', 'Dynamic Infotech', 'iStoreiSend', 'iQuantile', 'Synesis IT'];
+const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Innovibiz Inc.', 'Dynamic Infotech', 'Identify BDA'];
+const journeyCompanies = [...companies].reverse();
 const errorsByPage = new WeakMap();
 
 test.beforeEach(async ({ page }) => {
@@ -26,7 +26,7 @@ async function loadHome(page, baseURL) {
     await expect(page.locator('#mobile-world-toggle')).toHaveAttribute('aria-expanded', 'false');
   } else {
     await expect(page.locator('canvas.world-canvas')).toBeVisible();
-    await expect(page.locator('.world-label')).toHaveCount(6);
+    await expect(page.locator('.world-label')).toHaveCount(companies.length);
   }
 }
 
@@ -34,7 +34,7 @@ async function loadWorld(page, baseURL) {
   await loadHome(page, baseURL);
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('canvas.world-canvas')).toBeVisible();
-  await expect(page.locator('.world-label')).toHaveCount(6);
+  await expect(page.locator('.world-label')).toHaveCount(companies.length);
 }
 
 async function selectCompany(page, company) {
@@ -60,6 +60,10 @@ async function assertSingleViewport(page) {
 
 async function assertContributionDescriptionsVisible(page, stop) {
   const contribution = page.locator(`[data-role-contributions="${stop.id}"]`);
+  if (!stop.highlights.length) {
+    await expect(contribution).toHaveCount(0);
+    return contribution;
+  }
   await expect(contribution.getByRole('heading', { name: 'What I brought to the work', exact: true })).toBeVisible();
   const cards = contribution.locator('.contribution-cards [data-contribution-index]');
   const items = contribution.locator('[data-contribution-takeaway-index]');
@@ -135,22 +139,25 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(about).toBeVisible();
   await expect(about.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
-  await expect(about.locator('.professional-actions')).toHaveCount(0);
-  await expect(about.getByRole('button', { name: 'View conference case study', exact: false })).toHaveCount(0);
-  await expect(about.getByRole('link', { name: 'Download résumé', exact: true })).toHaveCount(0);
-  await expect(about.getByRole('button', { name: 'Contact me', exact: true })).toHaveCount(0);
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
-  await expect(professionalCopy).toHaveText('I connect requirements, stakeholders, suppliers, schedules and deliverables to move projects forward. My work includes quotation analysis, approvals, delivery coordination, practical risk monitoring, issue resolution and financial follow-up. I bring technical experience and formal project management education to cross-functional operations.');
-  await expect(professionalCopy).not.toContainText('I’m seeking opportunities');
+  await expect(professionalCopy).toContainText(/suppliers?/i);
+  const evidence = about.locator('.professional-evidence > li');
+  await expect(evidence).toHaveCount(2);
+  await expect(evidence.first()).toContainText('25+');
+  await expect(evidence.first()).toContainText('Clients supported');
+  await expect(evidence.last()).toContainText('20+');
+  await expect(evidence.last()).toContainText('Suppliers coordinated');
+  await expect(about.locator('button[data-project="conference"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
-    const world = node.querySelector('.world-pane').getBoundingClientRect().width;
-    const content = node.querySelector('.sidebar').getBoundingClientRect().width;
-    return { world, content };
+    const world = node.querySelector('.world-pane').getBoundingClientRect();
+    const content = node.querySelector('.sidebar').getBoundingClientRect();
+    return { worldWidth: world.width, contentWidth: content.width, contentLeft: content.left, worldLeft: world.left };
   });
-  expect(desktopPanels.content).toBe(560);
-  expect(desktopPanels.world).toBeGreaterThan(desktopPanels.content);
+  expect(desktopPanels.worldLeft).toBeLessThan(desktopPanels.contentLeft);
+  expect(desktopPanels.contentWidth).toBe(560);
+  expect(desktopPanels.worldWidth).toBeGreaterThan(desktopPanels.contentWidth);
   await page.setViewportSize({width:1000,height:800});
   await expect.poll(()=>page.locator('.world-label').evaluateAll(labels=>{
     const boxes=labels.filter(label=>getComputedStyle(label).visibility==='visible').map(label=>label.getBoundingClientRect());
@@ -171,10 +178,9 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(quickWorkBody).toBeHidden();
   await quickWork.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await expect(quickWork).toHaveAttribute('open', '');
   await expect(quickWorkBody).toBeVisible();
-  await expect(quickWorkBody).toContainText('Complex delivery');
-  expect(await quickWork.locator('summary .profile-preview-excerpt').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+  await expect(quickWorkBody).toContainText(/\$55,000/);
+  await expect(quickWorkBody).toContainText(/15 repeat/i);
   await page.keyboard.press('Space');
   await expect(quickWork).not.toHaveAttribute('open', '');
   await expect(quickWorkBody).toBeHidden();
@@ -227,7 +233,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(page.locator('#about-card')).toHaveCount(0);
   await expect(page.locator('#previous-stop')).toBeDisabled();
   await page.locator('#next-stop').click();
-  await expect(page.locator('#company-name')).toHaveText('UPS & Staples');
+  await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
   await expect(page.locator('#previous-stop')).toBeEnabled();
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -239,7 +245,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(about).toBeVisible();
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-  await selectCompany(page, 'UPS & Staples');
+  await selectCompany(page, 'Dynamic Infotech');
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   await page.locator('.professional-current[data-current-experience]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -250,7 +256,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
 
   await page.locator('#reading-toggle').click();
-  await expect(page.locator('#reading-view .reading-company')).toHaveCount(6);
+  await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
   await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
   await page.locator('#panel-nav button[data-panel="profile"]').click();
@@ -328,11 +334,10 @@ test('returning to the centre walks home and exits free exploration', async ({ p
   await assertSingleViewport(page);
 });
 
-test('Journey starts with current work and walks through six employers from current to previous', async ({ page, baseURL }) => {
-  // Original company numbers and physical station positions stay fixed; the reader follows the reverse career sequence.
+test('Journey and the map show six employers in reverse career order', async ({ page, baseURL }) => {
   expect(careerStops.map(stop => stop.company)).toEqual(companies);
   await loadWorld(page, baseURL);
-  await expect(page.locator('.world-label')).toHaveText(journeyCompanies.map(company => `${String(companies.indexOf(company) + 1).padStart(2, '0')} ${company}`));
+  await expect(page.locator('.world-label')).toHaveText(companies.map((company, index) => `0${index + 1} ${company}`).reverse());
   await expect(page.locator('.journey-footer')).toHaveCount(0);
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
@@ -346,18 +351,19 @@ test('Journey starts with current work and walks through six employers from curr
       await expect(page.locator('#next-stop')).toContainText('Previous role');
       await page.locator('#next-stop').click();
     }
-    const physicalIndex = companies.indexOf(company);
-    const stop = careerStops[physicalIndex];
-    const chapter = String(physicalIndex + 1).padStart(2, '0');
+    const station = companies.indexOf(company);
+    const stop = careerStops[station];
     await expect(page.locator('#company-name')).toHaveText(company);
     await expect(page.locator('#company-role')).toHaveText(stop.role);
+    await expect(page.locator('#company-dates')).toHaveText(stop.period);
     await expect(page.locator('#company-role')).toHaveJSProperty('tagName', 'H2');
     await expect(page.locator('#company-name')).toHaveJSProperty('tagName', 'P');
     expect(await page.locator('#company-role').evaluate(role => Boolean(role.compareDocumentPosition(document.querySelector('#company-name')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'The position title precedes the employer, as in an experience entry').toBe(true);
+    await expect(page.locator('#stop-counter')).toHaveText(`0${journeyCompanies.length - index} / 06`);
+    const chapter = `0${station + 1}`;
     await expect(page.locator('#company-card .eyebrow')).toHaveText(`${chapter} / ${stop.location}`);
-    await expect(page.locator('#stop-counter')).toHaveText(`${chapter} / 06`);
     await expect(page.locator('#world')).toHaveAttribute('data-active-company', company);
-    await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(physicalIndex));
+    await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(station));
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
     if (company === 'Dynamic Infotech') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
     const worldLabel = page.getByRole('button', { name: `Visit company ${chapter} ${company}`, exact: true });
@@ -381,10 +387,13 @@ test('Journey starts with current work and walks through six employers from curr
 
   await page.locator('#reading-toggle').click();
   const readingCards = page.locator('#reading-view > .reading-company');
-  await expect(readingCards).toHaveCount(6);
-  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'ups-staples', 'dynamic', 'istoreisend', 'iquantile', 'synesis']);
-  await expect(readingCards.locator('h2.company-position')).toHaveText(journeyCompanies.map(company => careerStops[companies.indexOf(company)].role));
+  await expect(readingCards).toHaveCount(companies.length);
+  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'dynamic', 'innovibiz', 'istoreisend', 'iquantile', 'synesis']);
+  const journeyStops = [...careerStops].reverse();
+  await expect(readingCards.locator('h2.company-position')).toHaveText(journeyCompanies.map(company => journeyStops.find(stop => stop.company === company).role));
   await expect(readingCards.locator('p.company-employer')).toHaveText(journeyCompanies);
+  await expect(readingCards.locator('.job-dates > span:first-child')).toHaveText(journeyStops.map(stop => stop.period));
+  await expect(page.locator('#reading-view')).not.toContainText(/\bUPS\b|Staples/i);
   await expect(readingCards.first()).toContainText('06 / Canada');
   await expect(readingCards.last()).toContainText('01 / Dhaka, Bangladesh');
   await page.locator('#reading-toggle').click();
@@ -396,8 +405,21 @@ test('Journey starts with current work and walks through six employers from curr
   await expect(page.getByRole('button', { name: 'Read BIWTA project story' })).toBeVisible();
   await selectCompany(page, 'Dynamic Infotech');
   await expect(page.locator('#company-card')).toContainText('Overlapping roles');
-  await selectCompany(page, 'UPS & Staples');
-  await expect(page.locator('#company-card')).toContainText('Overlapping roles');
+
+  await selectCompany(page, 'Innovibiz Inc.');
+  await expect(page.locator('#company-card')).toHaveAttribute('data-stop', 'innovibiz');
+  await expect(page.locator('#company-card .eyebrow')).toHaveText('04 / Toronto');
+  await expect(page.locator('#company-tenure')).toHaveText('7 mos');
+  await expect(page.locator('#company-card [data-project]')).toHaveCount(1);
+  await expect(page.locator('#company-card [data-project="mideast-fashion"]')).toBeVisible();
+  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
+  await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /UX design desk.*wireframes/i);
+  await page.locator('#previous-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
+  await page.locator('#next-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
+  await page.locator('#next-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('iStoreiSend');
   await assertSingleViewport(page);
 });
 
@@ -481,7 +503,7 @@ test('contribution takeaways open on hover and keyboard focus and remain dismiss
   const contribution = await assertContributionDescriptionsVisible(page, stop);
   const cards = contribution.locator('[data-contribution-index]');
   const panels = contribution.locator('[data-contribution-takeaway-index]');
-  await expect(panels.nth(0)).toContainText('Give teams a reliable, approved starting point.');
+  await expect(panels.nth(0)).toContainText(/client’s approval before production/i);
 
   await cards.nth(1).hover();
   await expect(cards.nth(1)).toHaveAttribute('aria-expanded', 'true');
@@ -580,17 +602,16 @@ test('company project actions open details and return focus to the selected empl
   for (const stage of ['Understand', 'Design & source', 'Coordinate', 'Deliver']) {
     await expect(workflow.getByText(stage, { exact: true })).toBeVisible();
   }
-  await expect(page.locator('.identify-workflow-preview figcaption')).toContainText('When artwork is needed');
-  await expect(page.locator('.identify-workflow-preview figcaption')).toContainText('client feedback');
-  await expect(page.locator('.identify-workflow-preview figcaption')).toContainText('while sourcing vendors');
+  const workflowNote = page.locator('.identify-workflow-preview figcaption');
+  await expect(workflowNote).toContainText(/needs artwork.*suppliers while working with designers.*feedback/i);
+  await expect(workflowNote).toContainText(/client approves the artwork.*confirm the specs.*send the job to production/i);
   const exploreFlow = page.getByRole('button', { name: 'Explore the flow: From request to delivery', exact: true });
   await exploreFlow.click();
   await expect(page.getByRole('dialog')).toContainText('Project Coordinator');
   await expect(page.getByRole('dialog')).toContainText('20+ external vendors');
-  const approach = page.getByRole('dialog').locator('.case-section').filter({ has: page.getByRole('heading', { name: 'The approach', exact: true }) });
-  await expect(approach).toContainText('When artwork is needed');
-  await expect(approach).toContainText(/brief designers.*gather client feedback.*coordinate revisions/i);
-  await expect(approach).toContainText(/final client approval before production.*vendor sourcing continues/i);
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(/brief designers.*client feedback.*final client approval before production/i);
+  await expect(dialog.locator('[data-working-controls]')).toContainText(/Confirm specifications, dimensions and artwork version before production release/i);
   await page.locator('#dialog-close').click();
   await expect(exploreFlow).toBeFocused();
   await assertSingleViewport(page);
@@ -599,7 +620,7 @@ test('company project actions open details and return focus to the selected empl
 test('BIWTA and eReturn connect needs, persona stories, and design evidence with keyboard controls', async ({ page, baseURL }) => {
   await loadWorld(page, baseURL);
   await page.locator('#panel-nav button[data-panel="projects"]').click();
-  await page.locator('[data-filter="digital"]').click();
+  await page.locator('button[data-filter="digital"]').click();
   for (const [id, title] of [['biwta', 'BIWTA'], ['ereturn', 'eReturn']]) {
     const trigger = page.locator(`.case-open[data-project="${id}"]`);
     await trigger.click();
@@ -677,7 +698,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 740
     await page.setViewportSize(viewport);
     await loadWorld(page, baseURL);
     await page.locator('#panel-nav button[data-panel="projects"]').click();
-    await page.locator('[data-filter="digital"]').click();
+    await page.locator('button[data-filter="digital"]').click();
     const trigger = page.locator('.case-open[data-project="ereturn"]');
     await trigger.click();
     const dialog = page.getByRole('dialog');
@@ -763,7 +784,12 @@ test('personal profile, qualifications, Identify coordination, projects, and con
     await expect(card.locator('.profile-skill-body > p')).toBeVisible();
     for (const tag of await card.locator('.profile-skill-tags > span').all()) await expect(tag).toBeVisible();
   }
-  await expect(skillsPanel.getByText('Pricing negotiation', { exact: true })).toBeVisible();
+  await expect(skillsPanel).toContainText(/pric[^.]*negotiat|negotiat[^.]*pric/i);
+  await expect(skillsPanel.locator('#profile-tools-title')).toBeVisible();
+  await expect(skillsPanel.locator('.profile-tools-groups > article')).toHaveCount(4);
+  for (const tool of ['Microsoft Project', 'Trello', 'Microsoft Excel', 'Wave', 'SharePoint', 'Adobe XD']) {
+    await expect(skillsPanel.locator('.profile-tools')).toContainText(tool);
+  }
   await page.locator('[data-profile-tab="1"]').focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-profile-tab="2"]')).toBeFocused();
@@ -774,6 +800,11 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   for (const qualification of ['Computer Science & Engineering', 'Sir Sandford Fleming College', 'Centennial College']) {
     await expect(learningPanel.getByText(qualification, { exact: true })).toBeVisible();
   }
+  const cozey = learningPanel.locator('[data-project="cozey"]');
+  await cozey.click();
+  await expect(page.getByRole('dialog')).toContainText('Academic project');
+  await page.locator('#dialog-close').click();
+  await expect(cozey).toBeFocused();
   const credentials = learningPanel.locator('.credentials');
   await credentials.locator('summary').click();
   await expect(credentials.getByText('CalArts · Coursera', { exact: false })).toBeVisible();
@@ -817,35 +848,18 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await assertSingleViewport(page);
 
   await page.locator('#panel-nav button[data-panel="projects"]').click();
-  await expect(page.locator('[data-filter="operations"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.case-card')).toHaveCount(6);
-  await expect(page.locator('[data-project-group="case-studies"] .case-card')).toHaveCount(3);
-  await expect(page.locator('[data-project-group="workflows"] .case-card')).toHaveCount(2);
-  await expect(page.locator('[data-project-group="overview"] .case-card')).toHaveCount(1);
-  await page.locator('[data-show-tools]').click();
-  await expect(page.locator('#profile-tools-title')).toBeFocused();
-  await expect(page.locator('.profile-tools-groups > article')).toHaveCount(4);
-  for (const tool of ['Microsoft Project','Trello','Microsoft Excel','Wave','SharePoint','Adobe XD']) await expect(page.locator('.profile-tools')).toContainText(tool);
-  await page.locator('#panel-nav button[data-panel="projects"]').click();
-  await page.getByRole('button', { name: 'Earlier digital work', exact: true }).click();
-  await expect(page.locator('.case-card')).toHaveCount(8);
-  await page.getByRole('button', { name: 'All work', exact: true }).click();
-  await expect(page.locator('.case-card')).toHaveCount(14);
-  await detail.evaluate(element => element.scrollTop = element.scrollHeight);
-  await page.locator('.case-open[data-project="cozey"]').click();
-  await expect(page.getByRole('dialog')).toContainText('Academic project');
-  await page.locator('#dialog-close').click();
+  await expect(page.locator('.case-card')).toHaveCount(5);
+  await expect(page.locator('button[data-filter]')).toHaveCount(4);
+  await expect(page.locator('[data-show-tools]')).toHaveCount(0);
 
-  await expect(page.locator('#panel-nav > button')).toHaveText(['About Me', 'Journey', 'Projects 14', 'Contact']);
+  await expect(page.locator('#panel-nav > button')).toHaveText(['About Me', 'Journey', 'Projects 12', 'Contact']);
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');
-  await expect(page.locator('.contact-panel')).toContainText('technical education and project management training');
-  await expect(page.locator('.contact-panel')).toContainText('keeping people informed about decisions and dependencies, and following through when plans change');
+  await expect(page.locator('.contact-panel').getByRole('heading', { name: 'Let’s talk.', exact: true })).toBeVisible();
+  await expect(page.locator('.contact-panel')).toContainText('a project you’d like to discuss');
   await expect(page.getByRole('link', { name: 'Start a conversation' })).toHaveAttribute('href', 'mailto:saqibmollanazmus@gmail.com');
-  for (const role of ['Project Coordinator', 'Operations Coordinator', 'Assistant Project Manager', 'Implementation Coordinator']) {
-    await expect(page.locator('.contact-panel')).toContainText(role);
-  }
+  await expect(page.locator('.contact-panel')).not.toContainText(/seeking opportunities|Assistant Project Manager|Implementation Coordinator/i);
   await assertSingleViewport(page);
 });
 
@@ -875,7 +889,20 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-    for (let step = 0; step < 4; step += 1) await page.locator('#next-stop').click();
+    for (let step = 0; step < journeyCompanies.indexOf('Innovibiz Inc.'); step += 1) await page.locator('#next-stop').click();
+    await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
+    await expect(page.locator('#company-dates')).toHaveText('Mar 2023–Sep 2023');
+    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
+    const innovibizMarker = page.locator('.world-label[aria-label="Visit company 04 Innovibiz Inc."]');
+    await expect(innovibizMarker).toHaveAttribute('aria-pressed', 'true');
+    const mideastCase = page.locator('#company-card [data-project="mideast-fashion"]');
+    await mideastCase.click();
+    await expect(page.getByRole('dialog', { name: 'Mid East Fashion', exact: true })).toBeVisible();
+    await expect(page.locator('#dialog-close')).toBeInViewport();
+    await assertSingleViewport(page);
+    await page.keyboard.press('Escape');
+    await expect(mideastCase).toBeFocused();
+    for (let step = 0; step < 2; step += 1) await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('iQuantile');
     const contribution = await assertContributionDescriptionsVisible(page, careerStops[1]);
     expect(await contribution.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
@@ -907,7 +934,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await expect(page.locator('[data-profile-tab="2"]')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#profile-view-2')).toBeVisible();
     await page.locator('#panel-nav button[data-panel="journey"]').click();
-    await expect(page.locator('#reading-view .reading-company')).toHaveCount(6);
+    await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
     await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
     await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
     await expect(page.locator('#world-pane')).toBeHidden();
@@ -933,7 +960,7 @@ test('without WebGL the complete career and clickable projects remain available 
   await expect(page.locator('#explore-toggle')).toBeDisabled();
   await page.getByRole('button', { name: 'Read my journey' }).click();
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
-  await expect(page.locator('#reading-view .reading-company')).toHaveCount(6);
+  await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
   await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
   await expect(page.locator('#reading-view')).toContainText('Oct 2024–Present');
   await page.getByRole('button', { name: 'Explore the flow: From request to delivery', exact: true }).click();
@@ -949,8 +976,9 @@ test('without WebGL the complete career and clickable projects remain available 
 test('month-level tenure remains consistent for completed and current roles', () => {
   expect(formatTenure('2018-01', '2020-07')).toBe('2 yrs 7 mos');
   expect(formatTenure('2020-08', '2021-11')).toBe('1 yr 4 mos');
-  expect(formatTenure('2021-12', '2022-03')).toBe('4 mos');
-  expect(formatTenure('2022-04', '2022-11')).toBe('8 mos');
+  expect(formatTenure('2021-12', '2022-05')).toBe('6 mos');
+  expect(formatTenure('2022-06', '2023-02')).toBe('9 mos');
+  expect(formatTenure('2023-03', '2023-09')).toBe('7 mos');
   expect(formatTenure('2023-01', '2024-09')).toBe('1 yr 9 mos');
   expect(formatTenure('2024-10', null, new Date('2026-10-30T12:00:00Z'))).toBe('2 yrs');
 });

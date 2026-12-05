@@ -32,23 +32,23 @@ Playwright uses `/usr/bin/chromium`, or `CHROMIUM_PATH` when supplied. The previ
 ## Navigation and accessibility
 
 - About Me opens at the centre of the world. Its Profile, Skills and Learning tabs include the professional overview, always-visible skill cards, qualifications, and optional personal story.
-- Journey starts with Identify BDA and goes backwards through UPS & Staples, Dynamic Infotech, iStoreiSend, iQuantile and Synesis IT. The original company numbers remain: 06 Identify BDA through 01 Synesis IT. Map keyboard order and Reading View follow the current-to-previous sequence. Overlapping roles remain labelled, and workplace locations on the map stay fixed.
+- Journey starts with Identify BDA and continues through Dynamic Infotech, Innovibiz Inc., iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same six-employer sequence. Overlapping roles are labelled.
 - Workplace labels show the original numbered company names. Journey and Reading View put the position title first, with employer, dates and employment context retained.
 - The world footer shows “Choose a company. I’ll take you there.” between the email action and Explore controls, wrapping above them in compact scenes. Explore mode shows movement guidance instead.
 - Meet me today and Start a conversation open the same email chooser, with Gmail and Outlook compose links, an email-app link and a copy-address option. The webmail options work without a configured desktop mail handler. Closing the chooser restores the selected panel, Journey stop and keyboard focus. Current experience at Identify BDA remains available from the professional overview.
-- Projects opens with Operations: three documented project examples, two recurring coordination methods and a separate role overview. Earlier digital work is available through its own filter. Case-study research, ownership, source notes and templates remain visible; image and portal galleries retain their navigation.
+- Projects opens with Operations. The other filters are Earlier digital work, Technical Support, and All. All lists the 12 selected cases in that category order. With JavaScript disabled, category links jump to the same groups. Journey and Reading View link each work project from its employer. Cozey is linked from About Me → Learning.
 - Each project has a shareable `?project=id` URL, such as `?project=conference`, with browser history support.
-- Focus on Content uses the reading view to preserve the selected section and its content. Journey expands into all six employer chapters in that view.
+- Focus on Content uses the reading view to preserve the selected section and its content. Journey expands into all six employment chapters.
 - On phones, the professional overview takes priority; visitors choose when to open the 3D journey. Desktop restores the earlier proportions: a wider interactive world alongside a details panel sized for each desktop breakpoint. Reduced motion, pause, keyboard navigation and a no-WebGL alternative remain available.
 - The résumé stays explicitly labelled on phones. Delivered HTML also provides professional and project summaries with working résumé and email links when JavaScript is disabled.
 
 ## Content and source files
 
 - `src/content.js`: career history, project collection, qualifications and skills.
-- `src/coordination-case-studies.js`: current conference, supplier and issue-coordination case content and template data.
+- `src/coordination-case-studies.js`: three project examples, two recurring methods, and the original working templates.
 - `src/main.js`: navigation, dialog URLs, reading mode and scene startup.
-- `src/career-context.js` and `src/career-context.css`: the illustrative Identify status update and the bridge from earlier requirements work to technical execution.
-- `src/recruiter-view.js`: concise professional overview and expandable personal previews, with four target roles listed in Contact. Résumé and Contact remain accessible through the main navigation.
+- `src/career-context.js` and `src/career-context.css`: the illustrative Identify BDA status update.
+- `src/recruiter-view.js`: concise professional overview and expandable personal previews. Résumé and Contact remain accessible through the main navigation.
 - `src/project-view.js` and `src/coordination-case-view.js`: digital and coordination case presentation.
 - `src/case-study-sections.js`: original project pictures and interactive supporting studies.
 - `src/profile-view.js`, `src/story-view.js`, `src/contribution-view.js` and `src/workflow-view.js`: profile, personal journey and employer details.

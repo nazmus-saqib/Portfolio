@@ -1,39 +1,72 @@
 import { test, expect } from '@playwright/test';
+import { careerStops } from '../src/content.js';
 
 const siteUrl = (baseURL, project) => `${baseURL.replace(/\/?$/, '/')}?project=${project}`;
+const operationCases = [
+  ['conference', 'Coordinating a $55,000 conference project'],
+  ['multi-city-event', 'Coordinating Multi-City Event Deliverables'],
+  ['invoice-investigation', 'Investigating an Invoice Discrepancy'],
+  ['supplier-coordination', 'Coordinating Multiple Suppliers: From Requirements to Delivery'],
+  ['change-coordination', 'Managing Project Risks, Changes & Delivery Dependencies'],
+];
+const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
+const technicalCases = [
+  ['retail-health-checks', 'Retail technology health checks'],
+  ['retail-storage-installation', 'Retail storage installation'],
+  ['industrial-network-support', 'Industrial site network support'],
+];
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('Operations separates documented examples, recurring methods and the role overview', async ({ page, baseURL }) => {
+test('Projects filters the selected cases and Journey retains the employer projects', async ({ page, baseURL }) => {
   await page.goto(baseURL);
   await page.locator('#panel-nav [data-panel="projects"]').click();
-  await expect(page.getByRole('button', { name: 'Operations', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  const groups = page.locator('[data-project-group]');
-  await expect(groups.locator(':scope > h2')).toHaveText(['Documented Projects', 'How I Work', 'Role overview']);
-  await expect(page.locator('.case-open')).toHaveCount(6);
-  expect(await page.locator('.case-open').evaluateAll(buttons => buttons.map(button => button.dataset.project))).toEqual([
-    'conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify',
-  ]);
-  for (const [id, type] of [
-    ['multi-city-event', 'Project example'], ['invoice-investigation', 'Project example'],
-    ['supplier-coordination', 'Recurring workflow'], ['change-coordination', 'Recurring workflow'], ['identify', 'Role overview'],
+  const panel = page.locator('#sidebar-body');
+  await expect(panel.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
+  await expect(page.locator('#panel-nav [data-panel="projects"]')).toHaveText('Projects 12');
+  await expect(panel.locator('[data-show-tools]')).toHaveCount(0);
+  await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Earlier digital work', 'Technical Support', 'All']);
+  const cards = panel.locator('#project-list .case-open');
+  for (const [filter, cases] of [
+    ['operations', operationCases],
+    ['digital', digitalCases],
+    ['technical-support', technicalCases],
+    ['all', [...operationCases, ...digitalCases, ...technicalCases]],
   ]) {
-    const card = page.locator(`.case-open[data-project="${id}"]`);
-    await expect(card).toContainText(type);
-    await card.focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#project-dialog')).toBeVisible();
-    await expect(page.locator('#project-dialog')).toContainText(type);
-    await expect(page.locator('[data-copy-project-link]')).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(card).toBeFocused();
+    const button = panel.locator(`button[data-filter="${filter}"]`);
+    if (filter !== 'operations') {
+      await button.press('Enter');
+      await expect(button).toBeFocused();
+    }
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.locator('button[data-filter][aria-pressed="true"]')).toHaveCount(1);
+    await expect(cards).toHaveCount(cases.length);
+    expect(await cards.evaluateAll(buttons => buttons.map(button => button.dataset.project))).toEqual(cases.map(([id]) => id));
+    await expect(cards.locator('strong')).toHaveText(cases.map(([, title]) => title));
   }
-  await page.getByRole('button', { name: 'Earlier digital work', exact: true }).click();
-  await expect(page.locator('.case-open')).toHaveCount(8);
-  await page.getByRole('button', { name: 'All work', exact: true }).click();
-  await expect(page.locator('.case-open')).toHaveCount(14);
+  for (const selector of ['.case-thumb', '.case-card-company', '.case-card-kind', '.case-card-summary', '.case-card-context']) {
+    await expect(cards.locator(selector)).toHaveCount(12);
+  }
+
+  const convay = cards.and(page.locator('[data-project="convay"]'));
+  await convay.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Convay', exact: true })).toBeVisible();
+  expect(new URL(page.url()).searchParams.get('project')).toBe('convay');
+  await page.keyboard.press('Escape');
+  await expect(convay).toBeFocused();
+
+  await page.locator('#panel-nav [data-panel="journey"]').click();
+  const identifyProjects = page.locator('#company-card[data-stop="identify"] [data-project]');
+  const identify = careerStops.find(stop => stop.id === 'identify');
+  expect(await identifyProjects.evaluateAll(buttons => buttons.map(button => button.dataset.project).sort())).toEqual([...identify.projectIds].sort());
+  await page.locator('#reading-toggle').click();
+  for (const stop of careerStops) {
+    const related = page.locator(`#reading-view [data-stop="${stop.id}"] [data-project]`);
+    await expect(related).toHaveCount(stop.projectIds.length);
+    expect(await related.evaluateAll(buttons => buttons.map(button => button.dataset.project).sort())).toEqual([...stop.projectIds].sort());
+  }
 });
 
 for (const width of [1440, 320]) {
@@ -101,12 +134,12 @@ test('personal AI fluency and practical risk awareness remain distinct from work
   await expect(page.locator('.professional-quick-view')).toContainText(/Trello card descriptions/i);
   await page.locator('[data-profile-tab="1"]').click();
   const skills = page.locator('#profile-view-1');
-  await expect(skills).toContainText(/Risk Awareness.*Delivery Dependencies/i);
+  await expect(skills).toContainText(/Risks.*delivery dependencies/i);
   await page.locator('[data-profile-tab="2"]').click();
   const learning = page.locator('#profile-view-2');
-  await expect(learning).toContainText(/Personal AI-assisted productivity/i);
+  await expect(learning).toContainText(/How I use AI/i);
   await expect(learning).toContainText(/Codex/);
   await expect(learning).toContainText(/GitHub/);
-  await expect(learning).toContainText(/review outputs before relying/i);
+  await expect(learning).toContainText(/check AI outputs before using them/i);
   await expect(learning).not.toContainText(/employer-wide AI automation|saved \d+ hours/i);
 });

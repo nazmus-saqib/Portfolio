@@ -7,35 +7,35 @@ const contributionThemes = {
     { title: 'Clear information', icon: 'clarity', takeaway: 'Organize information so the next person can follow it.' },
   ],
   synesis: [
-    { title: 'Learning in practice', icon: 'growth', takeaway: 'Keep learning as responsibilities grow.' },
-    { title: 'Requirements into plans', icon: 'plan', takeaway: 'Clarify what is needed before shaping the next step.' },
-    { title: 'Feedback into revisions', icon: 'conversation', takeaway: 'Use reviews and client conversations to move the work forward.' },
+    { title: 'Learning in practice', icon: 'growth', takeaway: 'Ask questions early when taking on new work.' },
+    { title: 'Turn requirements into a plan', icon: 'plan', takeaway: 'Clarify what is needed before shaping the next step.' },
+    { title: 'Feedback into revisions', icon: 'conversation', takeaway: 'Use client feedback to decide what needs to change.' },
   ],
   iquantile: [
     { title: 'Understand requirements', icon: 'research', takeaway: 'Keep business needs and user needs in view together.' },
-    { title: 'Connect the team', icon: 'people', takeaway: 'Make requirements and feedback clear between colleagues.' },
-    { title: 'Make ideas tangible', icon: 'prototype', takeaway: 'Give people something concrete to review and discuss.' },
+    { title: 'Connect the team', icon: 'people', takeaway: 'Make sure everyone is working from the same requirements.' },
+    { title: 'Show people a prototype', icon: 'prototype', takeaway: 'Give people something concrete to review and discuss.' },
   ],
   istoreisend: [
-    { title: 'Understand the operation', icon: 'research', takeaway: 'Connect the requested work with its business objective.' },
-    { title: 'Bridge disciplines', icon: 'people', takeaway: 'Keep business and technical perspectives in the same conversation.' },
-    { title: 'Keep revisions moving', icon: 'cycle', takeaway: 'Coordinate feedback and revisions through the next handoff.' },
+    { title: 'Understand the operation', icon: 'research', takeaway: 'Find out how people do the work before changing the tools they use.' },
+    { title: 'Bring teams together', icon: 'people', takeaway: 'Review designs with both the people requesting the work and the team building it.' },
+    { title: 'Keep revisions moving', icon: 'cycle', takeaway: 'Make it clear what changed and what developers need next.' },
+  ],
+  innovibiz: [
+    { title: 'Design both sides of the store', icon: 'prototype', takeaway: 'Make the next step clear for shoppers and for staff.' },
+    { title: 'Hand off approved designs', icon: 'people', takeaway: 'Give developers a design they can refer back to as they build.' },
+    { title: 'Review the build', icon: 'clarity', takeaway: 'Work with QA to check how the screens look and behave.' },
   ],
   dynamic: [
-    { title: 'Hands-on setup', icon: 'devices', takeaway: 'Connect technical requirements with practical execution.' },
-    { title: 'Site problem solving', icon: 'tools', takeaway: 'Confirm the need and work through the issue at its source.' },
-    { title: 'Organize execution', icon: 'plan', takeaway: 'Balance priorities, timing, and the work that needs doing.' },
-  ],
-  'ups-staples': [
-    { title: 'Listen and recommend', icon: 'conversation', takeaway: 'Understand the customer before recommending a solution.' },
-    { title: 'Balance requests', icon: 'layers', takeaway: 'Keep competing requests organized while serving the customer.' },
-    { title: 'Follow through', icon: 'cycle', takeaway: 'Stay in the conversation while customer issues are worked through.' },
+    { title: 'Hands-on setup', icon: 'devices', takeaway: 'Check what the site needs before installing equipment.' },
+    { title: 'Troubleshoot on site', icon: 'tools', takeaway: 'Check the equipment and connections to see where the problem starts.' },
+    { title: 'Keep track of open issues', icon: 'plan', takeaway: 'Record what’s fixed and pass open issues to the support team.' },
   ],
   identify: [
-    { title: 'Clarify requirements and approvals', icon: 'people', takeaway: 'Give teams a reliable, approved starting point.' },
-    { title: 'Evaluate supplier trade-offs', icon: 'plan', takeaway: 'Compare capability, price and delivery fit for decision owners.' },
-    { title: 'Monitor dependencies and risks', icon: 'research', takeaway: 'Make concerns and next actions visible before milestones.' },
-    { title: 'Connect operations with reporting', icon: 'clarity', takeaway: 'Give management and finance the project context needed to act.' },
+    { title: 'Clarify requirements and approvals', icon: 'people', takeaway: 'Make sure the team has the client’s approval before production.' },
+    { title: 'Compare supplier options', icon: 'plan', takeaway: 'Show management which suppliers can do the job, what they charge and when they can deliver.' },
+    { title: 'Catch problems early', icon: 'research', takeaway: 'Flag anything that could delay the order and agree on the next step.' },
+    { title: 'Keep people up to date', icon: 'clarity', takeaway: 'Share the order details management and the admin team need.' },
   ],
 };
 
@@ -74,7 +74,7 @@ export function renderRoleContributions(stop, { selectedIndex = 0 } = {}) {
   const headingId = `contributions-title-${id}`;
 
   return `<section class="role-contributions" data-role-contributions="${escapeHtml(stop.id || 'work')}" aria-labelledby="${headingId}">
-    <header class="contribution-heading"><span class="contribution-heading-symbol" aria-hidden="true">${icon('layers')}</span><div><h3 id="${headingId}">What I brought to the work</h3><p>Each contribution connects to a skill I carry forward.</p></div></header>
+    <header class="contribution-heading"><span class="contribution-heading-symbol" aria-hidden="true">${icon('layers')}</span><div><h3 id="${headingId}">What I brought to the work</h3></div></header>
     <div class="contribution-cards" role="group" aria-label="Contributions at ${escapeHtml(stop.company || 'this workplace')}">${cards.map((card, index) => {
       const takeawayId = `contribution-takeaway-${id}-${index}`;
       const expanded = index === selected;

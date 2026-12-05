@@ -18,6 +18,10 @@
 .case-cover>.case-cover-image { display:block; width:80%; height:auto; min-height:0; object-fit:contain; object-position:top; align-self:start; margin-top:27px; box-shadow:0 12px 30px #173A5520; border-radius:5px 5px 0 0; }
 .case-cover-qare>.case-cover-image { width:64%; }
 .case-cover-signfy>.case-cover-image { width:70%; }
+.case-cover.case-cover--photo>.case-cover-image { width:100%; height:100%; margin:0; object-fit:cover; object-position:center; border-radius:0; box-shadow:none; }
+.case-cover-credit { position:absolute; bottom:10px; left:12px; max-width:calc(100% - 24px); padding:4px 8px; border-radius:4px; background:#173A55; color:#FFFFFF; font-size:.75rem; line-height:1.5; }
+.case-study-detail--field-service .study-picture-controls { grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr)); }
+.case-study-detail--field-service .study-picture-link>img { width:auto; max-height:min(65dvh,580px); margin-inline:auto; }
 .case-cover>.case-illustration { height:100%; width:100%; display:block; object-fit:contain; }
 .case-body { padding:30px 38px 36px; }
 .case-eyebrow { margin:0; font-size:.875rem; line-height:1.6; letter-spacing:.6px; text-transform:uppercase; color:#526E82; }

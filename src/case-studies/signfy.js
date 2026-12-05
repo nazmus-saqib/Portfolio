@@ -3,7 +3,7 @@
 import { signfyArtifacts } from './signfy-artifacts.js';
 
 export const signfyCaseStudy = {
-  lead: 'Helping signers and non-signers keep a conversation going.',
+  lead: 'I designed a mobile prototype to help signers and non-signers keep a conversation going.',
   facts: [
     { label: 'My role', value: 'Individual UX / UI capstone project' },
     { label: 'Context', value: 'Interactive Media Management · Centennial College' },
@@ -28,20 +28,20 @@ export const signfyCaseStudy = {
   },
   context: {
     heading: 'Keep everyday communication within reach.',
-    body: 'I explored how a mobile app could bring translation, video calling, and learning into one place. The capstone focused on the interface and interaction flow for everyday conversations between signers and non-signers.',
+    body: 'For my capstone, I explored how one app could support translation, video calls, and learning. I focused on the steps someone would take in an everyday conversation.',
   },
   contribution: {
     items: [
       'Conducted surveys, interviews, and competitive research',
-      'Framed user needs and created four personas',
+      'Identified user needs and created four personas',
       'Designed wireframes and a Figma prototype',
-      'Conducted task-based prototype testing',
-      'Prepared product and project-planning proposals',
+      'Tested the prototype with a set of common tasks',
+      'Proposed a product direction and project plan',
     ],
   },
   personasPresentation: 'source-artifacts',
   personasPictures: signfyArtifacts.personas,
-  personasIntro: 'Four original persona designs connect communication needs to relationships, family life, and everyday work. They are reproduced as supplied.',
+  personasIntro: 'These four personas show why people wanted support at work, at home, or in a relationship. The original designs are reproduced as supplied.',
   personas: [
     { role: 'Mark & Jenny', goal: 'Keep a remote conversation going without repeated typing.' },
     { role: 'Miller', goal: 'Communicate with his sister when he cannot recall a sign.' },
@@ -61,11 +61,11 @@ export const signfyCaseStudy = {
     { need: 'Support both sides of a conversation', evidence: 'The brief and research describe needs shared by signers and non-signers.', response: 'Separate text/speech-to-sign translation from camera-based sign conversion.' },
     { need: 'Make input choices recognizable', evidence: 'The testing tasks distinguish typed input, microphone input, and recording.', response: 'Give text, microphone, and camera actions clear places in the interface.' },
     { need: 'Keep calls and conversation together', evidence: 'Interview themes and the couple persona describe typing interruptions during calls.', response: 'Explore a video-call view with the translated conversation visible alongside it.' },
-    { need: 'Offer an entry into learning', evidence: 'Interviews and family personas describe difficulty remembering signs and finding suitable learning support.', response: 'Provide a Tutorial destination with topic-based learning content.' },
+    { need: 'Offer an entry into learning', evidence: 'Interviews and family personas describe difficulty remembering signs and finding useful learning material.', response: 'Give Tutorial its own tab and organize lessons by topic.' },
     { need: 'Keep the main tasks accessible', evidence: 'Early screens and the testing report use five recurring navigation destinations.', response: 'Keep Translate, Convert, Inbox, Tutorial, and Menu available through shared navigation.' },
   ],
   research: {
-    intro: 'I combined accessibility learning, an exploratory survey, and approximately nine interviews to understand communication and learning needs.',
+    intro: 'I studied accessibility guidance, ran an exploratory survey, and interviewed about nine people to learn where conversations and learning got difficult.',
     methods: [
       { title: 'Domain and accessibility learning', body: 'I studied sign-language communication and reviewed WCAG 2.1 and AODA guidance.', status: 'Documented learning · Signfy page.pdf' },
       { title: 'Exploratory survey', body: 'I recruited through Facebook and used Google Forms with five closed and five open questions. The supplied record does not state the response count.', status: 'Documented method · Signfy page.pdf' },
@@ -75,15 +75,15 @@ export const signfyCaseStudy = {
     ],
     findings: [
       { title: 'Remembering a sign can interrupt a conversation', body: 'Interview accounts and the sibling persona describe difficulty recalling or understanding signs in the moment.', evidence: 'Signfy page.pdf · Interviews and Miller persona' },
-      { title: 'Typing adds friction to remote conversations', body: 'People described using text or another device during calls to bridge their different communication modes.', evidence: 'Signfy page.pdf · Interviews and Mark & Jenny persona' },
-      { title: 'Learning needs a manageable starting point', body: 'Families wanted to learn; interview feedback also raised difficulty knowing whether practice was correct.', evidence: 'Signfy page.pdf · Interviews, Henry & Rose persona, and problem statements' },
+      { title: 'Typing adds friction to remote conversations', body: 'People said they used text or switched devices during calls so they could understand one another.', evidence: 'Signfy page.pdf · Interviews and Mark & Jenny persona' },
+      { title: 'Learning needs a manageable starting point', body: 'Families wanted to learn. Interviewees also found it hard to tell whether they were signing correctly while practicing.', evidence: 'Signfy page.pdf · Interviews, Henry & Rose persona, and problem statements' },
       { title: 'Task labels and icons helped navigation', body: 'The testing report describes participants finding the required options and completing the documented prototype tasks.', evidence: 'User Testing report · PDF p4' },
     ],
   },
   challenges: [
     { title: 'Help when a sign is unfamiliar', detail: 'People may know some signs but still struggle to recall or understand them during a conversation.', response: 'I separated the two directions: Translate for text or speech input, and Convert for the camera-based sign-to-text/speech concept.' },
     { title: 'Reduce typing interruptions during calls', detail: 'Remote conversations became harder when people had to switch between signing, typing, and another device.', response: 'I explored a call interface with a visible translated-conversation area reached from Inbox.' },
-    { title: 'Make learning approachable', detail: 'People wanted to learn without feeling overwhelmed or searching through unrelated material.', response: 'I gave Tutorial its own destination and organized learning around selectable topics.' },
+    { title: 'Make learning approachable', detail: 'People wanted to learn without feeling overwhelmed or searching through unrelated material.', response: 'I put Tutorial in the main navigation and grouped lessons by topic.' },
     { title: 'Keep five different tasks easy to find', detail: 'Translation, conversion, messaging, learning, and settings needed clear boundaries within one small screen.', response: 'I used persistent navigation and familiar text, microphone, camera, and call controls. The testing report records positive navigation feedback.' },
   ],
   process: [
@@ -94,17 +94,17 @@ export const signfyCaseStudy = {
     { stage: 'Evaluate', activity: 'I used task-based walkthroughs to observe how people found and used the main features.', output: 'Qualitative navigation feedback across five documented scenarios.', basis: 'User Testing report · PDF pp3–4' },
   ],
   sketches: {
-    intro: 'The early interface explorations show how I organized input controls, output areas, and shared navigation.',
+    intro: 'The early screens show where I put the input controls, the output, and the navigation.',
     showStructure: false,
     pictures: signfyArtifacts.sketches,
   },
   wireframe: {
-    intro: 'The preserved early and later designs make the progression of the interface reviewable. They do not establish a measured improvement in translation accuracy.',
+    intro: 'The original screens show how the interface changed. Translation accuracy was outside the scope of those design comparisons.',
     showStructure: false,
     pictures: [...signfyArtifacts.wireframes, signfyArtifacts.presentation],
   },
   sitemap: {
-    intro: 'Five task destinations provide a consistent structure across the prototype.',
+    intro: 'The same five navigation tabs are available throughout the prototype.',
     note: 'Reconstructed functional grouping based on the supplied designs and testing tasks; some branches describe interactions or states.',
     nodes: [
       { label: 'Translate', children: [{ label: 'Choose sign language' }, { label: 'Enter text or use microphone' }, { label: 'Review the sign-visualization concept' }] },
@@ -154,7 +154,7 @@ export const signfyCaseStudy = {
   prototypeLink: {
     url: 'https://www.figma.com/proto/i1UJEmA3i0ksX3CrHL76AN/Signfy?node-id=102-1434&t=GhWbig2JsKRiyqr8-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=78%3A1387',
     label: 'Open Figma prototype',
-    description: 'Explore the connected mobile prototype in Figma. The screen gallery below preserves the supplied design artifacts.',
+    description: 'Try the connected screens in Figma or browse the original designs in the gallery below.',
   },
   storyboard: [
     { title: 'Translate typed text', description: 'Enter a sentence and use the sign-visualization concept.' },
@@ -170,7 +170,7 @@ export const signfyCaseStudy = {
   ],
   evaluation: {
     type: 'documented',
-    intro: 'The formative testing report records five task scenarios and qualitative feedback about navigation and recognizable controls.',
+    intro: 'The test report covers five tasks and gives qualitative feedback on how people found their way and recognized the controls.',
     note: 'Participants were acquaintances, many from the initial survey. The record does not provide completion times, a calculated success rate, or a translation-accuracy benchmark. These observations concern the prototype experience.',
     tasks: [
       { title: 'Translate text to sign', body: 'Open Translate, enter a sentence such as “How are you?”, and send it.', criteria: 'The report describes successful task completion and notes that Translate was easy to find as the first option.' },
@@ -181,17 +181,17 @@ export const signfyCaseStudy = {
     ],
   },
   productDetails: {
-    intro: 'The capstone also included a proposal for taking the concept beyond the design stage.',
+    intro: 'I also proposed how the project could move beyond the prototype.',
     areas: [
-      { title: 'Delivery planning', body: 'I proposed development phases, an Agile approach, risks, and a budget. These were planning outputs rather than records of a launched product.' },
+      { title: 'Delivery planning', body: 'My proposal included development phases, an Agile approach, risks, and a budget for a future product.' },
       { title: 'Future evaluation', body: 'The proposal identified usage, engagement, learning, and translation quality as areas to assess. Its adoption and revenue figures were targets.' },
-      { title: 'Further validation', body: 'A working service would need language-output validation with fluent signers and accessibility testing in realistic conversation settings.' },
+      { title: 'Further validation', body: 'To develop a working service, we’d need fluent signers to check the output and accessibility testing in realistic conversations.' },
       { title: 'Service access concept', body: 'The prototype also explores subscription, sign-up, payment, and confirmation screens as a proposed service-access path.' },
     ],
   },
   outcome: {
     heading: 'A research-led capstone and interactive prototype',
-    body: 'I developed a high-fidelity prototype connecting translation, calling, and learning. The testing report records positive navigation feedback across five scenarios. Translation quality and real-world communication outcomes still require technical and linguistic validation.',
+    body: 'I built a high-fidelity prototype that connects translation, calling, and learning. The test report describes positive navigation feedback across five tasks. A future study would need to check translation quality and how well the service works in real conversations.',
   },
-  reflection: 'I learned to connect each interface choice to a communication need and use task-based feedback to assess navigation. Further work would validate the language output with fluent signers.',
+  reflection: 'I learned to start with what someone needs in a conversation and then watch how they find it in the prototype. I’d work with fluent signers to check the language output next.',
 };

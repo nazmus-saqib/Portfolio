@@ -45,8 +45,41 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await page.goto(baseURL);
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
-  await expect(page.locator('p.static-summary')).toContainText('I connect requirements, stakeholders, suppliers, schedules and deliverables to move projects forward.');
-  await expect(page.locator('.static-case')).toHaveCount(8);
+  await expect(page.locator('p.static-summary')).toContainText(/Identify BDA.*first request to delivery.*supplier quotes.*approvals.*deadlines/i);
+  await expect(page.locator('.static-case')).toHaveCount(13);
+  await expect(page.getByRole('heading', { name: 'How I Work', exact: true })).toHaveCount(0);
+  const featured = page.locator('#featured-projects');
+  await expect(featured.locator('.static-case')).toHaveCount(12);
+  for (const [group, ids] of [
+    ['operations', ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
+    ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
+    ['technical-support', ['retail-health-checks', 'retail-storage-installation', 'industrial-network-support']],
+  ]) {
+    const cards = featured.locator(`[data-project-category="${group}"] .static-case`);
+    await expect(cards).toHaveCount(ids.length);
+    expect(await cards.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('project')))).toEqual(ids);
+  }
+  await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
+  const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
+  await expect(digitalCase).toBeVisible();
+  await expect(digitalCase).toContainText('Innovibiz Inc.');
+  await expect(digitalCase).toContainText(/admin/i);
+  for (const id of ['mideast-fashion', 'retail-health-checks', 'retail-storage-installation', 'industrial-network-support']) {
+    await expect(page.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
+  }
+  const employment = page.locator('#employment-history');
+  await expect(employment.locator('dt')).toHaveCount(6);
+  for (const [role, dates] of [
+    ['Project Coordinator · Identify BDA', 'Oct 2024–Present'],
+    ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present'],
+    ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto'],
+    ['UX Designer · iStoreiSend', 'Jun 2022–Feb 2023'],
+    ['UX Designer · iQuantile', 'Dec 2021–May 2022'],
+    ['Synesis IT', 'Aug 2020–Nov 2021'],
+  ]) {
+    await expect(employment.locator('dt').filter({ hasText: role }).locator('xpath=following-sibling::dd[1]')).toContainText(dates);
+  }
+  await expect(page.locator('.static-overview')).not.toContainText(/\bUPS\b|Staples/i);
   const email = page.locator('a[href="mailto:saqibmollanazmus@gmail.com"]').first();
   await expect(email).toBeVisible();
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');

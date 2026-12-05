@@ -173,11 +173,11 @@ summary::-webkit-details-marker { display: none; }
 .credentials h4 { font-size: 1rem; font-weight: 500; line-height: 1.6; }
 .credentials p { margin-top: 5px; font-size: 1rem; color: #526E82; line-height: 1.7; }
 .full-resume { width: 100%; margin-top: 25px; }
-.project-filter { display: flex; flex-wrap: wrap; gap: 5px; margin: 18px 0; }
-.project-filter button { padding: 8px 10px; border: 1px solid #D2E6F2; border-radius: 20px; font-size: .875rem; }
-.project-filter button.active { background: #1072AE; color: white; border-color: #1072AE; }
+.project-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.project-filter button { min-height: 40px; padding: 8px 11px; border: 1px solid #D2E6F2; border-radius: 24px; font-size: .875rem; }
+.project-filter button[aria-pressed="true"] { background: #1072AE; color: #FFFFFF; border-color: #1072AE; }
+@media(max-width: 860px) { .project-filter button { min-height: 44px; } }
 .project-list { display: grid; gap: 11px; }
-.collection-count { font-size: .875rem; color: #526E82; padding-top: 17px; }
 .contact-panel > p { margin-bottom: 14px; }
 .contact-panel .button { margin-top: 9px; width: 100%; }
 .contact-email { display: block; font-size: 1rem; margin-top: 26px; color: #1072AE; }
@@ -328,7 +328,6 @@ summary::-webkit-details-marker { display: none; }
   .profile-detail > h2, .project-collection > h2, .contact-panel > h2, .reading-heading > h2 { font-size: 30px; }
   .full-summary, .target-statement, .panel-description, .contact-panel > p, .reading-heading > p:last-child { font-size: 1rem; }
   .target-statement { padding: 11px; }
-  .project-filter button { font-size: .875rem; }
   .reading-mode .experience-layout { grid-template-rows: minmax(0, 1fr); }
   #reading-view { grid-template-columns: 1fr; gap: 16px; }
   .reading-about { grid-template-columns: 1fr; gap: 28px; padding: 20px; }

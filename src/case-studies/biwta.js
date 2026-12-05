@@ -1,7 +1,7 @@
 // Historical artifacts and retrospective explanations remain distinguished in the presentation.
 export const biwtaExpansion = {
   "needs": {
-    "intro": "Four portals support one transport service, with a distinct task for each role.",
+    "intro": "Passengers, agents, vessel authorities, and owners use the same transport service for different jobs.",
     "stories": [
       {
         "role": "Passenger",
@@ -33,7 +33,7 @@ export const biwtaExpansion = {
     {
       "need": "Four distinct portals",
       "evidence": "The requirements analysis identifies Passenger, Agent, Vessel Authority, and Vessel Owner.",
-      "response": "Give each role a focused workspace and relevant actions."
+      "response": "Give each group a portal with the information and actions they need."
     },
     {
       "need": "Real vessel accommodation",
@@ -42,8 +42,8 @@ export const biwtaExpansion = {
     },
     {
       "need": "Direct and assisted booking",
-      "evidence": "Passengers purchase directly; agents gather passenger details, book, and print tickets.",
-      "response": "Keep passenger checkout and agent received-payment responsibilities distinct."
+      "evidence": "Passengers buy their own tickets. Agents collect passenger details, book the trip, and print tickets.",
+      "response": "Give passengers a checkout and give agents a separate way to record payments they receive."
     },
     {
       "need": "Ticket follow-up",
@@ -53,7 +53,7 @@ export const biwtaExpansion = {
     {
       "need": "Track timetable requests",
       "evidence": "Vessel authorities submit expected times and receive assigned times and berthing information from BIWTA.",
-      "response": "Keep requests, status, and returned information connected."
+      "response": "Let the authority see a request, its status, and BIWTA’s response together."
     },
     {
       "need": "Vessel sales and disbursements",
@@ -62,16 +62,16 @@ export const biwtaExpansion = {
     }
   ],
   "research": {
-    "intro": "The SRS established four portals. When the vessel layout remained unclear, I visited a launch terminal to understand accommodation, physical ticket sales, and the existing service.",
+    "intro": "The software requirements called for four portals. I visited a launch terminal to see the vessel layouts and learn how people bought tickets in person.",
     "methods": [
       {
         "title": "Requirements review",
-        "body": "Mapped the SRS to four web portals and their users.",
+        "body": "Mapped the software requirements to the jobs each portal needed to support.",
         "status": "Documented in Portfolio.pdf"
       },
       {
         "title": "Desk research",
-        "body": "Searched for local vessel layouts; online references did not resolve the design questions.",
+        "body": "I looked for local vessel layouts online and still had questions about how the spaces were used.",
         "status": "Documented in Portfolio.pdf"
       },
       {
@@ -88,7 +88,7 @@ export const biwtaExpansion = {
     "findings": [
       {
         "title": "Deck admission is not an assigned seat",
-        "body": "The documented terminal study identified the ground deck as entrance-only accommodation without assigned seats.",
+        "body": "At the terminal, I found that a ground-deck ticket covered admission without an assigned seat.",
         "evidence": "Portfolio.pdf · Research and Findings"
       },
       {
@@ -103,7 +103,7 @@ export const biwtaExpansion = {
       },
       {
         "title": "A request is different from an assigned time",
-        "body": "Vessel authorities supply expected times; BIWTA returns assigned timetable and berthing information.",
+        "body": "Vessel authorities send their expected times. BIWTA assigns the schedule and sends back the berthing details.",
         "evidence": "Portfolio.pdf · Vessel Authority; timetable prototypes"
       },
       {
@@ -131,7 +131,7 @@ export const biwtaExpansion = {
     },
     {
       "title": "Keep direct and assisted sales distinct",
-      "detail": "A passenger pays for their journey; an agent enters another passenger’s details and records received payment.",
+      "detail": "A passenger pays for their own trip. An agent enters the passenger’s details and records the payment they receive.",
       "response": "I designed role-specific booking actions, with fare review, ticket access, and lookup suited to each role.",
       "pictures": [
         {
@@ -147,7 +147,7 @@ export const biwtaExpansion = {
     {
       "title": "Make timetable handoffs traceable",
       "detail": "Expected journey times must remain distinct from the timetable and berthing information assigned by BIWTA.",
-      "response": "I kept request identity, status, submitted details, and returned schedule information connected.",
+      "response": "I made it possible to see the request number, status, submitted details, and assigned schedule together.",
       "pictures": [
         {
           "image": "/projects/biwta/prototype-authority-response.webp",
@@ -161,7 +161,7 @@ export const biwtaExpansion = {
     },
     {
       "title": "Connect capacity, sales, and disbursements",
-      "detail": "Owners need to understand vessel performance and track money movements without losing service context.",
+      "detail": "Owners need to see how a vessel is selling and track payouts for the service they’re reviewing.",
       "response": "I connected vessel search and accommodation-level sales with balances, fund transfer, and transaction history.",
       "pictures": [
         {
@@ -175,7 +175,7 @@ export const biwtaExpansion = {
       ]
     }
   ],
-  "personasIntro": "Four illustrative personas connect documented portal tasks to realistic situations. Names and stories are reconstructed; they are not research participants.",
+  "personasIntro": "These four personas show how someone might use each portal. Names and stories are reconstructed from documented tasks and describe fictional people.",
   "personas": [
     {
       "role": "Farhana · Passenger",
@@ -228,7 +228,7 @@ export const biwtaExpansion = {
         "Mistaking requested times for assigned times.",
         "Losing the connection between a request and its response."
       ],
-      "designResponse": "Keep submitted details, request identity, status, and assigned timetable information connected.",
+      "designResponse": "Show the request number, submitted details, status, and assigned timetable together.",
       "basis": "Illustrative persona based on Portfolio.pdf: Vessel Authority. BIWTA is the receiving authority."
     },
     {
@@ -254,7 +254,7 @@ export const biwtaExpansion = {
     {
       "stage": "Understand",
       "activity": "Review the SRS, research vessel layouts, and visit the terminal.",
-      "output": "Four portal roles and observed accommodation/ticketing arrangements.",
+      "output": "Four portal roles and a clearer picture of vessel layouts and in-person ticket sales.",
       "basis": "Documented in Portfolio.pdf"
     },
     {
@@ -331,7 +331,7 @@ export const biwtaExpansion = {
     ]
   },
   "wireframe": {
-    "intro": "A reconstructed bridge from early layout questions to the original prototype.",
+    "intro": "This reconstruction shows how early layout ideas connect to the original prototype.",
     "variant": "booking",
     "annotations": [
       {
@@ -435,7 +435,7 @@ export const biwtaExpansion = {
     "note": "Reconstructed functional map based on the four portals documented in Portfolio.pdf; some branches represent actions or states."
   },
   "inspiration": {
-    "intro": "Three retrospective principles explain the service structure.",
+    "intro": "Looking back, three ideas helped make the service easier to use.",
     "cards": [
       {
         "title": "Compare",
@@ -444,7 +444,7 @@ export const biwtaExpansion = {
       },
       {
         "title": "Track",
-        "principle": "Make identity and state visible.",
+        "principle": "Show which request it is and where it stands.",
         "application": "Trace timetable requests through review."
       },
       {
@@ -455,7 +455,7 @@ export const biwtaExpansion = {
     ]
   },
   "planningArtifacts": {
-    "intro": "Original generic-commerce planning reference; it does not establish BIWTA payment policy.",
+    "intro": "The original planning diagram is a general e-commerce reference. BIWTA’s payment policy is outside its scope.",
     "pictures": [
       {
         "image": "/projects/biwta-payment-flow.svg",
@@ -468,7 +468,7 @@ export const biwtaExpansion = {
         "image": "/projects/biwta-admin.webp",
         "title": "BIWTA review: the receiving side",
         "alt": "Original BIWTA administration timetable request list",
-        "caption": "Supplementary administration view showing the requests received for review. The Vessel Authority Portal submits and tracks requests; BIWTA is the receiving party.",
+        "caption": "The additional admin view shows the requests BIWTA receives. The vessel authority submits and tracks those requests through its own portal.",
         "basis": "Original Adobe XD preview"
       }
     ]

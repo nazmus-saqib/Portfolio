@@ -29,7 +29,7 @@ export const synesisCaseStudies = {
   biwta: {
     ...biwtaExpansion,
     sectionTitles: { ...sectionTitles, needs: 'Client needs and user stories' },
-    lead: "Four connected portals for passenger booking, assisted sales, vessel scheduling, and owner operations.",
+    lead: "I designed four connected portals so passengers could book trips, agents could sell tickets, vessel authorities could request schedules, and owners could track sales.",
     facts: [
       {
         "label": "My role",
@@ -44,7 +44,7 @@ export const synesisCaseStudies = {
       "heading": "One booking connects several roles.",
       "body": "Passengers book journeys, agents assist purchases, vessel authorities request schedules from BIWTA, and owners monitor vessel sales and disbursements."
     },
-    storyboardIntro: "Follow the passenger task, then explore the role-specific screens.",
+    storyboardIntro: "Follow a passenger from search to booking, then see what each of the other portals does.",
     storyboard: [
       {
         "title": "Find a journey",
@@ -52,7 +52,7 @@ export const synesisCaseStudies = {
       },
       {
         "title": "Choose a place",
-        "description": "Choose deck admission or a selectable chair, sofa, bed, or cabin option."
+        "description": "Choose deck admission or pick a chair, sofa, bed, or cabin."
       },
       {
         "title": "Review and pay",
@@ -60,7 +60,7 @@ export const synesisCaseStudies = {
       },
       {
         "title": "Receive the ticket",
-        "description": "Inspect the payment result, transaction details, and ticket."
+        "description": "Check that payment went through, then review the transaction details and ticket."
       },
       {
         "title": "Manage a change",
@@ -84,12 +84,12 @@ export const synesisCaseStudies = {
         "title": "Include the work after the main booking path.",
         "situation": "The initial purchase is only one part of a ticket’s lifecycle.",
         "decision": "The design set represents failed payment, change and cancellation confirmations, and verification-code states alongside the successful booking sequence.",
-        "reason": "Showing follow-up states makes the next action reviewable when a transaction or request needs another step."
+        "reason": "Passengers and agents can see what to do if a payment fails or a booking needs to change."
       }
     ],
     contribution: {
       "items": [
-        "Interpreted the SRS and defined four portals",
+        "Read the software requirements and defined four portals",
         "Visited a launch terminal to understand layouts",
         "Developed personas and role-specific flows",
         "Designed user and administration interfaces",
@@ -100,14 +100,14 @@ export const synesisCaseStudies = {
       "heading": "Delivered for client review",
       "body": "I delivered role-specific Adobe XD prototypes and demonstrated the service to the client."
     },
-    reflection: "Clear responsibilities and explicit handoffs remain central to my coordination work today.",
+    reflection: "I still use what I learned here in coordination work: make it clear who owns each step and what they need from the person before them.",
     showcaseNote: "Choose a portal, then explore its screens. Extracted from the supplied PDF, with an additional preserved XD preview for the agent. Personal and account details are hidden where needed.",
     showcasePortals: biwtaPortalPrototypes,
   },
   ereturn: {
     ...ereturnExpansion,
     sectionTitles: sectionTitles,
-    lead: "Turning paper tax forms into a guided digital return-preparation journey.",
+    lead: "I helped turn paper tax forms into an online process for preparing a return, with online submission optional.",
     facts: [
       {
         "label": "My role",
@@ -120,9 +120,9 @@ export const synesisCaseStudies = {
     ],
     context: {
       "heading": "Make paper forms easier to navigate digitally.",
-      "body": "Five sections organize the forms: Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Users filter relevant forms, save inputs manually, and obtain a completed return without mandatory online submission."
+      "body": "Five sections organize the forms: Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Taxpayers can choose the forms they need, save their work manually, and get a copy of the finished return without submitting it online."
     },
-    storyboardIntro: "From eligible account access to a complete return file, with online submission optional.",
+    storyboardIntro: "See how a taxpayer verifies their account, fills in the right forms, and gets a copy of the completed return.",
     storyboard: [
       {
         "title": "Enter the service",
@@ -175,16 +175,16 @@ export const synesisCaseStudies = {
     },
     outcome: {
       "heading": "Delivered before the deadline",
-      "body": "The team delivered the design work before the deadline and demonstrated it to the client."
+      "body": "We demonstrated the design to the client and delivered it before the deadline."
     },
-    reflection: "The lasting lesson: make the required information, next actor, and next action clear.",
+    reflection: "This project taught me to show people three things clearly: what information they need, who handles the next step, and what happens after that.",
     showcaseNote: "Original prototype views, with personal details hidden where needed.",
     showcase: [
       {
         "image": "/projects/ereturn.webp",
         "title": "A clear entry into the service",
         "alt": "Original eTax Services landing-page prototype with an eReturn entry",
-        "caption": "The eTax Services entry page from the shared team prototype. This image shows the starting point, rather than the detailed tax-filing forms."
+        "caption": "The shared eTax Services prototype shows where taxpayers start before opening the filing forms."
       },
       {
         "image": "/projects/ereturn/prototype-registration.webp",
@@ -207,7 +207,7 @@ export const synesisCaseStudies = {
   convay: {
     ...convayExpansion,
     sectionTitles,
-    lead: 'A conferencing product needs more than a meeting screen. The shared Convay prototype brings meeting actions together with people, permissions, rooms, and account administration. My contribution covered research, early design work, testing, and selected interface screens.',
+    lead: 'Convay brought meetings, people, permissions, rooms, and billing into one tool. I helped with research, early designs, and user testing, and designed selected screens.',
     facts: [
       { label: 'My role', value: 'UX designer within the product team' },
       { label: 'Product', value: 'Convay · Synesis IT in-house product' },
@@ -217,11 +217,11 @@ export const synesisCaseStudies = {
     context: {
       heading: 'Understand the product around the meeting.',
       body: [
-        'Convay was an in-house video-conferencing product at Synesis IT. The supplied prototype extends from a dashboard and meeting-related information into user management, roles, organization structure, rooms, licensing, subscriptions, and billing.',
-        'I worked from the software requirements specification to understand the concept and functionality. My contribution included personas and user stories, identifying user and business needs, competitive and SWOT analysis, sitemaps, wireframes, paper prototypes, and user-testing work. I also designed selected website and desktop-application pages.',
+        'Synesis IT built Convay as an in-house video-conferencing tool. The prototype shows the meeting dashboard alongside screens for people, roles, teams, rooms, licenses, subscriptions, and billing.',
+        'I started with the software requirements and mapped what users and the business needed. I helped create personas, stories, sitemaps, wireframes, and paper prototypes. I also contributed to competitive and SWOT analysis and user testing, and designed selected pages for the website and desktop apps.',
       ],
     },
-    storyboardIntro: 'Two related perspectives in the prototype: a participant handles meetings, while an administrator manages the organization and its resources. These are parallel responsibilities.',
+    storyboardIntro: 'Follow two roles in the prototype. A participant handles meetings, while an administrator manages the organization and its resources.',
     storyboard: [
       { actor: 'Meeting / host perspective', title: 'Get an overview', description: 'The dashboard brings upcoming meetings and quick meeting actions into one starting view.' },
       { actor: 'Meeting / host perspective', title: 'Choose the next action', description: 'The prototype presents options for starting, joining, or scheduling a meeting alongside upcoming meeting information.' },
@@ -253,15 +253,15 @@ export const synesisCaseStudies = {
       heading: 'Explore, structure, and contribute within the team.',
       paragraphs: [
         'I helped translate product requirements into user and business needs, supported competitive and SWOT analysis, and worked on the sitemap, wireframes, paper prototypes, and user testing.',
-        'My visual-design responsibility covered selected website, Windows, and macOS application screens. The shared prototype is shown as team material; it illustrates the product context around my contribution rather than claiming sole authorship of the full platform.',
+        'I designed selected screens for the website and the Windows and macOS apps. The prototype is the team’s shared work and shows where those screens fit.',
       ],
       items: ['SRS interpretation, personas, and user stories', 'Competitive and SWOT analysis', 'Sitemaps, wireframes, and paper prototypes', 'User testing and selected interface designs'],
     },
     outcome: {
       heading: 'A contribution to a broader product design.',
-      body: 'My contribution formed part of the team’s conferencing-product work. The supplied Adobe XD prototype makes the breadth of that work visible, from meeting entry points to organization and account administration.',
+      body: 'The team’s Adobe XD prototype shows how people could go from joining a meeting to managing the organization and its account. My designs were part of that larger project.',
     },
-    reflection: 'The lasting skill is seeing how individual tasks fit into a wider system: identify different responsibilities, make access and resource states explicit, and contribute a clear piece of work within a team.',
+    reflection: 'I learned to see where a single task fits into a larger product. Who needs to do it? What access do they have? What resources are available to them?',
     showcaseNote: 'Original dashboard preview from the shared team prototype. Other management areas are described from their source artboards; no replacement screens have been invented for this showcase.',
     showcase: [
       { image: '/projects/convay.webp', title: 'Meetings in the context of the organization', alt: 'Original Convay dashboard prototype with upcoming meetings and quick actions', caption: 'A dashboard preview from the shared product-design file, showing the meeting overview and surrounding navigation. Names and meeting values are prototype content. Source: Convay_Applicaiton.xdc.' },

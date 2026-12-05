@@ -3,7 +3,7 @@
 // come from Convay_Applicaiton.xdc. This is not a record of a production launch.
 export const convayExpansion = {
   productDetails: {
-    intro: 'Convay was Synesis IT’s in-house conferencing product. The shared design archive extends from meetings into people, access, shared resources, and account administration. These are explanatory task groups rather than a verified organizational permission model.',
+    intro: 'Convay was Synesis IT’s in-house conferencing tool. The design archive shows how people could handle meetings, access, shared resources, and accounts. I grouped those tasks to explain what the prototype shows. The organization’s actual permission rules are outside this review.',
     areas: [
       { title: 'Meetings', body: 'Upcoming meetings, invitations, quick actions, host information, and room booking.' },
       { title: 'People and access', body: 'Users, pending invitations, roles, permissions, teams, and organization information.' },
@@ -12,35 +12,35 @@ export const convayExpansion = {
     ],
   },
   needs: {
-    intro: 'These user stories are reconstructed from tasks in the prototype. They explain the product’s needs without presenting invented interview quotes or claiming verified permissions.',
+    intro: 'These reconstructed user stories come from tasks in the prototype. They describe what each person might need to do.',
     stories: [
       { role: 'Meeting host', need: 'see upcoming meetings and the next available meeting action', soThat: 'I can move from planning into the meeting task', basis: 'Dashboard prototype interpretation' },
-      { role: 'Organization administrator', need: 'understand a person’s status and role', soThat: 'I can review membership and the access represented for that person', basis: 'Users and Role Management artboards' },
+      { role: 'Organization administrator', need: 'understand a person’s status and role', soThat: 'I can see whether they’re a member and check what they can access', basis: 'Users and Role Management artboards' },
       { role: 'Resource administrator', need: 'distinguish available resources from assigned resources', soThat: 'I can review room and license allocation', basis: 'Room and License Management artboards' },
     ],
   },
   requirements: [
     { need: 'Make immediate meeting work discoverable.', evidence: 'Dashboard: upcoming meetings, quick actions, and host controls.', response: 'Keep meeting information and primary actions together in the starting view.' },
     { need: 'Represent differences in responsibility.', evidence: 'Owner, administrator, user, and custom-role views.', response: 'Separate membership information from role and permission details.' },
-    { need: 'Show resource allocation states.', evidence: 'Assigned, available, and all-license variants; room history.', response: 'Give state distinctions named views and reviewable lists.' },
+    { need: 'Show which resources are available or assigned.', evidence: 'Separate views for assigned, available, and all licenses, plus room history.', response: 'Name each list clearly so an admin can find the resources they need to review.' },
     { need: 'Support administration beyond the meeting.', evidence: 'Organization, subscription, and billing artboards.', response: 'Group account work into dedicated areas rather than mixing it into meeting actions.' },
   ],
   research: {
-    intro: 'I worked from the SRS, developed personas and user stories, contributed competitive and SWOT analysis, and worked on early prototypes and user testing. The findings below explain what the archived prototype reveals; they are not presented as participant feedback.',
+    intro: 'I read the software requirements, wrote personas and user stories, and helped with competitive analysis, SWOT analysis, early prototypes, and testing. These findings come from reviewing the archived prototype.',
     methods: [
-      { title: 'Requirements and user/business needs', body: 'Used the SRS to understand the product concept and functionality, then worked on personas and user stories.', status: 'Documented activity' },
-      { title: 'Competitive and SWOT analysis', body: 'Explored the product’s competitive context. The retrospective comparison below explains the product patterns and trade-offs relevant to this design.', status: 'Documented activity; new comparison below' },
+      { title: 'Requirements and user/business needs', body: 'I read the software requirements to understand what the product needed to do, then worked on personas and user stories.', status: 'Documented activity' },
+      { title: 'Competitive and SWOT analysis', body: 'I looked at competing products. The comparison below revisits their design choices and what they meant for Convay.', status: 'Documented activity; new comparison below' },
       { title: 'Early design and user testing', body: 'Worked on sitemaps, wireframes, sketches, paper prototypes, user testing, and selected interface designs.', status: 'Documented activity; results not reconstructed' },
     ],
     findings: [
-      { title: 'One product contains different kinds of work.', body: 'Meeting actions and administration require different information density and priorities.', evidence: 'Dashboard alongside Users, Roles, Rooms, and Billing views.' },
-      { title: 'A state is part of the requirement.', body: 'A resource list becomes more useful to review when assignment and availability are explicit.', evidence: 'Assigned, available, and all-license artboards.' },
-      { title: 'People, permissions, and resources are connected scopes.', body: 'The archive exposes these relationships through separate membership, role, team, and license views.', evidence: 'Role Members, Team Details, and license-assignment views.' },
+      { title: 'One product contains different kinds of work.', body: 'People joining meetings need to see the next action quickly. Admins need more detail to manage the organization.', evidence: 'Dashboard alongside Users, Roles, Rooms, and Billing views.' },
+      { title: 'A state is part of the requirement.', body: 'A resource list is easier to review when it shows what’s available and what’s already assigned.', evidence: 'Assigned, available, and all-license artboards.' },
+      { title: 'People, permissions, and resources are connected scopes.', body: 'Separate views for members, roles, teams, and licenses show how they relate to each other.', evidence: 'Role Members, Team Details, and license-assignment views.' },
     ],
   },
   challenges: [
     { title: 'A meeting tool with a broad administration scope', detail: 'Fast meeting actions coexist with detailed organization and account tasks.', response: 'The prototype separates the meeting overview from dedicated management areas.' },
-    { title: 'Different responsibilities within one organization', detail: 'Membership and administration cannot be explained by a single generic user screen.', response: 'Role, member, and permission representations make responsibilities inspectable.' },
+    { title: 'Different responsibilities within one organization', detail: 'Each role needs different information about membership and access.', response: 'The prototype gives admins separate views to check roles, members, and permissions.' },
     { title: 'Resources change state', detail: 'Rooms and licenses need more context than a name and quantity.', response: 'Availability, assignment, booking information, and history are represented separately.' },
   ],
   personas: [
@@ -49,7 +49,7 @@ export const convayExpansion = {
     { role: 'Resource and account administrator', goal: 'Review allocation and the account supporting the service.', context: 'An explanatory grouping of resource and billing tasks, not a verified permission model.', needs: ['Assigned and available resources', 'Room history', 'Subscription and billing context'], frictions: ['Allocation information spread across unrelated views'], basis: 'Prototype-derived role profile' },
   ],
   competitive: {
-    intro: 'Competitive and SWOT analysis were part of my contribution. This new qualitative comparison uses familiar Zoom, Microsoft Teams, and Google Meet interaction patterns to explain the design space. It is a retrospective analysis, rather than the original competitor scorecard, a current feature audit, or user-test findings.',
+    intro: 'I helped with competitive and SWOT analysis during the project. This later comparison looks at familiar Zoom, Microsoft Teams, and Google Meet design patterns to explain the choices we faced in Convay.',
     columns: ['Reference pattern', 'Strength', 'Design pressure', 'Implication for Convay'],
     rows: [
       { pattern: 'Meeting-first · Zoom reference', strength: 'A recognizable pattern centered on joining, starting, and scheduling meetings.', tradeoff: 'Organization work still needs an understandable home alongside immediate meeting actions.', implication: 'Give immediate actions priority without hiding management navigation.' },
@@ -58,20 +58,20 @@ export const convayExpansion = {
       { pattern: 'Administration-first console', strength: 'Makes roles, allocation, and account status inspectable.', tradeoff: 'Dense management views can overwhelm meeting-focused tasks.', implication: 'Separate management areas and expose relevant state within each one.' },
     ],
     takeaways: [
-      'Compare how clearly a task can be found, rather than counting features alone.',
+      'Compare how easily people can find the task they came to do.',
       'Treat role and resource state as product requirements.',
       'Use a focused starting view with dedicated space for detailed administration.',
     ],
   },
   process: [
     { stage: 'Understand', activity: 'Interpret the SRS and user/business needs.', output: 'Requirements, personas, and user stories.', basis: 'Documented project activities' },
-    { stage: 'Frame', activity: 'Examine the product landscape and organize the scope.', output: 'Competitive/SWOT work and sitemap.', basis: 'Documented activities; retrospective process map' },
-    { stage: 'Explore', activity: 'Make early design ideas tangible.', output: 'Sketches, wireframes, and paper prototypes.', basis: 'Documented activities; new explanatory studies shown here' },
+    { stage: 'Frame', activity: 'Look at competing products and decide which areas Convay needs to cover.', output: 'Competitive/SWOT work and sitemap.', basis: 'Documented activities; retrospective process map' },
+    { stage: 'Explore', activity: 'Try early design ideas on paper.', output: 'Sketches, wireframes, and paper prototypes.', basis: 'Documented activities; new explanatory studies shown here' },
     { stage: 'Prototype', activity: 'Contribute selected interface designs within the team.', output: 'Selected website, Windows, and macOS application pages.', basis: 'Documented personal scope; shared prototype context' },
     { stage: 'Test and review', activity: 'Contribute to user-testing work.', output: 'A reviewable design contribution.', basis: 'Testing documented; no invented findings or iteration history' },
   ],
   sketches: {
-    intro: 'Reconstructed sketch study created for this case study. It explains a possible early arrangement of the archived dashboard’s tasks; it is not presented as an original dated sketch.',
+    intro: 'This reconstructed sketch shows one way the archived dashboard’s tasks could be arranged.',
     variant: 'meetings',
     annotations: [
       { title: 'Give administration a stable home', body: 'Use recognizable groups for people, resources, and the account.' },
@@ -80,12 +80,12 @@ export const convayExpansion = {
     ],
   },
   wireframe: {
-    intro: 'A new explanatory wireframe based on the shared prototype’s information groups. It shows hierarchy and task grouping without claiming to reproduce an original wireframe or a tested revision.',
+    intro: 'This wireframe uses the shared prototype to show how the tasks are grouped and which ones come first.',
     variant: 'meetings',
     annotations: [
-      { title: 'Navigation', body: 'A persistent management area separates product scopes.' },
-      { title: 'Overview', body: 'Meeting information and quick actions establish the page priority.' },
-      { title: 'Detail', body: 'Structured panels leave room for supporting meeting and resource information.' },
+      { title: 'Navigation', body: 'Keep management links in the same place so people can find each area.' },
+      { title: 'Overview', body: 'Show meeting information and quick actions first.' },
+      { title: 'Detail', body: 'Give supporting meeting and resource details their own space.' },
     ],
   },
   sitemap: [
@@ -95,7 +95,7 @@ export const convayExpansion = {
     { label: 'Account', children: [{ label: 'Profile' }, { label: 'Subscription' }, { label: 'Billing and invoices' }] },
   ],
   inspiration: {
-    intro: 'A retrospective principle board assembled for the portfolio, rather than a recovered original inspiration board.',
+    intro: 'This board was put together for the portfolio to explain the ideas behind the design.',
     cards: [
       { title: 'A clear starting point', principle: 'Prioritize the next task.', application: 'Bring meeting context and actions into the dashboard.' },
       { title: 'Visible responsibility', principle: 'Distinguish people from permissions.', application: 'Give membership and role details their own reviewable views.' },

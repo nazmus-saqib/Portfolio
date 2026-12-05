@@ -41,6 +41,7 @@
 .profile-education-card .profile-qualification { font-size: .875rem; line-height: 1.5; color: #526E82; }
 .profile-education-card h2 { font-size: 1rem; line-height: 1.5; font-weight: 550; color: #173A55; margin: 5px 0; }
 .profile-education-card p { font-size: 1rem; line-height: 1.6; color: #526E82; overflow-wrap: anywhere; }
+.profile-education-card .button { margin-top: 9px; }
 .profile-learning-credentials.credentials { margin-top: 20px; padding: 15px 0 0; border-bottom: 0; }
 .profile-learning-credentials.credentials > summary { font-size: 1rem; line-height: 1.5; color: #526E82; }
 .profile-learning-credentials.credentials > article > h2 { font-size: 1rem; line-height: 1.6; }

@@ -154,37 +154,40 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   const groundShadow = new THREE.Mesh(new THREE.PlaneGeometry(21, 18), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }));
   groundShadow.rotation.x = -Math.PI / 2; groundShadow.position.y = -1.3; scene.add(groundShadow);
 
+  // The six spatial slots form the hexagon. Chapter order still controls the labels.
   const defaultStations = [
-    { id: 'synesis', company: 'Synesis IT', label: 'Synesis IT' },
-    { id: 'iquantile', company: 'iQuantile', label: 'iQuantile' },
-    { id: 'istoreisend', company: 'iStoreiSend', label: 'iStoreiSend' },
-    { id: 'dynamic', company: 'Dynamic Infotech', label: 'Dynamic Infotech' },
-    { id: 'ups-staples', company: 'UPS & Staples', label: 'UPS + Staples' },
-    { id: 'identify', company: 'Identify BDA', label: 'Identify BDA' },
+    { id: 'synesis', company: 'Synesis IT', slot: 0, color: 'navy' },
+    { id: 'iquantile', company: 'iQuantile', slot: 1, color: 'sage' },
+    { id: 'istoreisend', company: 'iStoreiSend', slot: 2, color: 'wood', labelHeight: -0.75 },
+    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 4, color: 'amber' },
+    { id: 'dynamic', company: 'Dynamic Infotech', slot: 3, color: 'gray', labelHeight: -0.35 },
+    { id: 'identify', company: 'Identify BDA', slot: 5, color: 'moss' },
   ];
-  const stationColors = { synesis: 'navy', iquantile: 'sage', istoreisend: 'wood', dynamic: 'gray', 'ups-staples': 'terracotta', identify: 'moss' };
   const companyStations = stations?.length ? stations : defaultStations;
   const stationData = companyStations.map((station, index) => {
-    const angle = -Math.PI + index * Math.PI * 2 / companyStations.length;
-    const x = Math.cos(angle), z = Math.sin(angle);
     const id = station.id || defaultStations.find(item => item.company === station.company)?.id || `company-${index + 1}`;
+    const layout = defaultStations.find(item => item.id === id);
+    const ringPosition = layout ? layout.slot / defaultStations.length : index / companyStations.length;
+    const angle = -Math.PI + Math.PI * 2 * ringPosition;
+    const x = Math.cos(angle), z = Math.sin(angle);
     return {
       id,
       name: station.label || station.company || defaultStations[index]?.company || `Company ${index + 1}`,
       company: station.company || station.label || defaultStations[index]?.company,
       journeyNumber: station.journeyNumber ?? index + 1,
+      ringPosition,
       position: [x * 5.05, 0, z * 4.05],
       stop: [x * 3.0, 0, z * 2.4],
-      // Keep the automated fulfillment and network labels below their equipment displays.
-      labelAnchor: new THREE.Vector3(x * 6.15, id === 'istoreisend' ? -0.75 : id === 'dynamic' ? -0.35 : 0.5, z * 5.0),
-      color: stationColors[id] || 'sage',
+      labelAnchor: new THREE.Vector3(x * 6.15, layout?.labelHeight ?? 0.5, z * 5.0),
+      color: layout?.color || 'sage',
     };
   });
+  const ring = [...stationData].sort((a, b) => a.ringPosition - b.ringPosition);
   const stationGroupsById = new Map(), hits = [], labels = [], markers = [];
   const targetMarkers = [];
-  // A continuous inlaid path connects employers in chronological order.
-  stationData.forEach((station, index) => {
-    const next = stationData[(index + 1) % stationData.length];
+  // Drawing and walking use the same spatially ordered route.
+  ring.forEach((station, index) => {
+    const next = ring[(index + 1) % ring.length];
     const a = new THREE.Vector3(station.stop[0], 0.17, station.stop[2]);
     const b = new THREE.Vector3(next.stop[0], 0.17, next.stop[2]);
     const middle = a.clone().add(b).multiplyScalar(0.5);
@@ -371,6 +374,26 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     plant(group, 1.05, 0.8, 0.8);
   }
 
+  // Innovibiz — a technology company workstation with a wireframe display and a mobile screen.
+  if (stationGroupsById.has('innovibiz')) {
+    const group = stationGroupsById.get('innovibiz');
+    box(group, 2.48, 0.12, 1.22, 0, 0.94, 0.02, 'wood', 0.075);
+    [-0.98, 0.98].forEach(x => box(group, 0.13, 0.64, 0.98, x, 0.61, 0.02, 'navy', 0.035));
+    box(group, 1.85, 1.3, 0.12, -0.24, 1.73, -0.39, 'navy', 0.075);
+    box(group, 1.66, 1.1, 0.035, -0.24, 1.73, -0.31, 'paper', 0.035);
+    box(group, 0.1, 0.21, 0.09, -0.24, 1.09, -0.39, 'gray');
+    box(group, 0.44, 0.045, 0.32, -0.24, 1.02, -0.34, 'navy');
+    box(group, 1.48, 0.18, 0.018, -0.24, 2.13, -0.285, 'amber', 0.015);
+    box(group, 0.49, 0.27, 0.02, -0.64, 1.79, -0.284, 'sage', 0.02);
+    [1.93, 1.79, 1.65, 1.48].forEach(y => box(group, 0.56, 0.044, 0.023, 0.1, y, -0.281, 'gray', 0.012));
+    box(group, 0.53, 0.058, 0.02, -0.64, 1.51, -0.284, 'wood', 0.015);
+    box(group, 0.46, 0.82, 0.12, 0.89, 1.43, 0.24, 'navy', 0.075);
+    box(group, 0.34, 0.64, 0.028, 0.89, 1.44, 0.309, 'chalk', 0.037);
+    box(group, 0.26, 0.14, 0.017, 0.89, 1.62, 0.331, 'amber', 0.025);
+    [1.46, 1.35, 1.24].forEach(y => box(group, 0.23, 0.045, 0.017, 0.89, y, 0.331, 'sage', 0.012));
+    box(group, 0.82, 0.05, 0.25, -0.24, 1.04, 0.4, 'navy', 0.035);
+  }
+
   // Dynamic Infotech — desktop setup, live rack equipment and service kit.
   if (stationGroupsById.has('dynamic')) {
     const group = stationGroupsById.get('dynamic');
@@ -430,25 +453,6 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
 
     box(group, 0.48, 0.22, 0.32, -1.02, 0.43, 0.87, 'terracotta', 0.04);
     lineBetween(group, [-1.19, 0.58, 0.87], [-0.85, 0.58, 0.87], 0.023, 'navy');
-  }
-
-  // UPS & Staples — a retail counter, parcel shelving, and point of sale.
-  if (stationGroupsById.has('ups-staples')) {
-    const group = stationGroupsById.get('ups-staples');
-    box(group, 2.38, 1.48, 0.14, 0, 1.08, -0.76, 'chalk', 0.08);
-    box(group, 2.63, 0.14, 0.66, 0, 1.91, -0.48, 'terracotta');
-    [-0.9, -0.45, 0, 0.45, 0.9].forEach(x => box(group, 0.23, 0.04, 0.66, x, 2, -0.48, 'paper', 0.01));
-    sign(group, 'CUSTOMER FIRST', 1.9, 0.25, 0, 1.53, -0.67, '#ffffff', '#173a55');
-    box(group, 2.35, 0.8, 0.8, 0, 0.7, 0.52, 'wood', 0.08);
-    box(group, 2.52, 0.1, 0.95, 0, 1.14, 0.52, 'navy', 0.05);
-    const register = box(group, 0.53, 0.42, 0.06, 0.5, 1.45, 0.39, 'navy'); register.rotation.x = -0.15;
-    box(group, 0.43, 0.3, 0.025, 0.5, 1.45, 0.43, 'sage');
-    box(group, 0.4, 0.035, 0.28, 0.5, 1.22, 0.61, 'navy');
-    [-0.78, -0.28].forEach((x, i) => {
-      box(group, 0.39, 0.35, 0.34, x, 1.37, 0.46, i ? 'paper' : 'wood');
-      box(group, 0.07, 0.36, 0.35, x, 1.37, 0.46, 'chalk', 0.005);
-    });
-    plant(group, 1.11, -0.53, 0.75);
   }
 
   // Identify BDA — dependencies, approvals, people, and delivery.
@@ -617,7 +621,9 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       ? ' The iStoreiSend illustration shows automated fulfillment with a robotic parcel handler, moving conveyor, illuminated scanner, and automated storage.'
       : stationData[activeIndex]?.id === 'dynamic'
         ? ' The Dynamic Infotech workplace contains a desktop computer setup, a cabled server rack, and a service kit.'
-        : '';
+        : stationData[activeIndex]?.id === 'innovibiz'
+          ? ' At Innovibiz Inc., a technology company, the illustration shows a UX design desk with desktop and mobile wireframes.'
+          : '';
     canvas.setAttribute('aria-label', controls + workplace);
   }
   function select(index) {
@@ -644,24 +650,24 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       walkPath = person.position.distanceTo(destination) > 0.035 ? [destination] : [];
       if (!walkPath.length && activeIndex === -1) desiredYaw = 0.45;
     } else {
-      // Reach the nearest point on the ring, then follow its edges. Next-company
-      // navigation walks forward in chronology instead of cutting through desks.
+      // Reach the nearest ring vertex, then follow the visible edges to the selected workplace.
       let closest = 0, distance = Infinity;
-      stationData.forEach((station, i) => {
+      ring.forEach((station, i) => {
         const d = Math.hypot(person.position.x - station.stop[0], person.position.z - station.stop[2]);
         if (d < distance) { distance = d; closest = i; }
       });
       walkPath = [];
       if (distance > 0.035) {
-        const first = new THREE.Vector3(...stationData[closest].stop); first.y = 0.08;
+        const first = new THREE.Vector3(...ring[closest].stop); first.y = 0.08;
         walkPath.push(first);
       }
-      const forward = (activeIndex - closest + stationData.length) % stationData.length;
-      const step = forward <= stationData.length / 2 ? 1 : -1;
+      const destinationIndex = ring.indexOf(stationData[activeIndex]);
+      const forward = (destinationIndex - closest + ring.length) % ring.length;
+      const step = forward <= ring.length / 2 ? 1 : -1;
       let cursor = closest;
-      while (cursor !== activeIndex) {
-        cursor = (cursor + step + stationData.length) % stationData.length;
-        const next = new THREE.Vector3(...stationData[cursor].stop); next.y = 0.08;
+      while (cursor !== destinationIndex) {
+        cursor = (cursor + step + ring.length) % ring.length;
+        const next = new THREE.Vector3(...ring[cursor].stop); next.y = 0.08;
         walkPath.push(next);
       }
     }

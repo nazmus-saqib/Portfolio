@@ -4,7 +4,7 @@ export const biwtaPortalPrototypes = [
     "id": "passenger",
     "label": "Passenger",
     "title": "Choose a journey. Keep the ticket accessible.",
-    "summary": "Compare accommodation and fare, then return to your account for ticket follow-up.",
+    "summary": "Compare places and fares, then use your account to find the ticket later.",
     "steps": [
       "Search a journey",
       "Choose accommodation",
@@ -33,7 +33,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-deck.jpg",
         "title": "Deck admission",
         "alt": "Deck admission",
-        "caption": "Select passenger quantity and review the trip and fare without choosing assigned seats.",
+        "caption": "Choose how many people are travelling, then review the trip and fare. Deck tickets do not have assigned seats.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -41,7 +41,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-floor-one.jpg",
         "title": "Floor 1: choose a place",
         "alt": "Floor 1: choose a place",
-        "caption": "Filter beds, AC options, sofas, and chairs; select places on the floor layout while keeping the bill summary visible.",
+        "caption": "Filter by beds, AC, sofas, or chairs. The bill summary stays visible while you choose a place on the floor layout.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -82,7 +82,7 @@ export const biwtaPortalPrototypes = [
     "id": "agent",
     "label": "Agent",
     "title": "Book for a passenger. Find it again quickly.",
-    "summary": "Support assisted sales and use booking history to resolve a returning customer’s request.",
+    "summary": "Book on a passenger’s behalf and look up the ticket when they need help.",
     "steps": [
       "Find a vessel",
       "Enter passenger details",
@@ -102,7 +102,7 @@ export const biwtaPortalPrototypes = [
         "image": "/projects/biwta-agent.webp",
         "title": "Agent vessel search",
         "alt": "Original BIWTA agent portal search-results prototype",
-        "caption": "The agent search view provides the entry point for selecting a vessel on a passenger’s behalf.",
+        "caption": "Agents start here when looking for a vessel for a passenger.",
         "basis": "Original Adobe XD preview"
       }
     ]
@@ -131,7 +131,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-authority-tracking.jpg",
         "title": "Track sent requests",
         "alt": "Track sent requests",
-        "caption": "Request number, date, status, and View Details keep each submission identifiable.",
+        "caption": "Use the request number, date, and status to find a submission, then open View Details.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -148,7 +148,7 @@ export const biwtaPortalPrototypes = [
     "id": "owner",
     "label": "Vessel Owner",
     "title": "Understand sales. Track disbursements.",
-    "summary": "Move from a vessel’s service details to accommodation-level sales and account activity.",
+    "summary": "Open a vessel’s service to see sales by accommodation type, then review account activity.",
     "steps": [
       "Find a service",
       "Review capacity and sales",

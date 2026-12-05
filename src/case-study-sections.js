@@ -21,8 +21,8 @@ const labels = {
   needs: 'Start with the need', requirements: 'Make the scope concrete', research: 'Research and understanding',
   challenges: 'Connect the problem and response', personas: 'People and responsibilities',
   process: 'How the work develops', sitemap: 'Information architecture', inspiration: 'Visual direction',
-  sketches: 'Explore the structure', wireframe: 'From sketch to layout', competitive: 'A comparative lens',
-  productDetails: 'The product in context',
+  sketches: 'Explore the structure', wireframe: 'From sketch to layout', competitive: 'Other approaches',
+  productDetails: 'How it works',
   planningArtifacts: 'Flows and planning material',
   registrationJourneys: 'Follow the access scenarios',
   evaluation: 'Check the design against the task',
@@ -99,7 +99,7 @@ function renderSketch(study, key, projectId, assetUrl) {
   }
   const annotations = data.annotations || [];
   const visualId = `case-${projectId}-${key}-visual`;
-  const structure = `<div class="study-reconstruction-tag">Reconstructed structure study <span>${escapeHtml(data.reconstructionNote || `A retrospective layout study of task order, hierarchy, and navigation.`)}</span></div>
+  const structure = `<div class="study-reconstruction-tag">Reconstructed structure study <span>${escapeHtml(data.reconstructionNote || `I recreated this layout to show the order of tasks and how people move through them.`)}</span></div>
     <div class="study-sketch-layout" data-study-sketch>
       <figure class="study-sketch-figure ${wireframe ? 'study-wireframe-figure' : ''}"><svg id="${escapeHtml(visualId)}" viewBox="0 0 700 ${data.variant === 'booking' ? 495 : 410}" role="img" aria-label="${escapeHtml(wireframe ? 'Reconstructed wireframe layout study' : 'Reconstructed low-fidelity sketch study')}">${sketchDrawing(data.variant || 'meetings', wireframe, annotations.length)}</svg><figcaption>${wireframe ? 'A clean layout study showing hierarchy, navigation, and working areas.' : 'A low-fidelity structure study showing how the tasks could be organized.'}</figcaption></figure>
       ${annotations.length ? `<div class="study-sketch-annotations" role="group" aria-label="Explore the layout">${annotations.map((annotation,index)=>`<button type="button" data-study-sketch-select="${index}" aria-pressed="${index===0}" aria-controls="${escapeHtml(visualId)}"><span class="study-control-number">${number(index)}</span><span><strong>${escapeHtml(annotation.title)}</strong><span>${escapeHtml(annotation.body)}</span></span></button>`).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-sketch-status>Focus: ${escapeHtml(annotations[0].title)}</p>` : ''}
@@ -145,7 +145,7 @@ function renderMapNodes(nodes, prefix = '') {
 }
 
 /** Render an optional expanded section without changing the application shell. */
-export function renderStudySection(study, key, { projectId = 'project', assetUrl = value => value } = {}) {
+export function renderStudySection(study, key, { projectId = 'project', assetUrl = value => value, isFieldService = false } = {}) {
   if (!study?.[key]) return '';
   const data = study[key];
   if (key === 'sketches' || key === 'wireframe') return renderSketch(study,key,projectId,assetUrl);
@@ -168,7 +168,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     return section(study,key,projectId,`${visible ? `<div class="study-findings study-findings-primary">${visible}</div>` : ''}${methods}`,data.intro);
   }
   if (key === 'challenges') {
-    const cards = data.map((item,index)=>`<article class="study-challenge study-panel"><header class="study-panel-heading"><span class="study-mini-label">Challenge ${number(index)}</span><h4>${escapeHtml(item.title)}</h4></header><div class="study-panel-body"><p class="study-challenge-detail">${escapeHtml(item.detail)}</p><div class="study-challenge-response"><span class="study-mini-label">Design response</span><p>${escapeHtml(item.response)}</p></div>${renderPictures(item.pictures,assetUrl,`Solution ${number(index)} prototype`)}</div></article>`).join('');
+    const cards = data.map((item,index)=>`<article class="study-challenge study-panel"><header class="study-panel-heading"><span class="study-mini-label">Challenge ${number(index)}</span><h4>${escapeHtml(item.title)}</h4></header><div class="study-panel-body"><p class="study-challenge-detail">${escapeHtml(item.detail)}</p><div class="study-challenge-response"><span class="study-mini-label">${isFieldService ? 'Response' : 'Design response'}</span><p>${escapeHtml(item.response)}</p></div>${renderPictures(item.pictures,assetUrl,`Solution ${number(index)} prototype`)}</div></article>`).join('');
     return section(study,key,projectId,cards ? `<div class="study-challenges">${cards}</div>` : '',study.challengesNote);
   }
   if (key === 'personas') {
@@ -180,38 +180,38 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     const first = data[0];
     const prefix = `case-${projectId}-persona`;
     const controls = data.map((persona,index)=>`<button type="button" id="${prefix}-control-${index}" data-study-persona-select="${index}" data-persona-goal="${escapeHtml(persona.goal)}" aria-pressed="${index===0}" aria-controls="${prefix}-detail-${index}"><span class="study-control-number" aria-hidden="true">${number(index)}</span><strong>${escapeHtml(persona.role)}</strong></button>`).join('');
-    const body = data.length ? `${renderPictures(study.personasPictures,assetUrl,'Persona overview images')}<p class="study-reconstruction-tag">Reconstructed role profiles <span>Based on the tasks represented in the project artifacts.</span></p><div class="study-personas" data-study-personas><div class="study-persona-controls" role="group" aria-label="Choose a persona">${controls}</div><div class="study-persona-panels">${data.map((persona,index)=>renderPersona(persona,index,assetUrl,prefix)).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-persona-status>Selected goal: ${escapeHtml(first.goal)}</p></div>` : '';
+    const body = data.length ? `${renderPictures(study.personasPictures,assetUrl,'Persona overview images')}<p class="study-reconstruction-tag">Reconstructed role profiles <span>These profiles are based on the tasks shown in the project.</span></p><div class="study-personas" data-study-personas><div class="study-persona-controls" role="group" aria-label="Choose a persona">${controls}</div><div class="study-persona-panels">${data.map((persona,index)=>renderPersona(persona,index,assetUrl,prefix)).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-persona-status>Selected goal: ${escapeHtml(first.goal)}</p></div>` : '';
     return section(study,key,projectId,body,study.personasIntro);
   }
   if (key === 'process') {
-    const body = data.length ? `<p class="study-process-note">A retrospective map of the work, with documented activities and prototype outputs identified at each stage.</p><div class="study-process" data-study-process><div class="study-process-controls" role="group" aria-label="Explore the design process">${data.map((step,index)=>`<button type="button" id="case-${escapeHtml(projectId)}-process-control-${index}" data-study-process-select="${index}" aria-pressed="${index===0}" aria-controls="case-${escapeHtml(projectId)}-process-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('')}</div><div class="study-process-panels">${data.map((step,index)=>`<article class="study-process-panel ${index===0?'is-selected':''}" id="case-${escapeHtml(projectId)}-process-detail-${index}" data-study-process-detail="${index}" aria-labelledby="case-${escapeHtml(projectId)}-process-control-${index}"><h4>${escapeHtml(step.stage)}</h4><p>${escapeHtml(step.activity)}</p><dl><div><dt>Output</dt><dd>${escapeHtml(step.output)}</dd></div>${step.basis ? `<div><dt>Basis</dt><dd>${escapeHtml(step.basis)}</dd></div>` : ''}</dl></article>`).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p></div>` : '';
+    const body = data.length ? `<p class="study-process-note">${escapeHtml(study.processNote || 'Here’s how the work moved from early research to prototypes.')}</p><div class="study-process" data-study-process><div class="study-process-controls" role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${data.map((step,index)=>`<button type="button" id="case-${escapeHtml(projectId)}-process-control-${index}" data-study-process-select="${index}" aria-pressed="${index===0}" aria-controls="case-${escapeHtml(projectId)}-process-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('')}</div><div class="study-process-panels">${data.map((step,index)=>`<article class="study-process-panel ${index===0?'is-selected':''}" id="case-${escapeHtml(projectId)}-process-detail-${index}" data-study-process-detail="${index}" aria-labelledby="case-${escapeHtml(projectId)}-process-control-${index}"><h4>${escapeHtml(step.stage)}</h4><p>${escapeHtml(step.activity)}</p><dl><div><dt>Output</dt><dd>${escapeHtml(step.output)}</dd></div>${step.basis ? `<div><dt>Basis</dt><dd>${escapeHtml(step.basis)}</dd></div>` : ''}</dl></article>`).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p></div>` : '';
     return section(study,key,projectId,body);
   }
   if (key === 'sitemap') {
     const nodes = Array.isArray(data) ? data : data.nodes || [];
     const pictures = renderPictures(data.pictures,assetUrl,'Site map pictures');
     const map = nodes.length ? `<div class="study-sitemap" data-study-sitemap>${renderMapNodes(nodes)}<p class="study-interaction-status" role="status" aria-live="polite" data-study-map-status>Select an area to trace its place in the structure.</p></div>` : '';
-    return section(study,key,projectId,pictures || map ? `<p class="study-reconstruction-tag">Reconstructed site map <span>${escapeHtml(data.note || 'Organized from the archived screen groups; not an original sitemap export.')}</span></p>${pictures}${map}` : '',data.intro);
+    return section(study,key,projectId,pictures || map ? `<p class="study-reconstruction-tag">Reconstructed site map <span>${escapeHtml(data.note || 'I recreated this map from the saved screens.')}</span></p>${pictures}${map}` : '',data.intro);
   }
   if (key === 'inspiration') {
     const pictures = renderPictures(data.pictures,assetUrl,'Inspiration board pictures');
     const cards = data.cards || [];
-    const body = cards.length ? `<p class="study-reconstruction-tag">${pictures ? 'Interpreting the references' : 'Retrospective direction board'} <span>${escapeHtml(data.note || 'A new visual explanation of the design principles.')}</span></p><div class="study-inspiration ${data.showIllustrations === false ? 'study-inspiration--text-only' : ''}" data-study-inspiration>${cards.map((card,index)=>`<button type="button" data-study-inspiration-select="${index}" aria-pressed="${index===0}">${data.showIllustrations === false ? '' : `<span class="study-inspiration-art study-inspiration-art-${index%3}" aria-hidden="true">${index%3===0?'<i></i><i></i><i></i><i></i>':index%3===1?'<b>Aa</b><em>Clear. Calm. Ordered.</em>':'<i></i><i></i><i></i><i></i><i></i><i></i>'}</span>`}<span class="study-inspiration-copy"><strong>${escapeHtml(card.title)}</strong><span class="study-inspiration-principle">${escapeHtml(card.principle)}</span><span>${escapeHtml(card.application)}</span></span></button>`).join('')}<p class="study-interaction-status" role="status" aria-live="polite" data-study-inspiration-status>Selected direction: ${escapeHtml(cards[0].title)}</p></div>` : '';
+    const body = cards.length ? `<p class="study-reconstruction-tag">${pictures ? 'Interpreting the references' : 'Design references'} <span>${escapeHtml(data.note || 'These examples show the ideas behind the design.')}</span></p><div class="study-inspiration ${data.showIllustrations === false ? 'study-inspiration--text-only' : ''}" data-study-inspiration>${cards.map((card,index)=>`<button type="button" data-study-inspiration-select="${index}" aria-pressed="${index===0}">${data.showIllustrations === false ? '' : `<span class="study-inspiration-art study-inspiration-art-${index%3}" aria-hidden="true">${index%3===0?'<i></i><i></i><i></i><i></i>':index%3===1?'<b>Aa</b><em>Clear. Calm. Ordered.</em>':'<i></i><i></i><i></i><i></i><i></i><i></i>'}</span>`}<span class="study-inspiration-copy"><strong>${escapeHtml(card.title)}</strong><span class="study-inspiration-principle">${escapeHtml(card.principle)}</span><span>${escapeHtml(card.application)}</span></span></button>`).join('')}<p class="study-interaction-status" role="status" aria-live="polite" data-study-inspiration-status>Selected direction: ${escapeHtml(cards[0].title)}</p></div>` : '';
     return section(study,key,projectId,pictures+body,data.intro);
   }
   if (key === 'competitive') {
     const columns = data.columns?.length===4 ? data.columns.map(column=>typeof column==='object'?column.label:column) : ['Product pattern','Strength','Trade-off','Implication for this work'];
     const caption = data.caption || 'Compare approaches to meeting and organization work';
-    const note = data.note || 'A new explanatory framework, not a recovered competitive-research report.';
-    const sourceLabel = data.caption || data.note ? 'Historical audit criteria' : 'Retrospective comparison';
-    return section(study,key,projectId,data.rows?.length ? `<p class="study-reconstruction-tag">${sourceLabel} <span>${escapeHtml(note)}</span></p><div class="study-comparison-wrap"><table class="study-comparison"><caption>${escapeHtml(caption)}</caption><thead><tr>${columns.map(column=>`<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead><tbody>${data.rows.map(row=>`<tr>${[row.pattern,row.strength,row.tradeoff,row.implication].map((value,index)=>`<${index===0?'th scope="row"':'td'} data-label="${escapeHtml(columns[index])}">${escapeHtml(value)}</${index===0?'th':'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>${data.takeaways?.length ? `<div class="study-competitive-takeaways"><h4>What this comparison highlights</h4>${list(data.takeaways)}</div>` : ''}` : '',data.intro);
+    const note = data.note || 'I put together this comparison for the case study.';
+    const sourceLabel = data.caption || data.note ? 'Historical audit criteria' : 'Design comparison';
+    return section(study,key,projectId,data.rows?.length ? `<p class="study-reconstruction-tag">${sourceLabel} <span>${escapeHtml(note)}</span></p><div class="study-comparison-wrap"><table class="study-comparison"><caption>${escapeHtml(caption)}</caption><thead><tr>${columns.map(column=>`<th scope="col">${escapeHtml(column)}</th>`).join('')}</tr></thead><tbody>${data.rows.map(row=>`<tr>${[row.pattern,row.strength,row.tradeoff,row.implication].map((value,index)=>`<${index===0?'th scope="row"':'td'} data-label="${escapeHtml(columns[index])}">${escapeHtml(value)}</${index===0?'th':'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>${data.takeaways?.length ? `<div class="study-competitive-takeaways"><h4>What I took from the comparison</h4>${list(data.takeaways)}</div>` : ''}` : '',data.intro);
   }
   if (key === 'productDetails') {
     return section(study,key,projectId,data.areas?.length ? `<div class="study-product-areas">${data.areas.map((area,index)=>`<article><span class="study-card-number" aria-hidden="true">${number(index)}</span><h4>${escapeHtml(area.title)}</h4><p>${escapeHtml(area.body)}</p></article>`).join('')}</div>` : '',data.intro);
   }
   if (key === 'evaluation') {
     const documented = data.type === 'documented';
-    const note = data.note || (documented ? 'Documented formative prototype testing; the feedback below records qualitative observations.' : 'Proposed evaluation tasks for this case study; these are not reported historical test results.');
+    const note = data.note || (documented ? 'Here’s what people told us when they tried the prototype.' : 'These are tasks I’d use to test the design in a future session.');
     return section(study,key,projectId,data.tasks?.length ? `<p class="study-analysis-note">${escapeHtml(note)}</p><div class="study-evaluation">${data.tasks.map((task,index)=>`<article><span class="study-card-number" aria-hidden="true">${number(index)}</span><div><h4>${escapeHtml(task.title)}</h4>${paragraphs(task.body)}${task.criteria ? `<h5>${documented ? 'Recorded feedback' : 'What to look for'}</h5>${paragraphs(task.criteria)}` : ''}</div></article>`).join('')}</div>` : '',data.intro);
   }
   return '';

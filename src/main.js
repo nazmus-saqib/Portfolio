@@ -7,8 +7,8 @@ import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
 import { renderProfile, renderCoordinationMetrics, activateProfileTab } from './profile-view.js';
 import { renderRoleContributions, activateRoleContribution } from './contribution-view.js';
 import { renderIdentifyWorkflow } from './workflow-view.js';
-import { renderProfessionalOverview, renderOpportunityStatement } from './recruiter-view.js';
-import { renderManagementUpdates, renderCareerBridge } from './career-context.js';
+import { renderProfessionalOverview } from './recruiter-view.js';
+import { renderManagementUpdates } from './career-context.js';
 import './project-view.css';
 import './case-study-sections.css';
 import './story-view.css';
@@ -38,7 +38,14 @@ const outlookComposeUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=$
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const contributionHoverPreference = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const latest = careerStops.length - 1;
-// Preserve the original company numbers and map indices while reading current to previous.
+const projectCategories = [
+  { id: 'operations', label: 'Operations', items: projectsById(['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
+  { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
+  { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'retail-storage-installation', 'industrial-network-support']) },
+];
+const allCatalogProjects = projectCategories.flatMap(category => category.items);
+const projectFilters = [...projectCategories, { id: 'all', label: 'All', items: allCatalogProjects }];
+let activeProjectFilter = projectFilters[0];
 let world, active = latest, worldStation = -1, panel = 'profile', reading = false, exploring = false, paused = motionPreference.matches;
 let toastTimer, speaking = false, dialogTrigger, disposed = false;
 let emailDialogTrigger;
@@ -69,7 +76,7 @@ document.querySelector('#app').innerHTML = `
 
       <aside class="sidebar" aria-label="About me and career details">
         <button type="button" id="mobile-world-toggle" class="mobile-world-toggle" aria-expanded="false" aria-controls="world-pane">Explore the 3D journey</button>
-        <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections"><button type="button" data-panel="profile" class="active" aria-pressed="true">About Me</button><button type="button" data-panel="journey" aria-pressed="false">Journey</button><button type="button" data-panel="projects" aria-pressed="false">Projects <span>${projects.length}</span></button><button type="button" data-panel="contact" aria-pressed="false">Contact</button></nav>
+        <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections"><button type="button" data-panel="profile" class="active" aria-pressed="true">About Me</button><button type="button" data-panel="journey" aria-pressed="false">Journey</button><button type="button" data-panel="projects" aria-pressed="false">Projects <span>${allCatalogProjects.length}</span></button><button type="button" data-panel="contact" aria-pressed="false">Contact</button></nav>
         <div class="sidebar-body" id="sidebar-body" tabindex="-1" role="region" aria-label="Career details"></div>
         <div class="company-navigation" id="company-navigation" hidden><button type="button" class="icon-button" id="previous-stop" aria-label="More recent role">${icons.previous}</button><span id="stop-counter" aria-live="polite">${number(latest)} / ${number(latest)}</span><button type="button" class="button button-secondary" id="next-stop">Previous role ${icons.next}</button><button type="button" class="icon-button" id="listen" aria-label="Listen to this company story">${icons.sound}</button></div>
       </aside>
@@ -89,8 +96,8 @@ document.querySelector('#app').innerHTML = `
   <div class="toast" id="toast" role="status"></div>
 `;
 
-function projectNames(stop) {
-  return stop.projectIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
+function projectsById(ids) {
+  return ids.map(id => projects.find(project => project.id === id)).filter(Boolean);
 }
 
 function aboutMarkup() {
@@ -106,7 +113,7 @@ function aboutMarkup() {
 }
 
 function companyProjectsMarkup(stop) {
-  const related = projectNames(stop);
+  const related = projectsById(stop.projectIds);
   if(!related.length)return '';
   const heading=esc(stop.projectLabel || 'Projects from this chapter');
   if(stop.id==='identify'){
@@ -119,11 +126,11 @@ function companyProjectsMarkup(stop) {
 function companyMarkup(stop, index, compact = false) {
   const isIdentify = stop.id === 'identify';
   return `<article class="company-card ${compact?'reading-company':''} ${index===active?'is-current':''}" ${compact?'':`id="company-card"`} data-stop="${esc(stop.id)}">
-    <div class="card-topline"><p class="eyebrow">${number(index)} / ${esc(stop.location)}</p><span class="employment-type">${esc(stop.employment)}</span></div>
+    <div class="card-topline"><p class="eyebrow">${number(index)} / ${esc(stop.location)}</p>${stop.employment ? `<span class="employment-type">${esc(stop.employment)}</span>` : ''}</div>
     <h2 class="company-position" ${compact?'':'id="company-role"'}>${esc(stop.role)}</h2><p class="company-employer" ${compact?'':'id="company-name"'}>${esc(stop.company)}</p>
     <div class="job-dates"><span ${compact?'':'id="company-dates"'}>${esc(stop.period)}</span><span class="tenure" ${compact?'':'id="company-tenure"'} title="Based on the supplied month-level dates">${esc(formatTenure(stop.start,stop.end))}</span></div>
     ${isIdentify?'':companyProjectsMarkup(stop)}
-    <div class="company-story${isIdentify?' identify-overview':''}" ${compact?'':'id="story-copy"'}>${isIdentify?'':`<h3>${esc(stop.headline)}</h3>`}<p>${esc(stop.story)}</p></div>
+    ${stop.story ? `<div class="company-story${isIdentify?' identify-overview':''}" ${compact?'':'id="story-copy"'}>${isIdentify?'':`<h3>${esc(stop.headline)}</h3>`}<p>${esc(stop.story)}</p></div>` : ''}
     ${isIdentify?renderCoordinationMetrics():''}
     ${renderRoleContributions(stop, { selectedIndex: selectedContributions.get(stop.id) ?? 0 })}
     ${isIdentify?renderManagementUpdates():''}
@@ -132,27 +139,44 @@ function companyMarkup(stop, index, compact = false) {
 }
 
 function profileMarkup() {
-  return renderProfile({skills,education,certificates,teaching,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup()});
+  const educationWithProjects = education.map(item => item.projectIds ? { ...item, projects: projectsById(item.projectIds) } : item);
+  return renderProfile({skills,education:educationWithProjects,certificates,teaching,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup()});
 }
 
-let projectFilter = 'operations';
+function projectCardsMarkup() {
+  return activeProjectFilter.items.map(project => renderProjectCard(project, {
+    assetUrl,
+    displayTitle: project.id === 'ereturn' ? 'eReturns' : project.title,
+  })).join('');
+}
+
 function projectsMarkup() {
-  const isOperations = project => project.category === 'operations' || project.id === 'identify';
-  const visible = projects.filter(p=>projectFilter==='all'||(projectFilter==='operations'?isOperations(p):!isOperations(p)));
-  const groups = [
-    { id: 'case-studies', title: 'Documented Projects', description: 'Specific work examples, with my contribution and the result established for each.', items: visible.filter(p=>isOperations(p)&&p.storyType==='case-study') },
-    { id: 'workflows', title: 'How I Work', description: 'Recurring coordination methods, rather than separate completed projects.', items: visible.filter(p=>isOperations(p)&&p.storyType==='workflow') },
-    { id: 'overview', title: 'Role overview', description: 'How the responsibilities connect across my current role.', items: visible.filter(p=>isOperations(p)&&p.storyType==='overview') },
-    { id: 'digital', title: 'Earlier digital projects', description: 'Design, requirements and stakeholder-review work in its original context.', items: visible.filter(p=>!isOperations(p)) },
-  ];
-  return `<section class="project-collection"><p class="eyebrow">CURRENT WORK & EARLIER PROJECTS</p><h1>Plans into <em>progress.</em></h1><p class="panel-description">Project examples and recurring coordination methods, with earlier digital projects available separately.</p><button type="button" class="project-tools-link" data-show-tools>View tools &amp; methods ${icons.arrow}</button><div class="project-filter" role="group" aria-label="Filter projects">${[['operations','Operations'],['digital','Earlier digital work'],['all','All work']].map(([id,name])=>`<button type="button" data-filter="${id}" aria-pressed="${id===projectFilter}" class="${id===projectFilter?'active':''}">${name}</button>`).join('')}</div><div class="project-list" id="project-list">${groups.filter(group=>group.items.length).map(group=>`<section class="project-group" data-project-group="${group.id}" aria-labelledby="project-group-${group.id}"><h2 id="project-group-${group.id}">${group.title}</h2><p>${group.description}</p>${group.id==='digital'?renderCareerBridge():''}<div class="project-group-cards">${group.items.map(p=>renderProjectCard(p,{assetUrl})).join('')}</div></section>`).join('')}</div><p class="collection-count" aria-live="polite">${visible.length} ${visible.length===1?'work story':'work stories'}</p></section>`;
+  return `<section class="project-collection">
+    <h1>Projects</h1>
+    <div class="project-filter" role="group" aria-label="Filter projects">
+      ${projectFilters.map(({ id, label }) => `<button type="button" data-filter="${id}" aria-pressed="${id === activeProjectFilter.id}" aria-controls="project-list">${label}</button>`).join('')}
+    </div>
+    <p class="sr-only" id="project-filter-status" role="status"></p>
+    <div class="project-list" id="project-list">${projectCardsMarkup()}</div>
+  </section>`;
+}
+
+function selectProjectFilter(button) {
+  const selected = projectFilters.find(filter => filter.id === button.dataset.filter);
+  if (!selected || selected === activeProjectFilter) return;
+  activeProjectFilter = selected;
+  button.parentElement.querySelectorAll('button[data-filter]').forEach(filter => {
+    filter.setAttribute('aria-pressed', String(filter === button));
+  });
+  document.querySelector('#project-list').innerHTML = projectCardsMarkup();
+  document.querySelector('#project-filter-status').textContent = `${selected.label}, ${selected.items.length} projects`;
 }
 
 function contactMarkup() {
-  return `<section class="contact-panel"><p class="eyebrow">THE NEXT CONNECTION</p><h1>Let’s move<br><em>things forward.</em></h1><p>I coordinate cross-functional work from requirements and supplier evaluation through approvals, execution and delivery. My experience includes procurement, practical risk and issue management, operational documentation, cost analysis and stakeholder communication across business operations, technical field services and digital projects.</p><p>I enjoy turning complex requests into clear next steps, keeping people informed about decisions and dependencies, and following through when plans change. My technical education and project management training help me bridge business needs with practical execution.</p><p>${renderOpportunityStatement(professionalSummary)}</p><a class="button button-dark" href="mailto:${email}" data-email-compose aria-haspopup="dialog" aria-controls="email-dialog">Start a conversation ${icons.arrow}</a><a class="contact-email" href="mailto:${email}" data-email-compose aria-haspopup="dialog" aria-controls="email-dialog">${email}</a><button type="button" class="copy-email" data-copy-email>Copy email address</button><div class="contact-links"><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" download>Résumé ${icons.download}</a><a href="https://github.com/nazmus-saqib" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrow}</a></div><p class="contact-location">Based in Ontario, Canada.</p></section>`;
+  return `<section class="contact-panel"><h1>Let’s <em>talk.</em></h1><p>Have a question about my work or a project you’d like to discuss? I’d be glad to hear from you.</p><a class="button button-dark" href="mailto:${email}" data-email-compose aria-haspopup="dialog" aria-controls="email-dialog">Start a conversation ${icons.arrow}</a><a class="contact-email" href="mailto:${email}" data-email-compose aria-haspopup="dialog" aria-controls="email-dialog">${email}</a><button type="button" class="copy-email" data-copy-email>Copy email address</button><div class="contact-links"><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" download>Résumé ${icons.download}</a><a href="https://github.com/nazmus-saqib" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrow}</a></div><p class="contact-location">Based in Ontario, Canada.</p></section>`;
 }
 
-function renderPanel(resetScroll = true) {
+function renderPanel() {
   const body=document.querySelector('#sidebar-body');
   if(panel==='journey') body.innerHTML='<h1 class="sr-only">Career experience</h1>'+(reading?`<div id="reading-view">${careerStops.map((s,i)=>companyMarkup(s,i,true)).reverse().join('')}</div>`:companyMarkup(careerStops[active],active));
   if(panel==='profile') body.innerHTML=profileMarkup();
@@ -162,7 +186,7 @@ function renderPanel(resetScroll = true) {
   document.querySelectorAll('#panel-nav [data-panel]').forEach(button=>{const selected=button.dataset.panel===panel;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',selected);});
   document.querySelector('#company-navigation').hidden=panel!=='journey'||reading;
   document.querySelector('.portfolio-shell').dataset.panel=panel;
-  if(resetScroll) body.scrollTop=0;
+  body.scrollTop=0;
   ensureWorld();updateMotion();
 }
 
@@ -203,13 +227,20 @@ function selectAbout(resetProfile = true) {
   updateTravelStatus();
   world?.goTo(-1);
 }
-function selectStop(index) {
-  if(index===-1){selectAbout();return;}
-  if(!Number.isInteger(index)||index < 0||index>=careerStops.length)return;
-  stopSpeech();active=index;worldStation=index;panel='journey';renderPanel();updateChapterControls();
-  updateMotion();updateTravelStatus();
-  world?.goTo(index);scrollCurrentReading();
+function selectChapter(index) {
+  if (index === -1) { selectAbout(); return; }
+  if (!Number.isInteger(index) || index < 0 || index >= careerStops.length) return;
+  stopSpeech();
+  active = index;
+  worldStation = index;
+  panel = 'journey';
+  renderPanel();
+  updateChapterControls();
+  updateTravelStatus();
+  world?.goTo(worldStation);
+  scrollCurrentReading();
 }
+
 
 function scrollCurrentReading() {if(!reading||panel!=='journey')return;const body=document.querySelector('#sidebar-body');const card=body.querySelector('#reading-view > .is-current');if(card)body.scrollTop+=card.getBoundingClientRect().top-body.getBoundingClientRect().top-8;}
 
@@ -241,11 +272,11 @@ document.querySelector('#app').addEventListener('click',event=>{
   const profileTab=event.target.closest('[data-profile-tab]');if(profileTab){showProfileTab(Number(profileTab.dataset.profileTab));return;}
   const milestone=event.target.closest('[data-story-milestone]');if(milestone){showStoryMilestone(Number(milestone.dataset.storyMilestone));return;}
   const aboutJump=event.target.closest('[data-about-jump]');if(aboutJump){stopSpeech();const body=document.querySelector('#sidebar-body');const personal=body.querySelector('#about-personal');if(personal)personal.open=true;const target=body.querySelector(aboutJump.dataset.aboutJump==='story'?'#about-story-title':'#about-learning-title');if(target){target.focus({preventScroll:true});body.scrollTo({top:body.scrollTop+target.getBoundingClientRect().top-body.getBoundingClientRect().top-12,behavior:motionPreference.matches?'instant':'smooth'});}return;}
-  if(event.target.closest('[data-current-experience]')){selectStop(latest);return;}
-  if(event.target.closest('[data-show-tools]')){selectAbout(false);showProfileTab(1);const target=document.querySelector('#profile-tools-title');target?.focus({preventScroll:true});target?.scrollIntoView({block:'start',behavior:motionPreference.matches?'instant':'smooth'});return;}
+  if(event.target.closest('[data-current-experience]')){selectChapter(latest);return;}
   const project=event.target.closest('[data-project]');if(project){openProject(project.dataset.project,project);return;}
-  const section=event.target.closest('button[data-panel]');if(section){if(section.dataset.panel==='profile'){selectAbout(false);}else if(section.dataset.panel==='journey'){selectStop(active);}else{stopSpeech();panel=section.dataset.panel;renderPanel();}return;}
-  const category=event.target.closest('[data-filter]');if(category){projectFilter=category.dataset.filter;renderPanel(false);return;}
+  const filter = event.target.closest('.project-filter button[data-filter]');
+  if (filter) { selectProjectFilter(filter); return; }
+  const section=event.target.closest('button[data-panel]');if(section){if(section.dataset.panel==='profile'){selectAbout(false);}else if(section.dataset.panel==='journey'){selectChapter(active);}else{stopSpeech();panel=section.dataset.panel;renderPanel();}return;}
   if(event.target.closest('[data-home]')){selectAbout();return;}
   if(event.target.closest('[data-copy-email]')) copyEmail(event.target.closest('#email-dialog')?.querySelector('#email-status'));
 });
@@ -305,8 +336,8 @@ document.querySelector('#app').addEventListener('keydown',event=>{
   if(next===undefined)return;
   event.preventDefault();showProfileTab(next,true);
 });
-document.querySelector('#previous-stop').addEventListener('click',()=>selectStop(active+1));
-document.querySelector('#next-stop').addEventListener('click',()=>selectStop(active===0?latest:active-1));
+document.querySelector('#previous-stop').addEventListener('click',()=>selectChapter(active+1));
+document.querySelector('#next-stop').addEventListener('click',()=>selectChapter(active===0?latest:active-1));
 
 function toggleReading(force) {
   const next=typeof force==='boolean'?force:!reading;
@@ -327,7 +358,7 @@ function toggleReading(force) {
   if(panel==='journey'){
     renderPanel();updateChapterControls();
     if(reading){const card=body.querySelector('.reading-company.is-current');const first=body.querySelector('.reading-company');if(card&&first)body.scrollTop=card.offsetTop-first.offsetTop+chapterOffset;}
-    else{body.scrollTop=Math.max(0,chapterOffset);worldStation=active;world?.goTo(active);}
+    else{body.scrollTop=Math.max(0,chapterOffset);worldStation=active;world?.goTo(worldStation);}
   }else{
     // Preserve the existing DOM, selected tabs, expanded details, and reading position.
     body.scrollTop=previousScroll;
@@ -341,7 +372,7 @@ document.querySelector('#touch-controls').addEventListener('click',event=>{const
 document.querySelector('#pause-world').addEventListener('click',()=>{paused=!paused;updateMotion();});
 motionPreference.addEventListener('change',()=>{paused=motionPreference.matches;updateMotion();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech();}updateMotion();});
-document.querySelector('#listen').addEventListener('click',()=>{if(speaking){stopSpeech();return;}const stop=careerStops[active];const text=`${stop.company}. ${stop.role}. ${stop.period}. ${stop.story}`;const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-CA';utterance.rate=.94;utterance.onend=utterance.onerror=()=>{speaking=false;document.querySelector('#listen').classList.remove('speaking');document.querySelector('#listen').setAttribute('aria-label','Listen to this company story');};speaking=true;document.querySelector('#listen').classList.add('speaking');document.querySelector('#listen').setAttribute('aria-label','Stop narration');window.speechSynthesis.speak(utterance);});
+document.querySelector('#listen').addEventListener('click',()=>{if(speaking){stopSpeech();return;}const stop=careerStops[active];const text=`${stop.company}. ${stop.role}. ${stop.period}. ${stop.story || stop.location}`;const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-CA';utterance.rate=.94;utterance.onend=utterance.onerror=()=>{speaking=false;document.querySelector('#listen').classList.remove('speaking');document.querySelector('#listen').setAttribute('aria-label','Listen to this company story');};speaking=true;document.querySelector('#listen').classList.add('speaking');document.querySelector('#listen').setAttribute('aria-label','Stop narration');window.speechSynthesis.speak(utterance);});
 if(!('speechSynthesis' in window))document.querySelector('#listen').hidden=true;
 
 function projectUrl(id) {
@@ -451,8 +482,8 @@ function ensureWorld() {
 }
 
 async function initWorld() {
-  try {const {createWorld}=await import('./world.js');if(disposed)return;world=createWorld({container:document.querySelector('#world'),stations:careerStops,onSelect:index=>selectStop(index),onArrival:index=>{if(index===worldStation)updateTravelStatus(true);},onReady:()=>document.querySelector('#world-loading').classList.add('loaded'),reducedMotion:motionPreference.matches});world.goTo(worldStation);world.setExploring(exploring);updateMotion();}
-  catch(error){worldFailed=true;console.warn('The 3D view is unavailable; all career details remain accessible.',error);document.querySelector('#world-loading').classList.add('loaded');document.querySelector('#world').innerHTML=`<div class="world-fallback"><span aria-hidden="true">✳</span><h2>There’s another<br>way into the story.</h2><p>Explore every employer, project, and qualification in reading view.</p><button type="button" class="button button-dark" id="fallback-reading">Read my journey ${icons.next}</button></div>`;document.querySelector('#fallback-reading').addEventListener('click',()=>{selectStop(active);toggleReading(true);});document.querySelector('#explore-toggle').disabled=true;document.querySelector('#pause-world').disabled=true;}
+  try {const {createWorld}=await import('./world.js');if(disposed)return;world=createWorld({container:document.querySelector('#world'),stations:careerStops,onSelect:selectChapter,onArrival:index=>{if(index===worldStation)updateTravelStatus(true);},onReady:()=>document.querySelector('#world-loading').classList.add('loaded'),reducedMotion:motionPreference.matches});world.goTo(worldStation);world.setExploring(exploring);updateMotion();}
+  catch(error){worldFailed=true;console.warn('The 3D view is unavailable; all career details remain accessible.',error);document.querySelector('#world-loading').classList.add('loaded');document.querySelector('#world').innerHTML=`<div class="world-fallback"><span aria-hidden="true">✳</span><h2>There’s another<br>way into the story.</h2><p>Explore every employer, project, and qualification in reading view.</p><button type="button" class="button button-dark" id="fallback-reading">Read my journey ${icons.next}</button></div>`;document.querySelector('#fallback-reading').addEventListener('click',()=>{selectChapter(active);toggleReading(true);});document.querySelector('#explore-toggle').disabled=true;document.querySelector('#pause-world').disabled=true;}
 }
 ensureWorld();
 window.addEventListener('resize',()=>{ensureWorld();updateMotion();});

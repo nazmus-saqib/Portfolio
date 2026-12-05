@@ -1,7 +1,7 @@
 // Historical artifacts and retrospective explanations remain distinguished in the presentation.
 export const ereturnExpansion = {
   "needs": {
-    "intro": "Verify phone ownership, filter relevant forms, save progress manually, and prepare a complete return without mandatory online submission.",
+    "intro": "Taxpayers need to verify their phone number, find the right forms, save their work, and prepare a full return. They can choose to submit online or use another route.",
     "stories": [
       {
         "role": "NID-based self-registration",
@@ -12,7 +12,7 @@ export const ereturnExpansion = {
       {
         "role": "Required forms only",
         "need": "Use income-source checkboxes to include required forms and exclude extras",
-        "soThat": "I do not work through irrelevant paperwork.",
+      "soThat": "I can skip forms I don’t need.",
         "basis": "Designer-confirmed requirement; context questions and category-specific forms"
       },
       {
@@ -43,7 +43,7 @@ export const ereturnExpansion = {
     {
       "need": "Prepare without online submission",
       "evidence": "The designer confirmed that users must be able to prepare a full return file even when they do not submit online.",
-      "response": "Provide manual Save Draft because there is no autosave, plus Print for obtaining the completed return without mandatory online submission."
+      "response": "Give taxpayers a Save Draft button because there is no autosave. Use Print to get a copy of the completed return without submitting online."
     },
     {
       "need": "Organize paper forms into five navigation sections",
@@ -53,21 +53,21 @@ export const ereturnExpansion = {
     {
       "need": "Connect the office handoff",
       "evidence": "Journeys 3 and 3.1 connect a token with Tax Circle review.",
-      "response": "Identify preparation, the next actor, and account continuation."
+      "response": "Show what the taxpayer needs to bring, who reviews it, and how to access the account afterward."
     },
     {
       "need": "Clarify amount types",
       "evidence": "Schedules distinguish entered, exempted, and taxable information.",
-      "response": "Keep labels and summary relationships recognizable."
+      "response": "Label each amount clearly and show where it appears in the summary."
     },
     {
       "need": "Make manual saving explicit",
-      "evidence": "The designer confirmed there was no autosave; Save Draft appears on entry screens.",
+      "evidence": "The designer confirmed there was no autosave. The form screens show a Save Draft button.",
       "response": "Give users an explicit way to save inputs whenever needed and distinguish it from continuing."
     }
   ],
   "research": {
-    "intro": "Client requirements and team analysis informed the work. The designer’s explanations and prototype screenshots connect each challenge to a specific response.",
+    "intro": "We started with the client’s requirements and worked through them as a team. The designer’s notes and prototype screens show how we handled each problem.",
     "methods": [
       {
         "title": "Client requirements",
@@ -86,7 +86,7 @@ export const ereturnExpansion = {
       },
       {
         "title": "Research and testing",
-        "body": "Contributed research, wireframes, prototypes, and usability testing; detailed test findings are unavailable.",
+        "body": "I helped with research, wireframes, prototypes, and usability testing. Detailed test findings are unavailable.",
         "status": "Recorded activity"
       },
       {
@@ -108,17 +108,17 @@ export const ereturnExpansion = {
       },
       {
         "title": "Saving and submission are separate decisions",
-        "body": "With no autosave, Save Draft preserves inputs manually. Print supports obtaining a completed return without submitting online.",
+        "body": "There’s no autosave, so taxpayers use Save Draft to keep their work. Print gives them a copy of the completed return without submitting online.",
         "evidence": "Designer explanation; Print in image 3 and Save Draft in images 2, 4, and 6"
       },
       {
         "title": "Five sections organize the digital forms",
-        "body": "Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment hold the forms; Home and Return View are separate destinations.",
+        "body": "The forms sit under Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Home and Return View have their own screens.",
         "evidence": "Designer explanation and prototype image 4"
       },
       {
         "title": "Handoffs need continuity",
-        "body": "The token connects online information with officer review and subsequent access.",
+        "body": "The token ties the online submission to the officer’s review. Account access continues after that review.",
         "evidence": "Journeys 3 and 3.1"
       },
       {
@@ -152,7 +152,7 @@ export const ereturnExpansion = {
     {
       "title": "Filter forms by income source",
       "detail": "Taxpayers should complete only the forms relevant to their income.",
-      "response": "I used income-source checkboxes to identify applicable forms and exclude unnecessary ones from the filing journey.",
+      "response": "I used income-source checkboxes to show taxpayers only the forms they needed.",
       "pictures": [
         {
           "image": "/projects/ereturn/prototype-solution-2.webp",
@@ -167,7 +167,7 @@ export const ereturnExpansion = {
     {
       "title": "Save progress and prepare without online submission",
       "detail": "Users needed a full return file without mandatory online submission, and the system had no autosave.",
-      "response": "Because there was no autosave, I included Save Draft so users could save their inputs whenever needed. Print supported obtaining a completed copy for download or printing without submitting online.",
+      "response": "Because there was no autosave, I added Save Draft so taxpayers could save their work whenever they needed. They could use Print to download or print the completed return without submitting online.",
       "pictures": [
         {
           "image": "/projects/ereturn/prototype-solution-3.webp",
@@ -195,7 +195,7 @@ export const ereturnExpansion = {
       ]
     }
   ],
-  "personasIntro": "Reconstructed scenario personas describe overlapping tasks. One taxpayer may encounter more than one scenario.",
+  "personasIntro": "These reconstructed personas show what taxpayers might need at different points. The same person could face more than one of these situations.",
   "personas": [
     {
       "role": "The taxpayer preparing a full return file",
@@ -211,7 +211,7 @@ export const ereturnExpansion = {
       "frictions": [
         "Completing irrelevant forms or being forced into online submission."
       ],
-      "designResponse": "Income-source checkboxes, manual Save Draft, and Print support return preparation independently of online submission.",
+      "designResponse": "Taxpayers can choose the forms they need, save their work, and print a completed copy without submitting online.",
       "basis": "Scenario reconstructed from the designer’s rationale and original prototype screens."
     },
     {
@@ -228,7 +228,7 @@ export const ereturnExpansion = {
       "frictions": [
         "A message that does not explain the issue or next action."
       ],
-      "designResponse": "Journey 2 explains correction; the self-registration route continues only when the ownership check passes.",
+      "designResponse": "Journey 2 shows how to correct the number and continue once the ownership check passes.",
       "basis": "Scenario reconstructed from designer-confirmed registration requirements and Journey 2."
     },
     {
@@ -250,8 +250,8 @@ export const ereturnExpansion = {
     }
   ],
   "registrationJourneys": {
-    "intro": "Choose a scenario to follow the next action and responsible actor.",
-    "note": "Historical planned alternatives; current integrations, eligibility, and security are not assessed.",
+    "intro": "Choose a scenario to see what happens next and who handles each step.",
+    "note": "These diagrams show the routes planned at the time. Current integrations, eligibility, and security are outside this case study.",
     "routes": [
       {
         "label": "Information matches",
@@ -266,7 +266,7 @@ export const ereturnExpansion = {
           {
             "title": "Match NID and phone ownership",
             "actor": "Planned service check",
-            "body": "Compare the phone’s registered NID with the taxpayer’s NID; proceed only when they match."
+            "body": "Check that the phone is registered under the taxpayer’s NID. Continue only when they match."
           },
           {
             "title": "Verify OTP",
@@ -309,10 +309,10 @@ export const ereturnExpansion = {
           {
             "title": "Check the matching outcome",
             "actor": "Planned service check",
-            "body": "Continue to OTP only after the ownership check passes; otherwise, keep correction guidance visible."
+            "body": "Continue to OTP when the ownership check passes. Keep the correction instructions on screen when it fails."
           }
         ],
-        "outcome": "A different active number is insufficient unless it is registered under the same NID.",
+        "outcome": "The replacement number must be active and registered under the taxpayer’s NID.",
         "basis": "Original Journey 2",
         "pictures": [
           {
@@ -355,7 +355,7 @@ export const ereturnExpansion = {
             "body": "The historical flow maps temporary login and password setup."
           }
         ],
-        "outcome": "Account access continues after officer verification; a token alone does not complete activation.",
+        "outcome": "The taxpayer takes the token to the Tax Circle. Account access continues once the officer verifies the information.",
         "basis": "Original Journeys 3 and 3.1",
         "pictures": [
           {
@@ -386,7 +386,7 @@ export const ereturnExpansion = {
     {
       "stage": "Define",
       "activity": "Map verification, income-source filtering, manual saving, and preparation independently of submission.",
-      "output": "A relevant-form journey across five sections.",
+      "output": "Five sections that guide taxpayers to the forms they need.",
       "basis": "Retrospective structure from artifacts"
     },
     {
@@ -397,7 +397,7 @@ export const ereturnExpansion = {
     },
     {
       "stage": "Prototype",
-      "activity": "Represent the decisions in registration, assessment, entry, and Return View screens.",
+      "activity": "Turn the decisions into screens for registration, assessment, form entry, and Return View.",
       "output": "Prototype screens linking the four challenges to their responses.",
       "basis": "Original team design artifact"
     },
@@ -415,7 +415,7 @@ export const ereturnExpansion = {
     }
   ],
   "sketches": {
-    "intro": "Notebook studies explore navigation, grouped fields, repeated entries, and progress controls.",
+    "intro": "The notebook sketches explore where people find forms, how fields are grouped, and how to add another entry, save, or continue.",
     "reconstructionNote": "Displayed studies are portfolio reconstructions based on the preserved design scope.",
     "variant": "filing",
     "pictures": [
@@ -460,7 +460,7 @@ export const ereturnExpansion = {
     ]
   },
   "wireframe": {
-    "intro": "A reconstructed layout connecting section navigation, entry, and review.",
+    "intro": "This reconstructed layout shows how taxpayers find a form, fill it in, and review their return.",
     "reconstructionNote": "Portfolio reconstruction, not an archived wireframe.",
     "variant": "filing",
     "annotations": [
@@ -553,7 +553,7 @@ export const ereturnExpansion = {
                     "description": "Tax computation, payment information, and the separate submission action."
                   }
                 ],
-                "description": "Five navigation sections hold the digital forms; saving inputs is manual rather than automatic."
+                "description": "Five sections contain the digital forms. Taxpayers use Save Draft to save their work."
               },
               {
                 "label": "Review",
@@ -567,7 +567,7 @@ export const ereturnExpansion = {
                     "description": "Obtain a completed copy for download or printing without mandatory online submission."
                   }
                 ],
-                "description": "Return View and Print support obtaining the completed file independently of submission."
+                "description": "Use Return View and Print to get a copy of the completed return without submitting online."
               }
             ]
           }
@@ -617,7 +617,7 @@ export const ereturnExpansion = {
     ]
   },
   "evaluation": {
-    "intro": "Proposed checks derived from the persona stories, not historical test results.",
+    "intro": "These suggested checks for future testing come from the persona stories.",
     "tasks": [
       {
         "title": "Check NID–phone ownership",

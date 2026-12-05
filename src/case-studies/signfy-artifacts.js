@@ -15,7 +15,7 @@ const early = (page, title, caption) => picture(
 
 export const signfyArtifacts = {
   personas: [
-    picture('persona-mark-jenny-original', 'Mark & Jenny', 'Keeping a conversation going across different communication modes.', 'Original persona design · Signfy page.pdf'),
+    picture('persona-mark-jenny-original', 'Mark & Jenny', 'Keeping a conversation going when they communicate in different ways.', 'Original persona design · Signfy page.pdf'),
     picture('persona-miller-original', 'Miller', 'Communicating with his sister when a sign is difficult to recall.', 'Original persona design · Signfy page.pdf'),
     picture('persona-henry-rose-original', 'Henry & Rose', 'Learning sign language to communicate with their child.', 'Original persona design · Signfy page.pdf'),
     picture('persona-lily-original', 'Lily', 'Making everyday conversations more comfortable at work.', 'Original persona design · Signfy page.pdf'),
@@ -27,12 +27,12 @@ export const signfyArtifacts = {
   ],
   wireframes: [
     early(3, 'Send an input', 'A send action accompanies the translator’s input and output areas.'),
-    early(4, 'Type a sentence', 'The keyboard and text field show how a typed-input state changes the available screen space.'),
+    early(4, 'Type a sentence', 'The keyboard takes up some of the screen when the text field is open.'),
     early(6, 'Find a conversation', 'Inbox combines search, recent contacts, and message history.'),
     early(7, 'Move from chat to a call', 'The conversation view keeps the video-call action at the top.'),
     early(8, 'Start the call', 'The early call state separates ending the call from its video action.'),
     early(9, 'Read alongside the call', 'A translated-text area sits below the call view in the annotated concept.'),
-    early(10, 'Choose a lesson', 'The learning exploration groups lessons by topic and includes a daily lesson entry.'),
+    early(10, 'Choose a lesson', 'Lessons are grouped by topic, with a place to open the daily lesson.'),
   ],
   inspiration: [
     picture('theme-board-original', 'Original theme references', 'The project’s reference board explores character-based signing, language choice, learning, and communication modes.', 'Original reference board · UX Theme, page 4'),
@@ -43,7 +43,7 @@ export const signfyArtifacts = {
     early(4, 'Text input: early state', 'Type a sentence while keeping the sign-visualization area above the keyboard.'),
     early(5, 'Convert: early state', 'Explore camera-based sign input and the proposed text/speech output area.'),
     early(6, 'Inbox: early state', 'Find a contact or previous conversation before starting a chat or call.'),
-    early(9, 'Video call: early state', 'The proposed translated-text area supports reading alongside the call.'),
-    early(10, 'Tutorial: early state', 'Choose a topic and open learning content from its own navigation destination.'),
+    early(9, 'Video call: early state', 'The early design shows where translated text could appear during a call.'),
+    early(10, 'Tutorial: early state', 'Open Tutorial from the navigation and choose a topic.'),
   ],
 };

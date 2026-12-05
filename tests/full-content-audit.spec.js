@@ -1,19 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { careerStops, projects, professionalSummary, professionalTools } from '../src/content.js';
-import { managementUpdate, careerBridge } from '../src/career-context.js';
+import { managementUpdate } from '../src/career-context.js';
 
-const projectIds = ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'cozey'];
+const projectIds = ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'cozey', 'mideast-fashion', 'retail-health-checks', 'retail-storage-installation', 'industrial-network-support'];
 const project = id => projects.find(item => item.id === id);
 const caseData = id => project(id).coordinationCaseStudy;
 const siteUrl = (baseURL, id) => `${baseURL.replace(/\/?$/, '/')}?project=${id}`;
-const roles = ['Project Coordinator', 'Operations Coordinator', 'Assistant Project Manager', 'Implementation Coordinator'];
 
 test('the content audit preserves work classifications, decision ownership and evidence limits', () => {
   expect(projects.map(item => item.id)).toEqual(projectIds);
   expect(projects.slice(0, 6).map(item => item.storyType)).toEqual(['case-study', 'case-study', 'case-study', 'workflow', 'workflow', 'overview']);
   expect(careerStops.find(stop => stop.id === 'identify').role).toBe('Project Coordinator');
   expect(professionalSummary.headline).toBe('Project & Operations Coordinator');
-  expect(professionalSummary.targets).toEqual(roles);
   const identify = careerStops.find(stop => stop.id === 'identify');
   expect(identify.highlights).toHaveLength(4);
   expect(identify.story).toMatch(/trade-offs to management/i);
@@ -58,11 +56,11 @@ test('the content audit preserves work classifications, decision ownership and e
       for (const row of artifact.rows) expect(row).toHaveLength(artifact.columns.length);
     }
   }
-  for (const employer of ['Synesis IT', 'iStoreiSend', 'Dynamic Infotech']) expect(careerBridge.body).toContain(employer);
-  expect(careerBridge.note).toMatch(/separate roles and projects/i);
-  expect(careerBridge.note).toMatch(/distinct from software rollout or go-live ownership/i);
-  expect(careerStops.find(stop => stop.id === 'dynamic').story).toMatch(/documented (?:completed|site) work.*exceptions.*escalated.*issues/i);
-  expect(project('odin').outcome).toMatch(/requirements.*stakeholders.*not a claimed rollout/i);
+  const dynamic = careerStops.find(stop => stop.id === 'dynamic');
+  expect(dynamic.story).toMatch(/document completed work.*exceptions.*escalate unresolved issues/i);
+  expect(dynamic.projectIds).toEqual(['retail-health-checks', 'retail-storage-installation', 'industrial-network-support']);
+  expect(project('odin').outcome).toMatch(/warehouse requirements.*interface design.*reviews/i);
+  expect(project('odin').outcome).not.toMatch(/led.*rollout/i);
   const currentCopy = JSON.stringify({ identify, overview: project('identify'), cases: projects.slice(0, 5), managementUpdate, professionalTools });
   expect(currentCopy).not.toMatch(/99%|saved \d+ hours|brief the CEO daily|daily CEO briefings|semi-annual|Power BI|Power Automate|advanced Excel|PMP-certified|I led (?:the )?(?:rollout|migration|go-live)/i);
 });
@@ -92,20 +90,13 @@ for (const width of [1440, 320]) {
     await expect(page.locator('#reading-view [data-management-updates] dl > div')).toHaveCount(5);
 
     await page.locator('#panel-nav [data-panel="projects"]').click();
-    await expect(page.locator('.case-open')).toHaveCount(6);
+    await expect(page.locator('.case-open')).toHaveCount(5);
     await expect(page.locator('[data-career-bridge]')).toHaveCount(0);
-    await page.locator('[data-filter="digital"]').focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.case-open')).toHaveCount(8);
-    const bridge = page.locator('[data-career-bridge]');
-    await expect(bridge).toHaveCount(1);
-    await expect(bridge.getByRole('heading', { name: 'Connecting Business Requirements with Technical Execution', exact: true })).toBeVisible();
-    for (const employer of ['Synesis IT', 'iStoreiSend', 'Dynamic Infotech']) await expect(bridge).toContainText(employer);
-    await expect(bridge).toContainText(/separate roles and projects/i);
-    expect(await bridge.evaluate(node => Boolean(node.compareDocumentPosition(node.parentElement.querySelector('.project-group-cards')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-    await page.locator('[data-filter="all"]').click();
-    await expect(page.locator('.case-open')).toHaveCount(14);
-    await expect(page.locator('[data-career-bridge]')).toHaveCount(1);
+    for (const [filter, count] of [['digital', 4], ['technical-support', 3], ['all', 12]]) {
+      await page.locator(`button[data-filter="${filter}"]`).press('Enter');
+      await expect(page.locator('.case-open')).toHaveCount(count);
+      await expect(page.locator('[data-career-bridge]')).toHaveCount(0);
+    }
 
     await page.goto(siteUrl(baseURL, 'identify'));
     const workingControls = page.locator('[data-working-controls]');
@@ -149,10 +140,8 @@ for (const width of [1440, 320]) {
     await page.locator('#panel-nav [data-panel="contact"]').focus();
     await page.keyboard.press('Enter');
     const contact = page.locator('.contact-panel');
-    await expect(contact).toContainText('procurement, practical risk and issue management, operational documentation, cost analysis');
-    await expect(contact).toContainText('decisions and dependencies');
-    const copy = await contact.textContent();
-    for (const role of roles) expect(copy.split(role)).toHaveLength(2);
+    await expect(contact).toContainText('Have a question about my work or a project you’d like to discuss?');
+    await expect(contact).not.toContainText(/Assistant Project Manager|Implementation Coordinator/);
     const email = contact.getByRole('link', { name: 'Start a conversation', exact: false });
     await email.focus();
     await page.keyboard.press('Enter');
