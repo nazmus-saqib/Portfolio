@@ -3,7 +3,7 @@ import { projects } from '../src/content.js';
 
 const siteUrl = (baseURL, params = '') => `${baseURL.replace(/\/?$/, '/')}?${params}`;
 const fieldServiceCases = [
-  { id: 'retail-health-checks', role: 'Field Technician, Level 1', task: /label printers.*checkout|checkout.*label printers/i, outcome: /retests.*checkout problems.*replacement items/i },
+  { id: 'retail-health-checks', role: 'Field Technician, Level 1', task: /swapped the Ethernet cable at their direction. The register remained offline, so I changed the Ethernet adapter/i, outcome: /back online and passed the manager’s full checkout test.*weak Wi-Fi/i },
   { id: 'retail-storage-installation', role: 'Field Technician, Level 1', task: /vendor handled remote configuration.*licensing was complete before the final check/i, outcome: /working at the end.of.visit check/i },
   { id: 'industrial-network-support', role: 'Field service team record', task: /two visits.*connectivity troubleshooting and cabling/i, outcome: /site contact signed the service release/i },
 ];
@@ -129,6 +129,14 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     expect(new URL(page.url()).searchParams.get('project')).toBe(id);
     await expect(detail.locator('.case-study-facts')).toContainText(role);
     await expect(detail).toContainText(task);
+    if (id === 'retail-health-checks') {
+      await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
+      await expect(detail.locator('.case-study-facts')).toContainText('11 on-site days');
+      const scope = detail.locator('#case-retail-health-checks-productDetails');
+      await detail.getByRole('link', { name: 'Full checklist' }).press('Enter');
+      await expect(scope.getByRole('heading', { name: 'Full technology checklist' })).toBeFocused();
+      await expect(scope).toContainText(/Wi-Fi.*time clocks.*traffic counters.*video wall/i);
+    }
     await expect(detail.locator('[data-study-process-select]').nth(2)).toBeVisible();
     const result = detail.locator('[id$="-outcome"]');
     await detail.getByRole('link', { name: /Result/ }).press('Enter');
