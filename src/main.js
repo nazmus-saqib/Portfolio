@@ -40,8 +40,8 @@ const contributionHoverPreference = window.matchMedia('(any-hover: hover) and (a
 const latest = careerStops.length - 1;
 const projectCategories = [
   { id: 'operations', label: 'Operations', items: projectsById(['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
-  { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
   { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']) },
+  { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
 ];
 const allCatalogProjects = projectCategories.flatMap(category => category.items);
 const projectFilters = [...projectCategories, { id: 'all', label: 'All', items: allCatalogProjects }];
@@ -119,6 +119,9 @@ const journeyProjectTitles = {
   'supplier-coordination': 'Supplier coordination',
   'change-coordination': 'Project risks & changes',
   'identify': 'Request to delivery',
+  'retail-health-checks': 'Retail technology health checks',
+  'suzy-store-setup-lime-ridge-mall': 'Suzy Store Setup',
+  'industrial-network-support': 'Industrial Site Network Support',
 };
 
 function companyProjectsMarkup(stop) {

@@ -95,7 +95,7 @@ for (const width of [1440, 320]) {
     await page.locator('#panel-nav [data-panel="projects"]').click();
     await expect(page.locator('.case-open')).toHaveCount(5);
     await expect(page.locator('[data-career-bridge]')).toHaveCount(0);
-    for (const [filter, count] of [['digital', 4], ['technical-support', 3], ['all', 12]]) {
+    for (const [filter, count] of [['technical-support', 3], ['digital', 4], ['all', 12]]) {
       await page.locator(`button[data-filter="${filter}"]`).press('Enter');
       await expect(page.locator('.case-open')).toHaveCount(count);
       await expect(page.locator('[data-career-bridge]')).toHaveCount(0);

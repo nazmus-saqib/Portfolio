@@ -5,6 +5,8 @@ const siteUrl = (baseURL, params = '') => `${baseURL.replace(/\/?$/, '/')}?${par
 const fieldServiceCases = [
   {
     id: 'retail-health-checks',
+    title: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
+    journeyLabel: 'Retail technology health checks',
     firstWorkPhoto: 'retail-checkout-ethernet.webp',
     galleryTitle: 'Work photos',
     galleryLabel: 'From the work orders',
@@ -13,6 +15,8 @@ const fieldServiceCases = [
   },
   {
     id: 'suzy-store-setup-lime-ridge-mall',
+    title: 'Suzy Store Setup at Lime Ridge Mall',
+    journeyLabel: 'Suzy Store Setup',
     firstWorkPhoto: 'suzy-pos-setup.jpg',
     galleryTitle: 'Work images',
     galleryLabel: 'On-site setup',
@@ -21,6 +25,8 @@ const fieldServiceCases = [
   },
   {
     id: 'industrial-network-support',
+    title: 'Industrial site network support at Air Liquide Store, Hamilton',
+    journeyLabel: 'Industrial Site Network Support',
     firstWorkPhoto: 'industrial-rj45-tools.jpg',
     galleryTitle: 'Work images',
     galleryLabel: 'On-site work',
@@ -195,10 +201,11 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   const reading = page.locator('#reading-view');
   await expect(reading.locator('[data-stop="innovibiz"] [data-project="mideast-fashion"]')).toBeVisible();
   const dynamic = reading.locator('[data-stop="dynamic"]');
-  for (const { id, firstWorkPhoto, task, outcome } of fieldServiceCases) {
-    const button = dynamic.locator(`[data-project="${id}"]`);
+  for (const { id, title, journeyLabel, firstWorkPhoto, task, outcome } of fieldServiceCases) {
+    const button = dynamic.getByRole('button', { name: `Read ${journeyLabel} project story`, exact: true });
+    await expect(button).toHaveAttribute('data-project', id);
     await button.click();
-    const detail = page.getByRole('dialog', { name: projects.find(project => project.id === id).title, exact: true });
+    const detail = page.getByRole('dialog', { name: title, exact: true });
     await expect(detail).toBeVisible();
     await assertFieldCover(detail, firstWorkPhoto);
     await expect(detail).toContainText('Dynamic Infotech');
@@ -297,6 +304,38 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
       const detail = page.locator('#project-dialog');
       await expect(detail).toBeVisible();
       await assertFieldCover(detail, firstWorkPhoto);
+      if (id === 'retail-health-checks') {
+        const process = detail.locator('[data-study-section="process"]');
+        const steps = process.locator('[data-study-process-select]');
+        const panels = process.locator('[data-study-process-detail]');
+        const labels = [
+          'Day 1 · Headsets and radios',
+          'Day 2 · Charging docks and printers',
+          'Day 3 · Phone activation',
+          'Day 4 · Store Wi-Fi and batteries',
+          'Day 5 · Handheld device audit',
+          'Day 6 · Payment devices',
+          'Day 7 · Intermittent checkout faults',
+          'Day 8 · Offline register and printer batteries',
+          'Day 9 · Checkout stand replacement',
+          'Day 10 · Register and network follow-up',
+          'Day 11 · Network rack setup',
+        ];
+        await expect(steps.locator('strong')).toHaveText(labels);
+        for (const [index, label] of labels.entries()) {
+          await steps.nth(index).tap();
+          await expect(steps.nth(index)).toHaveAttribute('aria-pressed', 'true');
+          const panel = panels.nth(index);
+          await expect(panel.getByRole('heading', { name: label, exact: true })).toBeVisible();
+          expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+        }
+        await expect(panels.nth(3)).toContainText(/Network Support/i);
+        await expect(panels.nth(7)).toContainText(/Ethernet cable.*adapter.*restart/i);
+        await expect(panels.nth(9)).toContainText(/secondary network cable/i);
+        await expect(panels.nth(9)).toContainText(/confirmed.*(?:stable|stability)/i);
+        await expect(panels.nth(10)).toContainText(/switch/i);
+        await expect(panels.nth(10)).toContainText(/cabl/i);
+      }
       await detail.getByRole('link', { name: galleryTitle, exact: false }).press('Enter');
       await expect(detail.getByRole('heading', { name: galleryTitle, exact: true })).toBeFocused();
 

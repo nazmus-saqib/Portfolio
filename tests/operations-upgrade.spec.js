@@ -11,7 +11,7 @@ const operationCases = [
 ];
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [
-  ['retail-health-checks', 'Retail technology health checks'],
+  ['retail-health-checks', 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton'],
   ['suzy-store-setup-lime-ridge-mall', 'Suzy Store Setup at Lime Ridge Mall'],
   ['industrial-network-support', 'Industrial site network support at Air Liquide Store, Hamilton'],
 ];
@@ -27,13 +27,13 @@ test('Projects filters the selected cases and Journey retains the employer proje
   await expect(panel.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
   await expect(page.locator('#panel-nav [data-panel="projects"]')).toHaveText('Projects 12');
   await expect(panel.locator('[data-show-tools]')).toHaveCount(0);
-  await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Earlier digital work', 'Technical Support', 'All']);
+  await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
   const cards = panel.locator('#project-list .case-open');
   for (const [filter, cases] of [
     ['operations', operationCases],
-    ['digital', digitalCases],
     ['technical-support', technicalCases],
-    ['all', [...operationCases, ...digitalCases, ...technicalCases]],
+    ['digital', digitalCases],
+    ['all', [...operationCases, ...technicalCases, ...digitalCases]],
   ]) {
     const button = panel.locator(`button[data-filter="${filter}"]`);
     if (filter !== 'operations') {

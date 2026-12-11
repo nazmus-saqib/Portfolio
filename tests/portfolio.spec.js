@@ -384,7 +384,10 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     await expect(page.locator('#world')).toHaveAttribute('data-active-company', company);
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(station));
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
-    if (company === 'Dynamic Infotech') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
+    if (company === 'Dynamic Infotech') {
+      await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
+      await expect(projectLinks).toHaveText(['Retail technology health checks', 'Suzy Store Setup', 'Industrial Site Network Support']);
+    }
     const worldLabel = page.getByRole('button', { name: `Visit company ${chapter} ${company}`, exact: true });
     await expect(worldLabel).toHaveAttribute('aria-pressed', 'true');
     await assertContributionDescriptionsVisible(page, stop);

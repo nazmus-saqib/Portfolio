@@ -60,16 +60,22 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.getByRole('heading', { name: 'How I Work', exact: true })).toHaveCount(0);
   const featured = page.locator('#featured-projects');
   await expect(featured.locator('.static-case')).toHaveCount(12);
-  for (const [group, ids] of [
+  const categoryLinks = featured.getByRole('navigation', { name: 'Project categories' }).getByRole('link');
+  await expect(categoryLinks).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
+  const groups = [
     ['operations', ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
-    ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
     ['technical-support', ['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']],
-  ]) {
+    ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
+  ];
+  expect(await featured.locator('[data-project-category]').evaluateAll(sections => sections.map(section => section.dataset.projectCategory)))
+    .toEqual(groups.map(([group]) => group));
+  for (const [group, ids] of groups) {
     const cards = featured.locator(`[data-project-category="${group}"] .static-case`);
     await expect(cards).toHaveCount(ids.length);
     expect(await cards.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('project')))).toEqual(ids);
   }
   await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
   await expect(featured.getByRole('heading', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true })).toBeVisible();
   const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
   await expect(digitalCase).toBeVisible();
