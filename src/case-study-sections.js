@@ -20,9 +20,9 @@ const titles = {
 const labels = {
   needs: 'Start with the need', requirements: 'Make the scope concrete', research: 'Research and understanding',
   challenges: 'Connect the problem and response', personas: 'People and responsibilities',
-  process: 'How the work develops', sitemap: 'Information architecture', inspiration: 'Visual direction',
+  process: 'How the work developed', sitemap: 'Information architecture', inspiration: 'Visual direction',
   sketches: 'Explore the structure', wireframe: 'From sketch to layout', competitive: 'Other approaches',
-  productDetails: 'How it works',
+  productDetails: 'Product design',
   planningArtifacts: 'Flows and planning material',
   registrationJourneys: 'Follow the access scenarios',
   evaluation: 'Check the design against the task',
@@ -211,7 +211,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
   }
   if (key === 'evaluation') {
     const documented = data.type === 'documented';
-    const note = data.note || (documented ? 'Here’s what people told us when they tried the prototype.' : 'These are tasks I’d use to test the design in a future session.');
+    const note = data.note || (documented ? 'Participants shared this feedback when they tried the prototype.' : 'These tasks were proposed for a future design test.');
     return section(study,key,projectId,data.tasks?.length ? `<p class="study-analysis-note">${escapeHtml(note)}</p><div class="study-evaluation">${data.tasks.map((task,index)=>`<article><span class="study-card-number" aria-hidden="true">${number(index)}</span><div><h4>${escapeHtml(task.title)}</h4>${paragraphs(task.body)}${task.criteria ? `<h5>${documented ? 'Recorded feedback' : 'What to look for'}</h5>${paragraphs(task.criteria)}` : ''}</div></article>`).join('')}</div>` : '',data.intro);
   }
   return '';

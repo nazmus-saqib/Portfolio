@@ -3,10 +3,49 @@ import { projects } from '../src/content.js';
 
 const siteUrl = (baseURL, params = '') => `${baseURL.replace(/\/?$/, '/')}?${params}`;
 const fieldServiceCases = [
-  { id: 'retail-health-checks', role: 'Field Technician, Level 1', task: /swapped the Ethernet cable at their direction. The register remained offline, so I changed the Ethernet adapter/i, outcome: /back online and passed the manager’s full checkout test.*weak Wi-Fi/i },
-  { id: 'retail-storage-installation', role: 'Field Technician, Level 1', task: /vendor handled remote configuration.*licensing was complete before the final check/i, outcome: /working at the end.of.visit check/i },
-  { id: 'industrial-network-support', role: 'Field service team record', task: /two visits.*connectivity troubleshooting and cabling/i, outcome: /site contact signed the service release/i },
+  {
+    id: 'retail-health-checks',
+    firstWorkPhoto: 'retail-checkout-ethernet.webp',
+    task: /Ethernet cable.*adapter/i,
+    outcome: /back online.*checkout test.*weak Wi-Fi/i,
+  },
+  {
+    id: 'retail-storage-installation',
+    firstWorkPhoto: 'storage-drive-bays.webp',
+    task: /vendor.*remote configuration|configured.*remotely/i,
+    outcome: /equipment worked.*end.of.visit check/i,
+  },
+  {
+    id: 'industrial-network-support',
+    firstWorkPhoto: 'industrial-rj45-jack.jpg',
+    task: /patch panel.*switch/i,
+    outcome: /site contact signed the service release/i,
+  },
 ];
+
+async function assertFieldCover(detail, firstWorkPhoto) {
+  const graphic = detail.locator('.case-cover--workflow .case-workflow-cover');
+  await expect(graphic).toBeVisible();
+  await expect(graphic.getByRole('listitem')).toHaveCount(3);
+  expect(await graphic.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const captionOverlapsClose = await graphic.locator('figcaption').evaluate(caption => {
+    const close = caption.closest('dialog').querySelector('#dialog-close').getBoundingClientRect();
+    const text = document.createRange();
+    text.selectNodeContents(caption);
+    return [...text.getClientRects()].some(rect => rect.left < close.right && rect.right > close.left && rect.top < close.bottom && rect.bottom > close.top);
+  });
+  expect(captionOverlapsClose).toBe(false);
+  await expect(detail.locator('.case-cover-image, .case-cover-credit')).toHaveCount(0);
+  const retainedPhoto = detail.locator('[data-study-picture-detail]').first().getByRole('img');
+  expect(await retainedPhoto.evaluate(image => new URL(image.src).pathname.split('/').at(-1))).toBe(firstWorkPhoto);
+  await expect(detail).not.toContainText(/\b(?:AI.generated|cropped|label obscured)\b/i);
+  await expect(detail).not.toContainText(/Cabling tools and cable|Who handled each part of the work|Field service team record/i);
+  const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
+    nodes.map(node => node.id.split('-').at(-1))
+  );
+  expect(sections.indexOf('outcome')).toBeGreaterThanOrEqual(0);
+  expect(sections.indexOf('showcase')).toBeGreaterThan(sections.indexOf('outcome'));
+}
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -90,8 +129,9 @@ test('Reading view preserves the About tab, Projects filter, Contact, and their 
 
 test('Innovibiz and Dynamic Infotech link their case studies from the work history', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  await page.getByRole('button', { name: 'Visit company 04 Innovibiz Inc.', exact: true }).click();
+  await page.getByRole('button', { name: 'Visit company 05 Innovibiz Inc.', exact: true }).click();
   const innovibiz = page.locator('#company-card[data-stop="innovibiz"]');
+  await expect(innovibiz.locator('.employment-type')).toHaveText('Part-time');
   await expect(innovibiz).toContainText(/\btech(?:nology)? company\b/i);
   const midEast = innovibiz.getByRole('button', { name: 'Read Mid East Fashion project story', exact: true });
   await midEast.focus();
@@ -120,14 +160,18 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   const reading = page.locator('#reading-view');
   await expect(reading.locator('[data-stop="innovibiz"] [data-project="mideast-fashion"]')).toBeVisible();
   const dynamic = reading.locator('[data-stop="dynamic"]');
-  for (const { id, role, task, outcome } of fieldServiceCases) {
+  for (const { id, firstWorkPhoto, task, outcome } of fieldServiceCases) {
     const button = dynamic.locator(`[data-project="${id}"]`);
     await button.click();
     const detail = page.getByRole('dialog', { name: projects.find(project => project.id === id).title, exact: true });
     await expect(detail).toBeVisible();
+    await assertFieldCover(detail, firstWorkPhoto);
     await expect(detail).toContainText('Dynamic Infotech');
     expect(new URL(page.url()).searchParams.get('project')).toBe(id);
-    await expect(detail.locator('.case-study-facts')).toContainText(role);
+    const facts = detail.locator('.case-study-facts');
+    await expect(facts).toContainText('Field Technician, Level 1');
+    await expect(facts).toContainText(/Level 2/i);
+    await expect(detail.locator('.case-study-lead')).toContainText(/(?:only|sole) field technician on[ -]?site/i);
     await expect(detail).toContainText(task);
     if (id === 'retail-health-checks') {
       await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
@@ -137,7 +181,25 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await expect(scope.getByRole('heading', { name: 'Full technology checklist' })).toBeFocused();
       await expect(scope).toContainText(/Wi-Fi.*time clocks.*traffic counters.*video wall/i);
     }
-    await expect(detail.locator('[data-study-process-select]').nth(2)).toBeVisible();
+    const process = detail.locator('[data-study-section="process"]');
+    await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
+    if (id === 'industrial-network-support') {
+      const firstVisit = process.getByRole('button', { name: /Dec(?:ember)?[. ]+1\b/i });
+      const returnVisit = process.getByRole('button', { name: /Dec 2.*Bypassed the patch panel/i });
+      const tvRun = process.getByRole('button', { name: /Dec 2.*Cabled the relocated TV/i });
+      const selectedStep = process.locator('[data-study-process-detail]:visible');
+      await expect(facts).toContainText('December 1–2, 2026');
+      await expect(firstVisit).toBeVisible();
+      await expect(selectedStep).toContainText(/Port 1.*Port 6.*no signal.*RJ45/i);
+      await returnVisit.click();
+      await expect(selectedStep).toContainText(/patch panel.*switch.*dispatch/i);
+      await tvRun.click();
+      await expect(selectedStep).toContainText(/dining.*TV/i);
+      const photos = detail.locator('[data-study-picture-detail] img');
+      await expect(photos).toHaveCount(2);
+      await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-jack\.jpg$/);
+      await expect(photos.nth(1)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
+    }
     const result = detail.locator('[id$="-outcome"]');
     await detail.getByRole('link', { name: /Result/ }).press('Enter');
     await expect(result.getByRole('heading')).toBeFocused();
@@ -147,28 +209,29 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   }
 });
 
-test.describe('Work-order photos on a narrow touch screen', () => {
+test.describe('Technical Support cases on a narrow touch screen', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
-  test('each Dynamic Infotech case loads its gallery and supports touch and keyboard selection', async ({ page, baseURL }) => {
+  test('each Dynamic Infotech case fits its cover and loads its work-order photos', async ({ page, baseURL }) => {
     test.setTimeout(75_000);
-    for (const { id } of fieldServiceCases) {
+    for (const { id, firstWorkPhoto } of fieldServiceCases) {
       const photos = projects.find(project => project.id === id).richCaseStudy.showcase;
       expect(photos.length).toBeGreaterThanOrEqual(2);
       await page.goto(siteUrl(baseURL, `project=${id}`));
       const detail = page.locator('#project-dialog');
       await expect(detail).toBeVisible();
-      await expect(detail.locator('.case-cover-credit')).toHaveText(/^Work-order photo/);
-      await expect.poll(() => detail.locator('.case-cover-image').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
-      await detail.getByRole('link', { name: 'Work photos', exact: false }).press('Enter');
-      await expect(detail.getByRole('heading', { name: 'Field work in pictures', exact: true })).toBeFocused();
+      await assertFieldCover(detail, firstWorkPhoto);
+      const galleryTitle = id === 'industrial-network-support' ? 'Work images' : 'Work photos';
+      await detail.getByRole('link', { name: galleryTitle, exact: false }).press('Enter');
+      await expect(detail.getByRole('heading', { name: galleryTitle, exact: true })).toBeFocused();
 
       const gallery = detail.locator('[data-study-gallery]');
       const controls = gallery.locator('[data-study-picture-select]');
       const pictures = gallery.locator('[data-study-picture-detail]');
       await expect(controls).toHaveCount(photos.length);
       await expect(pictures).toHaveCount(photos.length);
-      await expect(pictures.locator('.study-picture-basis')).toHaveText(photos.map(() => /^Work-order photo/));
+      await expect(detail.locator('.case-study-showcase .case-study-label')).toHaveText(id === 'industrial-network-support' ? 'On-site work' : 'From the work orders');
+      await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
 
       const firstImage = pictures.nth(0).getByRole('img');
       await firstImage.scrollIntoViewIfNeeded();

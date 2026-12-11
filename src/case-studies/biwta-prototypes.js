@@ -4,7 +4,7 @@ export const biwtaPortalPrototypes = [
     "id": "passenger",
     "label": "Passenger",
     "title": "Choose a journey. Keep the ticket accessible.",
-    "summary": "Compare places and fares, then use your account to find the ticket later.",
+    "summary": "Passengers could compare places and fares and find their ticket later in their account.",
     "steps": [
       "Search a journey",
       "Choose accommodation",
@@ -17,7 +17,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-search.jpg",
         "title": "Find a launch",
         "alt": "Find a launch",
-        "caption": "Choose departure, destination, travel date, and an optional return date to find a launch.",
+        "caption": "Passengers entered their departure point, destination, travel date, and optional return date to find a launch.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -25,7 +25,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-results.jpg",
         "title": "Compare journeys",
         "alt": "Compare journeys",
-        "caption": "Compare vessel names, departure and arrival times, and fare ranges before choosing Buy Ticket.",
+        "caption": "Passengers could compare vessels, departure and arrival times, and fare ranges before choosing Buy Ticket.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -33,7 +33,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-deck.jpg",
         "title": "Deck admission",
         "alt": "Deck admission",
-        "caption": "Choose how many people are travelling, then review the trip and fare. Deck tickets do not have assigned seats.",
+        "caption": "Passengers chose how many people were travelling and reviewed the trip and fare. Deck tickets covered admission without assigned seats.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -41,7 +41,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-floor-one.jpg",
         "title": "Floor 1: choose a place",
         "alt": "Floor 1: choose a place",
-        "caption": "Filter by beds, AC, sofas, or chairs. The bill summary stays visible while you choose a place on the floor layout.",
+        "caption": "Passengers could filter by beds, AC, sofas, or chairs. The bill summary stayed visible while they chose a place on the floor layout.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -49,7 +49,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-floor-two.jpg",
         "title": "Floor 2: cabins and VIP areas",
         "alt": "Floor 2: cabins and VIP areas",
-        "caption": "Explore cabin choices and VIP or Semi-VIP areas using a separate floor layout and familiar selection filters.",
+        "caption": "A separate floor layout showed cabin choices and VIP or Semi-VIP areas using familiar selection filters.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -57,7 +57,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-review.png",
         "title": "Review before payment",
         "alt": "Review before payment",
-        "caption": "Check passenger details, itinerary, fare breakdown, and terms before continuing to payment. Personal details are hidden.",
+        "caption": "Passengers could check their details, itinerary, fare breakdown, and terms before paying.",
         "basis": "Privacy-edited original prototype"
       },
       {
@@ -65,7 +65,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-account.png",
         "title": "Account and trip history",
         "alt": "Account and trip history",
-        "caption": "Edit profile details and open a previous booking from purchase history. Personal details are hidden.",
+        "caption": "Passengers could edit their profile details and open previous bookings from purchase history.",
         "basis": "Privacy-edited original prototype"
       },
       {
@@ -73,7 +73,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-passenger-ticket.jpg",
         "title": "Download or cancel a ticket",
         "alt": "Download or cancel a ticket",
-        "caption": "Review the booked journey, then use Download PDF or Cancel Ticket for follow-up.",
+        "caption": "The booked journey included Download PDF and Cancel Ticket actions for follow-up.",
         "basis": "Original prototype · Portfolio.pdf"
       }
     ]
@@ -82,7 +82,7 @@ export const biwtaPortalPrototypes = [
     "id": "agent",
     "label": "Agent",
     "title": "Book for a passenger. Find it again quickly.",
-    "summary": "Book on a passenger’s behalf and look up the ticket when they need help.",
+    "summary": "Agents could book on a passenger’s behalf and look up the ticket when they needed help.",
     "steps": [
       "Find a vessel",
       "Enter passenger details",
@@ -95,14 +95,14 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-agent-montage.png",
         "title": "Assisted sales and follow-up",
         "alt": "Assisted sales and follow-up",
-        "caption": "The original montage shows vessel search, passenger entry and fare review, profile management, and history lookup by destination or ticket/phone number. The angled panels are partly cropped in the source; personal details are hidden.",
+        "caption": "Agents could search for a vessel, enter passenger details, review fares, manage profiles, and look up bookings by destination, ticket number, or phone number.",
         "basis": "Privacy-edited original prototype"
       },
       {
         "image": "/projects/biwta-agent.webp",
         "title": "Agent vessel search",
         "alt": "Original BIWTA agent portal search-results prototype",
-        "caption": "Agents start here when looking for a vessel for a passenger.",
+        "caption": "This was the agent’s starting point for finding a vessel for a passenger.",
         "basis": "Original Adobe XD preview"
       }
     ]
@@ -111,7 +111,7 @@ export const biwtaPortalPrototypes = [
     "id": "authority",
     "label": "Vessel Authority",
     "title": "Request a timetable. Track the assigned plan.",
-    "summary": "Submit expected times to BIWTA and keep the returned schedule and berthing details connected to the request.",
+    "summary": "Vessel authorities submitted expected times to BIWTA and could view the assigned schedule and berthing details with the request.",
     "steps": [
       "Send expected times",
       "Track request status",
@@ -123,7 +123,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-authority-request.jpg",
         "title": "Send a timetable request",
         "alt": "Send a timetable request",
-        "caption": "Select a vessel and route, enter expected arrival and departure times, and send the request to BIWTA.",
+        "caption": "Vessel authorities selected a vessel and route, entered expected arrival and departure times, and sent the request to BIWTA.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -131,7 +131,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-authority-tracking.jpg",
         "title": "Track sent requests",
         "alt": "Track sent requests",
-        "caption": "Use the request number, date, and status to find a submission, then open View Details.",
+        "caption": "Vessel authorities used the request number, date, and status to find a submission and open View Details.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -139,7 +139,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-authority-response.jpg",
         "title": "Read the approved response",
         "alt": "Read the approved response",
-        "caption": "Review assigned arrival and departure times, berthing duration and location, approval status, and the downloadable fare chart.",
+        "caption": "BIWTA’s response provided assigned arrival and departure times, berthing duration and location, approval status, and a downloadable fare chart.",
         "basis": "Original prototype · Portfolio.pdf"
       }
     ]
@@ -148,7 +148,7 @@ export const biwtaPortalPrototypes = [
     "id": "owner",
     "label": "Vessel Owner",
     "title": "Understand sales. Track disbursements.",
-    "summary": "Open a vessel’s service to see sales by accommodation type, then review account activity.",
+    "summary": "Owners could open a vessel’s service to see sales by accommodation type and review account activity.",
     "steps": [
       "Find a service",
       "Review capacity and sales",
@@ -161,7 +161,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-owner-services.jpg",
         "title": "Find a vessel service",
         "alt": "Find a vessel service",
-        "caption": "Filter vessel services by route and date, then open an individual service’s details.",
+        "caption": "Owners filtered vessel services by route and date before opening the details of an individual service.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -169,7 +169,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-owner-sales.jpg",
         "title": "Capacity and sales",
         "alt": "Capacity and sales",
-        "caption": "Compare total capacity, sold places, remaining availability, and sales amounts by accommodation category.",
+        "caption": "Owners could compare capacity, places sold, availability, and sales by accommodation category.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -177,7 +177,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-owner-transfer.jpg",
         "title": "Request a fund transfer",
         "alt": "Request a fund transfer",
-        "caption": "Review the available balance and enter the destination account, amount, and narration before proceeding.",
+        "caption": "Owners could review their balance and enter the destination account, amount, and narration before proceeding.",
         "basis": "Original prototype · Portfolio.pdf"
       },
       {
@@ -185,7 +185,7 @@ export const biwtaPortalPrototypes = [
         "fullSize": "/projects/biwta/prototype-owner-history.png",
         "title": "Track disbursements",
         "alt": "Track disbursements",
-        "caption": "Review disbursed amounts and dates in transaction history. Account numbers and transaction references are hidden.",
+        "caption": "Transaction history showed past disbursements and their dates.",
         "basis": "Privacy-edited original prototype"
       }
     ]

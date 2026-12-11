@@ -1,12 +1,10 @@
-const retailRole = 'Field Technician, Level 1';
+const fieldRole = 'Field Technician, Level 1';
 const imageDirectory = '/projects/dynamic-infotech';
-const originalPhoto = 'Work-order photo';
-const croppedPhoto = 'Work-order photo · Cropped';
-const redactedPhoto = 'Work-order photo · Cropped, label obscured';
 
 const retailImage = `${imageDirectory}/retail-checkout-ethernet.webp`;
 const storageImage = `${imageDirectory}/storage-drive-bays.webp`;
-const industrialImage = `${imageDirectory}/field-cabling-tools.webp`;
+const industrialImage = `${imageDirectory}/industrial-rj45-jack.jpg`;
+const industrialDiningImage = `${imageDirectory}/industrial-dining-cable.jpg`;
 
 const retailHealthChecks = {
   id: 'retail-health-checks',
@@ -14,63 +12,69 @@ const retailHealthChecks = {
   category: 'Field service · Retail technology',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'On-site work with store staff and Old Navy Support',
-  summary: 'Over 11 on-site days at Old Navy in Hamilton, I checked store technology and worked with Support to bring an offline register back online.',
-  role: retailRole,
+  collaboration: 'On-site troubleshooting with remote Level 2 support',
+  summary: 'During an 11-day health check at Old Navy in Hamilton, I worked with Level 2 support to restore an offline register and verify checkout.',
+  role: fieldRole,
   tools: ['Technology health-check checklist', 'Ethernet cable and adapter swaps', 'Comparative device testing', 'Store-led transaction tests', 'Support handoff'],
   image: retailImage,
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
-    coverCaption: 'Checkout connectivity checks at Old Navy',
-    lead: 'I spent 11 days on site at the Old Navy Canada store in Lime Ridge Mall, Hamilton, checking store technology and troubleshooting reported issues. Days 7 and 8 show how I investigated checkout problems, tested a register’s Ethernet connection with Old Navy Support, and verified the recovery with the store manager.',
+    workflowCover: {
+      title: 'How I brought an offline register back online',
+      steps: [
+        { action: 'Connection check', detail: 'Checked the switch and tested a replacement Ethernet cable with Level 2 support.' },
+        { action: 'Adapter swap', detail: 'Replaced the Ethernet adapter and restarted the register.' },
+        { action: 'Checkout test', detail: 'The store manager completed a full transaction.' },
+      ],
+    },
+    lead: 'I was the sole field technician on site for an 11-day technology health check at Old Navy Canada in Lime Ridge Mall, Hamilton. On Days 7 and 8, I investigated checkout faults with Old Navy’s remote Level 2 support. The store manager confirmed the offline register was back in service by completing a full transaction.',
     facts: [
-      { label: 'Role', value: retailRole },
+      { label: 'Role', value: fieldRole },
       { label: 'Site', value: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario' },
       { label: 'Duration', value: '11 on-site days' },
-      { label: 'Worked with', value: 'Store manager, store staff, and Old Navy Support' },
+      { label: 'Worked with', value: 'Old Navy’s remote Level 2 support and store staff' },
     ],
     context: {
-      heading: 'Keep checkout working during a store-wide health check',
+      heading: 'Checkout faults during a store-wide health check',
       body: [
         'The checklist covered store networking and Wi-Fi, checkout, store IT, and customer-facing equipment. On Day 7, the manager reported a checkout station losing its connection after sitting idle and another freezing during use. On Day 8, a register showed a service unavailable error and stayed offline after my initial checks.',
-        'I worked around store activity and asked the manager to verify the results with real checkout steps. Old Navy Support approved extra time on Day 7 so I could continue the checks.',
+        'I worked around store activity and asked the manager to verify the results with real checkout steps. Level 2 support approved extra time on Day 7 so I could continue the checks.',
       ],
     },
     contribution: {
       items: [
         'Checked connections behind the checkout counters, from the local switch to the register tablet and peripherals.',
-        'Reported the failed connection to Old Navy Support, tested the cable change they suggested, and continued with an adapter swap and restart.',
-        'Had the store manager retest checkout and shared equipment replacement needs with the store and support teams.',
+        'Reported the failed connection to Level 2, tried the cable change they suggested, then swapped the adapter and restarted the register.',
+        'Asked the store manager to retest checkout and logged equipment replacement needs for the store and Level 2.',
       ],
     },
     sectionTitles: {
       process: 'How I investigated the checkout faults',
       challenges: 'What the tests narrowed down',
-      showcase: 'Field work in pictures',
       productDetails: 'Full technology checklist',
     },
     sectionLabels: { process: 'Days 7 and 8', challenges: 'Troubleshooting', productDetails: 'Scope' },
     navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting', productDetails: 'Full checklist' },
-    processNote: 'Follow the two days from the first connection checks to the manager’s retest.',
+    processNote: 'Day 7 focused on intermittent faults. Day 8 ended with the manager’s full checkout test.',
     process: [
       {
-        stage: 'Day 7 · Recreate the intermittent fault',
+        stage: 'Day 7 · Intermittent checkout faults',
         activity: 'I inspected the connections behind two checkout stations, including the local switch, iPad, payment terminal, and scanner. After I restarted the iPads, the manager tested checkout. She repeated the test for the idle fault 15 minutes later with a full transaction.',
         output: 'Both stations worked during repeated checks. The cause of the intermittent fault remained open.',
       },
       {
-        stage: 'Day 7 · Compare with working equipment',
-        activity: 'I tried a working charger with the iPad and compared scanner behaviour at a working checkout. I recorded which connections the faults followed, shared an adapter photo with Old Navy Support, and flagged the charging hardware and receipt printer for follow-up.',
+        stage: 'Day 7 · Comparison with working equipment',
+        activity: 'I tried a working charger with the iPad and compared scanner behaviour at a working checkout. I shared the results with Level 2 and flagged the charging hardware and receipt printer for follow-up.',
         output: 'Support and the store had a record of the tests and the equipment that still needed attention.',
       },
       {
-        stage: 'Day 8 · Trace the offline register',
-        activity: 'I checked the local switch and checkout connections, then called Old Navy Support through Zoom on a store handheld. I described the service error and swapped the Ethernet cable at their direction. The register remained offline, so I changed the Ethernet adapter and restarted it.',
+        stage: 'Day 8 · Offline register',
+        activity: 'I checked the local switch and checkout connections, then called Level 2 support. I described the service error and swapped the Ethernet cable at their direction. The register remained offline, so I changed the Ethernet adapter and restarted it.',
         output: 'The register came back online after the adapter swap and restart.',
       },
       {
-        stage: 'Day 8 · Verify checkout with the manager',
+        stage: 'Day 8 · Manager’s checkout test',
         activity: 'The manager scanned items, completed a transaction, and opened and closed the cash drawer. I recorded that the register worked during the check and tracked equipment requests separately.',
         output: 'A confirmed checkout test at handoff, with follow-up items still recorded.',
       },
@@ -78,53 +82,42 @@ const retailHealthChecks = {
     challenges: [
       {
         title: 'The cable swap left the register offline',
-        detail: 'On Day 8, I checked the physical connections and tested the cable first with guidance from Old Navy Support. The same service error remained after the cable swap.',
-        response: 'I changed the Ethernet adapter and restarted the register. The manager verified that checkout worked again. The visit record establishes the recovery after both actions.',
+        detail: 'On Day 8, I checked the physical connections and tested the cable first with guidance from Level 2. The same service error remained after the cable swap.',
+        response: 'I changed the Ethernet adapter and restarted the register. The manager verified that checkout worked again after those two steps.',
       },
       {
         title: 'A scanner worked at another checkout',
         detail: 'On Day 7, I compared the scanner with working equipment at another checkout to see whether the fault followed the device or the station.',
-        response: 'The comparison pointed to the printer-side connection. I shared the finding, and receipt-printer replacement remained a follow-up with Support and the store.',
+        response: 'The comparison pointed to the printer-side connection. I reported that to Level 2 and the store, and left the receipt-printer replacement open for follow-up.',
       },
     ],
     showcase: [
       {
         image: retailImage,
-        title: 'Day 7 checkout Ethernet connection',
+        title: 'Ethernet link check',
         alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
-        caption: 'I checked the physical connections behind the checkout station before restarting and retesting it.',
-        basis: croppedPhoto,
+        caption: 'I checked the physical connection before restarting and retesting the register.',
       },
       {
         image: `${imageDirectory}/retail-pos-station.webp`,
-        title: 'Day 7 point-of-sale station',
+        title: 'Register and peripheral checks',
         alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
-        caption: 'I inspected the tablet and connected equipment, then asked the manager to test checkout.',
-        basis: redactedPhoto,
+        caption: 'I checked the tablet and its peripherals before the manager tested checkout.',
       },
       {
         image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
-        title: 'Day 8 cabling below the counter',
+        title: 'Offline register cabling',
         alt: 'Blue and orange cables beneath the checkout counter',
-        caption: 'I inspected the cables beneath the counter before testing the Ethernet cable and adapter at the offline register.',
-        basis: croppedPhoto,
-      },
-      {
-        image: `${imageDirectory}/retail-receipt-printer.webp`,
-        title: 'Day 7 checkout receipt printer',
-        alt: 'Close-up of the receipt printer’s status lights and paper exit',
-        caption: 'Receipt-printer controls photographed during the checkout equipment visit.',
-        basis: croppedPhoto,
+        caption: 'I traced the cabling under the counter before swapping the cable and adapter.',
       },
       {
         image: `${imageDirectory}/retail-charging-adapter.webp`,
-        title: 'Day 7 checkout charging adapter',
+        title: 'Charging adapter test',
         alt: 'A blue-gloved hand holds the connector end of a charging adapter',
-        caption: 'I checked this adapter while troubleshooting a checkout tablet. Replacement remained with support.',
-        basis: croppedPhoto,
+        caption: 'I tested a working charger and flagged the original adapter for follow-up.',
       },
     ],
-    evidenceIntro: 'The Day 8 checklist sets out the visit scope. The Day 7 and Day 8 notes record the tests, results, and open items described here.',
+    evidenceIntro: 'The Day 8 checklist covered store systems beyond the checkout faults.',
     productDetails: {
       areas: [
         { title: 'Network and checkout', body: 'Store network and Wi-Fi, tablet POS registers, payment devices, barcode scanners, receipt printers, cash drawers, and charging equipment.' },
@@ -138,7 +131,7 @@ const retailHealthChecks = {
       heading: 'Offline register restored and tested at handoff',
       body: 'The Day 8 register was back online and passed the manager’s full checkout test. The checklist still listed weak Wi-Fi near the back office and registers with Network Support. Equipment requests, including a printer battery and a register stand awaiting delivery, remained follow-ups.',
     },
-    reflection: 'A full transaction told us more than a network indicator alone. For intermittent problems, I also record the conditions that triggered the fault, the checks we ran, and what still needs follow-up.',
+    reflection: 'A full transaction told us more than a network indicator alone. For the intermittent faults, I recorded the conditions that triggered them, the checks we ran, and what still needed follow-up.',
   },
 };
 
@@ -148,27 +141,34 @@ const retailStorageInstallation = {
   category: 'Field service · Retail equipment',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'Onsite installation with remote vendor support',
+  collaboration: 'On-site installation with Level 2 and vendor support',
   summary: 'I installed storage equipment with remote guidance and helped verify that it worked after vendor setup.',
-  role: retailRole,
+  role: fieldRole,
   tools: ['Equipment identification', 'Onsite installation', 'Remote coordination', 'Functional verification'],
   image: storageImage,
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
-    coverCaption: 'Onsite installation and remote setup',
-    lead: 'The store needed storage equipment installed and set up. Store IT helped confirm the equipment onsite, and I installed it with guidance from the vendor. The vendor handled remote configuration. Licensing was complete before the final check.',
+    workflowCover: {
+      title: 'From onsite installation to remote setup',
+      steps: [
+        { action: 'Equipment check', detail: 'Checked the store’s setup with store IT and the vendor.' },
+        { action: 'Installation and handoff', detail: 'Installed the hardware on site and handed it over to the vendor for remote setup.' },
+        { action: 'Final check', detail: 'Checked that the equipment worked after setup and licensing.' },
+      ],
+    },
+    lead: 'I was the sole field technician on site to install the store’s storage equipment. I worked with the client’s remote Level 2 support and confirmed the local setup with store IT and the vendor. The vendor configured the unit remotely, and I helped verify it after setup and licensing.',
     facts: [
-      { label: 'Role', value: retailRole },
+      { label: 'Role', value: fieldRole },
       { label: 'Setting', value: 'Retail field-service visit' },
-      { label: 'Onsite scope', value: 'Identify and install the equipment and help test it' },
+      { label: 'Worked with', value: 'Client’s remote Level 2 support, store IT, and the vendor' },
       { label: 'Vendor scope', value: 'Remote configuration' },
     ],
     context: {
-      heading: 'Adjust the plan to the store’s setup',
+      heading: 'Why the installation plan changed',
       body: [
-        'After locating the storage equipment, I found that the setup onsite differed from what the installation plan assumed. I raised that with store IT and the vendor and confirmed how to proceed before continuing.',
-        'I carried out the onsite work under remote guidance and supplied two patch cables needed for the installation. Once the hardware was ready, the vendor could continue with its part of the work.',
+        'The setup I found at the store differed from the installation plan. Before installing the unit, I checked what needed to change with store IT and the vendor.',
+        'I followed the remote guidance and supplied two patch cables for the installation. Once the hardware was in place, the vendor could start configuration.',
       ],
     },
     contribution: {
@@ -181,30 +181,29 @@ const retailStorageInstallation = {
     sectionTitles: {
       process: 'From locating the unit to checking that it worked',
       challenges: 'Decisions that shaped the installation',
-      showcase: 'Field work in pictures',
       productDetails: 'What was checked at handoff',
     },
     sectionLabels: { process: 'Field workflow', challenges: 'Installation', productDetails: 'Verification' },
     navigationLabels: { process: 'Field workflow', challenges: 'Installation decisions', productDetails: 'Verification' },
-    processNote: 'Follow the work each team needed to complete before the final check.',
+    processNote: 'I confirmed the physical setup first, then handed the installed unit over for remote configuration.',
     process: [
       {
-        stage: 'Identify the equipment',
+        stage: 'Equipment identification',
         activity: 'I located the unit at the store and checked the planned installation against what I found onsite.',
         output: 'The equipment identified and the difference in setup raised with store IT and the vendor.',
       },
       {
-        stage: 'Confirm the local work',
+        stage: 'On-site installation',
         activity: 'I confirmed how to proceed with store IT and the vendor, then followed remote guidance to install the unit and supplied two patch cables.',
         output: 'The physical installation ready for the vendor.',
       },
       {
-        stage: 'Hand over for remote setup',
+        stage: 'Handoff for remote setup',
         activity: 'I coordinated the handoff once the onsite work was complete. The vendor configured the equipment remotely, and licensing was complete before the final check.',
         output: 'Remote setup and licensing complete.',
       },
       {
-        stage: 'Check operation before leaving',
+        stage: 'Final check before leaving',
         activity: 'After remote setup, I helped verify that the equipment was operating.',
         output: 'Equipment confirmed working at the final check.',
       },
@@ -216,7 +215,7 @@ const retailStorageInstallation = {
         response: 'I confirmed the equipment and the next steps with store IT and the vendor, then completed the local work with remote guidance.',
       },
       {
-        title: 'The work sat with different teams',
+        title: 'Configuration depended on the installation',
         detail: 'The equipment needed to be installed onsite before configuration and licensing could be completed.',
         response: 'I handled the local installation and coordinated with the vendor for remote setup and the final check.',
       },
@@ -224,27 +223,16 @@ const retailStorageInstallation = {
     showcase: [
       {
         image: storageImage,
-        title: 'Storage enclosure after installation',
+        title: 'Installed unit ready for setup',
         alt: 'Front of a storage enclosure with two closed drive bays',
-        caption: 'The drive bays are seated after the onsite installation.',
-        basis: croppedPhoto,
       },
       {
         image: `${imageDirectory}/storage-drive-tray.webp`,
-        title: 'Open storage drive tray',
-        alt: 'Partly extended drive tray with the drive label obscured',
-        caption: 'The drive tray extends from the storage enclosure.',
-        basis: redactedPhoto,
-      },
-      {
-        image: `${imageDirectory}/storage-patch-cable.webp`,
-        title: 'Patch cable',
-        alt: 'A coiled network patch cable with its connector visible',
-        caption: 'A patch cable from the installation record. I supplied two patch cables for the job.',
-        basis: croppedPhoto,
+        title: 'Drive bay access',
+        alt: 'Drive tray partly extended from the storage enclosure',
       },
     ],
-    evidenceIntro: 'The field note explains what was complete when the equipment was handed over.',
+    evidenceIntro: 'I helped verify the unit after installation, remote setup, and licensing.',
     productDetails: {
       areas: [
         { title: 'Hardware in place', body: 'I installed the storage unit onsite under remote guidance and supplied the two patch cables needed for the work.' },
@@ -254,9 +242,9 @@ const retailStorageInstallation = {
     },
     outcome: {
       heading: 'Storage equipment working at handoff',
-      body: 'The equipment was working at the end-of-visit check. That verified operation after both teams had completed their parts of the installation.',
+      body: 'The equipment worked at the end-of-visit check, after I completed the installation and the vendor finished remote configuration.',
     },
-    reflection: 'When the store setup differs from the plan, a quick check with the people responsible for each part can settle how to proceed. Agreeing on the final check also gives both teams a clear point to finish.',
+    reflection: 'I learned to confirm the physical setup before installing equipment and agree on what needed to be verified before I left.',
   },
 };
 
@@ -266,103 +254,76 @@ const industrialNetworkSupport = {
   category: 'Field service · Industrial IT',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'Documented team assignment',
-  summary: 'Across two site visits, field and remote teams investigated connectivity issues, made cabling changes, and documented the work for sign-off.',
-  role: 'Field service team record',
-  tools: ['Remote hands coordination', 'Service reporting', 'Site handoff'],
+  collaboration: 'On-site cabling and troubleshooting with remote Level 2 support',
+  summary: 'I worked with remote Level 2 support to trace network faults, replace cabling, and move affected connections directly to the switch across two site visits.',
+  role: fieldRole,
+  tools: ['Ethernet tracing', 'RJ45 termination', 'Patch-panel bypass', 'Service reporting'],
   image: industrialImage,
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
-    coverCaption: 'Cabling work and a signed service release',
-    lead: 'At an industrial site, a field team worked with remote support to investigate lost connectivity and make cabling changes. The service report documents two visits and the site contact’s signed service release.',
-    facts: [
-      { label: 'Attribution', value: 'Field service team record' },
-      { label: 'Setting', value: 'Industrial site' },
-      { label: 'Scope', value: 'Two visits for connectivity troubleshooting and cabling work' },
-      { label: 'Closeout', value: 'Documented work and signed service release' },
-    ],
-    context: {
-      heading: 'Carry a connectivity investigation across two visits',
-      body: [
-        'The site needed help with inactive connections and cabling. The first visit addressed some of the cabling work. The second continued the connectivity checks and added a requested cable run.',
-        'The field team handled the physical checks and cabling with remote technical guidance. The second visit combined work on the original connectivity issues with a new request from the site.',
+    workflowCover: {
+      title: 'Network support across two site visits',
+      steps: [
+        { action: 'Cable replacement', detail: 'Ports 1 and 6 had no signal. I ran a replacement cable and installed an RJ45 jack.' },
+        { action: 'Patch-panel bypass', detail: 'I traced a workstation fault to the patch panel and moved affected lines directly to the switch.' },
+        { action: 'TV cable run', detail: 'I ran a separate Ethernet cable to the dining-area TV’s new location.' },
       ],
     },
-    sectionTitles: {
-      process: 'The two visits and service release',
-      challenges: 'What the team had to coordinate',
-      showcase: 'Field work in pictures',
-      productDetails: 'Who handled each part of the work',
+    lead: 'I was the sole field technician on site for two visits on December 1 and 2, 2026. I worked with the client’s remote Level 2 support to trace inactive lines and troubleshoot a patch-panel issue. I also ran a new cable to a relocated TV in the dining area.',
+    facts: [
+      { label: 'Role', value: fieldRole },
+      { label: 'Setting', value: 'Industrial site' },
+      { label: 'Visits', value: 'December 1–2, 2026' },
+      { label: 'Worked with', value: 'Client’s remote Level 2 support and site contact' },
+    ],
+    context: {
+      heading: 'The site reported several lost connections',
+      body: 'Two Ethernet lines had no signal on the first visit. On the return visit, a workstation and the dispatch desk had connectivity issues, and the site also needed a cable at the dining-area TV’s new location.',
     },
-    sectionLabels: { process: 'Team workflow', challenges: 'Team coordination', productDetails: 'Team roles' },
-    navigationLabels: { process: 'Visit workflow', challenges: 'Team coordination', productDetails: 'Team roles' },
-    processNote: 'This sequence follows the field team’s service report.',
+    sectionTitles: {
+      process: 'What I did on each visit',
+      showcase: 'Work images',
+    },
+    sectionLabels: { process: 'Field workflow', showcase: 'On-site work' },
+    navigationLabels: { process: 'Visit workflow', showcase: 'Work images' },
+    processNote: 'I traced the physical lines on site and agreed on the next steps with Level 2 support.',
     process: [
       {
-        stage: 'Trace inactive connections',
-        activity: 'On the first visit, the field team worked with remote support to trace the affected connections and agree on cabling changes.',
-        output: 'Replacement cabling and a new wall connection recorded for the first visit.',
+        stage: 'Dec 1 · Traced two inactive ports',
+        activity: 'I worked with Level 2 support to trace Port 1 and Port 6 and found no signal on either line. We agreed to replace the existing wiring, so I ran a new Ethernet cable and installed an RJ45 jack.',
+        output: 'Replacement wiring and a new RJ45 wall jack.',
       },
       {
-        stage: 'Continue checks on the return visit',
-        activity: 'On the second visit, the field team investigated additional connectivity issues and made connection adjustments with remote guidance. The team also added a cable run for a relocated display.',
-        output: 'Connection adjustments and the additional cable run recorded.',
+        stage: 'Dec 2 · Bypassed the patch panel',
+        activity: 'I worked with Level 2 support to trace a workstation that had lost internet access. We identified a problem at the patch panel, so I connected the line directly to the switch. When Port 1 had no connection and the dispatch desk’s connection dropped, we agreed to bypass the patch panel for those lines as well.',
+        output: 'Direct switch connections for the workstation, Port 1, and the dispatch desk.',
       },
       {
-        stage: 'Record the work and get sign-off',
-        activity: 'The team recorded the work from both visits. The site contact signed the service release.',
-        output: 'A signed service release and a record of the onsite work.',
-      },
-    ],
-    challenges: [
-      {
-        title: 'Field checks needed remote input',
-        detail: 'The field team had access to the physical equipment and cabling. Remote support provided technical guidance during troubleshooting.',
-        response: 'The teams coordinated checks and connection changes across the two visits so the findings onsite could guide the next work.',
-      },
-      {
-        title: 'The return visit included a separate request',
-        detail: 'As the team continued the connectivity investigation, the site also requested cabling for a relocated display.',
-        response: 'The report records that additional cable run alongside the connection adjustments made during the second visit.',
+        stage: 'Dec 2 · Cabled the relocated TV',
+        activity: 'I ran a separate Ethernet cable to the dining-area TV’s new location.',
+        output: 'A new Ethernet run for the relocated TV.',
       },
     ],
     showcase: [
       {
         image: industrialImage,
-        title: 'Cabling tools and cable',
-        alt: 'Cabling tools and a loop of purple network cable on a carpeted floor',
-        caption: 'Hand tools and cable photographed during the field team’s onsite work.',
-        basis: originalPhoto,
+        title: 'Dec 1 · Replacement RJ45 jack',
+        alt: 'An Ethernet cable leading into a white wall-mounted data jack',
+        caption: 'I installed the RJ45 jack as part of replacing the wiring after Ports 1 and 6 showed no signal.',
       },
       {
-        image: `${imageDirectory}/field-data-connector.webp`,
-        title: 'Preparing a data connector',
-        alt: 'A hand holds a data connector with the cable wires visible',
-        caption: 'Cable preparation during the field team’s onsite work.',
-        basis: originalPhoto,
-      },
-      {
-        image: `${imageDirectory}/field-installed-wall-jack.webp`,
-        title: 'Installed wall jack',
-        alt: 'Wall-mounted data jack with its port label obscured',
-        caption: 'The team’s report documents a new wall connection as part of the cabling work.',
-        basis: redactedPhoto,
+        image: industrialDiningImage,
+        title: 'Dining-area TV cable run',
+        alt: 'A technician on a stepladder holding a cable near a wall',
+        caption: 'Illustration of the cable run to the dining-area TV’s new location.',
       },
     ],
-    evidenceIntro: 'Roles and responsibilities from the team’s service report.',
-    productDetails: {
-      areas: [
-        { title: 'Field team', body: 'Carried out physical checks and cabling changes onsite and documented the work across both visits.' },
-        { title: 'Remote support', body: 'Guided onsite troubleshooting and connection adjustments while the field team was with the equipment.' },
-        { title: 'Site contact', body: 'Signed the service release for the documented onsite work.' },
-      ],
-    },
     outcome: {
       heading: 'Two visits documented and signed off',
-      body: 'The report records replacement cabling, connection adjustments, and an added cable run across the two visits. The site contact signed the service release for that onsite work.',
+      body: 'I documented the replacement cabling, the lines I moved directly to the switch, and the new TV cable run. The site contact signed the service release for the on-site work.',
     },
-    reflection: 'For a job spread across more than one visit, a clear field report records what changed each time. It gives the field team, remote support, and site contact a shared record at handoff.',
+    reflection: 'I documented each change by connection so Level 2 could see which wiring I replaced and which lines I moved directly to the switch.',
   },
 };
 

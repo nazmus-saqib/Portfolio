@@ -9,6 +9,6 @@ const workflowStages = [
 export function renderIdentifyWorkflow() {
   return `<figure class="identify-workflow-preview" aria-label="From request to delivery">
     <ol class="identify-workflow-stages" aria-label="Coordination workflow">${workflowStages.map(stage => `<li class="identify-workflow-stage${stage.label === 'Deliver' ? ' is-delivery' : ''}"><span class="identify-workflow-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${stage.symbol}</svg></span><span class="identify-workflow-label">${stage.label.replaceAll('&', '&amp;')}</span></li>`).join('')}</ol>
-    <figcaption>When a job needs artwork, I look for suppliers while working with designers on the client’s feedback. Once the client approves the artwork and we confirm the specs, I send the job to production.</figcaption>
+    <figcaption>When a job needed artwork, I looked for suppliers while working with designers on the client’s feedback. Once the client approved the artwork and we confirmed the specs, I sent the job to production.</figcaption>
   </figure>`;
 }

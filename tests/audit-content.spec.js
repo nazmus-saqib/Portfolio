@@ -69,10 +69,12 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   }
   const employment = page.locator('#employment-history');
   await expect(employment.locator('dt')).toHaveCount(6);
+  await expect(employment.locator('dt').nth(1)).toHaveText('UX Designer · Innovibiz Inc.');
+  await expect(employment.locator('dt').nth(2)).toHaveText('Field Technician, Level 1 · Dynamic Infotech');
   for (const [role, dates] of [
     ['Project Coordinator · Identify BDA', 'Oct 2024–Present'],
+    ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto · Part-time'],
     ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present'],
-    ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto'],
     ['UX Designer · iStoreiSend', 'Jun 2022–Feb 2023'],
     ['UX Designer · iQuantile', 'Dec 2021–May 2022'],
     ['Synesis IT', 'Aug 2020–Nov 2021'],

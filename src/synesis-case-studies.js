@@ -41,10 +41,10 @@ export const synesisCaseStudies = {
       }
     ],
     context: {
-      "heading": "One booking connects several roles.",
-      "body": "Passengers book journeys, agents assist purchases, vessel authorities request schedules from BIWTA, and owners monitor vessel sales and disbursements."
+      "heading": "One booking connected several roles.",
+      "body": "The portals let passengers book journeys, agents assist with purchases, vessel authorities request schedules from BIWTA, and owners monitor sales and disbursements."
     },
-    storyboardIntro: "Follow a passenger from search to booking, then see what each of the other portals does.",
+    storyboardIntro: "Follow a passenger from search to booking, then see how the other portals supported the journey.",
     storyboard: [
       {
         "title": "Find a journey",
@@ -64,27 +64,27 @@ export const synesisCaseStudies = {
       },
       {
         "title": "Manage a change",
-        "description": "Separate flows cover failed payment, changes, cancellation, and verification."
+        "description": "Separate flows covered failed payment, changes, cancellation, and verification."
       }
     ],
     decisions: [
       {
-        "title": "A shared booking task can require different payment steps.",
-        "situation": "A passenger buying directly and an agent selling on someone’s behalf both need a ticket, but their checkout responsibilities differ.",
-        "decision": "The passenger prototype includes payment-method and gateway choices",
-        "reason": "The comparison makes the role boundary visible"
+        "title": "Direct and assisted bookings needed different payment steps.",
+        "situation": "Both workflows ended with a ticket, with different responsibilities at checkout.",
+        "decision": "The passenger prototype offered payment-method and gateway choices.",
+        "reason": "The comparison clarified which steps passengers handled themselves."
       },
       {
         "title": "Make a timetable request traceable across the handoff.",
-        "situation": "A timetable request needs to move from the person supplying expected journey details to the authority reviewing them.",
-        "decision": "The request views include identifiers, dates, and status",
-        "reason": "This gives the handoff concrete information: what was requested, where the request stands, and what information comes back after review."
+        "situation": "A timetable request needed to pass from the person supplying expected journey details to the authority reviewing them.",
+        "decision": "The request views included identifiers, dates, and status.",
+        "reason": "That gave both sides a record of the request, its status, and what BIWTA returned after review."
       },
       {
         "title": "Include the work after the main booking path.",
-        "situation": "The initial purchase is only one part of a ticket’s lifecycle.",
-        "decision": "The design set represents failed payment, change and cancellation confirmations, and verification-code states alongside the successful booking sequence.",
-        "reason": "Passengers and agents can see what to do if a payment fails or a booking needs to change."
+        "situation": "The design also needed to account for what happened after purchase.",
+        "decision": "The design set covered failed payment, change and cancellation confirmations, and verification-code states alongside the successful booking sequence.",
+        "reason": "Passengers and agents could see what to do if a payment failed or a booking needed to change."
       }
     ],
     contribution: {
@@ -100,7 +100,7 @@ export const synesisCaseStudies = {
       "heading": "Delivered for client review",
       "body": "I delivered role-specific Adobe XD prototypes and demonstrated the service to the client."
     },
-    reflection: "I still use what I learned here in coordination work: make it clear who owns each step and what they need from the person before them.",
+    reflection: "I learned to make it clear who owned each step and what they needed from the person before them.",
     showcaseNote: "Choose a portal, then explore its screens. Extracted from the supplied PDF, with an additional preserved XD preview for the agent. Personal and account details are hidden where needed.",
     showcasePortals: biwtaPortalPrototypes,
   },
@@ -120,9 +120,9 @@ export const synesisCaseStudies = {
     ],
     context: {
       "heading": "Make paper forms easier to navigate digitally.",
-      "body": "Five sections organize the forms: Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Taxpayers can choose the forms they need, save their work manually, and get a copy of the finished return without submitting it online."
+      "body": "Five sections organized the forms: Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Taxpayers could choose the forms they needed, save their work manually, and get a copy of the finished return without submitting it online."
     },
-    storyboardIntro: "See how a taxpayer verifies their account, fills in the right forms, and gets a copy of the completed return.",
+    storyboardIntro: "See how the design let a taxpayer verify their account, fill in the right forms, and get a copy of the completed return.",
     storyboard: [
       {
         "title": "Enter the service",
@@ -148,21 +148,21 @@ export const synesisCaseStudies = {
     decisions: [
       {
         "title": "Organize by the information someone needs to provide.",
-        "situation": "The filing scope contains many related categories and a large number of detailed forms.",
-        "decision": "The prototype groups the work into recognizable areas, including income, assets and liabilities, rebate, expenditure, and tax/payment.",
-        "reason": "The structure gives a reviewer a way to understand the overall scope before inspecting individual fields"
+        "situation": "Filing involved many related categories and detailed forms.",
+        "decision": "The prototype grouped the work into income, assets and liabilities, rebate, expenditure, and tax/payment.",
+        "reason": "The structure let reviewers see the overall scope before inspecting individual fields."
       },
       {
         "title": "Represent the differences within an income category.",
-        "situation": "An income category can contain several situations that require different information.",
-        "decision": "The design set includes distinct salary variants, multiple business and agricultural income forms, and “add more” states rather than a single generic income screen.",
-        "reason": "Those variants show the detail behind a high-level requirement"
+        "situation": "A single income category could cover situations that required different information.",
+        "decision": "The design set used separate salary, business, and agricultural income forms and included “add more” states.",
+        "reason": "The variants captured the detail behind a high-level requirement."
       },
       {
         "title": "Treat access, verification, and review as part of the service.",
-        "situation": "Completing a form depends on getting into the right account and understanding the information and payment status shown at the end.",
-        "decision": "The prototype includes registration, password and verification states, a mobile-number mismatch state, payment-verification actions, and return-summary views.",
-        "reason": "The workflow can be assessed beyond data entry alone: how someone starts, where a mismatch needs attention, and how the information comes together for review."
+        "situation": "Taxpayers needed to get into the right account and understand what the final review reported about their return and payment status.",
+        "decision": "The prototype included registration, password and verification states, a mobile-number mismatch state, payment verification, and a return summary.",
+        "reason": "Reviewers could check how taxpayers started, how they could correct a mismatch, and how the information came together for review."
       }
     ],
     contribution: {
@@ -177,14 +177,14 @@ export const synesisCaseStudies = {
       "heading": "Delivered before the deadline",
       "body": "We demonstrated the design to the client and delivered it before the deadline."
     },
-    reflection: "This project taught me to show people three things clearly: what information they need, who handles the next step, and what happens after that.",
+    reflection: "I learned to make three things clear for taxpayers: what information they needed, who handled the next step, and what followed.",
     showcaseNote: "Original prototype views, with personal details hidden where needed.",
     showcase: [
       {
         "image": "/projects/ereturn.webp",
         "title": "A clear entry into the service",
         "alt": "Original eTax Services landing-page prototype with an eReturn entry",
-        "caption": "The shared eTax Services prototype shows where taxpayers start before opening the filing forms."
+        "caption": "The shared eTax Services prototype showed where taxpayers started before opening the filing forms."
       },
       {
         "image": "/projects/ereturn/prototype-registration.webp",

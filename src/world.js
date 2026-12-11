@@ -159,8 +159,8 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     { id: 'synesis', company: 'Synesis IT', slot: 0, color: 'navy' },
     { id: 'iquantile', company: 'iQuantile', slot: 1, color: 'sage' },
     { id: 'istoreisend', company: 'iStoreiSend', slot: 2, color: 'wood', labelHeight: -0.75 },
-    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 4, color: 'amber' },
     { id: 'dynamic', company: 'Dynamic Infotech', slot: 3, color: 'gray', labelHeight: -0.35 },
+    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 4, color: 'amber' },
     { id: 'identify', company: 'Identify BDA', slot: 5, color: 'moss' },
   ];
   const companyStations = stations?.length ? stations : defaultStations;

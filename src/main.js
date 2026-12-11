@@ -112,15 +112,25 @@ function aboutMarkup() {
   </article>`;
 }
 
+const journeyProjectTitles = {
+  'conference': '$55K conference',
+  'multi-city-event': 'Multi-city events',
+  'invoice-investigation': 'Invoice discrepancy',
+  'supplier-coordination': 'Supplier coordination',
+  'change-coordination': 'Project risks & changes',
+  'identify': 'Request to delivery',
+};
+
 function companyProjectsMarkup(stop) {
   const related = projectsById(stop.projectIds);
-  if(!related.length)return '';
-  const heading=esc(stop.projectLabel || 'Projects from this chapter');
-  if(stop.id==='identify'){
-    const project=related.find(item=>item.id==='identify') || related[0];
-    return `<section class="company-projects company-workflow" aria-label="Projects at ${esc(stop.company)}"><h3>${heading}</h3>${renderIdentifyWorkflow()}<button type="button" class="button button-dark workflow-explore" data-project="${esc(project.id)}" aria-label="Explore the flow: ${esc(project.title)}">Explore the flow ${icons.arrow}</button>${related.filter(item=>item.id!==project.id).length?`<div class="project-chips">${related.filter(item=>item.id!==project.id).map(item=>`<button type="button" class="button button-secondary" data-project="${esc(item.id)}">${esc(item.title)} ${icons.arrow}</button>`).join('')}</div>`:''}</section>`;
-  }
-  return `<section class="company-projects" aria-label="Projects at ${esc(stop.company)}"><h3>${heading}</h3><div class="project-chips">${related.map(p=>`<button type="button" class="button button-dark" data-project="${esc(p.id)}" aria-label="Read ${esc(p.title)} project story"><span>${esc(p.title)}</span>${icons.arrow}</button>`).join('')}</div></section>`;
+  if (!related.length) return '';
+  const headingId = `company-projects-${esc(stop.id)}`;
+  const heading = `${related.length === 1 ? 'Project' : 'Projects'} at ${esc(stop.company)}`;
+  const buttons = related.map(project => {
+    const title = journeyProjectTitles[project.id] ?? project.title;
+    return `<button type="button" class="button button-dark" data-project="${esc(project.id)}" aria-label="Read ${esc(title)} project story"><span>${esc(title)}</span>${icons.arrow}</button>`;
+  }).join('');
+  return `<section class="company-projects" aria-labelledby="${headingId}"><h3 id="${headingId}">${heading}</h3><div class="project-chips">${buttons}</div></section>`;
 }
 
 function companyMarkup(stop, index, compact = false) {
@@ -129,12 +139,12 @@ function companyMarkup(stop, index, compact = false) {
     <div class="card-topline"><p class="eyebrow">${number(index)} / ${esc(stop.location)}</p>${stop.employment ? `<span class="employment-type">${esc(stop.employment)}</span>` : ''}</div>
     <h2 class="company-position" ${compact?'':'id="company-role"'}>${esc(stop.role)}</h2><p class="company-employer" ${compact?'':'id="company-name"'}>${esc(stop.company)}</p>
     <div class="job-dates"><span ${compact?'':'id="company-dates"'}>${esc(stop.period)}</span><span class="tenure" ${compact?'':'id="company-tenure"'} title="Based on the supplied month-level dates">${esc(formatTenure(stop.start,stop.end))}</span></div>
-    ${isIdentify?'':companyProjectsMarkup(stop)}
-    ${stop.story ? `<div class="company-story${isIdentify?' identify-overview':''}" ${compact?'':'id="story-copy"'}>${isIdentify?'':`<h3>${esc(stop.headline)}</h3>`}<p>${esc(stop.story)}</p></div>` : ''}
+    ${companyProjectsMarkup(stop)}
+    ${stop.story ? `<div class="company-story" ${compact?'':'id="story-copy"'}><h3>${esc(stop.headline)}</h3><p>${esc(stop.story)}</p></div>` : ''}
     ${isIdentify?renderCoordinationMetrics():''}
+    ${isIdentify?`<section class="company-workflow" aria-labelledby="identify-workflow-title"><h3 id="identify-workflow-title">Coordination workflow</h3>${renderIdentifyWorkflow()}</section>`:''}
     ${renderRoleContributions(stop, { selectedIndex: selectedContributions.get(stop.id) ?? 0 })}
     ${isIdentify?renderManagementUpdates():''}
-    ${isIdentify?companyProjectsMarkup(stop):''}
   </article>`;
 }
 

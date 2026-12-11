@@ -103,32 +103,32 @@ export const projects = [
     year: '2024–present',
     company: 'Identify BDA · Canada',
     collaboration: 'Role overview',
-    summary: 'Keeping client requirements, vendors, approvals, production, delivery and billing follow-up connected.',
+    summary: 'I took client requests through supplier selection, approvals, production, delivery and billing follow-up.',
     role: 'Project Coordinator',
-    challenge: 'Keep changing requirements, supplier options, approvals, deadlines, and delivery details aligned as projects move between clients, internal colleagues, and production partners.',
+    challenge: 'As projects moved between clients, colleagues and suppliers, I kept changes to requirements, approvals, deadlines and delivery details aligned.',
     approach: [
-      'Confirm client requirements, quantities, specifications, deadlines, artwork needs and who approves the work.',
-      'When artwork is needed, brief designers, gather client feedback, coordinate revisions and secure final client approval before production while vendor sourcing continues.',
-      'Compare quotations from 20+ external vendors in Canada and internationally for cost, quality, capability, stock and lead times. Negotiate options, prepare quotations using established pricing rules and recommend commercial options to the CEO; management retains applicable commercial decisions.',
-      'Once required client approvals and specifications are confirmed, issue current supplier instructions and track execution in Trello and Excel. Record relevant risk notes in Trello card descriptions and discuss supplier or scheduling concerns with the CEO or suppliers when needed.',
-      'Gather evidence of quantity, artwork, supply or delivery issues. Check corrections, reprints, rush options or revised schedules and keep clients informed of cost and timing implications.',
-      'Follow up on supplier readiness, pickup or shipment and final receipt as separate checkpoints. Check order and invoice facts with suppliers and the colleagues responsible for finance, clarify discrepancies and track payment-related follow-up in Wave.',
-      'Communicate project status and outstanding decisions, arrange meetings, record notes and action items, and contribute to periodic sales reports and management presentations.',
-      'Keep client, quotation, artwork and project records current, supported by reusable templates, setup guidance and preferred-supplier references.',
+      'Confirmed client requirements, quantities, specifications, deadlines, artwork needs and who would approve the work.',
+      'When a job needed artwork, I briefed designers, gathered client feedback, coordinated revisions and secured final client approval before production while vendor sourcing continued.',
+      'Compared quotations from 20+ external vendors in Canada and abroad for cost, quality, capability, stock and lead times. Negotiated terms, prepared quotes using our pricing rules and recommended options to the CEO. Management made commercial decisions.',
+      'Once the client had approved the work and the specifications were confirmed, I issued supplier instructions and tracked progress in Trello and Excel. I recorded relevant risks in Trello card descriptions and discussed supplier or scheduling concerns with the CEO or suppliers when needed.',
+      'Gathered evidence of quantity, artwork, supply or delivery issues. Checked corrections, reprints, rush options or revised schedules and kept clients informed of cost and timing.',
+      'Followed up on supplier readiness, pickup or shipment and final receipt separately. Checked order and invoice details with suppliers and finance colleagues, clarified discrepancies and tracked payment-related follow-up in Wave.',
+      'Shared project status and outstanding decisions, arranged meetings, recorded notes and action items, and contributed to sales reports and management presentations.',
+      'Kept client, quotation, artwork and project records current using reusable templates, setup guidance and preferred-supplier references.',
     ],
     workingControls: {
-      heading: 'How I prevent avoidable rework',
+      heading: 'Checks I used to prevent avoidable rework',
       note: 'Recurring controls and working practices; not a measured before/after process-improvement project.',
       items: [
-        'Confirm specifications, dimensions and artwork version before production release.',
-        'Check quantities, stock, supplier capability and lead time before confirming a plan.',
-        'Confirm the approval owner and record material changes.',
-        'Follow up on supplier readiness before delivery milestones.',
-        'Keep supplier-ready, collection and final receipt as separate checkpoints.',
-        'Keep order facts and destination instructions available for supplier handoffs and invoice clarification.',
+        'Confirmed specifications, dimensions and artwork version before production release.',
+        'Checked quantities, stock, supplier capability and lead time before confirming a plan.',
+        'Confirmed who owned the approval and recorded material changes.',
+        'Followed up on supplier readiness before delivery milestones.',
+        'Kept supplier readiness, collection and final receipt as separate checkpoints.',
+        'Kept order facts and destination instructions available for supplier handoffs and invoice clarification.',
       ],
     },
-    outcome: 'Supported 25+ clients, including approximately 15 repeat clients, through ongoing coordination from initial request to production, delivery, and billing follow-up.',
+    outcome: 'I supported 25+ clients, including approximately 15 repeat clients, from initial request through production, delivery and billing follow-up.',
     tools: ['Trello', 'Microsoft Excel', 'Wave', 'Email & phone'],
     image: null,
     accent: '#EAF6FD',
@@ -144,7 +144,7 @@ export const projects = [
     collaboration: 'Individual project',
     summary: 'Four connected portal designs for passengers, ticketing agents, vessel authorities, and vessel owners.',
     role: 'UX / UI design',
-    challenge: 'Translate a multi-role ticketing service into clear journeys, with different needs for passengers, agents, vessel owners, and the authority.',
+    challenge: 'The ticketing service needed separate journeys for passengers, agents, vessel owners, and the authority.',
     approach: [
       'Reviewed the software requirements and translated user and client needs into personas and user stories.',
       'Visited a launch terminal to understand accommodation and physical ticketing, then designed booking and role-specific portal flows.',
@@ -172,7 +172,7 @@ export const projects = [
     collaboration: 'Team project',
     summary: 'Design work for a video-conferencing platform with meetings, rooms, teams, and admin tools.',
     role: 'UX designer within the product team',
-    challenge: 'Make meeting and admin features easier for users and organization teams to understand.',
+    challenge: 'Meeting participants and organization administrators needed to find different features in the same tool.',
     approach: [
       'Reviewed the software requirements to understand the product, its users, and the business goals.',
       'Helped with personas, user stories, competitive and SWOT analysis, sitemaps, wireframes, and prototypes.',
@@ -192,15 +192,15 @@ export const projects = [
     year: '2023',
     company: 'Centennial College · Canada',
     collaboration: 'Final academic project',
-    summary: 'A mobile app concept for conversations between people who use sign language and people who don’t.',
+    summary: 'A mobile app concept to support conversations between signers and non-signers.',
     role: 'Product concept, UX research & planning',
-    challenge: 'Explore a two-way communication concept that brings sign language, speech, and text into a shared conversation.',
+    challenge: 'I explored bringing sign language, speech, and text into a shared conversation.',
     approach: [
       'Framed the communication problem and potential audience, supported by reported survey findings.',
       'Developed a Figma prototype and presentation around translation, communication, and learning concepts.',
       'Extended the concept into a project plan with delivery phases, risks, a proposed budget, and a measurement framework.',
     ],
-    outcome: 'An academic concept and prototype with a supporting product and delivery proposal. The work explores translation features; it does not represent a deployed or technically validated translation engine.',
+    outcome: 'I explored translation features through an academic prototype and a delivery proposal. Translation accuracy was outside the scope, and the engine remained a concept.',
     tools: ['Figma', 'User research', 'Project planning', 'Product strategy'],
     image: '/projects/signfy.webp',
     accent: '#EAF6FD',
@@ -216,7 +216,7 @@ export const projects = [
     collaboration: 'Team project',
     summary: 'Forms and filing steps designed to make online income-tax returns easier to follow.',
     role: 'UX designer within the project team',
-    challenge: 'Translate a detailed tax-filing process into usable forms, steps, and account journeys for taxpayers.',
+    challenge: 'Taxpayers needed a way to navigate detailed forms, filing steps, and account access online.',
     approach: [
       'Met with the client to gather requirements and understand the scope, challenges, and possible solutions.',
       'Contributed UX research, wireframes, prototypes, and usability-testing work.',
@@ -237,7 +237,7 @@ export const projects = [
     collaboration: 'Design work at iQuantile',
     summary: 'A landing page introducing Qare’s healthcare platform, products, and pilot program.',
     role: 'Landing-page design',
-    challenge: 'Help doctors, patients, and pharmacies learn about Qare and sign up for the pilot.',
+    challenge: 'Doctors, patients, and pharmacies needed a way to learn about Qare and sign up for the pilot.',
     approach: [
       'Organized the page around the platform, its products, the team, and the pilot signup.',
       'Created one section for doctors and patients and another for pharmacies.',
@@ -258,13 +258,13 @@ export const projects = [
     collaboration: 'Individual project',
     summary: 'Interface prototypes for ODIN, an internal warehouse and fulfillment system.',
     role: 'UX designer',
-    challenge: 'Understand how the warehouse handled orders and reflect that work in the interface.',
+    challenge: 'The interface needed to reflect how the warehouse handled orders.',
     approach: [
       'Asked teams what the work needed to do and why.',
       'Worked with business and technical teams to design and review prototypes.',
       'Gathered feedback and coordinated design revisions as the work progressed.',
     ],
-    outcome: 'My work on ODIN at iStoreiSend covered warehouse requirements, interface design, and reviews with the business and technical teams. That’s the part of the project I can speak to.',
+    outcome: 'My work on ODIN at iStoreiSend covered warehouse requirements, interface design, and design reviews with the business and technical teams.',
     tools: ['Figma', 'Requirements', 'Enterprise UX'],
     image: null,
     accent: '#EAF6FD',
@@ -279,7 +279,7 @@ export const projects = [
     collaboration: 'Individual project',
     summary: 'Design work on an organization-management tool and its public website.',
     role: 'UX / UI designer',
-    challenge: 'Give the website and web app a clear structure that suits users and the business.',
+    challenge: 'The website and web app needed a structure that served users and the business.',
     approach: [
       'Researched what users and the business needed and wrote personas and user stories.',
       'Made sitemaps, wireframes, sketches, and paper prototypes, and helped with user testing.',
@@ -291,27 +291,6 @@ export const projects = [
     accent: '#EAF6FD',
     featured: false,
     confidential: true,
-  },
-  {
-    id: 'cozey',
-    title: 'Cozey',
-    category: 'E-commerce · Academic redesign',
-    year: '2023',
-    company: 'Centennial College · Canada',
-    collaboration: 'Group pitch project',
-    summary: 'A student-team UX audit and redesign proposal for shopping for furniture online.',
-    role: 'UX audit & redesign within a student team',
-    challenge: 'Review Cozey’s website and look for ways to make it easier to shop for furniture.',
-    approach: [
-      'Worked with classmates in the Interactive Media Management program.',
-      'Contributed to a UX audit of the existing website.',
-      'Built a website prototype for the class pitch.',
-    ],
-    outcome: 'We presented our UX audit and redesign prototype as a class pitch.',
-    tools: ['Figma', 'UX audit', 'Prototyping'],
-    image: null,
-    accent: '#EAF6FD',
-    featured: false,
   },
   mideastFashionProject,
   ...dynamicInfotechProjects,
@@ -326,6 +305,7 @@ export const innovibizExperience = {
   end: '2023-09',
   period: 'Mar 2023–Sep 2023',
   location: 'Toronto',
+  employment: 'Part-time',
   headline: 'Design the storefront and admin tools',
   story: 'At Innovibiz Inc., a Toronto technology company, I helped redesign the Mid East Fashion storefront and admin panel. I worked with developers and QA to check the build against the approved designs.',
   highlights: [
@@ -334,7 +314,6 @@ export const innovibizExperience = {
     'Reviewed the build with developers and QA and helped resolve differences from the designs.',
   ],
   projectIds: [mideastFashionProject.id],
-  projectLabel: 'Project at Innovibiz',
 };
 
 export const experience = [
@@ -345,16 +324,17 @@ export const experience = [
     description: 'I work with clients, colleagues, and 20+ suppliers to take jobs from requirements and quotes through artwork approval, production, delivery, and billing follow-up.',
   },
   {
+    period: innovibizExperience.period,
+    title: innovibizExperience.role,
+    company: `${innovibizExperience.company} · ${innovibizExperience.location}`,
+    employment: innovibizExperience.employment,
+    description: innovibizExperience.story,
+  },
+  {
     period: 'Mar 2023–Present',
     title: 'Field Technician, Level 1',
     company: 'Dynamic Infotech · Canada',
     description: 'I confirm what customers need on site, install and support equipment, and troubleshoot issues on call.',
-  },
-  {
-    period: innovibizExperience.period,
-    title: innovibizExperience.role,
-    company: `${innovibizExperience.company} · ${innovibizExperience.location}`,
-    description: innovibizExperience.story,
   },
   {
     period: 'Jun 2022–Feb 2023',
@@ -426,7 +406,7 @@ export const certificates = [
 
 export const education = [
   { title: 'Project Management', school: 'Sir Sandford Fleming College', qualification: 'Ontario Graduate Certificate', year: '2024' },
-  { title: 'Interactive Media Management', school: 'Centennial College', qualification: 'Ontario Graduate Certificate', year: '2023', projectIds: ['cozey'] },
+  { title: 'Interactive Media Management', school: 'Centennial College', qualification: 'Ontario Graduate Certificate', year: '2023' },
   { title: 'Computer Science & Engineering', school: 'North South University', qualification: 'Bachelor of Science', year: '2019' },
 ];
 
@@ -435,7 +415,7 @@ export const teaching = {
   description: 'On August 17, 2021, I led “Wireframe & Prototype in XD” at Synesis IT. I showed how to turn requirements into interface components, wireframes, and connected prototypes.',
 };
 
-// The mapped employer stops keep their original order and station numbers.
+// This array determines the employer stop numbers and navigation order.
 // Dates have month precision. Ended-role tenure counts listed calendar months;
 // ongoing-role tenure counts elapsed months as of the current Toronto month.
 export const careerStops = [
@@ -457,7 +437,6 @@ export const careerStops = [
       'Helped demo work to clients and revise designs after reviews.',
     ],
     projectIds: ['biwta', 'ereturn', 'convay'],
-    projectLabel: 'Projects at Synesis IT',
   },
   {
     id: 'iquantile',
@@ -477,7 +456,6 @@ export const careerStops = [
       'Built wireframes, prototypes, and interface components.',
     ],
     projectIds: ['quantibly', 'qare'],
-    projectLabel: 'Projects at iQuantile',
   },
   {
     id: 'istoreisend',
@@ -497,9 +475,7 @@ export const careerStops = [
       'Collected feedback and coordinated design revisions.',
     ],
     projectIds: ['odin'],
-    projectLabel: 'Project at iStoreiSend',
   },
-  innovibizExperience,
   {
     id: 'dynamic',
     company: 'Dynamic Infotech',
@@ -518,8 +494,8 @@ export const careerStops = [
       'Record work and exceptions, then pass unresolved issues to Level 2 support.',
     ],
     projectIds: dynamicInfotechProjects.map(project => project.id),
-    projectLabel: 'Field-work case studies',
   },
+  innovibizExperience,
   {
     id: 'identify',
     company: 'Identify BDA',
@@ -539,7 +515,6 @@ export const careerStops = [
       'Communicate project status and outstanding decisions, coordinate meeting actions, and investigate order or invoice discrepancies with the colleagues responsible for finance.',
     ],
     projectIds: ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify'],
-    projectLabel: 'Project examples & working methods',
   },
 ];
 

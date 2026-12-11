@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { careerStops, projects, professionalSummary, professionalTools } from '../src/content.js';
 import { managementUpdate } from '../src/career-context.js';
 
-const projectIds = ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'cozey', 'mideast-fashion', 'retail-health-checks', 'retail-storage-installation', 'industrial-network-support'];
+const projectIds = ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'retail-health-checks', 'retail-storage-installation', 'industrial-network-support'];
 const project = id => projects.find(item => item.id === id);
 const caseData = id => project(id).coordinationCaseStudy;
 const siteUrl = (baseURL, id) => `${baseURL.replace(/\/?$/, '/')}?project=${id}`;
@@ -23,7 +23,7 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(managementUpdate.note).toMatch(/reconstructed.*fictional/i);
 
   const supplier = caseData('supplier-coordination');
-  expect(supplier.actions.map(action => action.body).join(' ')).toMatch(/stock.*CEO.*Management retains applicable commercial decisions.*client approval.*pickup.*shipment/i);
+  expect(supplier.actions.map(action => action.body).join(' ')).toMatch(/stock.*CEO.*Management retained applicable commercial decisions.*client approval.*pickup.*shipment/i);
   expect(supplier.examples).toHaveLength(2);
   expect(supplier.examples[0].body).toMatch(/final receipt.*not established/i);
   for (const example of supplier.examples) expect(example.body).not.toMatch(/[$£€]\s*\d|\b\d+\b|https?:\/\/|@/);
@@ -45,7 +45,7 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(controls.rows).toHaveLength(5);
   expect(controls.columns).toEqual(['Work stage', 'Main dependency', 'Decision / approval', 'Coordinator follow-up']);
   expect(controls.description).toMatch(/fictional reconstruction.*not the original/i);
-  expect(conference.result).toMatch(/helped resolve an incorrect item without delaying the conference/i);
+  expect(conference.result).toMatch(/helped resolve an incorrect backdrop frame without delaying the conference/i);
   expect(caseData('multi-city-event').result).toMatch(/supplier confirmed.*ready for collection/i);
   expect(caseData('multi-city-event').resultNote).toMatch(/pickup, receipt and acceptance.*not independently established/i);
   expect(caseData('invoice-investigation').result).toMatch(/administrator confirmed.*different work/i);
