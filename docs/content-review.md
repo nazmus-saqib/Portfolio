@@ -24,8 +24,8 @@ The update is content-focused. The existing 3D website, fourteen projects, origi
 | --- | --- |
 | [src/content.js](../src/content.js) | Clarifies Identify responsibilities, the four skill groups, tool use, overview checks and the bounded ODIN/field-work descriptions. |
 | [src/contribution-view.js](../src/contribution-view.js) | Aligns the four Identify contribution headings and takeaways with approvals, supplier decisions, risks and reporting. |
-| [src/workflow-view.js](../src/workflow-view.js) | Makes required client approval a visible production-release gate while preserving the four stages. |
-| [src/coordination-case-studies.js](../src/coordination-case-studies.js) | Enriches the five current-work cases with dependencies, anonymous examples, fictional templates and explicit outcome limits. |
+| [src/projects/identify/webpages/workflow-view.js](../src/projects/identify/webpages/workflow-view.js) | Makes required client approval a visible production-release gate while preserving the four stages. |
+| [src/projects/coordination/](../src/projects/coordination/) | Enriches the five current-work cases with dependencies, anonymous examples, fictional templates and explicit outcome limits. |
 | [src/coordination-case-view.js](../src/coordination-case-view.js) | Shows supporting examples and separate evidence-boundary notes without hiding case content. |
 | [src/coordination-case-view.css](../src/coordination-case-view.css) | Adds matching styles for those visible examples and notes. |
 | [src/career-context.js](../src/career-context.js) | Adds the clearly illustrative five-field management update and the short cross-career technical bridge. |

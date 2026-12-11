@@ -6,18 +6,24 @@ const fieldServiceCases = [
   {
     id: 'retail-health-checks',
     firstWorkPhoto: 'retail-checkout-ethernet.webp',
+    galleryTitle: 'Work photos',
+    galleryLabel: 'From the work orders',
     task: /Ethernet cable.*adapter/i,
     outcome: /back online.*checkout test.*weak Wi-Fi/i,
   },
   {
     id: 'retail-storage-installation',
-    firstWorkPhoto: 'storage-drive-bays.webp',
-    task: /vendor.*remote configuration|configured.*remotely/i,
-    outcome: /equipment worked.*end.of.visit check/i,
+    firstWorkPhoto: 'suzy-pos-setup.jpg',
+    galleryTitle: 'Work images',
+    galleryLabel: 'On-site setup',
+    task: /three (?:POS|point.of.sale) registers/i,
+    outcome: /extender.*resolved|resolved.*extender/i,
   },
   {
     id: 'industrial-network-support',
     firstWorkPhoto: 'industrial-rj45-tools.jpg',
+    galleryTitle: 'Work images',
+    galleryLabel: 'On-site work',
     task: /patch panel.*switch/i,
     outcome: /site contact signed the service release/i,
   },
@@ -171,7 +177,8 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     const facts = detail.locator('.case-study-facts');
     await expect(facts).toContainText('Field Technician, Level 1');
     await expect(facts).toContainText(/Level 2/i);
-    await expect(detail.locator('.case-study-lead')).toContainText(/(?:only|sole) field technician on[ -]?site/i);
+    const lead = detail.locator('.case-study-lead');
+    await expect(lead).toContainText(id === 'retail-storage-installation' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
     await expect(detail).toContainText(task);
     if (id === 'retail-health-checks') {
       await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
@@ -183,6 +190,28 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     }
     const process = detail.locator('[data-study-section="process"]');
     await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
+    if (id === 'retail-storage-installation') {
+      const selectedStep = process.locator('[data-study-process-detail]:visible');
+      await expect(selectedStep).toContainText(/Store Tech Support.*register(?:ed|ing)?.*store network/i);
+      await process.getByRole('button', { name: /Extender troubleshooting/i }).click();
+      await expect(selectedStep).toContainText(/signal|connection/i);
+      await expect(selectedStep).toContainText(/Level 2/i);
+      await process.getByRole('button', { name: /Network rack and music amplifier/i }).click();
+      for (const item of [/switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i, /music amplifier/i]) {
+        await expect(selectedStep).toContainText(item);
+      }
+      await process.getByRole('button', { name: /workstation and telephones/i }).click();
+      await expect(selectedStep).toContainText(/workstation|computer/i);
+      await expect(selectedStep).toContainText(/printer/i);
+      await expect(selectedStep).toContainText(/telephones/i);
+      const photos = detail.locator('[data-study-picture-detail]');
+      await expect(photos).toHaveCount(4);
+      expect(await photos.locator('img').evaluateAll(
+        images => images.map(image => new URL(image.src).pathname.split('/').at(-1))
+      )).toEqual(['suzy-pos-setup.jpg', 'suzy-rack-setup.jpg', 'suzy-manager-workstation.jpg', 'suzy-telephones.jpg']);
+      await expect(photos.nth(0).locator('figcaption')).toContainText(/illustrat/i);
+      await expect(photos.nth(1).locator('figcaption')).toContainText(/illustrat/i);
+    }
     if (id === 'industrial-network-support') {
       const firstVisit = process.getByRole('button', { name: /Dec(?:ember)?[. ]+1\b/i });
       const returnVisit = process.getByRole('button', { name: /Dec 2.*Bypassed the patch panel/i });
@@ -198,6 +227,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       const photos = detail.locator('[data-study-picture-detail] img');
       await expect(photos).toHaveCount(2);
       await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-tools\.jpg$/);
+      await expect(photos.nth(0)).toHaveAttribute('alt', /cabl.*tool|tool.*cabl/i);
       await expect(photos.nth(1)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
     }
     const result = detail.locator('[id$="-outcome"]');
@@ -212,16 +242,15 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
 test.describe('Technical Support cases on a narrow touch screen', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
-  test('each Dynamic Infotech case fits its cover and loads its work-order photos', async ({ page, baseURL }) => {
+  test('each Dynamic Infotech case fits its cover and loads its gallery images', async ({ page, baseURL }) => {
     test.setTimeout(75_000);
-    for (const { id, firstWorkPhoto } of fieldServiceCases) {
+    for (const { id, firstWorkPhoto, galleryTitle, galleryLabel } of fieldServiceCases) {
       const photos = projects.find(project => project.id === id).richCaseStudy.showcase;
       expect(photos.length).toBeGreaterThanOrEqual(2);
       await page.goto(siteUrl(baseURL, `project=${id}`));
       const detail = page.locator('#project-dialog');
       await expect(detail).toBeVisible();
       await assertFieldCover(detail, firstWorkPhoto);
-      const galleryTitle = id === 'industrial-network-support' ? 'Work images' : 'Work photos';
       await detail.getByRole('link', { name: galleryTitle, exact: false }).press('Enter');
       await expect(detail.getByRole('heading', { name: galleryTitle, exact: true })).toBeFocused();
 
@@ -230,7 +259,7 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
       const pictures = gallery.locator('[data-study-picture-detail]');
       await expect(controls).toHaveCount(photos.length);
       await expect(pictures).toHaveCount(photos.length);
-      await expect(detail.locator('.case-study-showcase .case-study-label')).toHaveText(id === 'industrial-network-support' ? 'On-site work' : 'From the work orders');
+      await expect(detail.locator('.case-study-showcase .case-study-label')).toHaveText(galleryLabel);
       await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
 
       const firstImage = pictures.nth(0).getByRole('img');

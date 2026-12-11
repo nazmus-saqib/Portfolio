@@ -50,8 +50,8 @@ test('single-viewport company journey preserves public assets and résumé links
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
 
   const icon = await page.locator('link[rel="icon"]').getAttribute('href');
-  expect(new URL(icon, site).href).toBe(new URL('favicon.svg', site).href);
-  expect((await request.get(new URL('favicon.svg', site).href)).status()).toBe(200);
+  expect(new URL(icon, site).href).toBe(new URL('icons/favicon.svg', site).href);
+  expect((await request.get(new URL('icons/favicon.svg', site).href)).status()).toBe(200);
   const resumeLink = page.getByRole('link', { name: 'Résumé', exact: true });
   await expect(resumeLink).toHaveAttribute('href', `${site.pathname}Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf`);
   const resume = await request.get(new URL(await resumeLink.getAttribute('href'), site).href);
@@ -65,17 +65,19 @@ test('single-viewport company journey preserves public assets and résumé links
   const previews = await page.locator('.project-gallery figure img').evaluateAll(images => images.map(image => image.getAttribute('src')));
   expect(previews).toHaveLength(17);
   for (const path of previews) {
-    expect(path).toMatch(new RegExp(`^${site.pathname}projects/`));
+    expect(path).toMatch(new RegExp(`^${site.pathname}projects/biwta/images/`));
     const preview = await request.get(new URL(path, site).href);
     expect(preview.status()).toBe(200);
     expect(preview.headers()['content-type']).toContain('image/webp');
   }
   await page.locator('#dialog-close').click();
   const html = await (await request.get(site.href)).text();
-  expect(html).toContain(`href="${site.pathname}resume.html"`);
-  const resumeHtml = await (await request.get(new URL('resume.html', site).href)).text();
-  expect(resumeHtml).toContain('href="./"');
-  expect(resumeHtml).toContain('href="./Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf"');
+  expect(html).toContain(`href="${site.pathname}pages/resume.html"`);
+  const resumeHtml = await (await request.get(new URL('pages/resume.html', site).href)).text();
+  expect(resumeHtml).toContain('href="../"');
+  expect(resumeHtml).toContain('href="../Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf"');
+  const legacyResume = await (await request.get(new URL('resume.html', site).href)).text();
+  expect(legacyResume).toContain('content="0; url=pages/resume.html"');
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   expect(errors).toEqual([]);
   expect(failedAssets).toEqual([]);

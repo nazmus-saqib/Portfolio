@@ -1,0 +1,21 @@
+export const odinProject = {
+  id: 'odin',
+  title: 'ODIN',
+  category: 'Warehouse & fulfillment · Enterprise UX',
+  year: '2022',
+  company: 'iStoreiSend · Malaysia',
+  collaboration: 'Individual project',
+  summary: 'Interface prototypes for ODIN, an internal warehouse and fulfillment system.',
+  role: 'UX designer',
+  challenge: 'The interface needed to reflect how the warehouse handled orders.',
+  approach: [
+    'Asked teams what the work needed to do and why.',
+    'Worked with business and technical teams to design and review prototypes.',
+    'Gathered feedback and coordinated design revisions as the work progressed.',
+  ],
+  outcome: 'My work on ODIN at iStoreiSend covered warehouse requirements, interface design, and design reviews with the business and technical teams.',
+  tools: ['Figma', 'Requirements', 'Enterprise UX'],
+  image: null,
+  accent: '#EAF6FD',
+  featured: false,
+};

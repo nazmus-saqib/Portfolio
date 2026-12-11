@@ -1,0 +1,21 @@
+export const convayProject = {
+  id: 'convay',
+  title: 'Convay',
+  category: 'Collaboration software · UX / UI',
+  year: '2020–2021',
+  company: 'Synesis IT · Bangladesh',
+  collaboration: 'Team project',
+  summary: 'Design work for a video-conferencing platform with meetings, rooms, teams, and admin tools.',
+  role: 'UX designer within the product team',
+  challenge: 'Meeting participants and organization administrators needed to find different features in the same tool.',
+  approach: [
+    'Reviewed the software requirements to understand the product, its users, and the business goals.',
+    'Helped with personas, user stories, competitive and SWOT analysis, sitemaps, wireframes, and prototypes.',
+    'Designed some website and desktop app screens and helped with user testing.',
+  ],
+  outcome: 'Our team’s prototypes covered the dashboard, rooms, roles, users, subscriptions, and billing.',
+  tools: ['Adobe XD', 'Competitive analysis', 'Wireframing', 'Prototyping'],
+  image: '/projects/convay/images/convay.webp',
+  accent: '#EAF6FD',
+  featured: false,
+};

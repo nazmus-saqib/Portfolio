@@ -140,8 +140,8 @@ export const ereturnExpansion = {
       "response": "I limited NID-based self-registration to a phone registered under the taxpayer’s own NID, with a clear mismatch message to guide correction.",
       "pictures": [
         {
-          "image": "/projects/ereturn/prototype-solution-1.webp",
-          "fullSize": "/projects/ereturn/prototype-solution-1.png",
+          "image": "/projects/ereturn/images/prototype-solution-1.webp",
+          "fullSize": "/projects/ereturn/images/prototype-solution-1.png",
           "title": "Verify phone ownership",
           "alt": "Original registration screen showing the NID-linked phone mismatch message",
           "caption": "The registration screen explained why a phone registered under a different NID could not be used.",
@@ -155,8 +155,8 @@ export const ereturnExpansion = {
       "response": "I used income-source checkboxes to show taxpayers only the forms they needed.",
       "pictures": [
         {
-          "image": "/projects/ereturn/prototype-solution-2.webp",
-          "fullSize": "/projects/ereturn/prototype-solution-2.png",
+          "image": "/projects/ereturn/images/prototype-solution-2.webp",
+          "fullSize": "/projects/ereturn/images/prototype-solution-2.png",
           "title": "Filter forms by income source",
           "alt": "Assessment screen with income-source checkboxes that determine relevant forms",
           "caption": "Income-source checkboxes identified the forms relevant to the taxpayer.",
@@ -170,8 +170,8 @@ export const ereturnExpansion = {
       "response": "Because there was no autosave, I added Save Draft so taxpayers could save their work whenever they needed. They could use Print to download or print the completed return without submitting online.",
       "pictures": [
         {
-          "image": "/projects/ereturn/prototype-solution-3.webp",
-          "fullSize": "/projects/ereturn/prototype-solution-3.png",
+          "image": "/projects/ereturn/images/prototype-solution-3.webp",
+          "fullSize": "/projects/ereturn/images/prototype-solution-3.png",
           "title": "Prepare a return without submitting online",
           "alt": "Return View with a Print button and personal taxpayer details hidden",
           "caption": "Return View included Print, while the form-entry screens included Save Draft.",
@@ -185,8 +185,8 @@ export const ereturnExpansion = {
       "response": "I grouped forms into Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment, giving users a consistent way to find forms and review their information.",
       "pictures": [
         {
-          "image": "/projects/ereturn/prototype-solution-4.webp",
-          "fullSize": "/projects/ereturn/prototype-solution-4.png",
+          "image": "/projects/ereturn/images/prototype-solution-4.webp",
+          "fullSize": "/projects/ereturn/images/prototype-solution-4.png",
           "title": "Find forms within five sections",
           "alt": "Income Details screen with five filing-section links and grouped income forms",
           "caption": "Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment organized the forms.",
@@ -283,7 +283,7 @@ export const ereturnExpansion = {
         "basis": "Original Journey 1",
         "pictures": [
           {
-            "image": "/projects/ereturn/registration-matched-original.webp",
+            "image": "/projects/ereturn/images/registration-matched-original.webp",
             "title": "Original registration flow: information matches",
             "alt": "Original Miro registration flow mapping mobile and eTIN input, verification, OTP, password setup, and dashboard",
             "caption": "Journey 1: matched information, OTP, password setup, and dashboard.",
@@ -316,7 +316,7 @@ export const ereturnExpansion = {
         "basis": "Original Journey 2",
         "pictures": [
           {
-            "image": "/projects/ereturn/registration-mismatch-original.webp",
+            "image": "/projects/ereturn/images/registration-mismatch-original.webp",
             "title": "Original registration flow: mobile mismatch",
             "alt": "Original Miro registration flow with another-mobile-number correction and matching continuation",
             "caption": "Journey 2: correction and matching continuation.",
@@ -359,14 +359,14 @@ export const ereturnExpansion = {
         "basis": "Original Journeys 3 and 3.1",
         "pictures": [
           {
-            "image": "/projects/ereturn/registration-non-nid-original.webp",
+            "image": "/projects/ereturn/images/registration-non-nid-original.webp",
             "title": "Original registration flow: non-NID route",
             "alt": "Original Miro non-NID registration flow with additional form, token, and office-verification handoff",
             "caption": "Journey 3: additional form, token, and Tax Circle handoff.",
             "basis": "Original historical artifact"
           },
           {
-            "image": "/projects/ereturn/registration-circle-original.webp",
+            "image": "/projects/ereturn/images/registration-circle-original.webp",
             "title": "Original continuation: Tax Circle verification",
             "alt": "Original Miro continuation showing token presentation, officer review, and account-access steps",
             "caption": "Journey 3.1: officer verification and account-access continuation.",
@@ -420,24 +420,24 @@ export const ereturnExpansion = {
     "variant": "filing",
     "pictures": [
       {
-        "image": "/projects/ereturn/sketch-return-review.webp",
-        "fullSize": "/projects/ereturn/sketch-return-review.png",
+        "image": "/projects/ereturn/images/sketch-return-review.webp",
+        "fullSize": "/projects/ereturn/images/sketch-return-review.png",
         "title": "Supporting sections and review",
         "alt": "Blue-ballpoint notebook study of supporting financial sections, return summaries, tax and payment information",
         "caption": "The layout connected supporting sections to the return and payment overview.",
         "basis": "Generated reconstruction"
       },
       {
-        "image": "/projects/ereturn/sketch-access-income.webp",
-        "fullSize": "/projects/ereturn/sketch-access-income.png",
+        "image": "/projects/ereturn/images/sketch-access-income.webp",
+        "fullSize": "/projects/ereturn/images/sketch-access-income.png",
         "title": "Access and income",
         "alt": "Blue-ballpoint notebook study of registration, recovery, assessment context and repeatable income entry",
         "caption": "Registration, recovery, assessment context, and repeatable income entries.",
         "basis": "Generated reconstruction"
       },
       {
-        "image": "/projects/ereturn/sketch-access-context.webp",
-        "fullSize": "/projects/ereturn/sketch-access-context.png",
+        "image": "/projects/ereturn/images/sketch-access-context.webp",
+        "fullSize": "/projects/ereturn/images/sketch-access-context.png",
         "title": "Access, context, and review",
         "alt": "Blue-ballpoint notebook layout study of access, financial entry, progress controls and return review",
         "caption": "Layout exploration; see the original registration diagrams for verification routes.",
@@ -601,14 +601,14 @@ export const ereturnExpansion = {
     "intro": "Original requirements notes and registration overview. Private workbook values remain unpublished.",
     "pictures": [
       {
-        "image": "/projects/ereturn/requirements-income-notes-original.webp",
+        "image": "/projects/ereturn/images/requirements-income-notes-original.webp",
         "title": "Income requirements notes",
         "alt": "First page of historical NBR requirements notes listing income categories and variations",
         "caption": "Historical working requirements; not current tax guidance.",
         "basis": "Original historical artifact"
       },
       {
-        "image": "/projects/ereturn/registration-overview-original.webp",
+        "image": "/projects/ereturn/images/registration-overview-original.webp",
         "title": "Combined registration overview",
         "alt": "Original Miro overview combining matched information, mobile correction, and non-NID office verification",
         "caption": "The design mapped alternative routes into the service.",

@@ -1,7 +1,7 @@
 // Original PDF artwork and screen exports. Source pixels are preserved in full-size files.
 const picture = (stem, title, caption, basis, extension = 'png') => ({
-  image: `/projects/signfy/${stem}.webp`,
-  fullSize: `/projects/signfy/${stem}.${extension}`,
+  image: `/projects/signfy/images/${stem}.webp`,
+  fullSize: `/projects/signfy/images/${stem}.${extension}`,
   title,
   alt: `${title}: ${caption}`,
   caption,

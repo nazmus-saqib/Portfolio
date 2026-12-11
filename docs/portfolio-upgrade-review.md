@@ -8,7 +8,7 @@ Both supplied version 3.0 documents were read in full. The upgrade was prepared 
 
 | File | Change |
 | --- | --- |
-| `src/coordination-case-studies.js` | Added the multi-city event and invoice-investigation examples. Strengthened supplier comparison and refocused risk coordination on actual Trello-description notes and discussions when needed. Conference data remains unchanged. |
+| `src/projects/coordination/` | Added the multi-city event and invoice-investigation examples. Strengthened supplier comparison and refocused risk coordination on actual Trello-description notes and discussions when needed. Conference data remains unchanged. |
 | `src/content.js` | Updated the homepage summary, Identify story and four contributions; ordered six Operations entries; retained the official title and employment dates. Updated the four existing skills cards. |
 | `src/recruiter-view.js` | Added practical risk awareness inside the expandable work summary. The conference CTA remains prominent. |
 | `src/profile-view.js` | Added a clearly personal AI-assisted learning example covering Codex, GitHub and review of outputs. |

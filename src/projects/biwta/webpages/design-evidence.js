@@ -120,8 +120,8 @@ export const biwtaExpansion = {
       "response": "I visited the terminal, then distinguished deck admission from selectable chairs, sofas, beds, and cabin options.",
       "pictures": [
         {
-          "image": "/projects/biwta/prototype-passenger-deck.webp",
-          "fullSize": "/projects/biwta/prototype-passenger-deck.jpg",
+          "image": "/projects/biwta/images/prototype-passenger-deck.webp",
+          "fullSize": "/projects/biwta/images/prototype-passenger-deck.jpg",
           "title": "Deck admission, without assigned seats",
           "alt": "Deck admission, without assigned seats",
           "caption": "The deck-admission design used passenger quantity and trip review in place of a seat grid.",
@@ -135,8 +135,8 @@ export const biwtaExpansion = {
       "response": "I designed role-specific booking actions, with fare review, ticket access, and lookup suited to each role.",
       "pictures": [
         {
-          "image": "/projects/biwta/prototype-agent-montage.webp",
-          "fullSize": "/projects/biwta/prototype-agent-montage.png",
+          "image": "/projects/biwta/images/prototype-agent-montage.webp",
+          "fullSize": "/projects/biwta/images/prototype-agent-montage.png",
           "title": "The assisted-booking workspace",
           "alt": "The assisted-booking workspace",
           "caption": "The assisted-booking design connected vessel search, passenger entry, fare review, profile management, and history lookup.",
@@ -150,8 +150,8 @@ export const biwtaExpansion = {
       "response": "I made it possible to see the request number, status, submitted details, and assigned schedule together.",
       "pictures": [
         {
-          "image": "/projects/biwta/prototype-authority-response.webp",
-          "fullSize": "/projects/biwta/prototype-authority-response.jpg",
+          "image": "/projects/biwta/images/prototype-authority-response.webp",
+          "fullSize": "/projects/biwta/images/prototype-authority-response.jpg",
           "title": "Read the assigned timetable",
           "alt": "Read the assigned timetable",
           "caption": "The response included assigned arrival and departure times, berthing details, and approval status.",
@@ -165,8 +165,8 @@ export const biwtaExpansion = {
       "response": "I connected vessel search and accommodation-level sales with balances, fund transfer, and transaction history.",
       "pictures": [
         {
-          "image": "/projects/biwta/prototype-owner-sales.webp",
-          "fullSize": "/projects/biwta/prototype-owner-sales.jpg",
+          "image": "/projects/biwta/images/prototype-owner-sales.webp",
+          "fullSize": "/projects/biwta/images/prototype-owner-sales.jpg",
           "title": "Capacity and sales by category",
           "alt": "Capacity and sales by category",
           "caption": "Owners could compare total capacity, places sold, remaining availability, and sales by accommodation category.",
@@ -287,24 +287,24 @@ export const biwtaExpansion = {
     "variant": "booking",
     "pictures": [
       {
-        "image": "/projects/biwta/sketch-search-matched.webp",
-        "fullSize": "/projects/biwta/sketch-search-matched.png",
+        "image": "/projects/biwta/images/sketch-search-matched.webp",
+        "fullSize": "/projects/biwta/images/sketch-search-matched.png",
         "title": "Search and vessel results",
         "alt": "Restyled BIWTA notebook sketch showing route/date search and vessel results in blue handwriting",
         "caption": "Route and date search led to a vessel list with departure times, arrival times, and fares to compare.",
         "basis": "Style-matched reconstruction from original sketch"
       },
       {
-        "image": "/projects/biwta/sketch-accommodation-matched.webp",
-        "fullSize": "/projects/biwta/sketch-accommodation-matched.png",
+        "image": "/projects/biwta/images/sketch-accommodation-matched.webp",
+        "fullSize": "/projects/biwta/images/sketch-accommodation-matched.png",
         "title": "Deck and floor selection",
         "alt": "Restyled BIWTA notebook sketch showing deck admission and floor selection in blue handwriting",
         "caption": "The early design separated deck passenger quantity from the selectable floor layout. Route, time, and fare values are illustrative.",
         "basis": "Style-matched reconstruction from original sketch"
       },
       {
-        "image": "/projects/biwta/sketch-booking-supplied.webp",
-        "fullSize": "/projects/biwta/sketch-booking-supplied.png",
+        "image": "/projects/biwta/images/sketch-booking-supplied.webp",
+        "fullSize": "/projects/biwta/images/sketch-booking-supplied.png",
         "title": "Reconstructed: booking and follow-up",
         "alt": "User-supplied reconstructed BIWTA notebook study of booking and follow-up",
         "caption": "The design connected search, place selection, fare review, payment states, and ticket follow-up.",
@@ -458,14 +458,14 @@ export const biwtaExpansion = {
     "intro": "The original planning diagram served as a general e-commerce reference. BIWTA’s payment policy was outside its scope.",
     "pictures": [
       {
-        "image": "/projects/biwta-payment-flow.svg",
+        "image": "/projects/biwta/images/biwta-payment-flow.svg",
         "alt": "Original generic purchase and payment planning diagram supplied with the BIWTA materials",
         "title": "Original payment-planning reference",
         "caption": "Original purchase-flow reference. Cart and cash-on-delivery labels are not verified BIWTA features.",
         "basis": "Original supporting artifact"
       },
       {
-        "image": "/projects/biwta-admin.webp",
+        "image": "/projects/biwta/images/biwta-admin.webp",
         "title": "BIWTA review: the receiving side",
         "alt": "Original BIWTA administration timetable request list",
         "caption": "The admin view showed the requests that vessel authorities submitted and tracked through their own portal.",

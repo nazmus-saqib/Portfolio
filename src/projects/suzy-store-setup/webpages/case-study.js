@@ -1,0 +1,105 @@
+import { fieldRole } from '../../dynamic-infotech/defaults.js';
+
+const imageDirectory = '/projects/suzy-store-setup/images';
+const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
+
+export const suzyStoreSetup = {
+  id: 'retail-storage-installation',
+  title: 'Suzy Store Setup',
+  category: 'Field service · Retail technology',
+  storyType: 'field-service',
+  company: 'Dynamic Infotech · Canada',
+  collaboration: 'On-site setup with Store Tech Support and Level 2',
+  summary: 'I set up three checkout registers, resolved an extender connection issue with Level 2, and installed the store’s network and office equipment.',
+  role: fieldRole,
+  tools: ['POS setup', 'Network registration', 'Extender troubleshooting', 'Rack installation'],
+  image: suzyPosImage,
+  accent: '#EAF6FD',
+  featured: false,
+  richCaseStudy: {
+    workflowCover: {
+      title: 'Checkout, network, and back-office setup',
+      steps: [
+        { action: 'Checkout setup', detail: 'I set up three POS registers and worked with Store Tech Support to register them on the network.' },
+        { action: 'Connectivity troubleshooting', detail: 'I worked with Level 2 to resolve a connection issue with the extender.' },
+        { action: 'Store equipment', detail: 'I installed the rack equipment and set up the office workstation, printer, phones, and music amplifier.' },
+      ],
+    },
+    lead: 'I handled the on-site setup at Suzy, including all three point-of-sale (POS) registers, the network rack, and the manager’s office equipment. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
+    facts: [
+      { label: 'Role', value: fieldRole },
+      { label: 'Client', value: 'Suzy' },
+      { label: 'Scope', value: 'Checkout, network rack, office equipment, telephones, and store audio' },
+      { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
+    ],
+    context: {
+      heading: 'The store’s checkout and back-office equipment needed setup',
+      body: 'The work covered checkout registers, the network rack, the manager’s computer and printer, telephones, and the store music system. During setup, the network extender had no signal and could not connect.',
+    },
+    sectionTitles: {
+      process: 'How I set up the store',
+      challenges: 'Resolving the extender connection issue',
+      showcase: 'Work images',
+    },
+    sectionLabels: { process: 'Field workflow', challenges: 'Troubleshooting', showcase: 'On-site setup' },
+    navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting', showcase: 'Work images' },
+    processNote: 'Select a step to see what I set up on site and where I worked with support.',
+    process: [
+      {
+        stage: 'POS setup and registration',
+        activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.',
+        output: 'Three POS registers set up and registered on the network.',
+      },
+      {
+        stage: 'Extender troubleshooting',
+        activity: 'The extender had no signal and could not connect. I worked with Level 2 to troubleshoot the issue and get it connected.',
+        output: 'The extender connection issue was resolved.',
+      },
+      {
+        stage: 'Network rack and music amplifier',
+        activity: 'I installed the switch, router, UPS battery backup, Cloudcover, and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
+        output: 'Network and backup power equipment installed, with the music amplifier set up.',
+      },
+      {
+        stage: 'Manager’s workstation and telephones',
+        activity: 'I set up the computer and printer in the manager’s office and set up the store telephones.',
+        output: 'Manager’s workstation, printer, and store telephones set up.',
+      },
+    ],
+    challenges: [
+      {
+        title: 'The extender had no signal',
+        detail: 'The extender was unable to connect during the installation.',
+        response: 'I brought in Level 2 support, and we worked together to resolve the connection issue.',
+      },
+    ],
+    showcase: [
+      {
+        image: suzyPosImage,
+        title: 'Checkout registers and network extender',
+        alt: 'Two views of checkout counters, one with a technician handling a network device',
+        caption: 'Illustration of the checkout installation and the extender involved in the connectivity issue.',
+      },
+      {
+        image: `${imageDirectory}/suzy-rack-setup.jpg`,
+        title: 'Server rack and music amplifier',
+        alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
+        caption: 'Illustration of the rack installation and the music amplifier on the shelf.',
+      },
+      {
+        image: `${imageDirectory}/suzy-manager-workstation.jpg`,
+        title: 'Manager’s workstation',
+        alt: 'Laptop and office printer on a table',
+      },
+      {
+        image: `${imageDirectory}/suzy-telephones.jpg`,
+        title: 'Store telephones',
+        alt: 'Cordless desk phones in charging bases next to a power adapter',
+      },
+    ],
+    outcome: {
+      heading: 'Checkout and store equipment setup completed',
+      body: 'All three POS registers were set up and registered on the store network. Level 2 and I resolved the extender connection issue, and I completed the rack, office, telephone, and music equipment setup.',
+    },
+  },
+};

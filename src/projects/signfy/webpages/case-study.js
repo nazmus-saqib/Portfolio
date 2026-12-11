@@ -117,7 +117,7 @@ export const signfyCaseStudy = {
   planningArtifacts: {
     intro: 'A readable map of the connected tasks in the original Figma archive.',
     pictures: [{
-      image: '/projects/signfy/prototype-flow-map.svg',
+      image: '/projects/signfy/images/prototype-flow-map.svg',
       title: 'How the prototype connected the tasks',
       alt: 'Five Signfy prototype paths: typed input, speech input, camera conversion, video calling, and topic-based learning',
       caption: 'A simplified map traced from the original connections. The archive contained screen variants and proposed subscription states.',

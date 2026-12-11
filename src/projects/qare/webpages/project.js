@@ -1,0 +1,21 @@
+export const qareProject = {
+  id: 'qare',
+  title: 'Qare',
+  category: 'Healthcare · Landing-page design',
+  year: '2021–2022',
+  company: 'iQuantile · Bangladesh',
+  collaboration: 'Design work at iQuantile',
+  summary: 'A landing page introducing Qare’s healthcare platform, products, and pilot program.',
+  role: 'Landing-page design',
+  challenge: 'Doctors, patients, and pharmacies needed a way to learn about Qare and sign up for the pilot.',
+  approach: [
+    'Organized the page around the platform, its products, the team, and the pilot signup.',
+    'Created one section for doctors and patients and another for pharmacies.',
+    'Built out the typography, colors, and interface components in Adobe XD.',
+  ],
+  outcome: 'I designed the landing page and supporting interface components for Qare at iQuantile.',
+  tools: ['Adobe XD', 'Visual hierarchy', 'UI components'],
+  image: '/projects/qare/images/qare.webp',
+  accent: '#EAF6FD',
+  featured: false,
+};

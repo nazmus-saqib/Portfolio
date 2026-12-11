@@ -1,0 +1,18 @@
+export const sectionTitles = {
+  needs: 'User story, need, and problem',
+  requirements: 'Requirements analysis',
+  research: 'Research, learnings, and findings',
+  challenges: 'From challenges to design solutions',
+  personas: 'User personas',
+  process: 'Design thinking process',
+  sketches: 'Initial sketch study',
+  wireframe: 'From sketch to wireframe',
+  sitemap: 'Site map and information architecture',
+  inspiration: 'Inspiration board',
+  competitive: 'Competitive analysis and findings',
+  productDetails: 'Product details',
+  registrationJourneys: 'Registration journeys and service handoffs',
+  planningArtifacts: 'Original planning artifacts',
+  evaluation: 'Evaluation tasks and review criteria',
+  showcase: 'Prototype and mockup showcase',
+};

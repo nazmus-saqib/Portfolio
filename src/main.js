@@ -6,7 +6,7 @@ import { bindStudyInteractions } from './case-study-sections.js';
 import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
 import { renderProfile, renderCoordinationMetrics, activateProfileTab } from './profile-view.js';
 import { renderRoleContributions, activateRoleContribution } from './contribution-view.js';
-import { renderIdentifyWorkflow } from './workflow-view.js';
+import { renderIdentifyWorkflow } from './projects/identify/webpages/workflow-view.js';
 import { renderProfessionalOverview } from './recruiter-view.js';
 import { renderManagementUpdates } from './career-context.js';
 import './project-view.css';
@@ -14,7 +14,7 @@ import './case-study-sections.css';
 import './story-view.css';
 import './profile-view.css';
 import './contribution-view.css';
-import './workflow-view.css';
+import './projects/identify/webpages/workflow-view.css';
 import './recruiter-view.css';
 import './career-context.css';
 

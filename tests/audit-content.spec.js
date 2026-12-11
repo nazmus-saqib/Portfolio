@@ -60,6 +60,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
     expect(await cards.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('project')))).toEqual(ids);
   }
   await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'Suzy Store Setup', exact: true })).toBeVisible();
   const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
   await expect(digitalCase).toBeVisible();
   await expect(digitalCase).toContainText('Innovibiz Inc.');
@@ -86,7 +87,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(email).toBeVisible();
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
   expect(canonical).toBe('https://nazmus-saqib.github.io/Portfolio/');
-  const image = await request.get(`${baseURL}social-preview.png`);
+  const image = await request.get(`${baseURL}images/social-preview.png`);
   expect(image.status()).toBe(200);
   const png = await image.body();
   expect(png.subarray(1, 4).toString()).toBe('PNG');

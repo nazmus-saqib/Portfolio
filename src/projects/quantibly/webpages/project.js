@@ -1,0 +1,22 @@
+export const quantiblyProject = {
+  id: 'quantibly',
+  title: 'Quantibly',
+  category: 'Organization management · Enterprise UX',
+  year: '2021–2022',
+  company: 'iQuantile · Bangladesh',
+  collaboration: 'Individual project',
+  summary: 'Design work on an organization-management tool and its public website.',
+  role: 'UX / UI designer',
+  challenge: 'The website and web app needed a structure that served users and the business.',
+  approach: [
+    'Researched what users and the business needed and wrote personas and user stories.',
+    'Made sitemaps, wireframes, sketches, and paper prototypes, and helped with user testing.',
+    'Designed a website prototype with a mobile version and helped design the web app.',
+  ],
+  outcome: 'I designed the public website and contributed to the internal tool at iQuantile. The internal materials are confidential.',
+  tools: ['Adobe XD', 'User research', 'Information architecture', 'Prototyping'],
+  image: null,
+  accent: '#EAF6FD',
+  featured: false,
+  confidential: true,
+};

@@ -12,7 +12,7 @@ const operationCases = [
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [
   ['retail-health-checks', 'Retail technology health checks'],
-  ['retail-storage-installation', 'Retail storage installation'],
+  ['retail-storage-installation', 'Suzy Store Setup'],
   ['industrial-network-support', 'Industrial site network support'],
 ];
 
@@ -49,6 +49,9 @@ test('Projects filters the selected cases and Journey retains the employer proje
   for (const selector of ['.case-thumb', '.case-card-company', '.case-card-kind', '.case-card-summary', '.case-card-context']) {
     await expect(cards.locator(selector)).toHaveCount(12);
   }
+
+  await expect(cards.and(page.locator('[data-project="industrial-network-support"]')).locator('.case-thumb img'))
+    .toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
 
   const convay = cards.and(page.locator('[data-project="convay"]'));
   await convay.press('Enter');
