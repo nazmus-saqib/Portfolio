@@ -63,6 +63,9 @@ test('every project has a refreshable direct link, while invalid project IDs rec
     await page.goto(siteUrl(baseURL, `ref=recruiter&project=${encodeURIComponent(project.id)}`));
     await expect(page.locator('#project-dialog')).toBeVisible();
     await expect(page.locator('#dialog-title')).toHaveText(project.title);
+    const cover = page.locator('#project-dialog .case-cover');
+    await expect(cover).toHaveCSS('background-color', 'rgb(234, 246, 253)');
+    await expect(cover).toHaveCSS('background-image', 'none');
     await expect(page.locator('#project-dialog details, #project-dialog summary')).toHaveCount(0);
     await expect(page.locator('.case-share, [data-copy-project-link], [data-case-link-fallback]')).toHaveCount(0);
     await expect(page.locator('.case-project-tools')).toHaveCount(1);
@@ -242,6 +245,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       const tvRun = process.getByRole('button', { name: /Dec 2.*Cabled the relocated TV/i });
       const selectedStep = process.locator('[data-study-process-detail]:visible');
       await expect(facts).toContainText('December 1–2, 2026');
+      await expect(facts).toContainText('Air Liquide Store, Hamilton');
       await expect(firstVisit).toBeVisible();
       await expect(selectedStep).toContainText(/Port 1.*Port 6.*no signal.*RJ45/i);
       await returnVisit.click();
@@ -249,10 +253,15 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await tvRun.click();
       await expect(selectedStep).toContainText(/dining.*TV/i);
       const photos = detail.locator('[data-study-picture-detail] img');
-      await expect(photos).toHaveCount(2);
+      await expect(photos).toHaveCount(3);
       await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-tools\.jpg$/);
       await expect(photos.nth(0)).toHaveAttribute('alt', /cabl.*tool|tool.*cabl/i);
-      await expect(photos.nth(1)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
+      const patchPanelPhoto = photos.nth(1);
+      await detail.getByRole('button', { name: 'Show Dec 2 · Bypassed the patch panel', exact: true }).click();
+      await expect(patchPanelPhoto).toBeVisible();
+      await expect(patchPanelPhoto).toHaveAttribute('src', /industrial-patch-panel-bypass\.webp$/);
+      await expect(patchPanelPhoto).toHaveAttribute('alt', /working at the network rack/i);
+      await expect(photos.nth(2)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
     }
     const result = detail.locator('[id$="-outcome"]');
     await detail.getByRole('link', { name: /Result/ }).press('Enter');

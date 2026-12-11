@@ -79,7 +79,7 @@ for (const width of [1440, 320]) {
     await expect(page.locator('[data-coordination-case]')).toHaveAttribute('data-coordination-case', 'multi-city-event');
     const multiResult = page.locator('.coordination-result');
     await expect(multiResult).toContainText(/ready for collection/i);
-    await expect(multiResult).toContainText(/receipt.*acceptance.*not.*(established|confirmed)/i);
+    await expect(multiResult).toContainText(/receipt.*acceptance.*unconfirmed/i);
     await page.reload();
     await expect(page.locator('[data-coordination-case]')).toHaveAttribute('data-coordination-case', 'multi-city-event');
     const ownership = page.locator('.coordination-ownership');
@@ -91,7 +91,7 @@ for (const width of [1440, 320]) {
     await page.locator('#panel-nav [data-panel="projects"]').click();
     await page.locator('.case-open[data-project="invoice-investigation"]').click();
     await expect(page.locator('.coordination-result')).toContainText(/administrator.*(different|distinct) work/i);
-    await expect(page.locator('.coordination-result')).toContainText(/recovery.*balance.*not established/i);
+    await expect(page.locator('.coordination-result')).toContainText(/final payment status.*unconfirmed/i);
     await expect(page.locator('.coordination-ownership dl')).toBeVisible();
     await expect(page.locator('.coordination-ownership')).toContainText(/administrator/i);
     await expect(page.locator('.coordination-ownership')).toContainText(/payment follow-up/i);

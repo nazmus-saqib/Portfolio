@@ -23,9 +23,11 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(managementUpdate.note).toMatch(/reconstructed.*fictional/i);
 
   const supplier = caseData('supplier-coordination');
-  expect(supplier.actions.map(action => action.body).join(' ')).toMatch(/stock.*CEO.*Management retained applicable commercial decisions.*client approval.*pickup.*shipment/i);
+  const supplierActions = supplier.actions.map(action => action.body).join(' ');
+  expect(supplierActions).toMatch(/stock.*CEO.*client approval.*pickup.*shipment/i);
+  expect(supplierActions).toMatch(/Management made the commercial decisions/i);
   expect(supplier.examples).toHaveLength(2);
-  expect(supplier.examples[0].body).toMatch(/final receipt.*not established/i);
+  expect(supplier.examples[0].body).toMatch(/final receipt.*unconfirmed/i);
   for (const example of supplier.examples) expect(example.body).not.toMatch(/[$£€]\s*\d|\b\d+\b|https?:\/\/|@/);
   const handoff = supplier.artifacts.find(artifact => artifact.id === 'supplier-handoff');
   expect(handoff.rows).toHaveLength(5);
@@ -48,9 +50,9 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(conference.result).toMatch(/received the marketing and promotional items/i);
   expect(conference.result).toMatch(/helped.*resolve the backdrop.frame issue without delaying the conference/i);
   expect(caseData('multi-city-event').result).toMatch(/supplier confirmed.*ready for collection/i);
-  expect(caseData('multi-city-event').resultNote).toMatch(/pickup, receipt and acceptance.*not independently established/i);
+  expect(caseData('multi-city-event').resultNote).toMatch(/pickup, receipt and acceptance.*unconfirmed/i);
   expect(caseData('invoice-investigation').result).toMatch(/administrator confirmed.*different work/i);
-  expect(caseData('invoice-investigation').resultNote).toMatch(/Recovery.*not established.*Accounting.*administrator/i);
+  expect(caseData('invoice-investigation').resultNote).toMatch(/final payment status.*unconfirmed.*administrator.*accounting/i);
   for (const item of projects.filter(item => item.coordinationCaseStudy)) {
     for (const artifact of item.coordinationCaseStudy.artifacts) {
       expect(artifact.description).toMatch(/illustrative|fictional|suggested|dummy|reconstruct/i);

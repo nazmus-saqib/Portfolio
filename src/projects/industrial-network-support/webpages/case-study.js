@@ -3,6 +3,7 @@ import { fieldRole } from '../../dynamic-infotech/defaults.js';
 const imageDirectory = '/projects/industrial-network-support/images';
 const industrialJackToolsImage = `${imageDirectory}/industrial-rj45-tools.jpg`;
 const industrialDiningImage = `${imageDirectory}/industrial-dining-cable.jpg`;
+const industrialPatchPanelImage = `${imageDirectory}/industrial-patch-panel-bypass.webp`;
 
 export const industrialNetworkSupport = {
   id: 'industrial-network-support',
@@ -11,7 +12,7 @@ export const industrialNetworkSupport = {
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
   collaboration: 'On-site cabling and troubleshooting with remote Level 2 support',
-  summary: 'I worked with remote Level 2 support to trace network faults, replace cabling, and move affected connections directly to the switch across two site visits.',
+  summary: 'I worked with remote Level 2 support to trace network faults, replace cabling, and move affected connections directly to the switch during two visits to Air Liquide Store, Hamilton.',
   role: fieldRole,
   tools: ['Ethernet tracing', 'RJ45 termination', 'Patch-panel bypass', 'Service reporting'],
   image: industrialDiningImage,
@@ -26,10 +27,10 @@ export const industrialNetworkSupport = {
         { action: 'TV cable run', detail: 'I ran a separate Ethernet cable to the dining-area TV’s new location.' },
       ],
     },
-    lead: 'I was the sole field technician on site for two visits on December 1 and 2, 2026. I worked with the client’s remote Level 2 support to trace inactive lines and troubleshoot a patch-panel issue. I also ran a new cable to a relocated TV in the dining area.',
+    lead: 'I was the sole field technician on site at Air Liquide Store, Hamilton, on December 1 and 2, 2026. I worked with the client’s remote Level 2 support to trace inactive lines and troubleshoot a patch-panel issue. I also ran a new cable to a relocated TV in the dining area.',
     facts: [
       { label: 'Role', value: fieldRole },
-      { label: 'Setting', value: 'Industrial site' },
+      { label: 'Client site', value: 'Air Liquide Store, Hamilton' },
       { label: 'Visits', value: 'December 1–2, 2026' },
       { label: 'Worked with', value: 'Client’s remote Level 2 support and site contact' },
     ],
@@ -67,6 +68,12 @@ export const industrialNetworkSupport = {
         title: 'Dec 1 · Replacement RJ45 jack',
         alt: 'An Ethernet cable and cable termination tools on the floor',
         caption: 'I installed the RJ45 jack as part of replacing the wiring after Ports 1 and 6 showed no signal.',
+      },
+      {
+        image: industrialPatchPanelImage,
+        title: 'Dec 2 · Bypassed the patch panel',
+        alt: 'Technician working at the network rack from a stepladder',
+        caption: 'After tracing the fault with Level 2 support, I moved the affected connections directly to the switch.',
       },
       {
         image: industrialDiningImage,

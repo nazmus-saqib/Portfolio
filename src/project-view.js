@@ -25,7 +25,7 @@ function illustration(project) {
   const open = '<svg class="case-illustration" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   if (project.id === 'multi-city-event') {
     const accessibleOpen = open.replace('aria-hidden="true"', 'role="img" aria-label="The two locations shared an approval and production process. I checked supplier readiness separately from final receipt."');
-    return `${accessibleOpen}<rect width="640" height="280" rx="12" fill="#EAF6FD"/>
+    return `${accessibleOpen}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/>
       <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Two locations. Clear handoffs.</text>
       <rect x="230" y="64" width="180" height="44" rx="9" fill="#1072AE"/><text x="320" y="91" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Approved instructions</text>
       <path d="M320 108v19H166v18m154-18h154v18" fill="none" stroke="#1072AE" stroke-width="2"/>
@@ -34,7 +34,7 @@ function illustration(project) {
   }
   if (project.id === 'invoice-investigation') {
     const accessibleOpen = open.replace('aria-hidden="true"', 'role="img" aria-label="I matched dates, scope and quantities against invoice details and clarified the findings with the administrator."');
-    return `${accessibleOpen}<rect width="640" height="280" rx="12" fill="#EAF6FD"/>
+    return `${accessibleOpen}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/>
       <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Match each invoice to its order.</text>
       ${[['Order details',42],['Invoice details',364]].map(([label,x])=>`<rect x="${x}" y="70" width="234" height="130" rx="10" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+18}" y="100" fill="#173A55" font-family="sans-serif" font-size="18">${label}</text>${['Date','Scope','Quantity'].map((field,i)=>`<text x="${x+18}" y="${127+i*25}" fill="#526E82" font-family="sans-serif" font-size="14">${field}</text><path d="M${x+100} ${122+i*25}h112" stroke="#D2E6F2" stroke-width="3"/>`).join('')}`).join('')}
       <path d="M285 135h70m-9-7 9 7-9 7m-52-14-9 7 9 7" fill="none" stroke="#1072AE" stroke-width="2"/>
@@ -43,11 +43,11 @@ function illustration(project) {
   if (project.coordinationCaseStudy) {
     const labels = project.id === 'human-appeal-ris25-promotion' ? ['8 vendors', '3 weeks', 'Delivery'] : project.id === 'supplier-coordination' ? ['Compare', 'Approve', 'Coordinate'] : ['Assess', 'Agree', 'Follow up'];
     const title = project.id === 'human-appeal-ris25-promotion' ? 'Sourcing branded materials' : project.id === 'supplier-coordination' ? 'Turn options into an agreed plan.' : 'Keep the next step clear.';
-    return `${open}<rect width="640" height="280" rx="12" fill="#EAF6FD"/><text x="32" y="48" fill="#173A55" font-family="sans-serif" font-size="21">${title}</text><path d="M95 150H545" stroke="#1072AE" stroke-width="2" stroke-dasharray="5 6"/>${labels.map((label,index)=>`<g transform="translate(${32+index*196} 96)"><rect width="176" height="108" rx="12" fill="${index===2?'#1072AE':'#FFFFFF'}" stroke="#D2E6F2"/><text x="18" y="34" fill="${index===2?'#FFFFFF':'#1072AE'}" font-family="sans-serif" font-size="13">0${index+1}</text><text x="18" y="76" fill="${index===2?'#FFFFFF':'#173A55'}" font-family="sans-serif" font-size="18">${label}</text></g>`).join('')}<text x="32" y="250" fill="#526E82" font-family="sans-serif" font-size="12">Identify BDA · Project coordination</text></svg>`;
+    return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/><text x="32" y="48" fill="#173A55" font-family="sans-serif" font-size="21">${title}</text><path d="M95 150H545" stroke="#1072AE" stroke-width="2" stroke-dasharray="5 6"/>${labels.map((label,index)=>`<g transform="translate(${32+index*196} 96)"><rect width="176" height="108" rx="12" fill="${index===2?'#1072AE':'#FFFFFF'}" stroke="#D2E6F2"/><text x="18" y="34" fill="${index===2?'#FFFFFF':'#1072AE'}" font-family="sans-serif" font-size="13">0${index+1}</text><text x="18" y="76" fill="${index===2?'#FFFFFF':'#173A55'}" font-family="sans-serif" font-size="18">${label}</text></g>`).join('')}<text x="32" y="250" fill="#526E82" font-family="sans-serif" font-size="12">Identify BDA · Project coordination</text></svg>`;
   }
   if (project.id === 'identify') {
     return `${open}
-      <rect width="640" height="280" rx="12" fill="#F2F9FE"/>
+      <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#173A55" font-family="sans-serif" font-size="21" font-weight="500">Identify BDA</text>
       <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.3">FROM REQUEST TO DELIVERY</text>
       <path d="M100 144H540" fill="none" stroke="#E5C79E" stroke-width="1.5" stroke-dasharray="4 6"/>
@@ -62,7 +62,7 @@ function illustration(project) {
   if (project.id === 'odin') {
     const boxes = (offset, row) => [0, 1, 2, 3].map(column => `<g transform="translate(${offset + column * 42} ${row})"><rect width="31" height="29" rx="2" fill="#E5C79E"/><rect x="13" width="5" height="12" fill="#F2F9FE"/></g>`).join('');
     return `${open}
-      <rect width="640" height="280" rx="12" fill="#F2F9FE"/>
+      <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#173A55" font-family="sans-serif" font-size="25" font-weight="600" letter-spacing="1">ODIN</text>
       <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.2">WAREHOUSE &amp; FULFILLMENT</text>
       ${[100, 370].map(offset => `<g><rect x="${offset}" y="75" width="179" height="140" rx="5" fill="#D2E6F2"/><path d="M${offset} 75v145m179-145v145M${offset} 117h179M${offset} 162h179M${offset} 207h179" fill="none" stroke="#173A55" stroke-width="8"/>${[83,128,173].map(row => boxes(offset+10,row)).join('')}</g>`).join('')}
@@ -73,7 +73,7 @@ function illustration(project) {
   }
   if (project.id === 'quantibly') {
     return `${open}
-      <rect width="640" height="280" rx="12" fill="#F2F9FE"/>
+      <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#0D6296" font-family="sans-serif" font-size="24">quantibly</text>
       <text x="610" y="36" text-anchor="end" fill="#526E82" font-family="sans-serif" font-size="7" letter-spacing="1.2">ORGANIZATION MANAGEMENT</text>
       <path d="M320 115v39M165 183v-29h310v29M320 154v29" fill="none" stroke="#E5C79E" stroke-width="1.5"/>
@@ -83,7 +83,7 @@ function illustration(project) {
       <text x="30" y="260" fill="#526E82" font-family="sans-serif" font-size="10">A clearer structure for the bigger picture.</text>
     </svg>`;
   }
-  return `${open}<rect width="640" height="280" rx="12" fill="#F2F9FE"/><circle cx="320" cy="141" r="76" fill="none" stroke="#D2E6F2"/><circle cx="320" cy="141" r="105" fill="none" stroke="#D2E6F2"/><text x="320" y="140" text-anchor="middle" fill="#0D6296" font-family="Georgia,serif" font-style="italic" font-size="40">${escapeHtml(project.title)}</text><text x="320" y="167" text-anchor="middle" fill="#526E82" font-family="sans-serif" font-size="10">${escapeHtml(project.richCaseStudy?.coverCaption || 'An idea worth exploring.')}</text></svg>`;
+  return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/><circle cx="320" cy="141" r="76" fill="none" stroke="#D2E6F2"/><circle cx="320" cy="141" r="105" fill="none" stroke="#D2E6F2"/><text x="320" y="140" text-anchor="middle" fill="#0D6296" font-family="Georgia,serif" font-style="italic" font-size="40">${escapeHtml(project.title)}</text><text x="320" y="167" text-anchor="middle" fill="#526E82" font-family="sans-serif" font-size="10">${escapeHtml(project.richCaseStudy?.coverCaption || 'An idea worth exploring.')}</text></svg>`;
 }
 
 function renderWorkflowCover(workflow) {
@@ -107,7 +107,7 @@ function cover(project, options = {}) {
     ? `<img class="case-cover-image" src="${escapeHtml(resolveAsset(project.image, options))}" alt="${escapeHtml(alt)}" decoding="async">`
     : illustration(project);
   const credit = photo?.basis ? `<span class="case-cover-credit">${escapeHtml(photo.basis)}</span>` : '';
-  return `<div class="case-cover case-cover-${escapeHtml(project.id)}${photo ? ' case-cover--photo' : ''}" style="--case-accent:${escapeHtml(project.accent || '#EAF6FD')}">${image}${credit}</div>`;
+  return `<div class="case-cover case-cover-${escapeHtml(project.id)}${photo ? ' case-cover--photo' : ''}">${image}${credit}</div>`;
 }
 
 /** Compact project chooser for a scrollable panel inside the viewport shell. */
