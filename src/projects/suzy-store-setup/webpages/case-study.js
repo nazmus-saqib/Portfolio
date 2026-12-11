@@ -4,13 +4,13 @@ const imageDirectory = '/projects/suzy-store-setup/images';
 const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
 
 export const suzyStoreSetup = {
-  id: 'suzy-store-setup',
-  title: 'Suzy Store Setup',
+  id: 'suzy-store-setup-lime-ridge-mall',
+  title: 'Suzy Store Setup at Lime Ridge Mall',
   category: 'Field service · Retail technology',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
   collaboration: 'On-site setup with Store Tech Support and Level 2',
-  summary: 'I set up three checkout registers, resolved an extender connection issue with Level 2, and installed the store’s network and office equipment.',
+  summary: 'During a two-day visit, I set up three checkout registers, resolved an extender connection issue with Level 2 and installed network equipment, a digital CCTV camera and the counter.',
   role: fieldRole,
   tools: ['POS setup', 'Network registration', 'Extender troubleshooting', 'Rack installation'],
   image: suzyPosImage,
@@ -22,19 +22,21 @@ export const suzyStoreSetup = {
       steps: [
         { action: 'Checkout setup', detail: 'I set up three POS registers and worked with Store Tech Support to register them on the network.' },
         { action: 'Connectivity troubleshooting', detail: 'I worked with Level 2 to resolve a connection issue with the extender.' },
-        { action: 'Store equipment', detail: 'I installed the rack equipment and set up the office workstation, printer, phones, and music amplifier.' },
+        { action: 'Store equipment', detail: 'I installed the rack equipment, a digital CCTV camera and the counter. I also set up the office workstation, printer, phones and music amplifier.' },
       ],
     },
-    lead: 'I handled the on-site setup at Suzy, including all three point-of-sale (POS) registers, the network rack, and the manager’s office equipment. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
+    lead: 'I handled the on-site setup at Suzy’s Lime Ridge Mall store during a two-day visit. The work included all three point-of-sale (POS) registers, the network rack, the manager’s office equipment, a digital CCTV camera and the counter. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },
-      { label: 'Scope', value: 'Checkout, network rack, office equipment, telephones, and store audio' },
+      { label: 'Site', value: 'Lime Ridge Mall' },
+      { label: 'Visit', value: 'Two-day visit' },
+      { label: 'Scope', value: 'Checkout, network rack, office equipment, telephones, store audio, CCTV and counter' },
       { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
     ],
     context: {
       heading: 'The store’s checkout and back-office equipment needed setup',
-      body: 'The work covered checkout registers, the network rack, the manager’s computer and printer, telephones, and the store music system. During setup, the network extender had no signal and could not connect.',
+      body: 'The store needed its checkout, network and back-office equipment set up, along with a digital CCTV camera and the counter. During setup, the network extender had no signal and could not connect.',
     },
     sectionTitles: {
       process: 'How I set up the store',
@@ -64,6 +66,11 @@ export const suzyStoreSetup = {
         stage: 'Manager’s workstation and telephones',
         activity: 'I set up the computer and printer in the manager’s office and set up the store telephones.',
         output: 'Manager’s workstation, printer, and store telephones set up.',
+      },
+      {
+        stage: 'CCTV camera and counter installation',
+        activity: 'I installed the digital CCTV camera and the counter as part of the store setup.',
+        output: 'Digital CCTV camera and counter installed.',
       },
     ],
     challenges: [
@@ -96,10 +103,25 @@ export const suzyStoreSetup = {
         title: 'Store telephones',
         alt: 'Cordless desk phones in charging bases next to a power adapter',
       },
+      {
+        image: `${imageDirectory}/suzy-router-installation.webp`,
+        title: 'Router installation',
+        alt: 'Technician working near a ceiling-mounted unit',
+      },
+      {
+        image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
+        title: 'Digital CCTV camera installation',
+        alt: 'A dome CCTV camera mounted on the ceiling',
+      },
+      {
+        image: `${imageDirectory}/suzy-counter-installation.webp`,
+        title: 'Installed counter',
+        alt: 'Installed counter unit beside a wall outlet',
+      },
     ],
     outcome: {
       heading: 'Checkout and store equipment setup completed',
-      body: 'All three POS registers were set up and registered on the store network. Level 2 and I resolved the extender connection issue, and I completed the rack, office, telephone, and music equipment setup.',
+      body: 'I set up all three POS registers and worked with Store Tech Support to register them on the store network. Level 2 and I resolved the extender issue. I also finished the rack, office, telephone and music equipment setup and installed the digital CCTV camera and counter.',
     },
   },
 };

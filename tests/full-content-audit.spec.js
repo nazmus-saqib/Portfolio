@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { careerStops, projects, professionalSummary, professionalTools } from '../src/content.js';
 import { managementUpdate } from '../src/career-context.js';
 
-const projectIds = ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'retail-health-checks', 'suzy-store-setup', 'industrial-network-support'];
+const projectIds = ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support'];
 const project = id => projects.find(item => item.id === id);
 const caseData = id => project(id).coordinationCaseStudy;
 const siteUrl = (baseURL, id) => `${baseURL.replace(/\/?$/, '/')}?project=${id}`;
@@ -61,7 +61,7 @@ test('the content audit preserves work classifications, decision ownership and e
   }
   const dynamic = careerStops.find(stop => stop.id === 'dynamic');
   expect(dynamic.story).toMatch(/document completed work.*exceptions.*escalate unresolved issues/i);
-  expect(dynamic.projectIds).toEqual(['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']);
+  expect(dynamic.projectIds).toEqual(['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']);
   expect(project('odin').outcome).toMatch(/warehouse requirements.*interface design.*reviews/i);
   expect(project('odin').outcome).not.toMatch(/led.*rollout/i);
   const currentCopy = JSON.stringify({ identify, overview: project('identify'), cases: projects.slice(0, 5), managementUpdate, professionalTools });

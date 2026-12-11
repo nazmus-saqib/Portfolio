@@ -12,7 +12,7 @@ const fieldServiceCases = [
     outcome: /back online.*checkout test.*weak Wi-Fi/i,
   },
   {
-    id: 'suzy-store-setup',
+    id: 'suzy-store-setup-lime-ridge-mall',
     firstWorkPhoto: 'suzy-pos-setup.jpg',
     galleryTitle: 'Work images',
     galleryLabel: 'On-site setup',
@@ -84,17 +84,19 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
 });
 
-test('the previous Suzy URL opens the case and preserves the bookmarked section', async ({ page, baseURL }) => {
-  await page.goto(siteUrl(baseURL, 'project=retail-storage-installation&ref=bookmark#case-retail-storage-installation-showcase'));
-  const detail = page.getByRole('dialog', { name: 'Suzy Store Setup', exact: true });
-  await expect(detail).toBeVisible();
-  const url = new URL(page.url());
-  expect(url.searchParams.get('project')).toBe('suzy-store-setup');
-  expect(url.searchParams.get('ref')).toBe('bookmark');
-  expect(url.hash).toBe('#case-suzy-store-setup-showcase');
-  await expect(detail.locator(url.hash)).toHaveCount(1);
-  await page.reload();
-  await expect(detail).toBeVisible();
+test('both previous Suzy URLs open the case and preserve the bookmarked section', async ({ page, baseURL }) => {
+  const detail = page.getByRole('dialog', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true });
+  for (const oldId of ['retail-storage-installation', 'suzy-store-setup']) {
+    await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark#case-${oldId}-showcase`));
+    await expect(detail).toBeVisible();
+    const url = new URL(page.url());
+    expect(url.searchParams.get('project')).toBe('suzy-store-setup-lime-ridge-mall');
+    expect(url.searchParams.get('ref')).toBe('bookmark');
+    expect(url.hash).toBe('#case-suzy-store-setup-lime-ridge-mall-showcase');
+    await expect(detail.locator(url.hash)).toHaveCount(1);
+    await page.reload();
+    await expect(detail).toBeVisible();
+  }
 });
 
 test('the old conference link opens the Human Appeal case and preserves the bookmarked section', async ({ page, baseURL }) => {
@@ -205,7 +207,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     await expect(facts).toContainText('Field Technician, Level 1');
     await expect(facts).toContainText(/Level 2/i);
     const lead = detail.locator('.case-study-lead');
-    await expect(lead).toContainText(id === 'suzy-store-setup' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
+    await expect(lead).toContainText(id === 'suzy-store-setup-lime-ridge-mall' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
     await expect(detail).toContainText(task);
     if (id === 'retail-health-checks') {
       await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
@@ -217,7 +219,9 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     }
     const process = detail.locator('[data-study-section="process"]');
     await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
-    if (id === 'suzy-store-setup') {
+    if (id === 'suzy-store-setup-lime-ridge-mall') {
+      await expect(facts).toContainText('Lime Ridge Mall');
+      await expect(facts).toContainText('Two-day visit');
       const selectedStep = process.locator('[data-study-process-detail]:visible');
       await expect(selectedStep).toContainText(/Store Tech Support.*register(?:ed|ing)?.*store network/i);
       await process.getByRole('button', { name: /Extender troubleshooting/i }).click();
@@ -232,19 +236,27 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await expect(selectedStep).toContainText(/printer/i);
       await expect(selectedStep).toContainText(/telephones/i);
       const photos = detail.locator('[data-study-picture-detail]');
-      await expect(photos).toHaveCount(4);
+      await expect(photos).toHaveCount(7);
       expect(await photos.locator('img').evaluateAll(
         images => images.map(image => new URL(image.src).pathname.split('/').at(-1))
-      )).toEqual(['suzy-pos-setup.jpg', 'suzy-rack-setup.jpg', 'suzy-manager-workstation.jpg', 'suzy-telephones.jpg']);
+      )).toEqual([
+        'suzy-pos-setup.jpg',
+        'suzy-rack-setup.jpg',
+        'suzy-manager-workstation.jpg',
+        'suzy-telephones.jpg',
+        'suzy-router-installation.webp',
+        'suzy-cctv-camera-installation.webp',
+        'suzy-counter-installation.webp',
+      ]);
       await expect(photos.nth(0).locator('figcaption')).toContainText(/illustrat/i);
       await expect(photos.nth(1).locator('figcaption')).toContainText(/illustrat/i);
     }
     if (id === 'industrial-network-support') {
-      const firstVisit = process.getByRole('button', { name: /Dec(?:ember)?[. ]+1\b/i });
-      const returnVisit = process.getByRole('button', { name: /Dec 2.*Bypassed the patch panel/i });
-      const tvRun = process.getByRole('button', { name: /Dec 2.*Cabled the relocated TV/i });
+      const firstVisit = process.getByRole('button', { name: /Day 1 · Traced two inactive ports/i });
+      const returnVisit = process.getByRole('button', { name: /Day 2 · Bypassed the patch panel/i });
+      const tvRun = process.getByRole('button', { name: /Day 2 · Cabled the relocated TV/i });
       const selectedStep = process.locator('[data-study-process-detail]:visible');
-      await expect(facts).toContainText('December 1–2, 2026');
+      await expect(facts).toContainText('Two-day visit');
       await expect(facts).toContainText('Air Liquide Store, Hamilton');
       await expect(firstVisit).toBeVisible();
       await expect(selectedStep).toContainText(/Port 1.*Port 6.*no signal.*RJ45/i);
@@ -256,8 +268,9 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await expect(photos).toHaveCount(3);
       await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-tools\.jpg$/);
       await expect(photos.nth(0)).toHaveAttribute('alt', /cabl.*tool|tool.*cabl/i);
+      await expect(detail.getByRole('button', { name: 'Show Day 1 · Replacement RJ45 jack', exact: true })).toBeVisible();
       const patchPanelPhoto = photos.nth(1);
-      await detail.getByRole('button', { name: 'Show Dec 2 · Bypassed the patch panel', exact: true }).click();
+      await detail.getByRole('button', { name: 'Show Day 2 · Bypassed the patch panel', exact: true }).click();
       await expect(patchPanelPhoto).toBeVisible();
       await expect(patchPanelPhoto).toHaveAttribute('src', /industrial-patch-panel-bypass\.webp$/);
       await expect(patchPanelPhoto).toHaveAttribute('alt', /working at the network rack/i);

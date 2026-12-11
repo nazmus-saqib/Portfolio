@@ -41,7 +41,7 @@ const latest = careerStops.length - 1;
 const projectCategories = [
   { id: 'operations', label: 'Operations', items: projectsById(['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
   { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
-  { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']) },
+  { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']) },
 ];
 const allCatalogProjects = projectCategories.flatMap(category => category.items);
 const projectFilters = [...projectCategories, { id: 'all', label: 'All', items: allCatalogProjects }];
@@ -417,7 +417,8 @@ function closeProject({updateUrl=true}={}) {
   }
 }
 const legacyProjectIds = new Map([
-  ['retail-storage-installation', 'suzy-store-setup'],
+  ['retail-storage-installation', 'suzy-store-setup-lime-ridge-mall'],
+  ['suzy-store-setup', 'suzy-store-setup-lime-ridge-mall'],
   ['conference', 'human-appeal-ris25-promotion'],
 ]);
 

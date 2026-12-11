@@ -63,19 +63,19 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   for (const [group, ids] of [
     ['operations', ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
     ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
-    ['technical-support', ['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']],
+    ['technical-support', ['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']],
   ]) {
     const cards = featured.locator(`[data-project-category="${group}"] .static-case`);
     await expect(cards).toHaveCount(ids.length);
     expect(await cards.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('project')))).toEqual(ids);
   }
   await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
-  await expect(featured.getByRole('heading', { name: 'Suzy Store Setup', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true })).toBeVisible();
   const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
   await expect(digitalCase).toBeVisible();
   await expect(digitalCase).toContainText('Innovibiz Inc.');
   await expect(digitalCase).toContainText(/admin/i);
-  for (const id of ['mideast-fashion', 'retail-health-checks', 'suzy-store-setup', 'industrial-network-support']) {
+  for (const id of ['mideast-fashion', 'retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']) {
     await expect(page.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
   }
   const employment = page.locator('#employment-history');

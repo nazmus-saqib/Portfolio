@@ -12,8 +12,8 @@ const operationCases = [
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [
   ['retail-health-checks', 'Retail technology health checks'],
-  ['suzy-store-setup', 'Suzy Store Setup'],
-  ['industrial-network-support', 'Industrial site network support'],
+  ['suzy-store-setup-lime-ridge-mall', 'Suzy Store Setup at Lime Ridge Mall'],
+  ['industrial-network-support', 'Industrial site network support at Air Liquide Store, Hamilton'],
 ];
 
 test.beforeEach(async ({ page }) => {
