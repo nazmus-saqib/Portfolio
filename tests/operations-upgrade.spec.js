@@ -3,7 +3,7 @@ import { careerStops } from '../src/content.js';
 
 const siteUrl = (baseURL, project) => `${baseURL.replace(/\/?$/, '/')}?project=${project}`;
 const operationCases = [
-  ['conference', 'Coordinating a $55,000 conference project'],
+  ['conference', 'Coordinating Human Appeal’s RIS25 Promotion'],
   ['multi-city-event', 'Coordinating Multi-City Event Deliverables'],
   ['invoice-investigation', 'Investigating an Invoice Discrepancy'],
   ['supplier-coordination', 'Coordinating Multiple Suppliers: From Requirements to Delivery'],
@@ -12,7 +12,7 @@ const operationCases = [
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [
   ['retail-health-checks', 'Retail technology health checks'],
-  ['retail-storage-installation', 'Suzy Store Setup'],
+  ['suzy-store-setup', 'Suzy Store Setup'],
   ['industrial-network-support', 'Industrial site network support'],
 ];
 

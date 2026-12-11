@@ -12,7 +12,7 @@ const fieldServiceCases = [
     outcome: /back online.*checkout test.*weak Wi-Fi/i,
   },
   {
-    id: 'retail-storage-installation',
+    id: 'suzy-store-setup',
     firstWorkPhoto: 'suzy-pos-setup.jpg',
     galleryTitle: 'Work images',
     galleryLabel: 'On-site setup',
@@ -79,6 +79,19 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   await expect(page.locator('#project-dialog')).not.toBeVisible();
   expect(new URL(page.url()).searchParams.has('project')).toBe(false);
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
+});
+
+test('the previous Suzy URL opens the case and preserves the bookmarked section', async ({ page, baseURL }) => {
+  await page.goto(siteUrl(baseURL, 'project=retail-storage-installation&ref=bookmark#case-retail-storage-installation-showcase'));
+  const detail = page.getByRole('dialog', { name: 'Suzy Store Setup', exact: true });
+  await expect(detail).toBeVisible();
+  const url = new URL(page.url());
+  expect(url.searchParams.get('project')).toBe('suzy-store-setup');
+  expect(url.searchParams.get('ref')).toBe('bookmark');
+  expect(url.hash).toBe('#case-suzy-store-setup-showcase');
+  await expect(detail.locator(url.hash)).toHaveCount(1);
+  await page.reload();
+  await expect(detail).toBeVisible();
 });
 
 test('project links follow back/forward, survive reload, and Escape removes only the project parameter', async ({ page, baseURL }) => {
@@ -178,7 +191,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     await expect(facts).toContainText('Field Technician, Level 1');
     await expect(facts).toContainText(/Level 2/i);
     const lead = detail.locator('.case-study-lead');
-    await expect(lead).toContainText(id === 'retail-storage-installation' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
+    await expect(lead).toContainText(id === 'suzy-store-setup' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
     await expect(detail).toContainText(task);
     if (id === 'retail-health-checks') {
       await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
@@ -190,7 +203,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     }
     const process = detail.locator('[data-study-section="process"]');
     await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
-    if (id === 'retail-storage-installation') {
+    if (id === 'suzy-store-setup') {
       const selectedStep = process.locator('[data-study-process-detail]:visible');
       await expect(selectedStep).toContainText(/Store Tech Support.*register(?:ed|ing)?.*store network/i);
       await process.getByRole('button', { name: /Extender troubleshooting/i }).click();
@@ -323,7 +336,7 @@ test('mobile keeps a readable résumé action and direct access to current exper
 test('related coordination cases open inside the dialog and remain navigable with browser history', async ({page,baseURL})=>{
   await page.goto(siteUrl(baseURL,'project=change-coordination'));
   await page.locator('#project-dialog [data-project="conference"]').click();
-  await expect(page.locator('#dialog-title')).toHaveText('Coordinating a $55,000 conference project');
+  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal’s RIS25 Promotion');
   expect(new URL(page.url()).searchParams.get('project')).toBe('conference');
   await page.goBack();
   await expect(page.locator('#dialog-title')).toHaveText('Managing Project Risks, Changes & Delivery Dependencies');

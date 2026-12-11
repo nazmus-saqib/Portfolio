@@ -4,7 +4,7 @@ const imageDirectory = '/projects/suzy-store-setup/images';
 const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
 
 export const suzyStoreSetup = {
-  id: 'retail-storage-installation',
+  id: 'suzy-store-setup',
   title: 'Suzy Store Setup',
   category: 'Field service · Retail technology',
   storyType: 'field-service',

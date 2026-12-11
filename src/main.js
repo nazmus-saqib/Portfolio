@@ -41,7 +41,7 @@ const latest = careerStops.length - 1;
 const projectCategories = [
   { id: 'operations', label: 'Operations', items: projectsById(['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
   { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
-  { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'retail-storage-installation', 'industrial-network-support']) },
+  { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']) },
 ];
 const allCatalogProjects = projectCategories.flatMap(category => category.items);
 const projectFilters = [...projectCategories, { id: 'all', label: 'All', items: allCatalogProjects }];
@@ -113,7 +113,7 @@ function aboutMarkup() {
 }
 
 const journeyProjectTitles = {
-  'conference': '$55K conference',
+  'conference': 'RIS25 promotion',
   'multi-city-event': 'Multi-city events',
   'invoice-investigation': 'Invoice discrepancy',
   'supplier-coordination': 'Supplier coordination',
@@ -417,10 +417,24 @@ function closeProject({updateUrl=true}={}) {
   }
 }
 function syncProjectFromUrl() {
-  const id=new URL(window.location.href).searchParams.get('project');
-  if(id&&projects.some(project=>project.id===id)){openProject(id,null,{updateUrl:false});return;}
-  closeProject({updateUrl:false});
-  if(id!==null)history.replaceState({...history.state,portfolioProject:null},'',projectUrl(null));
+  const url = new URL(window.location.href);
+  const requestedId = url.searchParams.get('project');
+  const id = requestedId === 'retail-storage-installation' ? 'suzy-store-setup' : requestedId;
+
+  if (id && openProject(id, null, { updateUrl: false })) {
+    if (id !== requestedId) {
+      const oldSectionPrefix = `#case-${requestedId}-`;
+      if (url.hash.startsWith(oldSectionPrefix)) {
+        url.hash = `#case-${id}-${url.hash.slice(oldSectionPrefix.length)}`;
+      }
+      url.searchParams.set('project', id);
+      history.replaceState({ ...history.state, portfolioProject: id }, '', url);
+    }
+    return;
+  }
+
+  closeProject({ updateUrl: false });
+  if (requestedId !== null) history.replaceState({ ...history.state, portfolioProject: null }, '', projectUrl(null));
 }
 document.querySelector('#dialog-close').addEventListener('click',()=>closeProject());
 document.querySelector('#project-dialog').addEventListener('cancel',event=>{event.preventDefault();closeProject();});

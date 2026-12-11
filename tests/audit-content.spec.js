@@ -4,7 +4,12 @@ test('conference case connects the verified example to responsibilities, decisio
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${baseURL}?project=conference`);
   const dialog = page.locator('#project-dialog');
-  await expect(dialog.getByRole('heading', { name: 'Coordinating a $55,000 conference project', exact: true })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal’s RIS25 Promotion', exact: true })).toBeVisible();
+  const actions = dialog.locator('.coordination-actions');
+  await expect(actions).toContainText(/client’s quote request|initial quote request/i);
+  await expect(actions).toContainText(/compared.*different vendors/i);
+  await expect(actions).toContainText(/sent (?:the quote to Human Appeal|Human Appeal the client quote)/i);
+  await expect(actions).toContainText(/internal accounts team.*billing/i);
   await expect(dialog.locator('.coordination-facts')).toContainText('8 vendors');
   await expect(dialog.locator('.coordination-facts')).toContainText('3 weeks');
   await expect(dialog.locator('.coordination-result')).toContainText('without delaying the conference');
@@ -53,7 +58,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   for (const [group, ids] of [
     ['operations', ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
     ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
-    ['technical-support', ['retail-health-checks', 'retail-storage-installation', 'industrial-network-support']],
+    ['technical-support', ['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']],
   ]) {
     const cards = featured.locator(`[data-project-category="${group}"] .static-case`);
     await expect(cards).toHaveCount(ids.length);
@@ -65,7 +70,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(digitalCase).toBeVisible();
   await expect(digitalCase).toContainText('Innovibiz Inc.');
   await expect(digitalCase).toContainText(/admin/i);
-  for (const id of ['mideast-fashion', 'retail-health-checks', 'retail-storage-installation', 'industrial-network-support']) {
+  for (const id of ['mideast-fashion', 'retail-health-checks', 'suzy-store-setup', 'industrial-network-support']) {
     await expect(page.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
   }
   const employment = page.locator('#employment-history');
