@@ -45,7 +45,8 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(controls.rows).toHaveLength(5);
   expect(controls.columns).toEqual(['Work stage', 'Main dependency', 'Decision / approval', 'Coordinator follow-up']);
   expect(controls.description).toMatch(/fictional reconstruction.*not the original/i);
-  expect(conference.result).toMatch(/helped resolve an incorrect backdrop frame without delaying the conference/i);
+  expect(conference.result).toMatch(/received the marketing and promotional items/i);
+  expect(conference.result).toMatch(/helped.*resolve the backdrop.frame issue without delaying the conference/i);
   expect(caseData('multi-city-event').result).toMatch(/supplier confirmed.*ready for collection/i);
   expect(caseData('multi-city-event').resultNote).toMatch(/pickup, receipt and acceptance.*not independently established/i);
   expect(caseData('invoice-investigation').result).toMatch(/administrator confirmed.*different work/i);

@@ -96,7 +96,7 @@ test('the previous Suzy URL opens the case and preserves the bookmarked section'
 
 test('the old conference link opens the Human Appeal case and preserves the bookmarked section', async ({ page, baseURL }) => {
   await page.goto(siteUrl(baseURL, 'project=conference&ref=bookmark#coordination-conference-actions'));
-  const detail = page.getByRole('dialog', { name: 'Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025', exact: true });
+  const detail = page.getByRole('dialog', { name: 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials', exact: true });
   await expect(detail).toBeVisible();
   const url = new URL(page.url());
   expect(url.searchParams.get('project')).toBe('human-appeal-ris25-promotion');
@@ -347,7 +347,7 @@ test('mobile keeps a readable résumé action and direct access to current exper
 test('related coordination cases open inside the dialog and remain navigable with browser history', async ({page,baseURL})=>{
   await page.goto(siteUrl(baseURL,'project=change-coordination'));
   await page.locator('#project-dialog [data-project="human-appeal-ris25-promotion"]').click();
-  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025');
+  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Marketing and Promotional Materials');
   expect(new URL(page.url()).searchParams.get('project')).toBe('human-appeal-ris25-promotion');
   await page.goBack();
   await expect(page.locator('#dialog-title')).toHaveText('Managing Project Risks, Changes & Delivery Dependencies');

@@ -1,16 +1,20 @@
 import { test, expect } from '@playwright/test';
 
-test('conference case connects the verified example to responsibilities, decisions and reusable templates', async ({ page, baseURL }) => {
+test('the Human Appeal case connects promotional materials to onsite support and reusable templates', async ({ page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${baseURL}?project=human-appeal-ris25-promotion`);
   const dialog = page.locator('#project-dialog');
-  await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025', exact: true })).toBeVisible();
-  await expect(dialog).toContainText(/Platinum Sponsor/i);
+  await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials', exact: true })).toBeVisible();
+  await expect(dialog.locator('.case-summary')).toContainText(/marketing and promotional materials.*RIS 2025/i);
+  const brief = dialog.locator('#coordination-human-appeal-ris25-promotion-brief');
+  await expect(brief).toContainText(/Platinum Sponsor at RIS 2025/i);
   const actions = dialog.locator('.coordination-actions');
   await expect(actions).toContainText(/client’s quote request|initial quote request/i);
   await expect(actions).toContainText(/compared.*local and overseas vendors/i);
   await expect(actions).toContainText(/sent the quote to Human Appeal Canada/i);
   await expect(actions).toContainText(/internal accounts team.*billing/i);
+  const setup = actions.getByRole('listitem').filter({ hasText: /incorrect backdrop.frame/i });
+  await expect(setup).toContainText(/supported booth setup/i);
   await expect(dialog.locator('.coordination-facts')).toContainText('8 vendors');
   await expect(dialog.locator('.coordination-facts')).toContainText('3 weeks');
   await expect(dialog.locator('.coordination-result')).toContainText('without delaying the conference');

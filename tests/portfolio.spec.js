@@ -350,7 +350,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
   const identifyProjectTitles = [
-    'RIS 2025 booth',
+    'Promotional materials',
     'Multi-city events',
     'Invoice discrepancy',
     'Supplier coordination',
@@ -632,9 +632,9 @@ test('company project actions open details and return focus to the selected empl
   const workflowNote = page.locator('.identify-workflow-preview figcaption');
   await expect(workflowNote).toContainText(/needed artwork.*looked for suppliers while working with designers.*feedback/i);
   await expect(workflowNote).toContainText(/client approved the artwork.*confirmed the specs.*sent the job to production/i);
-  const conference = page.getByRole('button', { name: 'Read RIS 2025 booth project story', exact: true });
+  const conference = page.getByRole('button', { name: 'Read Promotional materials project story', exact: true });
   await conference.click();
-  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025');
+  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Marketing and Promotional Materials');
   await page.locator('#dialog-close').click();
   const exploreFlow = page.getByRole('button', { name: 'Read Request to delivery project story', exact: true });
   await exploreFlow.click();

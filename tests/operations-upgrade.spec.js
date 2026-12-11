@@ -3,7 +3,7 @@ import { careerStops } from '../src/content.js';
 
 const siteUrl = (baseURL, project) => `${baseURL.replace(/\/?$/, '/')}?project=${project}`;
 const operationCases = [
-  ['human-appeal-ris25-promotion', 'Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025'],
+  ['human-appeal-ris25-promotion', 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials'],
   ['multi-city-event', 'Coordinating Multi-City Event Deliverables'],
   ['invoice-investigation', 'Investigating an Invoice Discrepancy'],
   ['supplier-coordination', 'Coordinating Multiple Suppliers: From Requirements to Delivery'],

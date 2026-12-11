@@ -113,7 +113,7 @@ function aboutMarkup() {
 }
 
 const journeyProjectTitles = {
-  'human-appeal-ris25-promotion': 'RIS 2025 booth',
+  'human-appeal-ris25-promotion': 'Promotional materials',
   'multi-city-event': 'Multi-city events',
   'invoice-investigation': 'Invoice discrepancy',
   'supplier-coordination': 'Supplier coordination',
