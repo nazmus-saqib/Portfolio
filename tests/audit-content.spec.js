@@ -2,13 +2,14 @@ import { test, expect } from '@playwright/test';
 
 test('conference case connects the verified example to responsibilities, decisions and reusable templates', async ({ page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${baseURL}?project=conference`);
+  await page.goto(`${baseURL}?project=human-appeal-ris25-promotion`);
   const dialog = page.locator('#project-dialog');
-  await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal’s RIS25 Promotion', exact: true })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025', exact: true })).toBeVisible();
+  await expect(dialog).toContainText(/Platinum Sponsor/i);
   const actions = dialog.locator('.coordination-actions');
   await expect(actions).toContainText(/client’s quote request|initial quote request/i);
-  await expect(actions).toContainText(/compared.*different vendors/i);
-  await expect(actions).toContainText(/sent (?:the quote to Human Appeal|Human Appeal the client quote)/i);
+  await expect(actions).toContainText(/compared.*local and overseas vendors/i);
+  await expect(actions).toContainText(/sent the quote to Human Appeal Canada/i);
   await expect(actions).toContainText(/internal accounts team.*billing/i);
   await expect(dialog.locator('.coordination-facts')).toContainText('8 vendors');
   await expect(dialog.locator('.coordination-facts')).toContainText('3 weeks');
@@ -26,7 +27,7 @@ test('conference case connects the verified example to responsibilities, decisio
 test('all coordination templates remain usable on a narrow phone without overflowing the page', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const id of ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) {
+  for (const id of ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) {
     await page.goto(`${baseURL}?project=${id}`);
     await expect(page.locator('[data-coordination-case]')).toHaveAttribute('data-coordination-case', id);
     for (const template of await page.locator('.coordination-template').all()) {
@@ -56,7 +57,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   const featured = page.locator('#featured-projects');
   await expect(featured.locator('.static-case')).toHaveCount(12);
   for (const [group, ids] of [
-    ['operations', ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
+    ['operations', ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
     ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
     ['technical-support', ['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']],
   ]) {

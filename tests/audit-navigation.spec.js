@@ -94,6 +94,17 @@ test('the previous Suzy URL opens the case and preserves the bookmarked section'
   await expect(detail).toBeVisible();
 });
 
+test('the old conference link opens the Human Appeal case and preserves the bookmarked section', async ({ page, baseURL }) => {
+  await page.goto(siteUrl(baseURL, 'project=conference&ref=bookmark#coordination-conference-actions'));
+  const detail = page.getByRole('dialog', { name: 'Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025', exact: true });
+  await expect(detail).toBeVisible();
+  const url = new URL(page.url());
+  expect(url.searchParams.get('project')).toBe('human-appeal-ris25-promotion');
+  expect(url.searchParams.get('ref')).toBe('bookmark');
+  expect(url.hash).toBe('#coordination-human-appeal-ris25-promotion-actions');
+  await expect(detail.locator(url.hash)).toHaveCount(1);
+});
+
 test('project links follow back/forward, survive reload, and Escape removes only the project parameter', async ({ page, baseURL }) => {
   await page.goto(siteUrl(baseURL, 'ref=career'));
   await page.locator('#panel-nav [data-panel="projects"]').click();
@@ -335,9 +346,9 @@ test('mobile keeps a readable résumé action and direct access to current exper
 
 test('related coordination cases open inside the dialog and remain navigable with browser history', async ({page,baseURL})=>{
   await page.goto(siteUrl(baseURL,'project=change-coordination'));
-  await page.locator('#project-dialog [data-project="conference"]').click();
-  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal’s RIS25 Promotion');
-  expect(new URL(page.url()).searchParams.get('project')).toBe('conference');
+  await page.locator('#project-dialog [data-project="human-appeal-ris25-promotion"]').click();
+  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025');
+  expect(new URL(page.url()).searchParams.get('project')).toBe('human-appeal-ris25-promotion');
   await page.goBack();
   await expect(page.locator('#dialog-title')).toHaveText('Managing Project Risks, Changes & Delivery Dependencies');
   await page.keyboard.press('Escape');

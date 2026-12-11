@@ -39,7 +39,7 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const contributionHoverPreference = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const latest = careerStops.length - 1;
 const projectCategories = [
-  { id: 'operations', label: 'Operations', items: projectsById(['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
+  { id: 'operations', label: 'Operations', items: projectsById(['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
   { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
   { id: 'technical-support', label: 'Technical Support', items: projectsById(['retail-health-checks', 'suzy-store-setup', 'industrial-network-support']) },
 ];
@@ -113,7 +113,7 @@ function aboutMarkup() {
 }
 
 const journeyProjectTitles = {
-  'conference': 'RIS25 promotion',
+  'human-appeal-ris25-promotion': 'RIS 2025 booth',
   'multi-city-event': 'Multi-city events',
   'invoice-investigation': 'Invoice discrepancy',
   'supplier-coordination': 'Supplier coordination',
@@ -416,16 +416,22 @@ function closeProject({updateUrl=true}={}) {
     history.replaceState({...history.state,portfolioProject:null},'',projectUrl(null));
   }
 }
+const legacyProjectIds = new Map([
+  ['retail-storage-installation', 'suzy-store-setup'],
+  ['conference', 'human-appeal-ris25-promotion'],
+]);
+
 function syncProjectFromUrl() {
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');
-  const id = requestedId === 'retail-storage-installation' ? 'suzy-store-setup' : requestedId;
+  const id = legacyProjectIds.get(requestedId) ?? requestedId;
 
   if (id && openProject(id, null, { updateUrl: false })) {
     if (id !== requestedId) {
-      const oldSectionPrefix = `#case-${requestedId}-`;
+      const sectionType = url.hash.startsWith('#coordination-') ? 'coordination' : 'case';
+      const oldSectionPrefix = `#${sectionType}-${requestedId}-`;
       if (url.hash.startsWith(oldSectionPrefix)) {
-        url.hash = `#case-${id}-${url.hash.slice(oldSectionPrefix.length)}`;
+        url.hash = `#${sectionType}-${id}-${url.hash.slice(oldSectionPrefix.length)}`;
       }
       url.searchParams.set('project', id);
       history.replaceState({ ...history.state, portfolioProject: id }, '', url);

@@ -41,8 +41,8 @@ function illustration(project) {
       <rect x="164" y="220" width="312" height="38" rx="9" fill="#1072AE"/><text x="320" y="245" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Clarify findings with the administrator</text></svg>`;
   }
   if (project.coordinationCaseStudy) {
-    const labels = project.id === 'conference' ? ['8 vendors', '3 weeks', 'Event setup'] : project.id === 'supplier-coordination' ? ['Compare', 'Approve', 'Coordinate'] : ['Assess', 'Agree', 'Follow up'];
-    const title = project.id === 'conference' ? 'A fixed date. Many moving parts.' : project.id === 'supplier-coordination' ? 'Turn options into an agreed plan.' : 'Keep the next step clear.';
+    const labels = project.id === 'human-appeal-ris25-promotion' ? ['8 vendors', '3 weeks', 'Event setup'] : project.id === 'supplier-coordination' ? ['Compare', 'Approve', 'Coordinate'] : ['Assess', 'Agree', 'Follow up'];
+    const title = project.id === 'human-appeal-ris25-promotion' ? 'A fixed date. Many moving parts.' : project.id === 'supplier-coordination' ? 'Turn options into an agreed plan.' : 'Keep the next step clear.';
     return `${open}<rect width="640" height="280" rx="12" fill="#EAF6FD"/><text x="32" y="48" fill="#173A55" font-family="sans-serif" font-size="21">${title}</text><path d="M95 150H545" stroke="#1072AE" stroke-width="2" stroke-dasharray="5 6"/>${labels.map((label,index)=>`<g transform="translate(${32+index*196} 96)"><rect width="176" height="108" rx="12" fill="${index===2?'#1072AE':'#FFFFFF'}" stroke="#D2E6F2"/><text x="18" y="34" fill="${index===2?'#FFFFFF':'#1072AE'}" font-family="sans-serif" font-size="13">0${index+1}</text><text x="18" y="76" fill="${index===2?'#FFFFFF':'#173A55'}" font-family="sans-serif" font-size="18">${label}</text></g>`).join('')}<text x="32" y="250" fill="#526E82" font-family="sans-serif" font-size="12">Identify BDA · Project coordination</text></svg>`;
   }
   if (project.id === 'identify') {

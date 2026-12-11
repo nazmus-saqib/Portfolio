@@ -331,7 +331,7 @@ export const careerStops = [
       'Track deadlines and dependencies in Trello and Excel, record relevant risk concerns in Trello card descriptions, and coordinate mitigation or escalation with suppliers and the CEO.',
       'Communicate project status and outstanding decisions, coordinate meeting actions, and investigate order or invoice discrepancies with the colleagues responsible for finance.',
     ],
-    projectIds: ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify'],
+    projectIds: ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify'],
   },
 ];
 

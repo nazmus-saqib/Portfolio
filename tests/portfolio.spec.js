@@ -148,7 +148,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(evidence.first()).toContainText('Clients supported');
   await expect(evidence.last()).toContainText('20+');
   await expect(evidence.last()).toContainText('Suppliers coordinated');
-  await expect(about.locator('button[data-project="conference"]')).toHaveCount(0);
+  await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
     const world = node.querySelector('.world-pane').getBoundingClientRect();
@@ -350,7 +350,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
   const identifyProjectTitles = [
-    'RIS25 promotion',
+    'RIS 2025 booth',
     'Multi-city events',
     'Invoice discrepancy',
     'Supplier coordination',
@@ -632,9 +632,9 @@ test('company project actions open details and return focus to the selected empl
   const workflowNote = page.locator('.identify-workflow-preview figcaption');
   await expect(workflowNote).toContainText(/needed artwork.*looked for suppliers while working with designers.*feedback/i);
   await expect(workflowNote).toContainText(/client approved the artwork.*confirmed the specs.*sent the job to production/i);
-  const conference = page.getByRole('button', { name: 'Read RIS25 promotion project story', exact: true });
+  const conference = page.getByRole('button', { name: 'Read RIS 2025 booth project story', exact: true });
   await conference.click();
-  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal’s RIS25 Promotion');
+  await expect(page.locator('#dialog-title')).toHaveText('Coordinating Human Appeal Canada’s Sponsor Booth at RIS 2025');
   await page.locator('#dialog-close').click();
   const exploreFlow = page.getByRole('button', { name: 'Read Request to delivery project story', exact: true });
   await exploreFlow.click();

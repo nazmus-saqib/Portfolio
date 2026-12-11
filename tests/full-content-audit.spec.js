@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { careerStops, projects, professionalSummary, professionalTools } from '../src/content.js';
 import { managementUpdate } from '../src/career-context.js';
 
-const projectIds = ['conference', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'retail-health-checks', 'suzy-store-setup', 'industrial-network-support'];
+const projectIds = ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'retail-health-checks', 'suzy-store-setup', 'industrial-network-support'];
 const project = id => projects.find(item => item.id === id);
 const caseData = id => project(id).coordinationCaseStudy;
 const siteUrl = (baseURL, id) => `${baseURL.replace(/\/?$/, '/')}?project=${id}`;
@@ -40,7 +40,7 @@ test('the content audit preserves work classifications, decision ownership and e
   const distinctions = risk.artifacts.find(artifact => artifact.id === 'risk-issue-check');
   expect(distinctions.rows.map(row => row[1])).toEqual(expect.arrayContaining(['Scope / commercial change', 'Issue: a problem has occurred', 'Open delivery status']));
 
-  const conference = caseData('conference');
+  const conference = caseData('human-appeal-ris25-promotion');
   const controls = conference.artifacts.find(artifact => artifact.id === 'timeline');
   expect(controls.rows).toHaveLength(5);
   expect(controls.columns).toEqual(['Work stage', 'Main dependency', 'Decision / approval', 'Coordinator follow-up']);
@@ -120,7 +120,7 @@ for (const width of [1440, 320]) {
     await expect(riskNote).toContainText(/suggested.*proposed.*not an original/i);
     await expect(page.locator('.coordination-actions')).toContainText(/dimensions.*bleed/i);
 
-    await page.goto(siteUrl(baseURL, 'conference'));
+    await page.goto(siteUrl(baseURL, 'human-appeal-ris25-promotion'));
     const projectControl = page.locator('[data-coordination-template="timeline"]');
     await expect(projectControl.getByRole('heading', { name: 'Reconstructed project-control snapshot', exact: true })).toBeVisible();
     await expect(projectControl.getByRole('columnheader', { name: 'Decision / approval', exact: true })).toBeVisible();

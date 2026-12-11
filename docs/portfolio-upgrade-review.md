@@ -25,7 +25,7 @@ Production preview: `http://localhost:4174/Portfolio/` while the preview server 
 
 | Order | Preview query | Visible type |
 | --- | --- | --- |
-| 1 | `?project=conference` | Project example |
+| 1 | `?project=human-appeal-ris25-promotion` | Project example |
 | 2 | [`?project=multi-city-event`](http://localhost:4174/Portfolio/?project=multi-city-event) | Project example |
 | 3 | [`?project=invoice-investigation`](http://localhost:4174/Portfolio/?project=invoice-investigation) | Project example |
 | 4 | `?project=supplier-coordination` | Recurring workflow |
