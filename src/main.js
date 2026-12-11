@@ -2,7 +2,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import { aboutMe, careerStops, formatTenure, projects, skills, education, certificates, teaching, professionalSummary, professionalTools } from './content.js';
 import { renderProjectCard, renderProjectDetail } from './project-view.js';
-import { bindStudyInteractions } from './case-study-sections.js';
+import { bindStudyInteractions, focusStudySection } from './case-study-sections.js';
 import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
 import { renderProfile, renderCoordinationMetrics, activateProfileTab } from './profile-view.js';
 import { renderRoleContributions, activateRoleContribution } from './contribution-view.js';
@@ -429,6 +429,8 @@ function syncProjectFromUrl() {
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');
   const id = legacyProjectIds.get(requestedId) ?? requestedId;
+  const requestedHash = url.hash;
+  const isSuzySetup = id === 'suzy-store-setup-lime-ridge-mall';
 
   if (id && openProject(id, null, { updateUrl: false })) {
     if (id !== requestedId) {
@@ -438,7 +440,22 @@ function syncProjectFromUrl() {
         url.hash = `#${sectionType}-${id}-${url.hash.slice(oldSectionPrefix.length)}`;
       }
       url.searchParams.set('project', id);
+    }
+    if (isSuzySetup && url.hash === `#case-${id}-showcase`) {
+      url.hash = `#case-${id}-process`;
+    }
+    if (id !== requestedId || url.hash !== requestedHash) {
       history.replaceState({ ...history.state, portfolioProject: id }, '', url);
+    }
+    if (isSuzySetup && url.hash === `#case-${id}-process`) {
+      const focusSetup = () => {
+        if (currentProjectId === id && window.location.hash === url.hash) {
+          focusStudySection(document.querySelector('#dialog-content'), url.hash);
+        }
+      };
+      // Native fragment navigation on load can clear focus set during module execution.
+      if (document.readyState === 'complete') focusSetup();
+      else window.addEventListener('load', () => requestAnimationFrame(focusSetup), { once: true });
     }
     return;
   }

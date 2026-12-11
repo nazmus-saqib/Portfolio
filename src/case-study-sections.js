@@ -58,6 +58,13 @@ function sketchDrawing(variant, wireframe, regionCount) {
   return `${top}${content}`;
 }
 
+function renderPicture(picture, index, resolve, attributes = '') {
+  const image = resolve(picture.image);
+  const fullSize = resolve(picture.fullSize || picture.image);
+  const title = picture.title || picture.alt || `Project picture ${index + 1}`;
+  return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}"${attributes}><a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)"><img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async"><span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span></a><figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
+}
+
 let pictureGallerySequence = 0;
 function renderPictures(pictures, assetUrl, label) {
   const available = pictures?.filter(picture => picture?.image) || [];
@@ -69,10 +76,7 @@ function renderPictures(pictures, assetUrl, label) {
     return `<button type="button"${picture.kind === 'phone' ? ' class="study-picture-select--phone"' : ''} data-study-picture-select="${index}" aria-pressed="${index===0}" aria-controls="${galleryId}-image-${index}" aria-label="Show ${escapeHtml(title)}"><img src="${escapeHtml(resolve(picture.image))}" alt="" loading="lazy" decoding="async"><span><span class="study-picture-index">${number(index)}</span><strong>${escapeHtml(title)}</strong></span></button>`;
   }).join('')}</div>` : '';
   return `<div class="study-picture-gallery" role="group" aria-label="${escapeHtml(label)}" data-study-gallery>${controls}<div class="study-picture-panels">${available.map((picture, index) => {
-    const image = (typeof assetUrl === 'function' ? assetUrl : value => value)(picture.image);
-    const fullSize = (typeof assetUrl === 'function' ? assetUrl : value => value)(picture.fullSize || picture.image);
-    const title = picture.title || picture.alt || `Project picture ${index + 1}`;
-    return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}" id="${galleryId}-image-${index}" data-study-picture-detail="${index}"><a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)"><img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async"><span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span></a><figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
+    return renderPicture(picture, index, resolve, ` id="${galleryId}-image-${index}" data-study-picture-detail="${index}"`);
   }).join('')}</div>${available.length>1?`<p class="study-gallery-status" role="status" aria-live="polite" data-study-picture-status>Image 1 of ${available.length}</p>`:''}</div>`;
 }
 
@@ -184,8 +188,24 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     return section(study,key,projectId,body,study.personasIntro);
   }
   if (key === 'process') {
-    const body = data.length ? `<p class="study-process-note">${escapeHtml(study.processNote || 'Here’s how the work moved from early research to prototypes.')}</p><div class="study-process" data-study-process><div class="study-process-controls" role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${data.map((step,index)=>`<button type="button" id="case-${escapeHtml(projectId)}-process-control-${index}" data-study-process-select="${index}" aria-pressed="${index===0}" aria-controls="case-${escapeHtml(projectId)}-process-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('')}</div><div class="study-process-panels">${data.map((step,index)=>`<article class="study-process-panel ${index===0?'is-selected':''}" id="case-${escapeHtml(projectId)}-process-detail-${index}" data-study-process-detail="${index}" aria-labelledby="case-${escapeHtml(projectId)}-process-control-${index}"><h4>${escapeHtml(step.stage)}</h4><p>${escapeHtml(step.activity)}</p><dl><div><dt>Output</dt><dd>${escapeHtml(step.output)}</dd></div>${step.basis ? `<div><dt>Basis</dt><dd>${escapeHtml(step.basis)}</dd></div>` : ''}</dl></article>`).join('')}</div><p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p></div>` : '';
-    return section(study,key,projectId,body);
+    if (!data.length) return '';
+    const prefix = `case-${escapeHtml(projectId)}-process`;
+    const controls = data.map((step, index) => `<button type="button" id="${prefix}-control-${index}" data-study-process-select="${index}" aria-pressed="${index === 0}" aria-controls="${prefix}-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('');
+    const panels = data.map((step, index) => {
+      const pictures = step.pictures?.map((picture, pictureIndex) => renderPicture(picture, pictureIndex, assetUrl)).join('');
+      return `<article class="study-process-panel ${index === 0 ? 'is-selected' : ''}" id="${prefix}-detail-${index}" data-study-process-detail="${index}" aria-labelledby="${prefix}-control-${index}">
+        <h4>${escapeHtml(step.stage)}</h4><p>${escapeHtml(step.activity)}</p>
+        <dl><div><dt>Output</dt><dd>${escapeHtml(step.output)}</dd></div>${step.basis ? `<div><dt>Basis</dt><dd>${escapeHtml(step.basis)}</dd></div>` : ''}</dl>
+        ${pictures ? `<div class="study-process-pictures">${pictures}</div>` : ''}
+      </article>`;
+    }).join('');
+    const body = `<p class="study-process-note">${escapeHtml(study.processNote || 'Here’s how the work moved from early research to prototypes.')}</p>
+      <div class="study-process" data-study-process>
+        <div class="study-process-controls" role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${controls}</div>
+        <div class="study-process-panels">${panels}</div>
+        <p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p>
+      </div>`;
+    return section(study, key, projectId, body);
   }
   if (key === 'sitemap') {
     const nodes = Array.isArray(data) ? data : data.nodes || [];
@@ -215,6 +235,18 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     return section(study,key,projectId,data.tasks?.length ? `<p class="study-analysis-note">${escapeHtml(note)}</p><div class="study-evaluation">${data.tasks.map((task,index)=>`<article><span class="study-card-number" aria-hidden="true">${number(index)}</span><div><h4>${escapeHtml(task.title)}</h4>${paragraphs(task.body)}${task.criteria ? `<h5>${documented ? 'Recorded feedback' : 'What to look for'}</h5>${paragraphs(task.criteria)}` : ''}</div></article>`).join('')}</div>` : '',data.intro);
   }
   return '';
+}
+
+export function focusStudySection(container, hash, behavior = 'auto') {
+  if (!hash.startsWith('#')) return false;
+  const target = document.getElementById(hash.slice(1));
+  if (!target || !container.contains(target)) return false;
+
+  const heading = target.querySelector('h2,h3,h4') || target;
+  heading.setAttribute('tabindex', '-1');
+  target.scrollIntoView({ block: 'start', behavior });
+  heading.focus({ preventScroll: true });
+  return true;
 }
 
 const boundContainers = new WeakSet();
@@ -253,14 +285,8 @@ export function bindStudyInteractions(container) {
     const navigation = event.target.closest('a[data-case-nav]');
     if (navigation && container.contains(navigation)) {
       const href = navigation.getAttribute('href') || '';
-      if (!href.startsWith('#')) return;
-      const target = document.getElementById(href.slice(1));
-      if (!target || !container.contains(target)) return;
-      event.preventDefault();
-      const heading = target.querySelector('h2,h3,h4') || target;
-      heading.setAttribute('tabindex','-1');
-      target.scrollIntoView({ block:'start', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      heading.focus({ preventScroll:true });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (focusStudySection(container, href, behavior)) event.preventDefault();
       return;
     }
     const button = event.target.closest('button');

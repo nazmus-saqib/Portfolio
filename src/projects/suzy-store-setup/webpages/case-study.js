@@ -2,6 +2,12 @@ import { fieldRole } from '../../dynamic-infotech/defaults.js';
 
 const imageDirectory = '/projects/suzy-store-setup/images';
 const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
+const suzyPosPicture = {
+  image: suzyPosImage,
+  title: 'Checkout registers and network extender',
+  alt: 'Two views of checkout counters, one with a technician handling a network device',
+  caption: 'Illustration of the checkout installation and the extender involved in the connectivity issue.',
+};
 
 export const suzyStoreSetup = {
   id: 'suzy-store-setup-lime-ridge-mall',
@@ -41,36 +47,74 @@ export const suzyStoreSetup = {
     sectionTitles: {
       process: 'How I set up the store',
       challenges: 'Resolving the extender connection issue',
-      showcase: 'Work images',
     },
-    sectionLabels: { process: 'Field workflow', challenges: 'Troubleshooting', showcase: 'On-site setup' },
-    navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting', showcase: 'Work images' },
-    processNote: 'Select a step to see what I set up on site and where I worked with support.',
+    sectionLabels: { process: 'Field workflow', challenges: 'Troubleshooting' },
+    navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting' },
+    processNote: 'Select a step to see the work and its photos.',
     process: [
       {
         stage: 'POS setup and registration',
         activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.',
         output: 'Three POS registers set up and registered on the network.',
+        pictures: [suzyPosPicture],
       },
       {
         stage: 'Extender troubleshooting',
         activity: 'The extender had no signal and could not connect. I worked with Level 2 to troubleshoot the issue and get it connected.',
         output: 'The extender connection issue was resolved.',
+        pictures: [suzyPosPicture],
       },
       {
         stage: 'Network rack and music amplifier',
         activity: 'I installed the switch, router, UPS battery backup, Cloudcover, and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
         output: 'Network and backup power equipment installed, with the music amplifier set up.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-rack-setup.jpg`,
+            title: 'Server rack and music amplifier',
+            alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
+            caption: 'Illustration of the rack installation and the music amplifier on the shelf.',
+          },
+          {
+            image: `${imageDirectory}/suzy-router-installation.webp`,
+            title: 'Router installation',
+            alt: 'Technician working near a ceiling-mounted unit',
+          },
+        ],
       },
       {
         stage: 'Manager’s workstation and telephones',
         activity: 'I set up the computer and printer in the manager’s office and set up the store telephones.',
         output: 'Manager’s workstation, printer, and store telephones set up.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-manager-workstation.jpg`,
+            title: 'Manager’s workstation',
+            alt: 'Laptop and office printer on a table',
+          },
+          {
+            image: `${imageDirectory}/suzy-telephones.jpg`,
+            title: 'Store telephones',
+            alt: 'Cordless desk phones in charging bases next to a power adapter',
+          },
+        ],
       },
       {
         stage: 'CCTV camera and counter installation',
         activity: 'I installed the digital CCTV camera and the counter as part of the store setup.',
         output: 'Digital CCTV camera and counter installed.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
+            title: 'Digital CCTV camera installation',
+            alt: 'A dome CCTV camera mounted on the ceiling',
+          },
+          {
+            image: `${imageDirectory}/suzy-counter-installation.webp`,
+            title: 'Installed counter',
+            alt: 'Installed counter unit beside a wall outlet',
+          },
+        ],
       },
     ],
     challenges: [
@@ -78,45 +122,6 @@ export const suzyStoreSetup = {
         title: 'The extender had no signal',
         detail: 'The extender was unable to connect during the installation.',
         response: 'I brought in Level 2 support, and we worked together to resolve the connection issue.',
-      },
-    ],
-    showcase: [
-      {
-        image: suzyPosImage,
-        title: 'Checkout registers and network extender',
-        alt: 'Two views of checkout counters, one with a technician handling a network device',
-        caption: 'Illustration of the checkout installation and the extender involved in the connectivity issue.',
-      },
-      {
-        image: `${imageDirectory}/suzy-rack-setup.jpg`,
-        title: 'Server rack and music amplifier',
-        alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
-        caption: 'Illustration of the rack installation and the music amplifier on the shelf.',
-      },
-      {
-        image: `${imageDirectory}/suzy-manager-workstation.jpg`,
-        title: 'Manager’s workstation',
-        alt: 'Laptop and office printer on a table',
-      },
-      {
-        image: `${imageDirectory}/suzy-telephones.jpg`,
-        title: 'Store telephones',
-        alt: 'Cordless desk phones in charging bases next to a power adapter',
-      },
-      {
-        image: `${imageDirectory}/suzy-router-installation.webp`,
-        title: 'Router installation',
-        alt: 'Technician working near a ceiling-mounted unit',
-      },
-      {
-        image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
-        title: 'Digital CCTV camera installation',
-        alt: 'A dome CCTV camera mounted on the ceiling',
-      },
-      {
-        image: `${imageDirectory}/suzy-counter-installation.webp`,
-        title: 'Installed counter',
-        alt: 'Installed counter unit beside a wall outlet',
       },
     ],
     outcome: {

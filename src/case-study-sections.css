@@ -62,10 +62,10 @@
 .study-persona-copy ul { margin:0; padding-left:18px; color:var(--study-muted); }
 .study-persona-copy li+li { margin-top:5px; }
 .study-process-note { margin:0 0 21px; color:var(--study-muted); }
-.study-process-controls { display:flex; gap:7px; flex-wrap:wrap; }
-.study-process-controls>button { display:flex; align-items:center; gap:8px; flex:1 1 100px; min-height:48px; padding:10px 12px; border:1px solid #D2E6F2; border-radius:7px; background:#FFFFFF; text-align:left; }
+.study-process-controls { display:flex; gap:7px; overflow-x:auto; padding:6px; scroll-padding-inline:6px; scrollbar-width:thin; }
+.study-process-controls>button { display:flex; align-items:center; gap:8px; flex:none; min-height:48px; padding:10px 12px; border:1px solid #D2E6F2; border-radius:7px; background:#FFFFFF; text-align:left; }
 .study-process-controls>button>span { flex-shrink:0; white-space:nowrap; color:#526E82; font-size:.6875rem; }
-.study-process-controls>button>strong { font-size:.8125rem; line-height:1.5; font-weight:500; }
+.study-process-controls>button>strong { font-size:.8125rem; line-height:1.5; font-weight:500; white-space:nowrap; }
 .study-process-controls>button[aria-pressed=true] { background:#1072AE; color:#FFFFFF; border-color:#1072AE; }
 .study-process-controls>button[aria-pressed=true]>span { color:#FFFFFF; }
 .study-process-panels { margin-top:16px; }
@@ -78,6 +78,8 @@
 .study-process-panel dl>div { display:grid; grid-template-columns:60px minmax(0,1fr); gap:13px; }
 .study-process-panel dt { padding-top:3px; color:#526E82; font-size:.75rem; line-height:1.6; text-transform:uppercase; }
 .study-process-panel dd { margin:0; color:#173A55; }
+.study-process-pictures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:14px; margin-top:20px; }
+.case-study-detail--field-service .study-process-pictures .study-picture-link>img { width:100%; height:clamp(170px,32dvh,300px); object-fit:contain; }
 .study-process>.study-interaction-status { margin-top:14px; }
 .study-journey-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .study-journey-controls>button { display:flex; align-items:center; gap:10px; min-width:0; min-height:60px; padding:14px; border:1px solid #D2E6F2; border-radius:8px; background:#FFFFFF; text-align:left; }
@@ -197,8 +199,6 @@
   .study-persona-copy { padding:19px; }
   .study-persona-symbol { width:36px; height:36px; }
   .study-persona>button strong { font-size:1rem; }
-  .study-process-controls { gap:7px; }
-  .study-process-controls>button { flex-basis:110px; }
   .study-process-panel { padding:21px; }
   .study-process-panel dl>div { grid-template-columns:1fr; gap:4px; }
   .study-process-panel dt { padding-top:0; }

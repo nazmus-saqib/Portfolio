@@ -17,9 +17,6 @@ const fieldServiceCases = [
     id: 'suzy-store-setup-lime-ridge-mall',
     title: 'Suzy Store Setup at Lime Ridge Mall',
     journeyLabel: 'Suzy Store Setup',
-    firstWorkPhoto: 'suzy-pos-setup.jpg',
-    galleryTitle: 'Work images',
-    galleryLabel: 'On-site setup',
     task: /three (?:POS|point.of.sale) registers/i,
     outcome: /extender.*resolved|resolved.*extender/i,
   },
@@ -48,15 +45,110 @@ async function assertFieldCover(detail, firstWorkPhoto) {
   });
   expect(captionOverlapsClose).toBe(false);
   await expect(detail.locator('.case-cover-image, .case-cover-credit')).toHaveCount(0);
-  const retainedPhoto = detail.locator('[data-study-picture-detail]').first().getByRole('img');
-  expect(await retainedPhoto.evaluate(image => new URL(image.src).pathname.split('/').at(-1))).toBe(firstWorkPhoto);
   await expect(detail).not.toContainText(/\b(?:AI.generated|cropped|label obscured)\b/i);
   await expect(detail).not.toContainText(/Cabling tools and cable|Who handled each part of the work|Field service team record/i);
-  const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
-    nodes.map(node => node.id.split('-').at(-1))
+  if (firstWorkPhoto) {
+    const retainedPhoto = detail.locator('[data-study-picture-detail]').first().getByRole('img');
+    expect(await retainedPhoto.evaluate(image => new URL(image.src).pathname.split('/').at(-1))).toBe(firstWorkPhoto);
+    const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
+      nodes.map(node => node.id.split('-').at(-1))
+    );
+    expect(sections.indexOf('outcome')).toBeGreaterThanOrEqual(0);
+    expect(sections.indexOf('showcase')).toBeGreaterThan(sections.indexOf('outcome'));
+  }
+}
+
+async function assertHorizontalWorkflow(controls) {
+  const layout = await controls.evaluate(row => {
+    const buttons = Array.from(row.querySelectorAll(':scope > button'));
+    const bounds = buttons.map(button => button.getBoundingClientRect());
+    return {
+      overflowX: getComputedStyle(row).overflowX,
+      scrolls: row.scrollWidth > row.clientWidth,
+      staysInViewport: row.getBoundingClientRect().right <= innerWidth,
+      singleRow: bounds.every(rect => Math.abs(rect.top - bounds[0].top) < 1),
+      fullHeight: bounds.every(rect => rect.height >= 48),
+      labelWhiteSpace: Array.from(new Set(buttons.map(button => getComputedStyle(button.querySelector('strong')).whiteSpace))),
+    };
+  });
+  expect(['auto', 'scroll']).toContain(layout.overflowX);
+  expect(layout.scrolls).toBe(true);
+  expect(layout.staysInViewport).toBe(true);
+  expect(layout.singleRow).toBe(true);
+  expect(layout.fullHeight).toBe(true);
+  expect(layout.labelWhiteSpace).toEqual(['nowrap']);
+}
+
+async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
+  const process = detail.locator('[data-study-section="process"]');
+  const steps = process.locator('[data-study-process-select]');
+  const stepDetails = [
+    {
+      title: 'POS setup and registration',
+      photos: ['suzy-pos-setup.jpg'],
+      topics: [/Store Tech Support.*register(?:ed|ing)?.*store network/i],
+    },
+    {
+      title: 'Extender troubleshooting',
+      photos: ['suzy-pos-setup.jpg'],
+      topics: [/signal|connection/i, /Level 2/i],
+    },
+    {
+      title: 'Network rack and music amplifier',
+      photos: ['suzy-rack-setup.jpg', 'suzy-router-installation.webp'],
+      topics: [/switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i, /music amplifier/i],
+    },
+    {
+      title: 'Manager’s workstation and telephones',
+      photos: ['suzy-manager-workstation.jpg', 'suzy-telephones.jpg'],
+      topics: [/workstation|computer/i, /printer/i, /telephones/i],
+    },
+    {
+      title: 'CCTV camera and counter installation',
+      photos: ['suzy-cctv-camera-installation.webp', 'suzy-counter-installation.webp'],
+      topics: [/CCTV/i, /counter/i],
+    },
+  ];
+  await expect(steps.locator('strong')).toHaveText(stepDetails.map(({ title }) => title));
+  if (touch) await assertHorizontalWorkflow(process.locator('.study-process-controls'));
+  const sections = await detail.locator('.case-study-body > section[data-study-section]').evaluateAll(nodes =>
+    nodes.map(node => node.dataset.studySection)
   );
-  expect(sections.indexOf('outcome')).toBeGreaterThanOrEqual(0);
-  expect(sections.indexOf('showcase')).toBeGreaterThan(sections.indexOf('outcome'));
+  expect(sections).toContain('process');
+  expect(sections.indexOf('challenges')).toBeGreaterThan(sections.indexOf('process'));
+  await expect(detail.locator('.case-study-showcase, [data-study-gallery]')).toHaveCount(0);
+  await expect(detail.getByRole('link', { name: 'Work images', exact: true })).toHaveCount(0);
+
+  for (const [index, { title, photos, topics }] of stepDetails.entries()) {
+    const step = steps.nth(index);
+    if (touch) await step.tap();
+    else await step.click();
+    await expect(step).toHaveAttribute('aria-pressed', 'true');
+    const panel = process.locator('[data-study-process-detail]:visible');
+    await expect(panel.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    for (const topic of topics) await expect(panel).toContainText(topic);
+    const grid = panel.locator('.study-process-pictures');
+    await expect(grid).toBeVisible();
+    expect(await grid.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    const pictures = grid.locator('.study-picture');
+    await expect(pictures).toHaveCount(photos.length);
+    await expect(pictures.filter({ visible: true })).toHaveCount(photos.length);
+    expect(await pictures.locator('img').evaluateAll(images =>
+      images.map(image => new URL(image.src).pathname.split('/').at(-1))
+    )).toEqual(photos);
+    for (const [photoIndex, picture] of (await pictures.all()).entries()) {
+      const image = picture.getByRole('img');
+      await expect(image).toBeVisible();
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+      expect(await image.evaluate(node => node.getBoundingClientRect().width <= innerWidth)).toBe(true);
+      const fullSizePhoto = await picture.getByRole('link').evaluate(link => new URL(link.href).pathname.split('/').at(-1));
+      expect(fullSizePhoto).toBe(photos[photoIndex]);
+    }
+  }
+  const panels = process.locator('[data-study-process-detail]');
+  await expect(panels.nth(0).locator('figcaption')).toContainText(/illustrat/i);
+  await expect(panels.nth(2).locator('figcaption').first()).toContainText(/illustrat/i);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -90,18 +182,22 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
 });
 
-test('both previous Suzy URLs open the case and preserve the bookmarked section', async ({ page, baseURL }) => {
+test('old Suzy gallery bookmarks open and focus the setup workflow', async ({ page, baseURL }) => {
+  const suzyId = 'suzy-store-setup-lime-ridge-mall';
+  const processHash = `#case-${suzyId}-process`;
   const detail = page.getByRole('dialog', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true });
-  for (const oldId of ['retail-storage-installation', 'suzy-store-setup']) {
+  const workflow = detail.locator(processHash).getByRole('heading', { name: 'How I set up the store', exact: true });
+  for (const oldId of ['retail-storage-installation', 'suzy-store-setup', suzyId]) {
     await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark#case-${oldId}-showcase`));
     await expect(detail).toBeVisible();
     const url = new URL(page.url());
-    expect(url.searchParams.get('project')).toBe('suzy-store-setup-lime-ridge-mall');
+    expect(url.searchParams.get('project')).toBe(suzyId);
     expect(url.searchParams.get('ref')).toBe('bookmark');
-    expect(url.hash).toBe('#case-suzy-store-setup-lime-ridge-mall-showcase');
-    await expect(detail.locator(url.hash)).toHaveCount(1);
+    expect(url.hash).toBe(processHash);
+    await expect(workflow).toBeFocused();
     await page.reload();
     await expect(detail).toBeVisible();
+    await expect(workflow).toBeFocused();
   }
 });
 
@@ -229,34 +325,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     if (id === 'suzy-store-setup-lime-ridge-mall') {
       await expect(facts).toContainText('Lime Ridge Mall');
       await expect(facts).toContainText('Two-day visit');
-      const selectedStep = process.locator('[data-study-process-detail]:visible');
-      await expect(selectedStep).toContainText(/Store Tech Support.*register(?:ed|ing)?.*store network/i);
-      await process.getByRole('button', { name: /Extender troubleshooting/i }).click();
-      await expect(selectedStep).toContainText(/signal|connection/i);
-      await expect(selectedStep).toContainText(/Level 2/i);
-      await process.getByRole('button', { name: /Network rack and music amplifier/i }).click();
-      for (const item of [/switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i, /music amplifier/i]) {
-        await expect(selectedStep).toContainText(item);
-      }
-      await process.getByRole('button', { name: /workstation and telephones/i }).click();
-      await expect(selectedStep).toContainText(/workstation|computer/i);
-      await expect(selectedStep).toContainText(/printer/i);
-      await expect(selectedStep).toContainText(/telephones/i);
-      const photos = detail.locator('[data-study-picture-detail]');
-      await expect(photos).toHaveCount(7);
-      expect(await photos.locator('img').evaluateAll(
-        images => images.map(image => new URL(image.src).pathname.split('/').at(-1))
-      )).toEqual([
-        'suzy-pos-setup.jpg',
-        'suzy-rack-setup.jpg',
-        'suzy-manager-workstation.jpg',
-        'suzy-telephones.jpg',
-        'suzy-router-installation.webp',
-        'suzy-cctv-camera-installation.webp',
-        'suzy-counter-installation.webp',
-      ]);
-      await expect(photos.nth(0).locator('figcaption')).toContainText(/illustrat/i);
-      await expect(photos.nth(1).locator('figcaption')).toContainText(/illustrat/i);
+      await assertSuzySetupWorkflow(detail);
     }
     if (id === 'industrial-network-support') {
       const firstVisit = process.getByRole('button', { name: /Day 1 · Traced two inactive ports/i });
@@ -295,15 +364,20 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
 test.describe('Technical Support cases on a narrow touch screen', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
-  test('each Dynamic Infotech case fits its cover and loads its gallery images', async ({ page, baseURL }) => {
+  test('each Dynamic Infotech case fits its cover and loads its work photos', async ({ page, baseURL }) => {
     test.setTimeout(75_000);
     for (const { id, firstWorkPhoto, galleryTitle, galleryLabel } of fieldServiceCases) {
-      const photos = projects.find(project => project.id === id).richCaseStudy.showcase;
-      expect(photos.length).toBeGreaterThanOrEqual(2);
       await page.goto(siteUrl(baseURL, `project=${id}`));
       const detail = page.locator('#project-dialog');
       await expect(detail).toBeVisible();
       await assertFieldCover(detail, firstWorkPhoto);
+      if (id === 'suzy-store-setup-lime-ridge-mall') {
+        await assertSuzySetupWorkflow(detail, { touch: true });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        continue;
+      }
+      const photos = projects.find(project => project.id === id).richCaseStudy.showcase;
+      expect(photos.length).toBeGreaterThanOrEqual(2);
       if (id === 'retail-health-checks') {
         const process = detail.locator('[data-study-section="process"]');
         const steps = process.locator('[data-study-process-select]');
@@ -322,6 +396,20 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
           'Day 11 · Network rack setup',
         ];
         await expect(steps.locator('strong')).toHaveText(labels);
+        const controls = process.locator('.study-process-controls');
+        await assertHorizontalWorkflow(controls);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+        await steps.first().focus();
+        for (let index = 1; index < labels.length; index += 1) await page.keyboard.press('Tab');
+        const lastStep = steps.last();
+        await expect(lastStep).toBeFocused();
+        await expect(lastStep).toBeInViewport();
+        expect(await controls.evaluate(row => row.scrollLeft)).toBeGreaterThan(0);
+        await page.keyboard.press('Enter');
+        await expect(lastStep).toHaveAttribute('aria-pressed', 'true');
+        await expect(panels.last().getByRole('heading', { name: labels.at(-1), exact: true })).toBeVisible();
+
         for (const [index, label] of labels.entries()) {
           await steps.nth(index).tap();
           await expect(steps.nth(index)).toHaveAttribute('aria-pressed', 'true');
@@ -329,6 +417,7 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
           await expect(panel.getByRole('heading', { name: label, exact: true })).toBeVisible();
           expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
         }
+        await expect(lastStep).toBeInViewport();
         await expect(panels.nth(3)).toContainText(/Network Support/i);
         await expect(panels.nth(7)).toContainText(/Ethernet cable.*adapter.*restart/i);
         await expect(panels.nth(9)).toContainText(/secondary network cable/i);
