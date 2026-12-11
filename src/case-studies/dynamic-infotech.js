@@ -3,7 +3,7 @@ const imageDirectory = '/projects/dynamic-infotech';
 
 const retailImage = `${imageDirectory}/retail-checkout-ethernet.webp`;
 const storageImage = `${imageDirectory}/storage-drive-bays.webp`;
-const industrialImage = `${imageDirectory}/industrial-rj45-jack.jpg`;
+const industrialJackToolsImage = `${imageDirectory}/industrial-rj45-tools.jpg`;
 const industrialDiningImage = `${imageDirectory}/industrial-dining-cable.jpg`;
 
 const retailHealthChecks = {
@@ -258,7 +258,7 @@ const industrialNetworkSupport = {
   summary: 'I worked with remote Level 2 support to trace network faults, replace cabling, and move affected connections directly to the switch across two site visits.',
   role: fieldRole,
   tools: ['Ethernet tracing', 'RJ45 termination', 'Patch-panel bypass', 'Service reporting'],
-  image: industrialImage,
+  image: industrialDiningImage,
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
@@ -307,9 +307,9 @@ const industrialNetworkSupport = {
     ],
     showcase: [
       {
-        image: industrialImage,
+        image: industrialJackToolsImage,
         title: 'Dec 1 · Replacement RJ45 jack',
-        alt: 'An Ethernet cable leading into a white wall-mounted data jack',
+        alt: 'An Ethernet cable and cable termination tools on the floor',
         caption: 'I installed the RJ45 jack as part of replacing the wiring after Ports 1 and 6 showed no signal.',
       },
       {

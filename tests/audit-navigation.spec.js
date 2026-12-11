@@ -17,7 +17,7 @@ const fieldServiceCases = [
   },
   {
     id: 'industrial-network-support',
-    firstWorkPhoto: 'industrial-rj45-jack.jpg',
+    firstWorkPhoto: 'industrial-rj45-tools.jpg',
     task: /patch panel.*switch/i,
     outcome: /site contact signed the service release/i,
   },
@@ -197,7 +197,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await expect(selectedStep).toContainText(/dining.*TV/i);
       const photos = detail.locator('[data-study-picture-detail] img');
       await expect(photos).toHaveCount(2);
-      await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-jack\.jpg$/);
+      await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-tools\.jpg$/);
       await expect(photos.nth(1)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
     }
     const result = detail.locator('[id$="-outcome"]');
