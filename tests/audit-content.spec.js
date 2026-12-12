@@ -64,7 +64,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(categoryLinks).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
   const groups = [
     ['operations', ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
-    ['technical-support', ['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']],
+    ['technical-support', ['suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks']],
     ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
   ];
   expect(await featured.locator('[data-project-category]').evaluateAll(sections => sections.map(section => section.dataset.projectCategory)))
@@ -76,7 +76,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   }
   await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
   await expect(featured.getByRole('heading', { name: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
-  await expect(featured.getByRole('heading', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'Suzy Store Setup at Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
   const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
   await expect(digitalCase).toBeVisible();
   await expect(digitalCase).toContainText('Innovibiz Inc.');

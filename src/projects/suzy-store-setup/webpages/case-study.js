@@ -5,7 +5,7 @@ const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
 
 export const suzyStoreSetup = {
   id: 'suzy-store-setup-lime-ridge-mall',
-  title: 'Suzy Store Setup at Lime Ridge Mall',
+  title: 'Suzy Store Setup at Lime Ridge Mall, Hamilton',
   category: 'Field service · Retail technology',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
@@ -25,11 +25,11 @@ export const suzyStoreSetup = {
         { action: 'Store equipment', detail: 'I installed the rack equipment, a digital CCTV camera and the counter. I also set up the office workstation, printer, phones and music amplifier.' },
       ],
     },
-    lead: 'I handled the on-site setup at Suzy’s Lime Ridge Mall store during a two-day visit. The work included all three point-of-sale (POS) registers, the network rack, the manager’s office equipment, a digital CCTV camera and the counter. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
+    lead: 'I handled the on-site setup at Suzy in Lime Ridge Mall, Hamilton, during a two-day visit. The work included all three point-of-sale (POS) registers, the network rack, the manager’s office equipment, a digital CCTV camera and the counter. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },
-      { label: 'Site', value: 'Lime Ridge Mall' },
+      { label: 'Site', value: 'Lime Ridge Mall, Hamilton' },
       { label: 'Visit', value: 'Two-day visit' },
       { label: 'Scope', value: 'Checkout, network rack, office equipment, telephones, store audio, CCTV and counter' },
       { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
@@ -47,34 +47,21 @@ export const suzyStoreSetup = {
     processNote: 'Select a step to see the work and its photos.',
     process: [
       {
-        stage: 'POS setup and registration',
-        label: 'POS setup',
-        activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.',
-        output: 'Three POS registers set up and registered on the network.',
+        stage: 'POS & Extender',
+        label: 'POS & Extender',
+        activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network. The network extender had no signal, so I worked with remote Level 2 support to restore its connection.',
+        output: 'Three POS registers were registered on the store network, and the extender connection was restored.',
         pictures: [
           {
-            image: `${imageDirectory}/suzy-pos-registers.webp`,
-            title: 'POS registers',
-            alt: 'Two POS registers with keyboards and receipt printers at the Suzy checkout counter',
+            image: `${imageDirectory}/suzy-pos-and-extender.webp`,
+            title: 'POS registers and network extender',
+            alt: 'Suzy checkout registers and a technician checking the network extender',
           },
         ],
       },
       {
-        stage: 'Extender troubleshooting',
-        label: 'Extender',
-        activity: 'The extender had no signal and could not connect. I worked with Level 2 to troubleshoot the issue and get it connected.',
-        output: 'The extender connection issue was resolved.',
-        pictures: [
-          {
-            image: `${imageDirectory}/suzy-extender-troubleshooting.webp`,
-            title: 'Extender connection check',
-            alt: 'Technician checking the network extender at the Suzy checkout counter',
-          },
-        ],
-      },
-      {
-        stage: 'Network rack and music amplifier',
-        label: 'Network rack',
+        stage: 'Switch & Router Installation',
+        label: 'Switch & Router Installation',
         activity: 'I installed the switch, router, UPS battery backup, Cloudcover, and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
         output: 'Network and backup power equipment installed, with the music amplifier set up.',
         pictures: [
@@ -110,8 +97,8 @@ export const suzyStoreSetup = {
         ],
       },
       {
-        stage: 'CCTV camera and counter installation',
-        label: 'CCTV camera',
+        stage: 'CCTV & Counter',
+        label: 'CCTV & Counter',
         activity: 'I installed the digital CCTV camera and the counter as part of the store setup.',
         output: 'Digital CCTV camera and counter installed.',
         pictures: [

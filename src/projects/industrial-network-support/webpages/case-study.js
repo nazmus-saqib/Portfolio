@@ -24,10 +24,10 @@ export const industrialNetworkSupport = {
       steps: [
         { action: 'Cable replacement', detail: 'Ports 1 and 6 had no signal. I ran a replacement cable and installed an RJ45 jack.' },
         { action: 'Patch-panel bypass', detail: 'I traced a workstation fault to the patch panel and moved affected lines directly to the switch.' },
-        { action: 'TV cable run', detail: 'I ran a separate Ethernet cable to the dining-area TV’s new location.' },
+        { action: 'TV cable run', detail: 'I ran a separate Ethernet cable for the new TV in the dining area.' },
       ],
     },
-    lead: 'I was the sole field technician on site during a two-day visit to Air Liquide Store, Hamilton. I worked with the client’s remote Level 2 support to trace inactive lines and troubleshoot a patch-panel issue. I also ran a new cable to a relocated TV in the dining area.',
+    lead: 'I was the sole field technician on site during a two-day visit to Air Liquide Store, Hamilton. I worked with the client’s remote Level 2 support to trace inactive lines and troubleshoot a patch-panel issue. I also ran a separate Ethernet cable for the new TV in the dining area.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client site', value: 'Air Liquide Store, Hamilton' },
@@ -36,7 +36,7 @@ export const industrialNetworkSupport = {
     ],
     context: {
       heading: 'The site reported several lost connections',
-      body: 'Two Ethernet lines had no signal on the first day. On the second day, a workstation and the dispatch desk had connectivity issues, and the site also needed a cable at the dining-area TV’s new location.',
+      body: 'Two Ethernet lines had no signal on the first day. On the second day, a workstation and the dispatch desk had connectivity issues, and the site also needed a cable for a new TV in the dining area.',
     },
     sectionTitles: {
       process: 'What I did each day',
@@ -74,16 +74,16 @@ export const industrialNetworkSupport = {
         ],
       },
       {
-        stage: 'Day 2 · Cabled the relocated TV',
-        label: 'Relocated TV',
-        activity: 'I ran a separate Ethernet cable to the dining-area TV’s new location.',
-        output: 'A new Ethernet run for the relocated TV.',
+        stage: 'Day 2 · Cabled for a new TV',
+        label: 'New TV',
+        activity: 'I ran a separate Ethernet cable for the new TV in the dining-area.',
+        output: 'An Ethernet cable run for the new TV.',
         pictures: [
           {
             image: industrialDiningImage,
             title: 'Dining-area TV cable run',
             alt: 'A technician on a stepladder holding a cable near a wall',
-            caption: 'Illustration of the cable run to the dining-area TV’s new location.',
+            caption: 'Illustration of the cable run for the new TV in the dining area.',
           },
         ],
       },

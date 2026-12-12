@@ -13,7 +13,7 @@ const fieldServiceCases = [
   },
   {
     id: 'suzy-store-setup-lime-ridge-mall',
-    title: 'Suzy Store Setup at Lime Ridge Mall',
+    title: 'Suzy Store Setup at Lime Ridge Mall, Hamilton',
     journeyLabel: 'Suzy Store Setup',
     workflowTitle: 'How I set up the store',
     task: /three (?:POS|point.of.sale) registers/i,
@@ -128,17 +128,12 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
   const steps = process.locator('[data-study-process-select]');
   const stepDetails = [
     {
-      title: 'POS setup and registration',
-      photos: ['suzy-pos-registers.webp'],
-      topics: [/Store Tech Support.*register(?:ed|ing)?.*store network/i],
+      title: 'POS & Extender',
+      photos: ['suzy-pos-and-extender.webp'],
+      topics: [/three POS registers/i, /Store Tech Support/i, /register.*network/i, /signal|connection/i, /Level 2/i],
     },
     {
-      title: 'Extender troubleshooting',
-      photos: ['suzy-extender-troubleshooting.webp'],
-      topics: [/signal|connection/i, /Level 2/i],
-    },
-    {
-      title: 'Network rack and music amplifier',
+      title: 'Switch & Router Installation',
       photos: ['suzy-rack-setup.jpg', 'suzy-router-installation.webp'],
       topics: [/switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i, /music amplifier/i],
     },
@@ -148,14 +143,14 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
       topics: [/workstation|computer/i, /printer/i, /telephones/i],
     },
     {
-      title: 'CCTV camera and counter installation',
+      title: 'CCTV & Counter',
       photos: ['suzy-cctv-camera-installation.webp', 'suzy-counter-installation.webp'],
       topics: [/CCTV/i, /counter/i],
     },
   ];
-  await expect(steps.locator('strong')).toHaveText(['POS setup', 'Extender', 'Network rack', 'Workstation', 'CCTV camera']);
+  await expect(steps.locator('strong')).toHaveText(['POS & Extender', 'Switch & Router Installation', 'Workstation', 'CCTV & Counter']);
   expect(await steps.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))).toEqual(stepDetails.map(({ title }) => title));
-  await assertWorkflowRows(process.locator('.study-process-controls'), touch ? [2, 2, 1] : [3, 2]);
+  await assertWorkflowRows(process.locator('.study-process-controls'), [2, 2]);
   const sections = await detail.locator('.case-study-body > section[data-study-section]').evaluateAll(nodes =>
     nodes.map(node => node.dataset.studySection)
   );
@@ -174,9 +169,8 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
     await assertWorkflowPhotos(panel, photos);
   }
   const panels = process.locator('[data-study-process-detail]');
-  await expect(panels.nth(0).locator('figcaption')).toHaveText('POS registers');
-  await expect(panels.nth(1).locator('figcaption')).toHaveText('Extender connection check');
-  await expect(panels.nth(2).locator('figcaption').first()).toContainText(/illustrat/i);
+  await expect(panels.nth(0).locator('figcaption')).toContainText(/POS.*extender/i);
+  await expect(panels.nth(1).locator('figcaption').first()).toContainText(/illustrat/i);
 }
 
 async function assertIndustrialWorkflow(process, { touch = false } = {}) {
@@ -197,14 +191,14 @@ async function assertIndustrialWorkflow(process, { touch = false } = {}) {
       topic: /patch panel.*switch.*dispatch/i,
     },
     {
-      title: 'Day 2 · Cabled the relocated TV',
+      title: 'Day 2 · Cabled for a new TV',
       photo: 'industrial-dining-cable.jpg',
       caption: 'Dining-area TV cable run',
       alt: /technician.*stepladder.*cable/i,
-      topic: /dining.*TV/i,
+      topic: 'I ran a separate Ethernet cable for the new TV in the dining-area.',
     },
   ];
-  await expect(steps.locator('strong')).toHaveText(['Inactive ports', 'Patch panel', 'Relocated TV']);
+  await expect(steps.locator('strong')).toHaveText(['Inactive ports', 'Patch panel', 'New TV']);
   expect(await steps.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))).toEqual(stepDetails.map(({ title }) => title));
   await assertWorkflowRows(process.locator('.study-process-controls'), [2, 1]);
   for (const [index, { title, photo, caption, alt, topic }] of stepDetails.entries()) {
@@ -214,7 +208,7 @@ async function assertIndustrialWorkflow(process, { touch = false } = {}) {
     await expect(step).toHaveAttribute('aria-pressed', 'true');
     const panel = process.locator('[data-study-process-detail]:visible');
     await expect(panel.locator(':scope > h4')).toHaveText(title);
-    await expect(panel).toContainText(topic);
+    await expect(panel.locator(':scope > p').first()).toHaveText(topic);
     await assertWorkflowPhotos(panel, [photo]);
     await expect(panel.locator('.study-process-pictures img')).toHaveAttribute('alt', alt);
     await expect(panel.locator('.study-process-pictures figcaption')).toContainText(caption);
@@ -402,7 +396,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       }
     }
     if (id === 'suzy-store-setup-lime-ridge-mall') {
-      await expect(facts).toContainText('Lime Ridge Mall');
+      await expect(facts.locator('dt:text-is("Site") + dd')).toHaveText('Lime Ridge Mall, Hamilton');
       await expect(facts).toContainText('Two-day visit');
       await assertSuzySetupWorkflow(detail);
     }
