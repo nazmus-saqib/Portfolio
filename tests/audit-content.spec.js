@@ -81,11 +81,10 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(digitalCase).toBeVisible();
   await expect(digitalCase).toContainText('Innovibiz Inc.');
   await expect(digitalCase).toContainText(/admin/i);
-  for (const id of ['mideast-fashion', 'retail-health-checks', 'industrial-network-support']) {
-    await expect(page.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
+  await expect(digitalCase.getByRole('link')).toHaveAttribute('href', /[?]project=mideast-fashion$/);
+  for (const id of ['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']) {
+    await expect(featured.locator(`.static-case a[href$="?project=${id}#case-${id}-process"]`)).toBeVisible();
   }
-  const suzy = featured.locator('.static-case').filter({ hasText: 'Suzy Store Setup at Lime Ridge Mall' });
-  await expect(suzy.getByRole('link')).toHaveAttribute('href', /[?]project=suzy-store-setup-lime-ridge-mall#case-suzy-store-setup-lime-ridge-mall-process$/);
   const employment = page.locator('#employment-history');
   await expect(employment.locator('dt')).toHaveCount(6);
   await expect(employment.locator('dt').nth(1)).toHaveText('UX Designer · Innovibiz Inc.');

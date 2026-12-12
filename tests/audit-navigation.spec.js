@@ -7,9 +7,7 @@ const fieldServiceCases = [
     id: 'retail-health-checks',
     title: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
     journeyLabel: 'Retail technology health checks',
-    firstWorkPhoto: 'retail-checkout-ethernet.webp',
-    galleryTitle: 'Work photos',
-    galleryLabel: 'From the work orders',
+    workflowTitle: 'What I did on each of the 11 days',
     task: /Ethernet cable.*adapter/i,
     outcome: /back online.*checkout test.*weak Wi-Fi/i,
   },
@@ -17,6 +15,7 @@ const fieldServiceCases = [
     id: 'suzy-store-setup-lime-ridge-mall',
     title: 'Suzy Store Setup at Lime Ridge Mall',
     journeyLabel: 'Suzy Store Setup',
+    workflowTitle: 'How I set up the store',
     task: /three (?:POS|point.of.sale) registers/i,
     outcome: /extender.*resolved|resolved.*extender/i,
   },
@@ -24,15 +23,18 @@ const fieldServiceCases = [
     id: 'industrial-network-support',
     title: 'Industrial site network support at Air Liquide Store, Hamilton',
     journeyLabel: 'Industrial Site Network Support',
-    firstWorkPhoto: 'industrial-rj45-tools.jpg',
-    galleryTitle: 'Work images',
-    galleryLabel: 'On-site work',
+    workflowTitle: 'What I did each day',
     task: /patch panel.*switch/i,
     outcome: /site contact signed the service release/i,
   },
 ];
 
-async function assertFieldCover(detail, firstWorkPhoto) {
+const oldNavyPhotosByDay = {
+  7: ['retail-pos-station.webp', 'retail-charging-adapter.webp'],
+  8: ['retail-checkout-ethernet.webp', 'retail-day8-checkout-cables.webp'],
+};
+
+async function assertFieldCover(detail) {
   const graphic = detail.locator('.case-cover--workflow .case-workflow-cover');
   await expect(graphic).toBeVisible();
   await expect(graphic.getByRole('listitem')).toHaveCount(3);
@@ -47,36 +49,65 @@ async function assertFieldCover(detail, firstWorkPhoto) {
   await expect(detail.locator('.case-cover-image, .case-cover-credit')).toHaveCount(0);
   await expect(detail).not.toContainText(/\b(?:AI.generated|cropped|label obscured)\b/i);
   await expect(detail).not.toContainText(/Cabling tools and cable|Who handled each part of the work|Field service team record/i);
-  if (firstWorkPhoto) {
-    const retainedPhoto = detail.locator('[data-study-picture-detail]').first().getByRole('img');
-    expect(await retainedPhoto.evaluate(image => new URL(image.src).pathname.split('/').at(-1))).toBe(firstWorkPhoto);
-    const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
-      nodes.map(node => node.id.split('-').at(-1))
-    );
-    expect(sections.indexOf('outcome')).toBeGreaterThanOrEqual(0);
-    expect(sections.indexOf('showcase')).toBeGreaterThan(sections.indexOf('outcome'));
-  }
+  const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
+    nodes.map(node => node.id.split('-').at(-1))
+  );
+  expect(sections).toContain('process');
+  expect(sections.indexOf('outcome')).toBeGreaterThan(sections.indexOf('process'));
+  await expect(detail.locator('.case-study-showcase, [data-study-gallery]')).toHaveCount(0);
 }
 
-async function assertHorizontalWorkflow(controls) {
+async function assertWorkflowRows(controls, expectedRowSizes) {
   const layout = await controls.evaluate(row => {
     const buttons = Array.from(row.querySelectorAll(':scope > button'));
-    const bounds = buttons.map(button => button.getBoundingClientRect());
+    const positions = buttons.map(button => button.getBoundingClientRect());
+    const rowTops = positions.map(rect => Math.round(rect.top));
     return {
       overflowX: getComputedStyle(row).overflowX,
-      scrolls: row.scrollWidth > row.clientWidth,
-      staysInViewport: row.getBoundingClientRect().right <= innerWidth,
-      singleRow: bounds.every(rect => Math.abs(rect.top - bounds[0].top) < 1),
-      fullHeight: bounds.every(rect => rect.height >= 48),
+      clipsHorizontally: row.scrollWidth > row.clientWidth,
+      staysInViewport: row.getBoundingClientRect().left >= 0 && row.getBoundingClientRect().right <= innerWidth,
+      rowSizes: Array.from(new Set(rowTops)).map(top => rowTops.filter(rowTop => rowTop === top).length),
+      followsRows: positions.every((rect, index) => index === 0 || rowTops[index] > rowTops[index - 1] ||
+        (rowTops[index] === rowTops[index - 1] && rect.left > positions[index - 1].left)),
+      fullHeight: positions.every(rect => rect.height >= 48),
       labelWhiteSpace: Array.from(new Set(buttons.map(button => getComputedStyle(button.querySelector('strong')).whiteSpace))),
     };
   });
-  expect(['auto', 'scroll']).toContain(layout.overflowX);
-  expect(layout.scrolls).toBe(true);
+  if (layout.clipsHorizontally) expect(['auto', 'scroll']).toContain(layout.overflowX);
   expect(layout.staysInViewport).toBe(true);
-  expect(layout.singleRow).toBe(true);
+  expect(layout.rowSizes).toEqual(expectedRowSizes);
+  expect(layout.followsRows).toBe(true);
   expect(layout.fullHeight).toBe(true);
   expect(layout.labelWhiteSpace).toEqual(['nowrap']);
+}
+
+async function assertWorkflowPhotos(panel, photos) {
+  const grid = panel.locator('.study-process-pictures');
+  if (!photos.length) {
+    await expect(grid).toHaveCount(0);
+    return;
+  }
+  await expect(grid).toBeVisible();
+  expect(await grid.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const pictures = grid.locator('.study-picture');
+  await expect(pictures).toHaveCount(photos.length);
+  await expect(pictures.filter({ visible: true })).toHaveCount(photos.length);
+  await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
+  expect(await pictures.locator('img').evaluateAll(images =>
+    images.map(image => new URL(image.src).pathname.split('/').at(-1))
+  )).toEqual(photos);
+  for (const picture of await pictures.all()) {
+    const image = picture.getByRole('img');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('alt', /\S/);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+    expect(await image.evaluate(node => node.getBoundingClientRect().width <= innerWidth)).toBe(true);
+    const imageUrl = await image.evaluate(node => node.src);
+    expect(new URL(imageUrl).origin).toBe(new URL(panel.page().url()).origin);
+    const fullSizePhoto = await picture.getByRole('link').evaluate(link => link.href);
+    expect(fullSizePhoto).toBe(imageUrl);
+  }
 }
 
 async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
@@ -110,13 +141,12 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
     },
   ];
   await expect(steps.locator('strong')).toHaveText(stepDetails.map(({ title }) => title));
-  if (touch) await assertHorizontalWorkflow(process.locator('.study-process-controls'));
+  await assertWorkflowRows(process.locator('.study-process-controls'), [3, 2]);
   const sections = await detail.locator('.case-study-body > section[data-study-section]').evaluateAll(nodes =>
     nodes.map(node => node.dataset.studySection)
   );
   expect(sections).toContain('process');
   expect(sections.indexOf('challenges')).toBeGreaterThan(sections.indexOf('process'));
-  await expect(detail.locator('.case-study-showcase, [data-study-gallery]')).toHaveCount(0);
   await expect(detail.getByRole('link', { name: 'Work images', exact: true })).toHaveCount(0);
 
   for (const [index, { title, photos, topics }] of stepDetails.entries()) {
@@ -127,28 +157,52 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
     const panel = process.locator('[data-study-process-detail]:visible');
     await expect(panel.getByRole('heading', { name: title, exact: true })).toBeVisible();
     for (const topic of topics) await expect(panel).toContainText(topic);
-    const grid = panel.locator('.study-process-pictures');
-    await expect(grid).toBeVisible();
-    expect(await grid.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
-    const pictures = grid.locator('.study-picture');
-    await expect(pictures).toHaveCount(photos.length);
-    await expect(pictures.filter({ visible: true })).toHaveCount(photos.length);
-    expect(await pictures.locator('img').evaluateAll(images =>
-      images.map(image => new URL(image.src).pathname.split('/').at(-1))
-    )).toEqual(photos);
-    for (const [photoIndex, picture] of (await pictures.all()).entries()) {
-      const image = picture.getByRole('img');
-      await expect(image).toBeVisible();
-      await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
-      expect(await image.evaluate(node => node.getBoundingClientRect().width <= innerWidth)).toBe(true);
-      const fullSizePhoto = await picture.getByRole('link').evaluate(link => new URL(link.href).pathname.split('/').at(-1));
-      expect(fullSizePhoto).toBe(photos[photoIndex]);
-    }
+    await assertWorkflowPhotos(panel, photos);
   }
   const panels = process.locator('[data-study-process-detail]');
   await expect(panels.nth(0).locator('figcaption')).toContainText(/illustrat/i);
   await expect(panels.nth(2).locator('figcaption').first()).toContainText(/illustrat/i);
+}
+
+async function assertIndustrialWorkflow(process, { touch = false } = {}) {
+  const steps = process.locator('[data-study-process-select]');
+  const stepDetails = [
+    {
+      title: 'Day 1 · Traced two inactive ports',
+      photo: 'industrial-rj45-tools.jpg',
+      caption: 'Day 1 · Replacement RJ45 jack',
+      alt: /cabl.*tool|tool.*cabl/i,
+      topic: /Port 1.*Port 6.*no signal.*RJ45/i,
+    },
+    {
+      title: 'Day 2 · Bypassed the patch panel',
+      photo: 'industrial-patch-panel-bypass.webp',
+      caption: 'Day 2 · Bypassed the patch panel',
+      alt: /working at the network rack/i,
+      topic: /patch panel.*switch.*dispatch/i,
+    },
+    {
+      title: 'Day 2 · Cabled the relocated TV',
+      photo: 'industrial-dining-cable.jpg',
+      caption: 'Dining-area TV cable run',
+      alt: /technician.*stepladder.*cable/i,
+      topic: /dining.*TV/i,
+    },
+  ];
+  await expect(steps.locator('strong')).toHaveText(stepDetails.map(({ title }) => title));
+  await assertWorkflowRows(process.locator('.study-process-controls'), [2, 1]);
+  for (const [index, { title, photo, caption, alt, topic }] of stepDetails.entries()) {
+    const step = steps.nth(index);
+    if (touch) await step.tap();
+    else await step.click();
+    await expect(step).toHaveAttribute('aria-pressed', 'true');
+    const panel = process.locator('[data-study-process-detail]:visible');
+    await expect(panel.locator(':scope > h4')).toHaveText(title);
+    await expect(panel).toContainText(topic);
+    await assertWorkflowPhotos(panel, [photo]);
+    await expect(panel.locator('.study-process-pictures img')).toHaveAttribute('alt', alt);
+    await expect(panel.locator('.study-process-pictures figcaption')).toContainText(caption);
+  }
 }
 
 test.beforeEach(async ({ page }) => {
@@ -182,22 +236,24 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
 });
 
-test('old Suzy gallery bookmarks open and focus the setup workflow', async ({ page, baseURL }) => {
-  const suzyId = 'suzy-store-setup-lime-ridge-mall';
-  const processHash = `#case-${suzyId}-process`;
-  const detail = page.getByRole('dialog', { name: 'Suzy Store Setup at Lime Ridge Mall', exact: true });
-  const workflow = detail.locator(processHash).getByRole('heading', { name: 'How I set up the store', exact: true });
-  for (const oldId of ['retail-storage-installation', 'suzy-store-setup', suzyId]) {
-    await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark#case-${oldId}-showcase`));
-    await expect(detail).toBeVisible();
-    const url = new URL(page.url());
-    expect(url.searchParams.get('project')).toBe(suzyId);
-    expect(url.searchParams.get('ref')).toBe('bookmark');
-    expect(url.hash).toBe(processHash);
-    await expect(workflow).toBeFocused();
-    await page.reload();
-    await expect(detail).toBeVisible();
-    await expect(workflow).toBeFocused();
+test('old field-service gallery bookmarks open and focus the corresponding workflows', async ({ page, baseURL }) => {
+  for (const { id, title, workflowTitle } of fieldServiceCases) {
+    const processHash = `#case-${id}-process`;
+    const detail = page.getByRole('dialog', { name: title, exact: true });
+    const workflow = detail.locator(processHash).getByRole('heading', { name: workflowTitle, exact: true });
+    const oldIds = id === 'suzy-store-setup-lime-ridge-mall' ? ['retail-storage-installation', 'suzy-store-setup', id] : [id];
+    for (const oldId of oldIds) {
+      await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark#case-${oldId}-showcase`));
+      await expect(detail).toBeVisible();
+      const url = new URL(page.url());
+      expect(url.searchParams.get('project')).toBe(id);
+      expect(url.searchParams.get('ref')).toBe('bookmark');
+      expect(url.hash).toBe(processHash);
+      await expect(workflow).toBeFocused();
+      await page.reload();
+      await expect(detail).toBeVisible();
+      await expect(workflow).toBeFocused();
+    }
   }
 });
 
@@ -297,13 +353,13 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   const reading = page.locator('#reading-view');
   await expect(reading.locator('[data-stop="innovibiz"] [data-project="mideast-fashion"]')).toBeVisible();
   const dynamic = reading.locator('[data-stop="dynamic"]');
-  for (const { id, title, journeyLabel, firstWorkPhoto, task, outcome } of fieldServiceCases) {
+  for (const { id, title, journeyLabel, task, outcome } of fieldServiceCases) {
     const button = dynamic.getByRole('button', { name: `Read ${journeyLabel} project story`, exact: true });
     await expect(button).toHaveAttribute('data-project', id);
     await button.click();
     const detail = page.getByRole('dialog', { name: title, exact: true });
     await expect(detail).toBeVisible();
-    await assertFieldCover(detail, firstWorkPhoto);
+    await assertFieldCover(detail);
     await expect(detail).toContainText('Dynamic Infotech');
     expect(new URL(page.url()).searchParams.get('project')).toBe(id);
     const facts = detail.locator('.case-study-facts');
@@ -312,6 +368,8 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     const lead = detail.locator('.case-study-lead');
     await expect(lead).toContainText(id === 'suzy-store-setup-lime-ridge-mall' ? /on[ -]?site setup at Suzy/i : /(?:only|sole) field technician on[ -]?site/i);
     await expect(detail).toContainText(task);
+    const process = detail.locator('[data-study-section="process"]');
+    await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
     if (id === 'retail-health-checks') {
       await expect(detail.locator('.case-study-facts')).toContainText('Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario');
       await expect(detail.locator('.case-study-facts')).toContainText('11 on-site days');
@@ -319,38 +377,23 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
       await detail.getByRole('link', { name: 'Full checklist' }).press('Enter');
       await expect(scope.getByRole('heading', { name: 'Full technology checklist' })).toBeFocused();
       await expect(scope).toContainText(/Wi-Fi.*time clocks.*traffic counters.*video wall/i);
+      await assertWorkflowRows(process.locator('.study-process-controls'), [6, 5]);
+      for (const [day, photos] of Object.entries(oldNavyPhotosByDay)) {
+        const step = process.getByRole('button', { name: new RegExp(`Day ${day} ·`) });
+        await step.click();
+        await expect(step).toHaveAttribute('aria-pressed', 'true');
+        await assertWorkflowPhotos(process.locator('[data-study-process-detail]:visible'), photos);
+      }
     }
-    const process = detail.locator('[data-study-section="process"]');
-    await expect(process.locator('[data-study-process-select]').nth(2)).toBeVisible();
     if (id === 'suzy-store-setup-lime-ridge-mall') {
       await expect(facts).toContainText('Lime Ridge Mall');
       await expect(facts).toContainText('Two-day visit');
       await assertSuzySetupWorkflow(detail);
     }
     if (id === 'industrial-network-support') {
-      const firstVisit = process.getByRole('button', { name: /Day 1 · Traced two inactive ports/i });
-      const returnVisit = process.getByRole('button', { name: /Day 2 · Bypassed the patch panel/i });
-      const tvRun = process.getByRole('button', { name: /Day 2 · Cabled the relocated TV/i });
-      const selectedStep = process.locator('[data-study-process-detail]:visible');
       await expect(facts).toContainText('Two-day visit');
       await expect(facts).toContainText('Air Liquide Store, Hamilton');
-      await expect(firstVisit).toBeVisible();
-      await expect(selectedStep).toContainText(/Port 1.*Port 6.*no signal.*RJ45/i);
-      await returnVisit.click();
-      await expect(selectedStep).toContainText(/patch panel.*switch.*dispatch/i);
-      await tvRun.click();
-      await expect(selectedStep).toContainText(/dining.*TV/i);
-      const photos = detail.locator('[data-study-picture-detail] img');
-      await expect(photos).toHaveCount(3);
-      await expect(photos.nth(0)).toHaveAttribute('src', /industrial-rj45-tools\.jpg$/);
-      await expect(photos.nth(0)).toHaveAttribute('alt', /cabl.*tool|tool.*cabl/i);
-      await expect(detail.getByRole('button', { name: 'Show Day 1 · Replacement RJ45 jack', exact: true })).toBeVisible();
-      const patchPanelPhoto = photos.nth(1);
-      await detail.getByRole('button', { name: 'Show Day 2 · Bypassed the patch panel', exact: true }).click();
-      await expect(patchPanelPhoto).toBeVisible();
-      await expect(patchPanelPhoto).toHaveAttribute('src', /industrial-patch-panel-bypass\.webp$/);
-      await expect(patchPanelPhoto).toHaveAttribute('alt', /working at the network rack/i);
-      await expect(photos.nth(2)).toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
+      await assertIndustrialWorkflow(process);
     }
     const result = detail.locator('[id$="-outcome"]');
     await detail.getByRole('link', { name: /Result/ }).press('Enter');
@@ -366,20 +409,19 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
 
   test('each Dynamic Infotech case fits its cover and loads its work photos', async ({ page, baseURL }) => {
     test.setTimeout(75_000);
-    for (const { id, firstWorkPhoto, galleryTitle, galleryLabel } of fieldServiceCases) {
+    for (const { id, title } of fieldServiceCases) {
       await page.goto(siteUrl(baseURL, `project=${id}`));
-      const detail = page.locator('#project-dialog');
+      const detail = page.getByRole('dialog', { name: title, exact: true });
       await expect(detail).toBeVisible();
-      await assertFieldCover(detail, firstWorkPhoto);
+      await assertFieldCover(detail);
+      const process = detail.locator('[data-study-section="process"]');
       if (id === 'suzy-store-setup-lime-ridge-mall') {
         await assertSuzySetupWorkflow(detail, { touch: true });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        continue;
       }
-      const photos = projects.find(project => project.id === id).richCaseStudy.showcase;
-      expect(photos.length).toBeGreaterThanOrEqual(2);
+      if (id === 'industrial-network-support') {
+        await assertIndustrialWorkflow(process, { touch: true });
+      }
       if (id === 'retail-health-checks') {
-        const process = detail.locator('[data-study-section="process"]');
         const steps = process.locator('[data-study-process-select]');
         const panels = process.locator('[data-study-process-detail]');
         const labels = [
@@ -396,8 +438,7 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
           'Day 11 · Network rack setup',
         ];
         await expect(steps.locator('strong')).toHaveText(labels);
-        const controls = process.locator('.study-process-controls');
-        await assertHorizontalWorkflow(controls);
+        await assertWorkflowRows(process.locator('.study-process-controls'), [6, 5]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
         await steps.first().focus();
@@ -405,7 +446,6 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
         const lastStep = steps.last();
         await expect(lastStep).toBeFocused();
         await expect(lastStep).toBeInViewport();
-        expect(await controls.evaluate(row => row.scrollLeft)).toBeGreaterThan(0);
         await page.keyboard.press('Enter');
         await expect(lastStep).toHaveAttribute('aria-pressed', 'true');
         await expect(panels.last().getByRole('heading', { name: labels.at(-1), exact: true })).toBeVisible();
@@ -416,6 +456,7 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
           const panel = panels.nth(index);
           await expect(panel.getByRole('heading', { name: label, exact: true })).toBeVisible();
           expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+          await assertWorkflowPhotos(panel, oldNavyPhotosByDay[index + 1] ?? []);
         }
         await expect(lastStep).toBeInViewport();
         await expect(panels.nth(3)).toContainText(/Network Support/i);
@@ -425,36 +466,6 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
         await expect(panels.nth(10)).toContainText(/switch/i);
         await expect(panels.nth(10)).toContainText(/cabl/i);
       }
-      await detail.getByRole('link', { name: galleryTitle, exact: false }).press('Enter');
-      await expect(detail.getByRole('heading', { name: galleryTitle, exact: true })).toBeFocused();
-
-      const gallery = detail.locator('[data-study-gallery]');
-      const controls = gallery.locator('[data-study-picture-select]');
-      const pictures = gallery.locator('[data-study-picture-detail]');
-      await expect(controls).toHaveCount(photos.length);
-      await expect(pictures).toHaveCount(photos.length);
-      await expect(detail.locator('.case-study-showcase .case-study-label')).toHaveText(galleryLabel);
-      await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
-
-      const firstImage = pictures.nth(0).getByRole('img');
-      await firstImage.scrollIntoViewIfNeeded();
-      await expect.poll(() => firstImage.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
-      for (let index = 1; index < photos.length; index += 1) {
-        await controls.nth(index).tap();
-        await expect(controls.nth(index)).toHaveAttribute('aria-pressed', 'true');
-        await expect(pictures.nth(index - 1)).toBeHidden();
-        const image = pictures.nth(index).getByRole('img');
-        await image.scrollIntoViewIfNeeded();
-        await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
-        await expect(image).toHaveAttribute('alt', photos[index].alt);
-        await expect(gallery.locator('[data-study-picture-status]')).toContainText(`Image ${index + 1} of ${photos.length}`);
-        expect(await image.evaluate(node => node.getBoundingClientRect().width <= innerWidth)).toBe(true);
-      }
-
-      await controls.nth(0).press('Enter');
-      await expect(controls.nth(0)).toHaveAttribute('aria-pressed', 'true');
-      await expect(pictures.nth(0)).toBeVisible();
-      await expect(pictures.nth(1)).toBeHidden();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   });

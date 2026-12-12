@@ -190,6 +190,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
   if (key === 'process') {
     if (!data.length) return '';
     const prefix = `case-${escapeHtml(projectId)}-process`;
+    const columns = isFieldService ? ` style="--study-step-columns:${Math.ceil(data.length / 2)}"` : '';
     const controls = data.map((step, index) => `<button type="button" id="${prefix}-control-${index}" data-study-process-select="${index}" aria-pressed="${index === 0}" aria-controls="${prefix}-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('');
     const panels = data.map((step, index) => {
       const pictures = step.pictures?.map((picture, pictureIndex) => renderPicture(picture, pictureIndex, assetUrl)).join('');
@@ -201,7 +202,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     }).join('');
     const body = `<p class="study-process-note">${escapeHtml(study.processNote || 'Here’s how the work moved from early research to prototypes.')}</p>
       <div class="study-process" data-study-process>
-        <div class="study-process-controls" role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${controls}</div>
+        <div class="study-process-controls"${columns} role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${controls}</div>
         <div class="study-process-panels">${panels}</div>
         <p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p>
       </div>`;

@@ -53,7 +53,7 @@ export const retailHealthChecks = {
     },
     sectionLabels: { process: '11-day visit', challenges: 'Troubleshooting', productDetails: 'Scope' },
     navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting', productDetails: 'Full checklist' },
-    processNote: 'Select a day to see what I checked, who I worked with and what we confirmed.',
+    processNote: 'Select a day to see what I checked, who I worked with and what we confirmed. Photos are available for Days 7 and 8.',
     process: [
       {
         stage: 'Day 1 · Headsets and radios',
@@ -89,11 +89,39 @@ export const retailHealthChecks = {
         stage: 'Day 7 · Intermittent checkout faults',
         activity: 'Staff reported connection drops, freezing, charging trouble and a scanner fault across four stations. I checked connections, restarted the affected iPads, and asked the manager to test transactions, including an idle-period retest. Charger swaps narrowed the charging fault to the adapter and InVue stand. A known-good scanner still failed at the affected station, pointing to its connection path.',
         output: 'The manager’s checkout retests passed. Store Support ordered a replacement stand after reviewing the adapter photos. I checked the remaining registers and found no other faults during that check.',
+        pictures: [
+          {
+            image: `${imageDirectory}/retail-pos-station.webp`,
+            title: 'Register and peripheral checks',
+            alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
+            caption: 'I checked the tablet and its peripherals before the manager tested checkout.',
+          },
+          {
+            image: `${imageDirectory}/retail-charging-adapter.webp`,
+            title: 'Charging adapter test',
+            alt: 'A blue-gloved hand holds the connector end of a charging adapter',
+            caption: 'I tested a working charger and flagged the original adapter for follow-up.',
+          },
+        ],
       },
       {
         stage: 'Day 8 · Offline register and printer batteries',
         activity: 'I checked the local switch and register connections with Level 2 support. A replacement Ethernet cable left the register offline, so I swapped the Ethernet adapter and restarted it. I also observed battery discharge and test-printed RFID labels on three Zebra printers, shared the results with Store Support and followed up on the stand delivery.',
         output: 'The register came back online, and the manager validated it with a full transaction and cash drawer check. Store Support provided the printer battery replacement request.',
+        pictures: [
+          {
+            image: retailImage,
+            title: 'Ethernet link check',
+            alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
+            caption: 'I checked the physical connection before restarting and retesting the register.',
+          },
+          {
+            image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
+            title: 'Offline register cabling',
+            alt: 'Blue and orange cables beneath the checkout counter',
+            caption: 'I traced the cabling under the counter before swapping the cable and adapter.',
+          },
+        ],
       },
       {
         stage: 'Day 9 · Checkout stand replacement',
@@ -121,32 +149,6 @@ export const retailHealthChecks = {
         title: 'A scanner worked at another checkout',
         detail: 'On Day 7, I compared the scanner with working equipment at another checkout to see whether the fault followed the device or the station.',
         response: 'A working scanner still failed at the affected register, which pointed to the connection path. I shared the result with Level 2 and store staff.',
-      },
-    ],
-    showcase: [
-      {
-        image: retailImage,
-        title: 'Ethernet link check',
-        alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
-        caption: 'I checked the physical connection before restarting and retesting the register.',
-      },
-      {
-        image: `${imageDirectory}/retail-pos-station.webp`,
-        title: 'Register and peripheral checks',
-        alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
-        caption: 'I checked the tablet and its peripherals before the manager tested checkout.',
-      },
-      {
-        image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
-        title: 'Offline register cabling',
-        alt: 'Blue and orange cables beneath the checkout counter',
-        caption: 'I traced the cabling under the counter before swapping the cable and adapter.',
-      },
-      {
-        image: `${imageDirectory}/retail-charging-adapter.webp`,
-        title: 'Charging adapter test',
-        alt: 'A blue-gloved hand holds the connector end of a charging adapter',
-        caption: 'I tested a working charger and flagged the original adapter for follow-up.',
       },
     ],
     evidenceIntro: 'The technology checklist covered systems throughout the store.',

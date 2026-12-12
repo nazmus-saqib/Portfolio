@@ -425,12 +425,18 @@ const legacyProjectIds = new Map([
   ['conference', 'human-appeal-ris25-promotion'],
 ]);
 
+const casesWithInlineWorkPhotos = new Set([
+  'retail-health-checks',
+  'suzy-store-setup-lime-ridge-mall',
+  'industrial-network-support',
+]);
+
 function syncProjectFromUrl() {
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');
   const id = legacyProjectIds.get(requestedId) ?? requestedId;
   const requestedHash = url.hash;
-  const isSuzySetup = id === 'suzy-store-setup-lime-ridge-mall';
+  const hasInlineWorkPhotos = casesWithInlineWorkPhotos.has(id);
 
   if (id && openProject(id, null, { updateUrl: false })) {
     if (id !== requestedId) {
@@ -441,21 +447,21 @@ function syncProjectFromUrl() {
       }
       url.searchParams.set('project', id);
     }
-    if (isSuzySetup && url.hash === `#case-${id}-showcase`) {
+    if (hasInlineWorkPhotos && url.hash === `#case-${id}-showcase`) {
       url.hash = `#case-${id}-process`;
     }
     if (id !== requestedId || url.hash !== requestedHash) {
       history.replaceState({ ...history.state, portfolioProject: id }, '', url);
     }
-    if (isSuzySetup && url.hash === `#case-${id}-process`) {
-      const focusSetup = () => {
+    if (hasInlineWorkPhotos && url.hash === `#case-${id}-process`) {
+      const focusWorkflow = () => {
         if (currentProjectId === id && window.location.hash === url.hash) {
           focusStudySection(document.querySelector('#dialog-content'), url.hash);
         }
       };
       // Native fragment navigation on load can clear focus set during module execution.
-      if (document.readyState === 'complete') focusSetup();
-      else window.addEventListener('load', () => requestAnimationFrame(focusSetup), { once: true });
+      if (document.readyState === 'complete') focusWorkflow();
+      else window.addEventListener('load', () => requestAnimationFrame(focusWorkflow), { once: true });
     }
     return;
   }

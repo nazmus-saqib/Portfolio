@@ -40,46 +40,49 @@ export const industrialNetworkSupport = {
     },
     sectionTitles: {
       process: 'What I did each day',
-      showcase: 'Work images',
     },
-    sectionLabels: { process: 'Field workflow', showcase: 'On-site work' },
-    navigationLabels: { process: 'Visit workflow', showcase: 'Work images' },
+    sectionLabels: { process: 'Field workflow' },
+    navigationLabels: { process: 'Visit workflow' },
     processNote: 'I traced the physical lines on site and agreed on the next steps with Level 2 support.',
     process: [
       {
         stage: 'Day 1 · Traced two inactive ports',
         activity: 'I worked with Level 2 support to trace Port 1 and Port 6 and found no signal on either line. We agreed to replace the existing wiring, so I ran a new Ethernet cable and installed an RJ45 jack.',
         output: 'Replacement wiring and a new RJ45 wall jack.',
+        pictures: [
+          {
+            image: industrialJackToolsImage,
+            title: 'Day 1 · Replacement RJ45 jack',
+            alt: 'An Ethernet cable and cable termination tools on the floor',
+            caption: 'I installed the RJ45 jack as part of replacing the wiring after Ports 1 and 6 showed no signal.',
+          },
+        ],
       },
       {
         stage: 'Day 2 · Bypassed the patch panel',
         activity: 'I worked with Level 2 support to trace a workstation that had lost internet access. We identified a problem at the patch panel, so I connected the line directly to the switch. When Port 1 had no connection and the dispatch desk’s connection dropped, we agreed to bypass the patch panel for those lines as well.',
         output: 'Direct switch connections for the workstation, Port 1, and the dispatch desk.',
+        pictures: [
+          {
+            image: industrialPatchPanelImage,
+            title: 'Day 2 · Bypassed the patch panel',
+            alt: 'Technician working at the network rack from a stepladder',
+            caption: 'After tracing the fault with Level 2 support, I moved the affected connections directly to the switch.',
+          },
+        ],
       },
       {
         stage: 'Day 2 · Cabled the relocated TV',
         activity: 'I ran a separate Ethernet cable to the dining-area TV’s new location.',
         output: 'A new Ethernet run for the relocated TV.',
-      },
-    ],
-    showcase: [
-      {
-        image: industrialJackToolsImage,
-        title: 'Day 1 · Replacement RJ45 jack',
-        alt: 'An Ethernet cable and cable termination tools on the floor',
-        caption: 'I installed the RJ45 jack as part of replacing the wiring after Ports 1 and 6 showed no signal.',
-      },
-      {
-        image: industrialPatchPanelImage,
-        title: 'Day 2 · Bypassed the patch panel',
-        alt: 'Technician working at the network rack from a stepladder',
-        caption: 'After tracing the fault with Level 2 support, I moved the affected connections directly to the switch.',
-      },
-      {
-        image: industrialDiningImage,
-        title: 'Dining-area TV cable run',
-        alt: 'A technician on a stepladder holding a cable near a wall',
-        caption: 'Illustration of the cable run to the dining-area TV’s new location.',
+        pictures: [
+          {
+            image: industrialDiningImage,
+            title: 'Dining-area TV cable run',
+            alt: 'A technician on a stepladder holding a cable near a wall',
+            caption: 'Illustration of the cable run to the dining-area TV’s new location.',
+          },
+        ],
       },
     ],
     outcome: {

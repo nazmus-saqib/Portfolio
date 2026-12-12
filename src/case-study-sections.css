@@ -63,6 +63,7 @@
 .study-persona-copy li+li { margin-top:5px; }
 .study-process-note { margin:0 0 21px; color:var(--study-muted); }
 .study-process-controls { display:flex; gap:7px; overflow-x:auto; padding:6px; scroll-padding-inline:6px; scrollbar-width:thin; }
+.case-study-detail--field-service .study-process-controls { display:grid; grid-template-columns:repeat(var(--study-step-columns),max-content); }
 .study-process-controls>button { display:flex; align-items:center; gap:8px; flex:none; min-height:48px; padding:10px 12px; border:1px solid #D2E6F2; border-radius:7px; background:#FFFFFF; text-align:left; }
 .study-process-controls>button>span { flex-shrink:0; white-space:nowrap; color:#526E82; font-size:.6875rem; }
 .study-process-controls>button>strong { font-size:.8125rem; line-height:1.5; font-weight:500; white-space:nowrap; }
