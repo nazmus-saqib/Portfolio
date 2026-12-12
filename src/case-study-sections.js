@@ -190,11 +190,15 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
   if (key === 'process') {
     if (!data.length) return '';
     const prefix = `case-${escapeHtml(projectId)}-process`;
-    const columns = isFieldService ? ` style="--study-step-columns:${Math.ceil(data.length / 2)}"` : '';
-    const controls = data.map((step, index) => `<button type="button" id="${prefix}-control-${index}" data-study-process-select="${index}" aria-pressed="${index === 0}" aria-controls="${prefix}-detail-${index}"><span>${number(index)}</span><strong>${escapeHtml(step.stage)}</strong></button>`).join('');
+    const wideColumns = Math.ceil(data.length / 2);
+    const compactColumns = Math.min(wideColumns, Math.max(2, Math.ceil(data.length / 4)));
+    const mediumColumns = data.length <= 5 ? wideColumns : Math.ceil(data.length / 3);
+    const columns = isFieldService ? ` style="--workflow-compact-columns:${compactColumns};--workflow-medium-columns:${mediumColumns};--workflow-wide-columns:${wideColumns}"` : '';
+    const initialIndex = Math.max(0, data.findIndex(step => step.initiallySelected));
+    const controls = data.map((step, index) => `<button type="button" id="${prefix}-control-${index}" data-study-process-select="${index}" aria-pressed="${index === initialIndex}" aria-controls="${prefix}-detail-${index}"${step.label ? ` aria-label="${escapeHtml(step.stage)}"` : ''}><span>${number(index)}</span><strong>${escapeHtml(step.label || step.stage)}</strong></button>`).join('');
     const panels = data.map((step, index) => {
       const pictures = step.pictures?.map((picture, pictureIndex) => renderPicture(picture, pictureIndex, assetUrl)).join('');
-      return `<article class="study-process-panel ${index === 0 ? 'is-selected' : ''}" id="${prefix}-detail-${index}" data-study-process-detail="${index}" aria-labelledby="${prefix}-control-${index}">
+      return `<article class="study-process-panel ${index === initialIndex ? 'is-selected' : ''}" id="${prefix}-detail-${index}" data-study-process-detail="${index}" aria-labelledby="${prefix}-control-${index}">
         <h4>${escapeHtml(step.stage)}</h4><p>${escapeHtml(step.activity)}</p>
         <dl><div><dt>Output</dt><dd>${escapeHtml(step.output)}</dd></div>${step.basis ? `<div><dt>Basis</dt><dd>${escapeHtml(step.basis)}</dd></div>` : ''}</dl>
         ${pictures ? `<div class="study-process-pictures">${pictures}</div>` : ''}
@@ -204,7 +208,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
       <div class="study-process" data-study-process>
         <div class="study-process-controls"${columns} role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${controls}</div>
         <div class="study-process-panels">${panels}</div>
-        <p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[0].stage)}</p>
+        <p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[initialIndex].stage)}</p>
       </div>`;
     return section(study, key, projectId, body);
   }
@@ -263,7 +267,10 @@ export function bindStudyInteractions(container) {
   container.querySelectorAll('[data-study-process]').forEach(process => {
     if (process.dataset.studyEnhanced) return;
     process.dataset.studyEnhanced = 'true';
-    process.querySelectorAll('[data-study-process-detail]').forEach((panel,index) => { panel.hidden = index !== 0; });
+    const selected = process.querySelector('[data-study-process-select][aria-pressed="true"]')?.dataset.studyProcessSelect;
+    process.querySelectorAll('[data-study-process-detail]').forEach(panel => {
+      panel.hidden = panel.dataset.studyProcessDetail !== selected;
+    });
   });
   container.querySelectorAll('[data-study-journeys]').forEach(journeys => {
     if (journeys.dataset.studyEnhanced) return;
@@ -316,7 +323,8 @@ export function bindStudyInteractions(container) {
       const selected = button.dataset.studyProcessSelect;
       process.querySelectorAll('[data-study-process-select]').forEach(item => item.setAttribute('aria-pressed',String(item===button)));
       process.querySelectorAll('[data-study-process-detail]').forEach(panel => { panel.hidden = panel.dataset.studyProcessDetail !== selected; panel.classList.toggle('is-selected',!panel.hidden); });
-      process.querySelector('[data-study-process-status]').textContent = `Selected stage: ${button.querySelector('strong').textContent}`;
+      const stage = button.getAttribute('aria-label') || button.querySelector('strong').textContent;
+      process.querySelector('[data-study-process-status]').textContent = `Selected stage: ${stage}`;
     } else if (button.hasAttribute('data-study-persona-select')) {
       const personas = button.closest('[data-study-personas]');
       personas.querySelectorAll('[data-study-persona-select]').forEach(item => item.setAttribute('aria-pressed',String(item===button)));

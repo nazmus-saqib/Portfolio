@@ -140,10 +140,15 @@ function renderCaseStudy(project, options) {
   const showcaseTitle = study.sectionTitles?.showcase || (isFieldService ? 'Work photos' : 'Prototype screens');
   const showcaseLabel = isFieldService ? 'Work photos' : 'Explore the prototype screens';
   const showcaseLink = hasShowcase && { id: 'showcase', label: study.navigationLabels?.showcase || showcaseLabel };
+  const processLink = study.process?.length && { id: 'process', label: isFieldService ? 'Work & photos' : study.navigationLabels?.process || 'Design thinking' };
+  const processMarkup = renderStudySection(study, 'process', studyOptions);
+  const metadata = `${renderProjectTools(project)}
+    <dl class="case-study-facts">${facts.map(fact => `<div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`).join('')}</dl>`;
   const navigation = [
+    isFieldService && processLink,
     isFieldService && { id: 'brief', label: 'The job' },
     study.personas?.length && { id: 'personas', label: 'Personas' },
-    study.process?.length && { id: 'process', label: study.navigationLabels?.process || 'Design thinking' },
+    !isFieldService && processLink,
     study.challenges?.length && (study.navigationLabels?.challenges || study.challenges.some(item => item.pictures?.length)) && { id: 'challenges', label: study.navigationLabels?.challenges || 'Design solutions' },
     study.registrationJourneys && { id: 'registrationJourneys', label: 'Registration journeys' },
     study.sketches && { id: 'sketches', label: 'Sketches' },
@@ -172,19 +177,20 @@ function renderCaseStudy(project, options) {
       <p class="case-study-label">Project case study</p>
       <h2 id="dialog-title">${escapeHtml(project.title)}</h2>
       <div class="case-study-lead">${paragraphs(study.lead || project.summary)}</div>
-      ${renderProjectTools(project)}
-      <dl class="case-study-facts">${facts.map(fact => `<div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`).join('')}</dl>
+      ${isFieldService ? '' : metadata}
       ${websiteLink}
       ${navigation.length ? `<nav class="case-study-navigation" aria-label="${escapeHtml(project.title)} case study">${navigation.map(item => `<a data-case-nav href="#${escapeHtml(sectionId(item.id))}"><span>${escapeHtml(item.label)}</span><span aria-hidden="true">↓</span></a>`).join('')}</nav>` : ''}
     </header>
     <div class="case-body case-study-body">
+      ${isFieldService ? processMarkup : ''}
       <section class="case-study-section case-study-brief" id="${escapeHtml(sectionId('brief'))}" aria-labelledby="${escapeHtml(sectionId('brief-heading'))}">
         <p class="case-study-label">The brief</p><h3 id="${escapeHtml(sectionId('brief-heading'))}">${escapeHtml(study.context?.heading || 'What we needed to solve')}</h3>
         <div class="case-study-prose">${paragraphs(study.context?.body)}</div>
+        ${isFieldService ? metadata : ''}
         ${contribution?.items?.length ? `<div class="case-brief-contribution"><h4>My contribution</h4><ul class="case-contribution-list">${contribution.items.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
       </section>
       ${renderStudySection(study, 'personas', studyOptions)}
-      ${renderStudySection(study, 'process', studyOptions)}
+      ${isFieldService ? '' : processMarkup}
       ${renderStudySection(study, 'challenges', studyOptions)}
       ${renderStudySection(study, 'registrationJourneys', studyOptions)}
       ${renderStudySection(study, 'sketches', studyOptions)}

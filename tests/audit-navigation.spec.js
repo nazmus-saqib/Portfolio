@@ -52,8 +52,10 @@ async function assertFieldCover(detail) {
   const sections = await detail.locator('.case-study-body > section[id]').evaluateAll(nodes =>
     nodes.map(node => node.id.split('-').at(-1))
   );
-  expect(sections).toContain('process');
+  expect(sections[0]).toBe('process');
+  expect(sections.indexOf('brief')).toBeGreaterThan(sections.indexOf('process'));
   expect(sections.indexOf('outcome')).toBeGreaterThan(sections.indexOf('process'));
+  await expect(detail.locator('.case-study-navigation a').first()).toHaveText(/Work & photos/);
   await expect(detail.locator('.case-study-showcase, [data-study-gallery]')).toHaveCount(0);
 }
 
@@ -64,21 +66,32 @@ async function assertWorkflowRows(controls, expectedRowSizes) {
     const rowTops = positions.map(rect => Math.round(rect.top));
     return {
       overflowX: getComputedStyle(row).overflowX,
-      clipsHorizontally: row.scrollWidth > row.clientWidth,
+      clipsHorizontally: row.scrollWidth > row.clientWidth || buttons.some(button => button.scrollWidth > button.clientWidth + 1),
       staysInViewport: row.getBoundingClientRect().left >= 0 && row.getBoundingClientRect().right <= innerWidth,
       rowSizes: Array.from(new Set(rowTops)).map(top => rowTops.filter(rowTop => rowTop === top).length),
       followsRows: positions.every((rect, index) => index === 0 || rowTops[index] > rowTops[index - 1] ||
         (rowTops[index] === rowTops[index - 1] && rect.left > positions[index - 1].left)),
       fullHeight: positions.every(rect => rect.height >= 48),
+      wholeWords: buttons.every(button => {
+        const label = button.querySelector('strong').firstChild;
+        return [...label.textContent.matchAll(/\S+/g)].every(word => {
+          const range = document.createRange();
+          range.setStart(label, word.index);
+          range.setEnd(label, word.index + word[0].length);
+          return range.getClientRects().length === 1;
+        });
+      }),
       labelWhiteSpace: Array.from(new Set(buttons.map(button => getComputedStyle(button.querySelector('strong')).whiteSpace))),
     };
   });
-  if (layout.clipsHorizontally) expect(['auto', 'scroll']).toContain(layout.overflowX);
+  expect(layout.clipsHorizontally).toBe(false);
+  expect(layout.overflowX).toBe('visible');
   expect(layout.staysInViewport).toBe(true);
   expect(layout.rowSizes).toEqual(expectedRowSizes);
   expect(layout.followsRows).toBe(true);
   expect(layout.fullHeight).toBe(true);
-  expect(layout.labelWhiteSpace).toEqual(['nowrap']);
+  expect(layout.wholeWords).toBe(true);
+  expect(layout.labelWhiteSpace).toEqual(['normal']);
 }
 
 async function assertWorkflowPhotos(panel, photos) {
@@ -116,12 +129,12 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
   const stepDetails = [
     {
       title: 'POS setup and registration',
-      photos: ['suzy-pos-setup.jpg'],
+      photos: ['suzy-pos-registers.webp'],
       topics: [/Store Tech Support.*register(?:ed|ing)?.*store network/i],
     },
     {
       title: 'Extender troubleshooting',
-      photos: ['suzy-pos-setup.jpg'],
+      photos: ['suzy-extender-troubleshooting.webp'],
       topics: [/signal|connection/i, /Level 2/i],
     },
     {
@@ -140,8 +153,9 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
       topics: [/CCTV/i, /counter/i],
     },
   ];
-  await expect(steps.locator('strong')).toHaveText(stepDetails.map(({ title }) => title));
-  await assertWorkflowRows(process.locator('.study-process-controls'), [3, 2]);
+  await expect(steps.locator('strong')).toHaveText(['POS setup', 'Extender', 'Network rack', 'Workstation', 'CCTV camera']);
+  expect(await steps.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))).toEqual(stepDetails.map(({ title }) => title));
+  await assertWorkflowRows(process.locator('.study-process-controls'), touch ? [2, 2, 1] : [3, 2]);
   const sections = await detail.locator('.case-study-body > section[data-study-section]').evaluateAll(nodes =>
     nodes.map(node => node.dataset.studySection)
   );
@@ -160,7 +174,8 @@ async function assertSuzySetupWorkflow(detail, { touch = false } = {}) {
     await assertWorkflowPhotos(panel, photos);
   }
   const panels = process.locator('[data-study-process-detail]');
-  await expect(panels.nth(0).locator('figcaption')).toContainText(/illustrat/i);
+  await expect(panels.nth(0).locator('figcaption')).toHaveText('POS registers');
+  await expect(panels.nth(1).locator('figcaption')).toHaveText('Extender connection check');
   await expect(panels.nth(2).locator('figcaption').first()).toContainText(/illustrat/i);
 }
 
@@ -189,7 +204,8 @@ async function assertIndustrialWorkflow(process, { touch = false } = {}) {
       topic: /dining.*TV/i,
     },
   ];
-  await expect(steps.locator('strong')).toHaveText(stepDetails.map(({ title }) => title));
+  await expect(steps.locator('strong')).toHaveText(['Inactive ports', 'Patch panel', 'Relocated TV']);
+  expect(await steps.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))).toEqual(stepDetails.map(({ title }) => title));
   await assertWorkflowRows(process.locator('.study-process-controls'), [2, 1]);
   for (const [index, { title, photo, caption, alt, topic }] of stepDetails.entries()) {
     const step = steps.nth(index);
@@ -437,8 +453,12 @@ test.describe('Technical Support cases on a narrow touch screen', () => {
           'Day 10 · Register and network follow-up',
           'Day 11 · Network rack setup',
         ];
-        await expect(steps.locator('strong')).toHaveText(labels);
-        await assertWorkflowRows(process.locator('.study-process-controls'), [6, 5]);
+        await expect(steps.locator('strong')).toHaveText(['Radios', 'Printers', 'Phone', 'Wi-Fi', 'Handheld', 'Payment', 'Checkout', 'Offline register', 'Stand', 'Network', 'Rack setup']);
+        expect(await steps.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label')))).toEqual(labels);
+        await assertWorkflowRows(process.locator('.study-process-controls'), [3, 3, 3, 2]);
+        await expect(steps.nth(7)).toHaveAttribute('aria-pressed', 'true');
+        await expect(panels.nth(7).getByRole('heading', { name: labels[7], exact: true })).toBeVisible();
+        await assertWorkflowPhotos(panels.nth(7), oldNavyPhotosByDay[8]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
         await steps.first().focus();

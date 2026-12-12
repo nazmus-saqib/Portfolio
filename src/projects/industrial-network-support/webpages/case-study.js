@@ -47,6 +47,7 @@ export const industrialNetworkSupport = {
     process: [
       {
         stage: 'Day 1 · Traced two inactive ports',
+        label: 'Inactive ports',
         activity: 'I worked with Level 2 support to trace Port 1 and Port 6 and found no signal on either line. We agreed to replace the existing wiring, so I ran a new Ethernet cable and installed an RJ45 jack.',
         output: 'Replacement wiring and a new RJ45 wall jack.',
         pictures: [
@@ -60,6 +61,7 @@ export const industrialNetworkSupport = {
       },
       {
         stage: 'Day 2 · Bypassed the patch panel',
+        label: 'Patch panel',
         activity: 'I worked with Level 2 support to trace a workstation that had lost internet access. We identified a problem at the patch panel, so I connected the line directly to the switch. When Port 1 had no connection and the dispatch desk’s connection dropped, we agreed to bypass the patch panel for those lines as well.',
         output: 'Direct switch connections for the workstation, Port 1, and the dispatch desk.',
         pictures: [
@@ -73,6 +75,7 @@ export const industrialNetworkSupport = {
       },
       {
         stage: 'Day 2 · Cabled the relocated TV',
+        label: 'Relocated TV',
         activity: 'I ran a separate Ethernet cable to the dining-area TV’s new location.',
         output: 'A new Ethernet run for the relocated TV.',
         pictures: [

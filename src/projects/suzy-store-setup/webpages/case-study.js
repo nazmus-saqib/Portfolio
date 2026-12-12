@@ -2,12 +2,6 @@ import { fieldRole } from '../../dynamic-infotech/defaults.js';
 
 const imageDirectory = '/projects/suzy-store-setup/images';
 const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
-const suzyPosPicture = {
-  image: suzyPosImage,
-  title: 'Checkout registers and network extender',
-  alt: 'Two views of checkout counters, one with a technician handling a network device',
-  caption: 'Illustration of the checkout installation and the extender involved in the connectivity issue.',
-};
 
 export const suzyStoreSetup = {
   id: 'suzy-store-setup-lime-ridge-mall',
@@ -54,18 +48,33 @@ export const suzyStoreSetup = {
     process: [
       {
         stage: 'POS setup and registration',
+        label: 'POS setup',
         activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.',
         output: 'Three POS registers set up and registered on the network.',
-        pictures: [suzyPosPicture],
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-pos-registers.webp`,
+            title: 'POS registers',
+            alt: 'Two POS registers with keyboards and receipt printers at the Suzy checkout counter',
+          },
+        ],
       },
       {
         stage: 'Extender troubleshooting',
+        label: 'Extender',
         activity: 'The extender had no signal and could not connect. I worked with Level 2 to troubleshoot the issue and get it connected.',
         output: 'The extender connection issue was resolved.',
-        pictures: [suzyPosPicture],
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-extender-troubleshooting.webp`,
+            title: 'Extender connection check',
+            alt: 'Technician checking the network extender at the Suzy checkout counter',
+          },
+        ],
       },
       {
         stage: 'Network rack and music amplifier',
+        label: 'Network rack',
         activity: 'I installed the switch, router, UPS battery backup, Cloudcover, and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
         output: 'Network and backup power equipment installed, with the music amplifier set up.',
         pictures: [
@@ -84,6 +93,7 @@ export const suzyStoreSetup = {
       },
       {
         stage: 'Manager’s workstation and telephones',
+        label: 'Workstation',
         activity: 'I set up the computer and printer in the manager’s office and set up the store telephones.',
         output: 'Manager’s workstation, printer, and store telephones set up.',
         pictures: [
@@ -101,6 +111,7 @@ export const suzyStoreSetup = {
       },
       {
         stage: 'CCTV camera and counter installation',
+        label: 'CCTV camera',
         activity: 'I installed the digital CCTV camera and the counter as part of the store setup.',
         output: 'Digital CCTV camera and counter installed.',
         pictures: [

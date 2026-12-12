@@ -57,36 +57,43 @@ export const retailHealthChecks = {
     process: [
       {
         stage: 'Day 1 · Headsets and radios',
+        label: 'Radios',
         activity: 'I tested headset charging, speakers and microphones, then checked each radio. Several headsets and one radio failed. I checked the charging dock, separated the faulty units and confirmed the replacement route with Store Support. I kept dispatch informed.',
         output: 'I cleaned the dock, organized the cables and handed the faulty units and test findings to store management.',
       },
       {
         stage: 'Day 2 · Charging docks and printers',
+        label: 'Printers',
         activity: 'I found a disconnected power cable, reconnected it and verified both mobile charging docks. I tested power, network, display and printing on eight Zebra printers. Store Support helped resolve two of the four printer faults and recorded the other two for battery replacement. I also ran a color test on the office printer to check its supply warnings and tested the manager PCs and Surface Pro workstation.',
         output: 'Both charging docks worked. Store management received the printer findings and the remaining battery requests.',
       },
       {
         stage: 'Day 3 · Phone activation',
+        label: 'Phone',
         activity: 'I tested calls, hold, park and transfer on the desk phone and checked Zoom Phone on all eight handhelds. One handheld needed activation. I confirmed the scope with store staff and worked with Store Support, who escalated the activation to their higher-level team.',
         output: 'I activated the device and confirmed calls worked with store staff.',
       },
       {
         stage: 'Day 4 · Store Wi-Fi and batteries',
+        label: 'Wi-Fi',
         activity: 'I surveyed Wi-Fi across the store and used ping to check connectivity. I found weak coverage near the back office, loading dock and checkout. I escalated the issue from Store Support to Network Support. I also confirmed the two affected Zebra printers with Store Support before replacing their batteries.',
         output: 'Network Support resolved the Wi-Fi issue, and I verified strong signal throughout the store with staff.',
       },
       {
         stage: 'Day 5 · Handheld device audit',
+        label: 'Handheld',
         activity: 'I checked power, keys, app launch and battery swaps on the Zebra handhelds. Store staff confirmed that every unit was accounted for. Store Support walked me through Device Locator to check whether each device was reporting.',
         output: 'All handhelds were accounted for and reporting. The spare batteries tested healthy and went back on the dock.',
       },
       {
         stage: 'Day 6 · Payment devices',
+        label: 'Payment',
         activity: 'The Verifone payment devices displayed “lane closed.” Store Support identified an outage on the secondary connection and provided the pairing instructions. I escalated the connection issue to Network Support and followed up by email and phone until Store Support confirmed the result.',
         output: 'The secondary connection stabilized. Payments and receipt printing worked, and Store Support confirmed closure.',
       },
       {
         stage: 'Day 7 · Intermittent checkout faults',
+        label: 'Checkout',
         activity: 'Staff reported connection drops, freezing, charging trouble and a scanner fault across four stations. I checked connections, restarted the affected iPads, and asked the manager to test transactions, including an idle-period retest. Charger swaps narrowed the charging fault to the adapter and InVue stand. A known-good scanner still failed at the affected station, pointing to its connection path.',
         output: 'The manager’s checkout retests passed. Store Support ordered a replacement stand after reviewing the adapter photos. I checked the remaining registers and found no other faults during that check.',
         pictures: [
@@ -106,6 +113,8 @@ export const retailHealthChecks = {
       },
       {
         stage: 'Day 8 · Offline register and printer batteries',
+        label: 'Offline register',
+        initiallySelected: true,
         activity: 'I checked the local switch and register connections with Level 2 support. A replacement Ethernet cable left the register offline, so I swapped the Ethernet adapter and restarted it. I also observed battery discharge and test-printed RFID labels on three Zebra printers, shared the results with Store Support and followed up on the stand delivery.',
         output: 'The register came back online, and the manager validated it with a full transaction and cash drawer check. Store Support provided the printer battery replacement request.',
         pictures: [
@@ -125,16 +134,19 @@ export const retailHealthChecks = {
       },
       {
         stage: 'Day 9 · Checkout stand replacement',
+        label: 'Stand',
         activity: 'I installed the replacement InVue stand and new POS register unit for the station with the Day 7 charging fault. I handed the removed equipment to store management.',
         output: 'Store management confirmed a test transaction and closed the checkout issue.',
       },
       {
         stage: 'Day 10 · Register and network follow-up',
+        label: 'Network',
         activity: 'During another register audit, I restarted tablets to clear recurring warnings and sent Store Support the tablet health report. They reported that the secondary network was down. I checked the rack router and reported that no secondary network cable was connected. For the scanner, I restarted the connected equipment, moved the scanner cable from the stand to the printer and reset the scanner.',
         output: 'Support confirmed the network was stable and verified the scanner fix. Store Support identified a handheld printer assigned to another store and reinstalled the RFID app. Store staff verified the app, and the printer batteries were replaced.',
       },
       {
         stage: 'Day 11 · Network rack setup',
+        label: 'Rack setup',
         activity: 'I installed a network switch in the server rack and reorganized the cabling.',
         output: 'The rack was left with cleaner, better-organized cabling.',
       },
