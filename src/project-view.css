@@ -6,6 +6,7 @@
 .case-thumb { display:block; position:relative; width:80px; height:76px; overflow:hidden; border-radius:7px; background:var(--case-accent,#EAF6FD); border:1px solid #173A5544; }
 .case-thumb>img { width:100%; height:100%; object-fit:cover; object-position:top; }
 .case-open[data-project="suzy-store-setup-lime-ridge-mall"] .case-thumb>img { object-fit:contain; object-position:center; }
+.case-open[data-project="retail-health-checks"] .case-thumb>img { object-position:center; }
 .case-thumb>.case-illustration { display:block; height:100%; width:100%; object-fit:cover; }
 .case-card-copy { min-width:0; display:flex; flex-direction:column; gap:7px; overflow-wrap:anywhere; }
 .case-card-company { font-size:.875rem; line-height:1.5; letter-spacing:.4px; text-transform:uppercase; color:#526E82; }

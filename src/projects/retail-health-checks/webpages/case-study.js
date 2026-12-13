@@ -1,7 +1,7 @@
 import { fieldRole } from '../../dynamic-infotech/defaults.js';
 
 const imageDirectory = '/projects/retail-health-checks/images';
-const retailImage = `${imageDirectory}/retail-checkout-ethernet.webp`;
+const rackPhoto = `${imageDirectory}/retail-day11-network-rack.webp`;
 
 export const retailHealthChecks = {
   id: 'retail-health-checks',
@@ -13,7 +13,7 @@ export const retailHealthChecks = {
   summary: 'Over 11 on-site days, I checked Old Navy’s store technology, troubleshot register and payment faults, and coordinated repairs and retests with store staff and remote support.',
   role: fieldRole,
   tools: ['Technology health-check checklist', 'Ethernet cable and adapter swaps', 'Comparative device testing', 'Store-led transaction tests', 'Support handoff'],
-  image: retailImage,
+  image: rackPhoto,
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
@@ -183,7 +183,7 @@ export const retailHealthChecks = {
         ],
         pictures: [
           {
-            image: retailImage,
+            image: `${imageDirectory}/retail-checkout-ethernet.webp`,
             title: 'Ethernet link check',
             alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
           },
@@ -234,7 +234,7 @@ export const retailHealthChecks = {
         work: 'I installed a network switch and organized the cabling in the server rack.',
         pictures: [
           {
-            image: `${imageDirectory}/retail-day11-network-rack.webp`,
+            image: rackPhoto,
             title: 'Network switch and rack cabling',
             alt: 'Technician on a ladder working with blue cables in a wall-mounted network rack',
           },
