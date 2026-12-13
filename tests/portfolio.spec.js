@@ -358,6 +358,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     'Request to delivery',
   ];
   await expect(page.locator('#company-card .project-chips button')).toHaveText(identifyProjectTitles);
+  const dynamicProjectTitles = ['Suzy Store Setup', 'Industrial Site Network Support', 'Retail technology health checks'];
   await expect(page.locator('#company-dates')).toHaveText('Oct 2024–Present');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
   await expect(page.locator('#previous-stop')).toHaveAttribute('aria-label', 'More recent role');
@@ -386,7 +387,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
     if (company === 'Dynamic Infotech') {
       await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
-      await expect(projectLinks).toHaveText(['Retail technology health checks', 'Suzy Store Setup', 'Industrial Site Network Support']);
+      await expect(projectLinks).toHaveText(dynamicProjectTitles);
     }
     const worldLabel = page.getByRole('button', { name: `Visit company ${chapter} ${company}`, exact: true });
     await expect(worldLabel).toHaveAttribute('aria-pressed', 'true');
@@ -417,6 +418,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(readingCards.locator('.job-dates > span:first-child')).toHaveText(journeyStops.map(stop => stop.period));
   await expect(readingCards.locator(':scope > .job-dates + .company-projects')).toHaveCount(companies.length);
   await expect(readingCards.first().locator('.project-chips button')).toHaveText(identifyProjectTitles);
+  await expect(page.locator('#reading-view [data-stop="dynamic"] .project-chips button')).toHaveText(dynamicProjectTitles);
   await expect(readingCards.locator(':scope > .job-dates + .company-projects [data-project="identify"]')).toBeVisible();
   await expect(page.locator('#reading-view [data-stop="innovibiz"] .employment-type')).toHaveText('Part-time');
   await expect(page.locator('#reading-view')).not.toContainText(/\bUPS\b|Staples/i);
