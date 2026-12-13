@@ -88,9 +88,20 @@ document.querySelector('#app').innerHTML = `
     <div id="dialog-content"></div>
     <dialog class="case-photo-dialog" id="case-photo-dialog" aria-labelledby="case-photo-title">
       <header class="case-photo-header">
-        <h2 id="case-photo-title"></h2>
+        <h2 id="case-photo-title" aria-live="polite" aria-atomic="true"></h2>
         <button type="button" class="icon-button" id="case-photo-close" aria-label="Close photo" autofocus>${icons.close}</button>
       </header>
+      <div class="case-photo-stage"></div>
+      <nav class="case-photo-nav" aria-label="Photo navigation">
+        <button type="button" id="case-photo-previous" aria-disabled="true">
+          ${icons.previous}
+          <span><span class="case-photo-direction">Previous photo</span><span class="case-photo-nav-title"></span></span>
+        </button>
+        <button type="button" id="case-photo-next" aria-disabled="true">
+          <span><span class="case-photo-direction">Next photo</span><span class="case-photo-nav-title"></span></span>
+          ${icons.next}
+        </button>
+      </nav>
     </dialog>
   </dialog>
   <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-title" aria-describedby="email-description">
@@ -411,20 +422,55 @@ function projectUrl(id) {
 
 const photoDialog = document.querySelector('#case-photo-dialog');
 const photoTitle = document.querySelector('#case-photo-title');
+const photoStage = photoDialog.querySelector('.case-photo-stage');
 const photoImage = document.createElement('img');
+const photoControls = [
+  { button: document.querySelector('#case-photo-previous'), offset: -1, label: 'Previous photo' },
+  { button: document.querySelector('#case-photo-next'), offset: 1, label: 'Next photo' },
+];
+let casePhotos = [];
+let currentPhotoIndex = -1;
+
+function showCasePhoto(index) {
+  const photo = casePhotos[index];
+  if (!photo) return;
+
+  currentPhotoIndex = index;
+  photoTitle.textContent = photo.dataset.photoTitle;
+  photoImage.alt = photo.querySelector('img').alt;
+  photoImage.src = photo.dataset.workPhoto;
+  for (const { button, offset, label } of photoControls) {
+    const title = casePhotos[index + offset]?.dataset.photoTitle;
+    button.setAttribute('aria-disabled', String(!title));
+    button.setAttribute('aria-label', title ? `${label}, ${title}` : label);
+    button.querySelector('.case-photo-nav-title').textContent = title || '';
+  }
+}
 
 function openCasePhoto(trigger) {
-  photoTitle.textContent = trigger.dataset.photoTitle;
-  photoImage.alt = trigger.querySelector('img').alt;
-  photoImage.src = trigger.dataset.workPhoto;
-  photoDialog.append(photoImage);
+  casePhotos = [...trigger.closest('#dialog-content').querySelectorAll('[data-work-photo]')];
+  showCasePhoto(casePhotos.indexOf(trigger));
+  photoStage.append(photoImage);
   trigger.focus({ preventScroll: true });
   photoDialog.showModal();
 }
 
+for (const { button, offset } of photoControls) {
+  button.addEventListener('click', () => showCasePhoto(currentPhotoIndex + offset));
+}
+photoDialog.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!offset) return;
+  event.preventDefault();
+  showCasePhoto(currentPhotoIndex + offset);
+});
 document.querySelector('#case-photo-close').addEventListener('click', () => photoDialog.close());
 photoDialog.addEventListener('close', () => {
-  if (!photoDialog.open) photoImage.remove();
+  if (photoDialog.open) return;
+  photoImage.remove();
+  casePhotos = [];
+  currentPhotoIndex = -1;
 });
 photoDialog.addEventListener('click', event => {
   if (event.target !== photoDialog) return;
