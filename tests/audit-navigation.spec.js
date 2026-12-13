@@ -333,6 +333,43 @@ async function assertFieldWidth(detail) {
   await assertTaskPhotoSizing(detail);
 }
 
+async function assertLiveWebsite(detail, { label, url }) {
+  const entries = detail.locator('.case-prototype-entry');
+  await expect(entries.first()).toHaveAttribute('aria-label', 'Live website');
+  const website = entries.and(detail.locator('[aria-label="Live website"]'));
+  await expect(website).toHaveCount(1);
+  const link = website.getByRole('link', { name: label });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', url);
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /(?:^|\s)noopener(?:\s|$)/);
+  await expect(link).toHaveAttribute('rel', /(?:^|\s)noreferrer(?:\s|$)/);
+  await link.scrollIntoViewIfNeeded();
+  expect(await website.evaluate(node => {
+    const { left, right } = node.getBoundingClientRect();
+    return left >= 0 && right <= innerWidth && node.scrollWidth <= node.clientWidth + 1;
+  })).toBe(true);
+}
+
+const midEastWebsite = {
+  label: 'Visit the current Mid East Fashion storefront',
+  url: 'https://mideastfashion.ca/',
+};
+
+async function assertMidEastCover(detail) {
+  const cover = detail.locator('.case-cover-mideast-fashion');
+  const image = cover.locator('.case-cover-image');
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute('alt', /(?=.*Mid East Fashion)(?=.*(?:home ?page|storefront))/i);
+  const source = new URL(await image.evaluate(node => node.src));
+  expect(source.origin).toBe(new URL(detail.page().url()).origin);
+  expect(source.pathname).toMatch(/\/projects\/mideast-fashion\/images\/storefront-homepage\.jpg$/);
+  await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
+  const credit = cover.locator('.case-cover-credit');
+  await expect(credit).toBeVisible();
+  await expect(credit).toHaveText('Current public storefront');
+}
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
@@ -370,6 +407,32 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   expect(new URL(page.url()).searchParams.has('project')).toBe(false);
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
 });
+
+for (const width of [1440, 320]) {
+  test(`public website links stay separate from portfolio prototypes at ${width}px`, async ({ page, baseURL }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const website of [
+      { id: 'ereturn', title: 'eReturn', label: 'Visit the live eReturn portal', url: 'https://etaxnbr.gov.bd/#/landing-page', hasPrototypeScreens: true },
+      { id: 'convay', title: 'Convay', label: 'Visit the Convay website', url: 'https://convay.com/' },
+      { id: 'quantibly', title: 'Quantibly', label: 'Visit the Quantibly website', url: 'https://quantibly.com/' },
+      { id: 'odin', title: 'ODIN', label: 'Visit the ODIN product page', url: 'https://www.istoreisend.com/odin/' },
+      { id: 'mideast-fashion', title: 'Mid East Fashion', ...midEastWebsite },
+    ]) {
+      const { id, title, hasPrototypeScreens } = website;
+      await page.goto(siteUrl(baseURL, `project=${id}`));
+      const detail = page.getByRole('dialog', { name: title, exact: true });
+      await assertLiveWebsite(detail, website);
+      if (hasPrototypeScreens) {
+        const prototype = detail.locator('.project-gallery a.case-screen-link:visible').first();
+        await expect(prototype).toHaveAttribute('target', '_blank');
+        const source = new URL(await prototype.evaluate(link => link.href));
+        expect(source.origin).toBe(new URL(page.url()).origin);
+        expect(source.pathname).toContain(`/projects/${id}/images/`);
+      }
+      if (id === 'mideast-fashion') await assertMidEastCover(detail);
+    }
+  });
+}
 
 test('old field-service section bookmarks open and focus the first task', async ({ page, baseURL }) => {
   test.setTimeout(75_000);
@@ -544,7 +607,7 @@ test('Reading view preserves the About tab, Projects filter, Contact, and their 
 
 test('Innovibiz and Dynamic Infotech link their case studies from the work history', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  await page.getByRole('button', { name: 'Visit company 05 Innovibiz Inc.', exact: true }).click();
+  await page.getByRole('button', { name: 'Visit company 04 Innovibiz Inc.', exact: true }).click();
   const innovibiz = page.locator('#company-card[data-stop="innovibiz"]');
   await expect(innovibiz.locator('.employment-type')).toHaveText('Part-time');
   await expect(innovibiz).toContainText(/\btech(?:nology)? company\b/i);
@@ -566,8 +629,8 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   const qaPanel = study.locator(`#${await qaStage.getAttribute('aria-controls')}`);
   await expect(qaPanel).toBeVisible();
   await expect(qaPanel).toContainText(/design specifications/i);
-  const storefront = study.getByRole('link', { name: /visit the current Mid East Fashion storefront/i });
-  await expect(storefront).toHaveAttribute('href', 'https://mideastfashion.ca/');
+  await assertLiveWebsite(study, midEastWebsite);
+  await assertMidEastCover(study);
   await page.keyboard.press('Escape');
   await expect(midEast).toBeFocused();
 

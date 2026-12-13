@@ -141,17 +141,17 @@ export const experience = [
     description: 'I work with clients, colleagues, and 20+ suppliers to take jobs from requirements and quotes through artwork approval, production, delivery, and billing follow-up.',
   },
   {
+    period: 'Mar 2023–Present',
+    title: 'Field Technician, Level 1',
+    company: 'Dynamic Infotech · Canada',
+    description: 'I confirm what customers need on site, install and support equipment, and troubleshoot issues on call.',
+  },
+  {
     period: innovibizExperience.period,
     title: innovibizExperience.role,
     company: `${innovibizExperience.company} · ${innovibizExperience.location}`,
     employment: innovibizExperience.employment,
     description: innovibizExperience.story,
-  },
-  {
-    period: 'Mar 2023–Present',
-    title: 'Field Technician, Level 1',
-    company: 'Dynamic Infotech · Canada',
-    description: 'I confirm what customers need on site, install and support equipment, and troubleshoot issues on call.',
   },
   {
     period: 'Jun 2022–Feb 2023',
@@ -293,6 +293,7 @@ export const careerStops = [
     ],
     projectIds: ['odin'],
   },
+  innovibizExperience,
   {
     id: 'dynamic',
     company: 'Dynamic Infotech',
@@ -312,7 +313,6 @@ export const careerStops = [
     ],
     projectIds: dynamicInfotechProjects.map(project => project.id),
   },
-  innovibizExperience,
   {
     id: 'identify',
     company: 'Identify BDA',

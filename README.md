@@ -32,7 +32,7 @@ Playwright uses `/usr/bin/chromium`, or `CHROMIUM_PATH` when supplied. The previ
 ## Navigation and accessibility
 
 - About Me opens at the centre of the world. Its Profile, Skills and Learning tabs include the professional overview, always-visible skill cards, qualifications, and optional personal story.
-- Journey starts with Identify BDA and continues through Innovibiz Inc., Dynamic Infotech, iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same six-employer sequence. Overlapping roles are labelled.
+- Journey starts with Identify BDA and continues through Dynamic Infotech (05), Innovibiz Inc. (04), iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same six-employer sequence. Overlapping roles are labelled.
 - Workplace labels show numbered company names. In Journey and Reading View, each employer’s projects follow the dates, and Identify BDA’s workflow comes before the contribution cards.
 - The world footer shows “Choose a company. I’ll take you there.” between the email action and Explore controls, wrapping above them in compact scenes. Explore mode shows movement guidance instead.
 - Meet me today and Start a conversation open the same email chooser, with Gmail and Outlook compose links, an email-app link and a copy-address option. The webmail options work without a configured desktop mail handler. Closing the chooser restores the selected panel, Journey stop and keyboard focus. Current experience at Identify BDA remains available from the professional overview.

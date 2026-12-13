@@ -18,6 +18,11 @@ export const ereturnProject = {
   ],
   outcome: 'A comprehensive team prototype covering registration, taxpayer profiles, income reporting, assets and liabilities, rebates, expenditure, and tax/payment flows.',
   tools: ['Adobe XD', 'Requirements gathering', 'Wireframing', 'Usability testing'],
+  websiteLink: {
+    url: 'https://etaxnbr.gov.bd/#/landing-page',
+    label: 'Visit the live eReturn portal',
+    description: 'Bangladesh’s National Board of Revenue portal for online tax filing.',
+  },
   image: '/projects/ereturn/images/ereturn.webp',
   accent: '#EAF6FD',
   featured: false,

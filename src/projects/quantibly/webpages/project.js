@@ -15,6 +15,11 @@ export const quantiblyProject = {
   ],
   outcome: 'I designed the public website and contributed to the internal tool at iQuantile. The internal materials are confidential.',
   tools: ['Adobe XD', 'User research', 'Information architecture', 'Prototyping'],
+  websiteLink: {
+    url: 'https://quantibly.com/',
+    label: 'Visit the Quantibly website',
+    description: 'Quantibly’s public overview of its impact intelligence platform.',
+  },
   image: null,
   accent: '#EAF6FD',
   featured: false,

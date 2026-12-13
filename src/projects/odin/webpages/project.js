@@ -15,6 +15,11 @@ export const odinProject = {
   ],
   outcome: 'My work on ODIN at iStoreiSend covered warehouse requirements, interface design, and design reviews with the business and technical teams.',
   tools: ['Figma', 'Requirements', 'Enterprise UX'],
+  websiteLink: {
+    url: 'https://www.istoreisend.com/odin/',
+    label: 'Visit the ODIN product page',
+    description: 'iStoreiSend’s public overview of the ODIN fulfillment platform.',
+  },
   image: null,
   accent: '#EAF6FD',
   featured: false,

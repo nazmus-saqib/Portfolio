@@ -10,9 +10,16 @@ export const mideastFashionProject = {
   summary,
   role: 'UX Designer',
   tools: ['Interface design', 'Workflow design', 'Developer handoff', 'Design QA'],
-  image: null,
+  image: '/projects/mideast-fashion/images/storefront-homepage.jpg',
+  imageAlt: 'Current Mid East Fashion homepage with the storefront menu and a modest-fashion banner',
+  imageCredit: 'Current public storefront',
   accent: '#EAF6FD',
   featured: false,
+  websiteLink: {
+    url: 'https://mideastfashion.ca/',
+    label: 'Visit the current Mid East Fashion storefront',
+    description: 'See the public store as it is today, including its collections, catalog, search, and cart.',
+  },
   richCaseStudy: {
     coverCaption: 'Customer storefront and administrative panel',
     lead: summary,
@@ -101,10 +108,5 @@ export const mideastFashionProject = {
       body: 'I contributed to the storefront and admin redesign, shared the approved designs with developers, and checked the build against the design specifications with developers and QA. We worked together on issues that came up in the review.',
     },
     reflection: 'I learned that a handoff needed both the screen layout and the expected behavior at each step so designers, developers, and QA could check the same details in the build.',
-    websiteLink: {
-      url: 'https://mideastfashion.ca/',
-      label: 'Visit the current Mid East Fashion storefront',
-      description: 'See the public store as it is today, including its collections, catalog, search, and cart.',
-    },
   },
 };

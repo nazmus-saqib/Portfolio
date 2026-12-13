@@ -154,13 +154,13 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   const groundShadow = new THREE.Mesh(new THREE.PlaneGeometry(21, 18), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }));
   groundShadow.rotation.x = -Math.PI / 2; groundShadow.position.y = -1.3; scene.add(groundShadow);
 
-  // The six spatial slots form the hexagon. Chapter order still controls the labels.
+  // The six station slots follow the journey order around the hexagon.
   const defaultStations = [
     { id: 'synesis', company: 'Synesis IT', slot: 0, color: 'navy' },
     { id: 'iquantile', company: 'iQuantile', slot: 1, color: 'sage' },
     { id: 'istoreisend', company: 'iStoreiSend', slot: 2, color: 'wood', labelHeight: -0.75 },
-    { id: 'dynamic', company: 'Dynamic Infotech', slot: 3, color: 'gray', labelHeight: -0.35 },
-    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 4, color: 'amber' },
+    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 3, color: 'amber', labelHeight: -0.35 },
+    { id: 'dynamic', company: 'Dynamic Infotech', slot: 4, color: 'gray' },
     { id: 'identify', company: 'Identify BDA', slot: 5, color: 'moss' },
   ];
   const companyStations = stations?.length ? stations : defaultStations;
@@ -231,7 +231,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     label.addEventListener('click', () => onSelect(index));
     container.append(label); labels.push(label);
   });
-  // Match keyboard traversal to the journey without changing physical stations.
+  // Keyboard navigation follows the same current-to-earliest order as the sidebar.
   const labelOrder = stationData.map((_, index) => index);
   labelOrder.sort((a, b) => stationData[b].journeyNumber - stationData[a].journeyNumber);
   labelOrder.forEach(index => container.append(labels[index]));

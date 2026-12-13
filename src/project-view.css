@@ -22,6 +22,9 @@
 .case-cover.case-cover--photo { padding:12px 18px; }
 .case-cover.case-cover--photo>.case-cover-image { width:auto; max-width:100%; height:100%; min-height:0; margin:0; object-position:center; border-radius:6px; }
 .case-cover-credit { position:absolute; bottom:10px; left:12px; max-width:calc(100% - 24px); padding:4px 8px; border-radius:4px; background:#173A55; color:#FFFFFF; font-size:.75rem; line-height:1.5; }
+.case-cover-mideast-fashion { grid-template-rows:minmax(0,1fr) auto; gap:6px; padding:12px 18px; }
+.case-cover.case-cover-mideast-fashion>.case-cover-image { width:100%; height:100%; margin:0; object-position:center; border-radius:0; box-shadow:none; }
+.case-cover-mideast-fashion>.case-cover-credit { position:static; padding:0; background:none; color:#526E82; }
 .case-cover>.case-illustration { height:100%; width:100%; display:block; object-fit:contain; }
 .case-cover .case-illustration-backdrop { fill:none; }
 .case-workflow-cover { margin-top:24px; padding:clamp(14px,3vw,24px); border:1px solid #D2E6F2; border-radius:12px; background:#EAF6FD; }

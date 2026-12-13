@@ -15,6 +15,11 @@ export const convayProject = {
   ],
   outcome: 'Our team’s prototypes covered the dashboard, rooms, roles, users, subscriptions, and billing.',
   tools: ['Adobe XD', 'Competitive analysis', 'Wireframing', 'Prototyping'],
+  websiteLink: {
+    url: 'https://convay.com/',
+    label: 'Visit the Convay website',
+    description: 'Public website for the Convay video-conferencing platform.',
+  },
   image: '/projects/convay/images/convay.webp',
   accent: '#EAF6FD',
   featured: false,

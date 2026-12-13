@@ -105,7 +105,8 @@ function cover(project, options = {}) {
   const image = project.image
     ? `<img class="case-cover-image" src="${escapeHtml(resolveAsset(project.image, options))}" alt="${escapeHtml(alt)}" decoding="async">`
     : illustration(project);
-  const credit = photo?.basis ? `<span class="case-cover-credit">${escapeHtml(photo.basis)}</span>` : '';
+  const creditText = photo?.basis || project.imageCredit;
+  const credit = creditText ? `<span class="case-cover-credit">${escapeHtml(creditText)}</span>` : '';
   return `<div class="case-cover case-cover-${escapeHtml(project.id)}${isFieldPhoto ? ' case-cover--photo' : ''}">${image}${credit}</div>`;
 }
 
@@ -133,7 +134,7 @@ function renderFieldWork(tasks, sectionId, assetUrl) {
   return `<div class="case-field-tasks" id="${escapeHtml(sectionId('process'))}">${sections}</div>`;
 }
 
-function renderCaseStudy(project, options) {
+function renderCaseStudy(project, options, websiteLink) {
   const study = project.richCaseStudy;
   const isFieldService = project.storyType === 'field-service';
   const studyOptions = { projectId: project.id, assetUrl: path => resolveAsset(path, options) };
@@ -147,7 +148,6 @@ function renderCaseStudy(project, options) {
   }));
   const showcasePortals = study.showcasePortals?.filter(portal => portal?.pictures?.some(picture => picture?.image)) || [];
   const prototypeLink = renderProjectLink(study.prototypeLink);
-  const websiteLink = renderProjectLink(study.websiteLink, 'Current public storefront', 'Visit the public storefront');
   const hasShowcase = showcasePortals.length || showcase.length || Boolean(prototypeLink);
   const showcaseTitle = study.sectionTitles?.showcase || 'Prototype screens';
   const showcaseLink = hasShowcase && { id: 'showcase', label: study.navigationLabels?.showcase || 'Explore the prototype screens' };
@@ -221,7 +221,8 @@ function renderWorkingControls(project) {
 
 export function renderProjectDetail(project, options = {}) {
   if (project.coordinationCaseStudy) return renderCoordinationCase(project, { ...options, coverHtml: cover(project, options) });
-  if (project.richCaseStudy) return renderCaseStudy(project, options);
+  const websiteLink = renderProjectLink(project.websiteLink, 'Live website', 'Visit the live website');
+  if (project.richCaseStudy) return renderCaseStudy(project, options, websiteLink);
   const context = project.id === 'identify' ? 'Current role' : isAcademic(project) ? 'Academic project' : 'Earlier digital work';
-  return `<article class="case-detail">${cover(project, options)}<div class="case-body"><p class="case-eyebrow">${escapeHtml(project.company)} / ${escapeHtml(project.collaboration)}</p><p class="case-study-label">${escapeHtml(projectKind(project))}</p><h2 id="dialog-title">${escapeHtml(project.title)}</h2><p class="case-summary">${escapeHtml(project.summary)}</p>${renderProjectTools(project)}<dl class="case-facts"><div><dt>Context</dt><dd>${context}</dd></div><div><dt>My contribution</dt><dd>${escapeHtml(project.role)}</dd></div></dl><section class="case-section"><h3>The challenge</h3><p>${escapeHtml(project.challenge)}</p></section><section class="case-section"><h3>What I did</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>${renderWorkingControls(project)}<section class="case-section"><h3>The result</h3><p>${escapeHtml(project.outcome)}</p></section>${project.gallery?.length ? `<section class="case-prototype"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${project.gallery.map(image => `<figure><img src="${escapeHtml(resolveAsset(image.src, options))}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(image.alt)}</figcaption></figure>`).join('')}</div></section>` : ''}${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}<button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button></div></article>`;
+  return `<article class="case-detail">${cover(project, options)}<div class="case-body"><p class="case-eyebrow">${escapeHtml(project.company)} / ${escapeHtml(project.collaboration)}</p><p class="case-study-label">${escapeHtml(projectKind(project))}</p><h2 id="dialog-title">${escapeHtml(project.title)}</h2><p class="case-summary">${escapeHtml(project.summary)}</p>${renderProjectTools(project)}<dl class="case-facts"><div><dt>Context</dt><dd>${context}</dd></div><div><dt>My contribution</dt><dd>${escapeHtml(project.role)}</dd></div></dl>${websiteLink}<section class="case-section"><h3>The challenge</h3><p>${escapeHtml(project.challenge)}</p></section><section class="case-section"><h3>What I did</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>${renderWorkingControls(project)}<section class="case-section"><h3>The result</h3><p>${escapeHtml(project.outcome)}</p></section>${project.gallery?.length ? `<section class="case-prototype"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${project.gallery.map(image => `<figure><img src="${escapeHtml(resolveAsset(image.src, options))}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(image.alt)}</figcaption></figure>`).join('')}</div></section>` : ''}${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}<button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button></div></article>`;
 }

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { careerStops, formatTenure } from '../src/content.js';
 
-const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Dynamic Infotech', 'Innovibiz Inc.', 'Identify BDA'];
+const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Innovibiz Inc.', 'Dynamic Infotech', 'Identify BDA'];
 const journeyCompanies = [...companies].reverse();
 const errorsByPage = new WeakMap();
 
@@ -233,7 +233,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(page.locator('#about-card')).toHaveCount(0);
   await expect(page.locator('#previous-stop')).toBeDisabled();
   await page.locator('#next-stop').click();
-  await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
+  await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
   await expect(page.locator('#previous-stop')).toBeEnabled();
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -321,7 +321,7 @@ test('returning to the centre walks home and exits free exploration', async ({ p
   await page.locator('.professional-current[data-current-experience]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(campus).toHaveAttribute('data-traveling', 'false', { timeout: 15_000 });
-  for (const [station, company] of [[4, 'Innovibiz Inc.'], [3, 'Dynamic Infotech']]) {
+  for (const [station, company] of [[4, 'Dynamic Infotech'], [3, 'Innovibiz Inc.']]) {
     await page.locator('#next-stop').click();
     await expect(campus).toHaveAttribute('data-active-station', String(station));
     await expect(campus).toHaveAttribute('data-traveling', 'true');
@@ -411,7 +411,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await page.locator('#reading-toggle').click();
   const readingCards = page.locator('#reading-view > .reading-company');
   await expect(readingCards).toHaveCount(companies.length);
-  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'innovibiz', 'dynamic', 'istoreisend', 'iquantile', 'synesis']);
+  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'dynamic', 'innovibiz', 'istoreisend', 'iquantile', 'synesis']);
   const journeyStops = [...careerStops].reverse();
   await expect(readingCards.locator('h2.company-position')).toHaveText(journeyCompanies.map(company => journeyStops.find(stop => stop.company === company).role));
   await expect(readingCards.locator('p.company-employer')).toHaveText(journeyCompanies);
@@ -436,19 +436,21 @@ test('Journey and the map show six employers in reverse career order', async ({ 
 
   await selectCompany(page, 'Innovibiz Inc.');
   await expect(page.locator('#company-card')).toHaveAttribute('data-stop', 'innovibiz');
-  await expect(page.locator('#company-card .eyebrow')).toHaveText('05 / Toronto');
+  await expect(page.locator('#company-card .eyebrow')).toHaveText('04 / Toronto');
   await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time');
   await expect(page.locator('#company-tenure')).toHaveText('7 mos');
   await expect(page.locator('#company-card [data-project]')).toHaveCount(1);
   await expect(page.locator('#company-card [data-project="mideast-fashion"]')).toBeVisible();
-  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '4');
+  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
   await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /UX design desk.*wireframes/i);
+  await page.locator('#previous-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await page.locator('#next-stop').click();
-  await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
-  await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
+  await page.locator('#next-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('iStoreiSend');
   await assertSingleViewport(page);
@@ -928,12 +930,16 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-    for (let step = 0; step < journeyCompanies.indexOf('Innovibiz Inc.'); step += 1) await page.locator('#next-stop').click();
+    await page.locator('#next-stop').click();
+    await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
+    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '4');
+    await expect(page.locator('.world-label[aria-label="Visit company 05 Dynamic Infotech"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
     await expect(page.locator('#company-dates')).toHaveText('Mar 2023–Sep 2023');
     await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time');
-    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '4');
-    const innovibizMarker = page.locator('.world-label[aria-label="Visit company 05 Innovibiz Inc."]');
+    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
+    const innovibizMarker = page.locator('.world-label[aria-label="Visit company 04 Innovibiz Inc."]');
     await expect(innovibizMarker).toHaveAttribute('aria-pressed', 'true');
     const mideastCase = page.locator('#company-card [data-project="mideast-fashion"]');
     await mideastCase.click();
@@ -942,10 +948,6 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await assertSingleViewport(page);
     await page.keyboard.press('Escape');
     await expect(mideastCase).toBeFocused();
-    await page.locator('#next-stop').click();
-    await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
-    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
-    await expect(page.locator('.world-label[aria-label="Visit company 04 Dynamic Infotech"]')).toHaveAttribute('aria-pressed', 'true');
     for (let step = 0; step < 2; step += 1) await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('iQuantile');
     const contribution = await assertContributionDescriptionsVisible(page, careerStops[1]);
