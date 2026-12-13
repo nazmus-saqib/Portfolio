@@ -2,6 +2,42 @@ import { test, expect } from '@playwright/test';
 import { projects } from '../src/content.js';
 
 const siteUrl = (baseURL, params = '') => `${baseURL.replace(/\/?$/, '/')}?${params}`;
+const oldNavyDays = [
+  ['Headsets and walkie-talkies', /speaker and microphone function/i, /handed the faulty units.*store management/i],
+  ['Charging dock and printer checks', /four of the eight Zebra printers/i, /both docks worked.*two printer faults/i],
+  ['Desk and handheld phone tests', /Zoom Phone on all eight handhelds/i, /confirmed that calls worked with store staff/i],
+  ['Wi-Fi coverage and printer batteries', /weak Wi-Fi.*Network Support/i, /verified coverage across the store/i],
+  ['Handheld inventory and spare batteries', /Device Locator inventory check/i, /every device was accounted for and reporting/i],
+  ['Payment terminals and receipt printing', /secondary connection outage/i, /payments and receipt printing worked/i],
+  ['Register, charging and scanner faults', /charger swaps.*adapter and stand/i, /ordered a replacement stand/i],
+  ['Offline register and printer batteries', /Ethernet cable.*adapter.*restarted/i, /back online.*full checkout test.*cash drawer/i],
+  ['Replacement stand and checkout unit', /installed and set up the replacement stand and checkout unit/i, /confirmed a test transaction/i],
+  ['Register audit and scanner fix', /moved the scanner cable from the stand to the printer/i, /scanner worked.*printer batteries were replaced/i],
+  ['Network switch and rack cabling', /installed a network switch.*cabling/i, /organized cable runs/i],
+];
+const oldNavyPhotos = {
+  1: ['retail-day1-radio-docks.webp', 'retail-day1-headsets.webp'],
+  2: ['retail-day2-printer-inspection.webp', 'retail-day2-test-print.webp', 'retail-day2-workstation.webp'],
+  3: ['retail-day3-desk-phone.webp', 'retail-day3-zoom-phone.webp'],
+  4: ['retail-day4-checkout-area.webp', 'retail-day4-loopback-ping.webp'],
+  5: ['retail-day5-handheld-inventory.webp'],
+  6: ['retail-day6-payment-terminals.webp'],
+  7: [
+    'retail-pos-station.webp',
+    'retail-charging-adapter.webp',
+    'retail-day7-invue-stand.webp',
+    'retail-day7-checkout-wiring.webp',
+  ],
+  8: [
+    'retail-checkout-ethernet.webp',
+    'retail-day8-checkout-cables.webp',
+    'retail-day8-printer-battery-check.webp',
+    'retail-day8-ethernet-warning.webp',
+  ],
+  9: ['retail-day9-checkout-test.webp'],
+  10: [],
+  11: ['retail-day11-network-rack.webp'],
+};
 const fieldServiceCases = [
   {
     id: 'retail-health-checks',
@@ -9,29 +45,16 @@ const fieldServiceCases = [
     journeyLabel: 'Retail technology health checks',
     site: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario',
     duration: '11 on-site days',
-    tasks: [
-      {
-        id: 'equipment-checks',
-        title: 'Equipment and charging checks',
-        photos: ['retail-charging-adapter.webp'],
-        work: [/four of the eight Zebra printers/i, /charger swaps.*adapter and stand/i, /time clocks/i, /traffic counters/i, /video wall/i],
-        results: [/dock worked/i, /printer batteries were replaced/i],
-      },
-      {
-        id: 'network-and-payments',
-        title: 'Network and payment diagnostics',
-        photos: ['retail-checkout-ethernet.webp'],
-        work: [/weak Wi-Fi/i, /Network Support/i, /secondary network cable/i],
-        results: [/resolved the weak Wi-Fi.*verified coverage/i, /receipt printing worked/i, /switch.*rack cabling/i],
-      },
-      {
-        id: 'register-repair',
-        title: 'Register repair and retests',
-        photos: ['retail-pos-station.webp', 'retail-day8-checkout-cables.webp'],
-        work: [/Ethernet cable.*adapter.*restarted/i, /rerouted the scanner cable to the printer/i],
-        results: [/back online.*full checkout test.*cash drawer/i, /test transaction/i, /verified the scanner fix/i],
-      },
-    ],
+    tasks: oldNavyDays.map(([title, work, result], index) => {
+      const day = index + 1;
+      return {
+        id: `day-${day}`,
+        title: `Day ${day} · ${title}`,
+        work: [work],
+        results: [result],
+        photos: oldNavyPhotos[day],
+      };
+    }),
   },
   {
     id: 'suzy-store-setup-lime-ridge-mall',
@@ -154,12 +177,12 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
 async function assertTaskPhotos(task, photos) {
   const grid = task.locator('.case-work-photos-grid');
   const pictures = grid.locator('figure');
-  await expect(pictures).toHaveCount(photos.length);
+  await expect(grid).toHaveCount(photos.length > 0 ? 1 : 0);
   await expect(pictures.filter({ visible: true })).toHaveCount(photos.length);
-  await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
   expect(await pictures.locator('img').evaluateAll(images =>
     images.map(image => new URL(image.src).pathname.split('/').at(-1))
   )).toEqual(photos);
+  await expect(pictures.locator('.study-picture-basis')).toHaveCount(0);
   for (const picture of await pictures.all()) {
     const image = picture.locator('img');
     await expect(image).toBeVisible();
@@ -273,20 +296,23 @@ async function assertFieldTasks(detail, { id, tasks }) {
   const articles = process.locator('.case-field-task');
   expect(await articles.evaluateAll(nodes => nodes.map(node => node.id)))
     .toEqual(tasks.map(({ id: taskId }) => `case-${id}-task-${taskId}`));
-  for (const { id: taskId, title, photos, work, results } of tasks) {
+  await expect(process.locator('.case-field-photo-placeholder')).toHaveCount(0);
+  for (const { id: taskId, title, work, results, photos } of tasks) {
     const article = process.locator(`#case-${id}-task-${taskId}`);
     await expect(article.getByRole('heading', { level: 3, name: title, exact: true })).toBeVisible();
+    const workDetail = article.locator('.case-field-task-work');
+    await expect(workDetail).not.toBeEmpty();
+    for (const term of work) await expect(workDetail).toContainText(term);
+    await assertTaskPhotos(article, photos);
     const contentOrder = await article.locator('.case-field-task-work, .case-work-photos-grid, .case-field-task-result')
       .evaluateAll(blocks => blocks.map(block => {
         if (block.matches('.case-field-task-work')) return 'work';
         return block.matches('.case-work-photos-grid') ? 'photos' : 'result';
       }));
-    expect(contentOrder).toEqual(['work', 'photos', 'result']);
-    const workDetail = article.locator('.case-field-task-work');
-    for (const term of work) await expect(workDetail).toContainText(term);
-    await assertTaskPhotos(article, photos);
+    expect(contentOrder).toEqual(['work', ...(photos.length ? ['photos'] : []), 'result']);
     const result = article.locator('.case-field-task-result');
     await expect(result.getByRole('heading', { level: 4, name: 'Result', exact: true })).toBeVisible();
+    await expect(result.locator('p').first()).not.toBeEmpty();
     for (const term of results) await expect(result).toContainText(term);
   }
 }
