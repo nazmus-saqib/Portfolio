@@ -388,9 +388,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpeech
 document.querySelector('#listen').addEventListener('click',()=>{if(speaking){stopSpeech();return;}const stop=careerStops[active];const text=`${stop.company}. ${stop.role}. ${stop.period}. ${stop.story || stop.location}`;const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-CA';utterance.rate=.94;utterance.onend=utterance.onerror=()=>{speaking=false;document.querySelector('#listen').classList.remove('speaking');document.querySelector('#listen').setAttribute('aria-label','Listen to this company story');};speaking=true;document.querySelector('#listen').classList.add('speaking');document.querySelector('#listen').setAttribute('aria-label','Stop narration');window.speechSynthesis.speak(utterance);});
 if(!('speechSynthesis' in window))document.querySelector('#listen').hidden=true;
 
+function isCaseSectionHash(hash) {
+  return /^#(?:case|coordination)-/.test(hash);
+}
+
+function projectWorkflowHash(id) {
+  return casesWithInlineWorkPhotos.has(id) ? `#case-${id}-process` : '';
+}
+
 function projectUrl(id) {
-  const url=new URL(window.location.href);
-  if(id)url.searchParams.set('project',id);else url.searchParams.delete('project');
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set('project', id);
+  else url.searchParams.delete('project');
+  const workflowHash = projectWorkflowHash(id);
+  if (workflowHash || isCaseSectionHash(url.hash)) url.hash = workflowHash;
   return url;
 }
 function openProject(id,trigger,{updateUrl=true}={}) {
@@ -407,7 +418,13 @@ function openProject(id,trigger,{updateUrl=true}={}) {
     content.scrollTop=0;
   }
   if(!dialog.open)dialog.showModal();
-  if(updateUrl&&new URL(window.location.href).searchParams.get('project')!==id){history.pushState({...history.state,portfolioProject:id},'',projectUrl(id));}
+  if (updateUrl) {
+    const url = projectUrl(id);
+    if (url.href !== window.location.href) {
+      history.pushState({ ...history.state, portfolioProject: id }, '', url);
+      if (isCaseSectionHash(url.hash)) focusStudySection(content, url.hash);
+    }
+  }
   updateMotion();return true;
 }
 function closeProject({updateUrl=true}={}) {
@@ -436,7 +453,6 @@ function syncProjectFromUrl() {
   const requestedId = url.searchParams.get('project');
   const id = legacyProjectIds.get(requestedId) ?? requestedId;
   const requestedHash = url.hash;
-  const hasInlineWorkPhotos = casesWithInlineWorkPhotos.has(id);
 
   if (id && openProject(id, null, { updateUrl: false })) {
     if (id !== requestedId) {
@@ -447,27 +463,31 @@ function syncProjectFromUrl() {
       }
       url.searchParams.set('project', id);
     }
-    if (hasInlineWorkPhotos && url.hash === `#case-${id}-showcase`) {
-      url.hash = `#case-${id}-process`;
+    const content = document.querySelector('#dialog-content');
+    const section = document.getElementById(url.hash.slice(1));
+    if (!url.hash || (isCaseSectionHash(url.hash) && !content.contains(section))) {
+      url.hash = projectWorkflowHash(id);
     }
     if (id !== requestedId || url.hash !== requestedHash) {
       history.replaceState({ ...history.state, portfolioProject: id }, '', url);
     }
-    if (hasInlineWorkPhotos && url.hash === `#case-${id}-process`) {
-      const focusWorkflow = () => {
+    if (isCaseSectionHash(url.hash)) {
+      const focusSection = () => {
         if (currentProjectId === id && window.location.hash === url.hash) {
-          focusStudySection(document.querySelector('#dialog-content'), url.hash);
+          focusStudySection(content, url.hash);
         }
       };
       // Native fragment navigation on load can clear focus set during module execution.
-      if (document.readyState === 'complete') focusWorkflow();
-      else window.addEventListener('load', () => requestAnimationFrame(focusWorkflow), { once: true });
+      if (document.readyState === 'complete') focusSection();
+      else window.addEventListener('load', () => requestAnimationFrame(focusSection), { once: true });
     }
     return;
   }
 
   closeProject({ updateUrl: false });
-  if (requestedId !== null) history.replaceState({ ...history.state, portfolioProject: null }, '', projectUrl(null));
+  if (requestedId !== null || isCaseSectionHash(url.hash)) {
+    history.replaceState({ ...history.state, portfolioProject: null }, '', projectUrl(null));
+  }
 }
 document.querySelector('#dialog-close').addEventListener('click',()=>closeProject());
 document.querySelector('#project-dialog').addEventListener('cancel',event=>{event.preventDefault();closeProject();});
@@ -488,6 +508,9 @@ document.querySelector('#project-dialog').addEventListener('close',event=>{
   updateMotion();
 });
 window.addEventListener('popstate',syncProjectFromUrl);
+window.addEventListener('hashchange', () => {
+  if (currentProjectId && isCaseSectionHash(window.location.hash)) syncProjectFromUrl();
+});
 
 function openEmailOptions(trigger) {
   stopSpeech();

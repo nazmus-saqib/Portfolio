@@ -34,6 +34,14 @@ const oldNavyPhotosByDay = {
   8: ['retail-checkout-ethernet.webp', 'retail-day8-checkout-cables.webp'],
 };
 
+async function expectFieldWorkflow(page, { id, title, workflowTitle }) {
+  const hash = `#case-${id}-process`;
+  await expect(page).toHaveURL(url => url.searchParams.get('project') === id && url.hash === hash);
+  const detail = page.getByRole('dialog', { name: title, exact: true });
+  await expect(detail.locator(hash).getByRole('heading', { name: workflowTitle, exact: true })).toBeFocused();
+  return detail;
+}
+
 async function assertFieldCover(detail) {
   const graphic = detail.locator('.case-cover--workflow .case-workflow-cover');
   await expect(graphic).toBeVisible();
@@ -225,6 +233,8 @@ test('every project has a refreshable direct link, while invalid project IDs rec
     await page.goto(siteUrl(baseURL, `ref=recruiter&project=${encodeURIComponent(project.id)}`));
     await expect(page.locator('#project-dialog')).toBeVisible();
     await expect(page.locator('#dialog-title')).toHaveText(project.title);
+    const fieldCase = fieldServiceCases.find(item => item.id === project.id);
+    if (fieldCase) await expectFieldWorkflow(page, fieldCase);
     const cover = page.locator('#project-dialog .case-cover');
     await expect(cover).toHaveCSS('background-color', 'rgb(234, 246, 253)');
     await expect(cover).toHaveCSS('background-image', 'none');
@@ -265,6 +275,76 @@ test('old field-service gallery bookmarks open and focus the corresponding workf
       await expect(workflow).toBeFocused();
     }
   }
+});
+
+test('Projects opens each field workflow and close clears its case route', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto(siteUrl(baseURL, 'ref=recruiter&view=field'));
+  await page.locator('#panel-nav [data-panel="projects"]').click();
+  await page.locator('button[data-filter="technical-support"]').click();
+  const projectsPanel = page.locator('#project-list');
+  for (const id of ['suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks']) {
+    const fieldCase = fieldServiceCases.find(item => item.id === id);
+    const project = projectsPanel.locator(`[data-project="${id}"]`);
+    await project.click();
+    const detail = await expectFieldWorkflow(page, fieldCase);
+    const opened = new URL(page.url());
+    expect(opened.searchParams.get('ref')).toBe('recruiter');
+    expect(opened.searchParams.get('view')).toBe('field');
+    if (id === 'suzy-store-setup-lime-ridge-mall') {
+      await page.goBack();
+      await expect(detail).not.toBeVisible();
+      await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === '');
+      await page.goForward();
+      await expectFieldWorkflow(page, fieldCase);
+    }
+    await detail.locator('#dialog-close').click();
+    await expect(detail).not.toBeVisible();
+    await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === '');
+    const closed = new URL(page.url());
+    expect(closed.searchParams.get('ref')).toBe('recruiter');
+    expect(closed.searchParams.get('view')).toBe('field');
+  }
+});
+
+test('field case bookmarks recover from a different case fragment and preserve valid fragments', async ({ page, baseURL }) => {
+  const airLiquide = fieldServiceCases.find(item => item.id === 'industrial-network-support');
+  const unrelatedHash = '#about-card';
+  const sectionHash = `#case-${airLiquide.id}-outcome`;
+  const reference = 'ref=bookmark';
+  const direct = `${reference}&project=${airLiquide.id}`;
+  await page.goto(siteUrl(baseURL, `${reference}${unrelatedHash}`));
+  await page.goto(siteUrl(baseURL, `${direct}#case-suzy-store-setup-lime-ridge-mall-process`));
+  await expectFieldWorkflow(page, airLiquide);
+  expect(new URL(page.url()).searchParams.get('ref')).toBe('bookmark');
+  await page.reload();
+  await expectFieldWorkflow(page, airLiquide);
+  await page.goBack();
+  await expect(page.locator('#project-dialog')).not.toBeVisible();
+  await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === unrelatedHash);
+  await page.goForward();
+  const detail = await expectFieldWorkflow(page, airLiquide);
+
+  await page.goto(siteUrl(baseURL, `${direct}${sectionHash}`));
+  await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === sectionHash);
+  await expect(detail.locator(sectionHash).getByRole('heading')).toBeFocused();
+
+  await page.goto(siteUrl(baseURL, `${direct}&jump=result${sectionHash}`));
+  await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === sectionHash);
+  await expect(detail.locator(sectionHash).getByRole('heading')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(detail).not.toBeVisible();
+  await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === '');
+  expect(new URL(page.url()).searchParams.get('ref')).toBe('bookmark');
+  expect(new URL(page.url()).searchParams.get('jump')).toBe('result');
+
+  await page.goto(siteUrl(baseURL, `${direct}${unrelatedHash}`));
+  await expect(detail).toBeVisible();
+  await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === unrelatedHash);
+  await page.keyboard.press('Escape');
+  await expect(detail).not.toBeVisible();
+  await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === unrelatedHash);
+  expect(new URL(page.url()).searchParams.get('ref')).toBe('bookmark');
 });
 
 test('the old conference link opens the Human Appeal case and preserves the bookmarked section', async ({ page, baseURL }) => {
@@ -363,12 +443,12 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   const reading = page.locator('#reading-view');
   await expect(reading.locator('[data-stop="innovibiz"] [data-project="mideast-fashion"]')).toBeVisible();
   const dynamic = reading.locator('[data-stop="dynamic"]');
-  for (const { id, title, journeyLabel, task, outcome } of fieldServiceCases) {
+  for (const fieldCase of fieldServiceCases) {
+    const { id, journeyLabel, task, outcome } = fieldCase;
     const button = dynamic.getByRole('button', { name: `Read ${journeyLabel} project story`, exact: true });
     await expect(button).toHaveAttribute('data-project', id);
     await button.click();
-    const detail = page.getByRole('dialog', { name: title, exact: true });
-    await expect(detail).toBeVisible();
+    const detail = await expectFieldWorkflow(page, fieldCase);
     await assertFieldCover(detail);
     await expect(detail).toContainText('Dynamic Infotech');
     expect(new URL(page.url()).searchParams.get('project')).toBe(id);
