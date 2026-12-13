@@ -452,7 +452,9 @@ function syncProjectFromUrl() {
       url.searchParams.set('project', id);
     }
     const content = document.querySelector('#dialog-content');
-    if (url.hash === `#case-${id}-showcase` && content.querySelector('.case-work-photos-grid')) {
+    const oldFieldSection = ['showcase', 'productDetails', 'challenges', 'outcome']
+      .some(section => url.hash === `#case-${id}-${section}`);
+    if (oldFieldSection && content.querySelector('.case-field-tasks')) {
       url.hash = `#case-${id}-process`;
     }
     const section = document.getElementById(url.hash.slice(1));

@@ -32,55 +32,61 @@ export const retailHealthChecks = {
       { label: 'Duration', value: '11 on-site days' },
       { label: 'Worked with', value: 'Store staff, dispatch, and remote Level 2 and Network Support' },
     ],
-    workPhotos: [
+    fieldTasks: [
       {
-        image: `${imageDirectory}/retail-pos-station.webp`,
-        title: 'Register and peripheral checks',
-        alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
+        id: 'equipment-checks',
+        title: 'Equipment and charging checks',
+        work: [
+          'I checked handhelds, headsets, walkie-talkies, charging docks, printers, and desk and mobile Zoom phones. I verified handheld inventory with Device Locator. Four of the eight Zebra printers I checked had battery or print faults, so I ran test prints and tracked battery discharge with Store Support.',
+          'At checkout, charger swaps narrowed the charging fault to the POS adapter and stand. I sent equipment photos to Store Support and followed up on a replacement.',
+          'The checklist also covered the manager’s Surface Pro and dock, back-office computers and printers, employee time clocks, price checkers, traffic counters, digital locks, keypads and lockers, and the video wall.',
+        ],
+        pictures: [
+          {
+            image: `${imageDirectory}/retail-charging-adapter.webp`,
+            title: 'Charging adapter test',
+            alt: 'A blue-gloved hand holds the connector end of a charging adapter',
+          },
+        ],
+        result: 'I reconnected the mobile dock’s power cable and verified the dock worked. Printer batteries were replaced, and store staff confirmed handheld calling and the RFID app worked. Store Support ordered a replacement stand, and I handed faulty units and outstanding requests to store management.',
       },
       {
-        image: `${imageDirectory}/retail-charging-adapter.webp`,
-        title: 'Charging adapter test',
-        alt: 'A blue-gloved hand holds the connector end of a charging adapter',
+        id: 'network-and-payments',
+        title: 'Network and payment diagnostics',
+        work: [
+          'Staff reported weak Wi-Fi near the back office, loading dock and checkout. I surveyed the store, used ping to check connectivity and escalated to Network Support.',
+          'When payment devices showed “lane closed,” Store Support identified a secondary connection outage. I followed up by phone and email. During a later register audit, I reported that no secondary network cable was connected at the router.',
+        ],
+        pictures: [
+          {
+            image: retailImage,
+            title: 'Ethernet link check',
+            alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
+          },
+        ],
+        result: 'Network Support resolved the weak Wi-Fi, and I verified coverage with store staff. Payments and receipt printing worked after the secondary connection stabilized. I also installed a network switch and organized the rack cabling.',
       },
       {
-        image: retailImage,
-        title: 'Ethernet link check',
-        alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
-      },
-      {
-        image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
-        title: 'Offline register cabling',
-        alt: 'Blue and orange cables beneath the checkout counter',
+        id: 'register-repair',
+        title: 'Register repair and retests',
+        work: [
+          'I checked connections and restarted affected tablets when staff reported intermittent drops and freezing, then asked the manager to retest checkout. I worked with Level 2 support to check the switch and connections on an offline register. A replacement Ethernet cable left one register offline, so I replaced its Ethernet adapter and restarted the register.',
+          'A working scanner also failed at the affected checkout, which pointed to the connection path. I rerouted the scanner cable to the printer and reset the scanner. I sent Store Support the tablet health report and updated dispatch when troubleshooting needed more time.',
+        ],
+        pictures: [
+          {
+            image: `${imageDirectory}/retail-pos-station.webp`,
+            title: 'Register and peripheral checks',
+            alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
+          },
+          {
+            image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
+            title: 'Offline register cabling',
+            alt: 'Blue and orange cables beneath the checkout counter',
+          },
+        ],
+        result: 'The offline register came back online and passed the manager’s full checkout test, including the cash drawer. Store management confirmed a test transaction after I installed the replacement stand and POS unit. Support verified the scanner fix.',
       },
     ],
-    productDetails: {
-      areas: [
-        { title: 'Network and checkout', body: 'I checked the store network and Wi-Fi, tablet POS registers, payment devices, scanners, receipt printers, cash drawers and charging equipment.' },
-        { title: 'Mobile equipment and communications', body: 'I checked handheld power, keys, apps and batteries, verified inventory with Device Locator, and tested desk and mobile Zoom phones, headsets, walkie-talkies, and label and RFID printers.' },
-        { title: 'Back office and store systems', body: 'I checked the manager’s Surface Pro and dock, back-office computers and printers, and employee time clocks. The checklist also covered price checkers, traffic counters, digital locks, keypads and lockers, and the video wall.' },
-        { title: 'Coordination and handoff', body: 'I updated dispatch when troubleshooting needed more time. I sent Store Support equipment photos, test results and a tablet health report, followed up on replacement requests, and handed faulty units and open issues to store management.' },
-      ],
-    },
-    challenges: [
-      {
-        title: 'Checkout connections, charging and scanning',
-        detail: 'Staff reported intermittent disconnections, freezing, charging trouble and a scanner fault. One register stayed offline after I checked the connections and tried a replacement Ethernet cable.',
-        response: 'I worked with Level 2 support to check the switch, then replaced the Ethernet adapter and restarted the offline register. I compared chargers to isolate a fault in a charging adapter and stand. A working scanner also failed at the affected checkout, which led me to check the connection path. I rerouted the scanner cable and reset the scanner.',
-      },
-      {
-        title: 'Store Wi-Fi and payment connectivity',
-        detail: 'Staff reported weak Wi-Fi near the back office, loading dock and checkout. Payment devices showed “lane closed” when Store Support identified a secondary connection outage.',
-        response: 'I surveyed the store and used ping to check connectivity. I escalated both issues to Network Support and followed up with Store Support by phone and email. During a later register audit, I also reported that no secondary network cable was connected at the router.',
-      },
-      {
-        title: 'Printers, charging docks and phone activation',
-        detail: 'Four of eight Zebra printers had battery or printing faults. A dock lost power and one handheld needed Zoom Phone activation.',
-        response: 'I reconnected the dock’s power cable, checked printer battery discharge and ran test prints. I coordinated battery replacements with Store Support and worked with their higher-level team to activate the handheld.',
-      },
-    ],
-    outcome: {
-      body: 'The manager completed full test transactions on the recovered and replacement registers, including a cash-drawer check on the recovered unit. Staff and support verified Wi-Fi coverage, payments and receipt printing, and confirmed the scanner, RFID app and handheld calling worked. I finished the visit by installing a network switch and organizing the rack cabling.',
-    },
   },
 };

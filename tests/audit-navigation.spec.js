@@ -9,10 +9,29 @@ const fieldServiceCases = [
     journeyLabel: 'Retail technology health checks',
     site: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario',
     duration: '11 on-site days',
-    photos: ['retail-pos-station.webp', 'retail-charging-adapter.webp', 'retail-checkout-ethernet.webp', 'retail-day8-checkout-cables.webp'],
-    scope: [/Wi-Fi/i, /time clocks/i, /traffic counters/i, /video wall/i],
-    troubleshooting: [/Ethernet cable/i, /adapter/i, /restart/i, /Network Support/i, /secondary network cable/i],
-    outcome: [/test transactions/i, /cash.drawe[r]/i, /Wi-Fi coverage/i, /receipt printing/i, /switch.*rack cabling/i],
+    tasks: [
+      {
+        id: 'equipment-checks',
+        title: 'Equipment and charging checks',
+        photos: ['retail-charging-adapter.webp'],
+        work: [/four of the eight Zebra printers/i, /charger swaps.*adapter and stand/i, /time clocks/i, /traffic counters/i, /video wall/i],
+        results: [/dock worked/i, /printer batteries were replaced/i],
+      },
+      {
+        id: 'network-and-payments',
+        title: 'Network and payment diagnostics',
+        photos: ['retail-checkout-ethernet.webp'],
+        work: [/weak Wi-Fi/i, /Network Support/i, /secondary network cable/i],
+        results: [/resolved the weak Wi-Fi.*verified coverage/i, /receipt printing worked/i, /switch.*rack cabling/i],
+      },
+      {
+        id: 'register-repair',
+        title: 'Register repair and retests',
+        photos: ['retail-pos-station.webp', 'retail-day8-checkout-cables.webp'],
+        work: [/Ethernet cable.*adapter.*restarted/i, /rerouted the scanner cable to the printer/i],
+        results: [/back online.*full checkout test.*cash drawer/i, /test transaction/i, /verified the scanner fix/i],
+      },
+    ],
   },
   {
     id: 'suzy-store-setup-lime-ridge-mall',
@@ -20,14 +39,36 @@ const fieldServiceCases = [
     journeyLabel: 'Suzy Store Setup',
     site: 'Lime Ridge Mall, Hamilton',
     duration: 'Two-day visit',
-    photos: [
-      'suzy-pos-and-extender.webp', 'suzy-rack-setup.jpg', 'suzy-router-installation.webp', 'suzy-manager-workstation.jpg',
-      'suzy-telephones.jpg', 'suzy-cctv-camera-installation.webp', 'suzy-counter-installation.webp',
+    tasks: [
+      {
+        id: 'pos-and-extender',
+        title: 'POS & Extender',
+        photos: ['suzy-pos-and-extender.webp'],
+        work: [/three POS registers/i, /Store Tech Support.*network registration/i, /extender.*no signal.*Level 2/i],
+        results: [/all three.*connected.*store network/i, /extender.*(?:back online|restored)/i],
+      },
+      {
+        id: 'switch-and-router',
+        title: 'Switch & Router Installation',
+        photos: ['suzy-rack-setup.jpg', 'suzy-router-installation.webp'],
+        work: [/switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i, /music amplifier/i],
+        results: [/backup power/i, /store audio equipment/i],
+      },
+      {
+        id: 'workstation-and-phones',
+        title: 'Workstation and telephones',
+        photos: ['suzy-manager-workstation.jpg', 'suzy-telephones.jpg'],
+        work: [/computer and printer/i, /telephones/i],
+        results: [/office and phone equipment/i],
+      },
+      {
+        id: 'cctv-and-counter',
+        title: 'CCTV & Counter',
+        photos: ['suzy-cctv-camera-installation.webp', 'suzy-counter-installation.webp'],
+        work: [/digital CCTV camera/i, /counter/i],
+        results: [/installed both|both.*installed/i],
+      },
     ],
-    scope: [/three.*(?:POS|point.of.sale) registers/i, /switch/i, /router/i, /\bUPS\b/i, /Cloudcover/i, /Grandstream/i,
-      /music amplifier/i, /workstation/i, /printer/i, /telephones/i, /CCTV/i, /counter/i, /Store Tech Support/i],
-    troubleshooting: [/extender/i, /signal|connection/i, /Level 2/i],
-    outcome: [/three registers were connected/i, /extender was back online/i],
   },
   {
     id: 'industrial-network-support',
@@ -35,18 +76,30 @@ const fieldServiceCases = [
     journeyLabel: 'Industrial Site Network Support',
     site: 'Air Liquide Store, Hamilton',
     duration: 'Two-day visit',
-    photos: ['industrial-rj45-tools.jpg', 'industrial-patch-panel-bypass.webp', 'industrial-dining-cable.jpg'],
-    scope: ['I ran a separate Ethernet cable for the new TV in the dining area.'],
-    troubleshooting: [/Port 1.*Port 6/i, /RJ45/i, /patch panel/i, /switch/i, /dispatch/i],
-    outcome: [/site contact signed the service release/i],
+    tasks: [
+      {
+        id: 'inactive-ports',
+        title: 'Traced two inactive ports',
+        photos: ['industrial-rj45-tools.jpg'],
+        work: [/Port 1.*Port 6.*no signal/i, /replace.*wiring/i],
+        results: [/installed an RJ45 wall jack/i],
+      },
+      {
+        id: 'patch-panel-bypass',
+        title: 'Bypassed the patch panel',
+        photos: ['industrial-patch-panel-bypass.webp'],
+        work: [/workstation lost internet access.*patch panel/i, /Port 1.*dispatch desk.*lost.*connections/i],
+        results: [/workstation.*Port 1.*dispatch desk.*directly to the switch/i],
+      },
+      {
+        id: 'new-tv',
+        title: 'Cabled for a new TV',
+        photos: ['industrial-dining-cable.jpg'],
+        work: ['I ran a separate Ethernet cable for the new TV in the dining area.'],
+        results: [/documented the cabling and connection changes/i, /site contact signed the service release/i],
+      },
+    ],
   },
-];
-
-const fieldSections = [
-  ['process', 'Work photos'],
-  ['productDetails', 'Scope of work'],
-  ['challenges', 'Troubleshooting'],
-  ['outcome', 'Result'],
 ];
 
 async function expectFieldOverview(page, { id, title }) {
@@ -84,13 +137,13 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect(facts).toContainText(duration);
   await expect(facts).toContainText(/Level 2/i);
   await expect(overview).toContainText('Dynamic Infotech');
-  const sectionIds = ['brief', ...fieldSections.map(([suffix]) => suffix)].map(suffix => `case-${id}-${suffix}`);
-  expect(await detail.locator(sectionIds.map(sectionId => `#${sectionId}`).join(', '))
-    .evaluateAll(sections => sections.map(section => section.id))).toEqual(sectionIds);
-  for (const [suffix, name] of fieldSections) {
-    const section = detail.locator(`#case-${id}-${suffix}`);
-    await expect(section.getByRole('heading', { level: 3, name, exact: true })).toBeVisible();
-  }
+  const layoutOrder = await detail.locator(`.case-study-facts, #case-${id}-process`).evaluateAll(nodes =>
+    nodes.map(node => node.id || 'metadata')
+  );
+  expect(layoutOrder).toEqual(['metadata', `case-${id}-process`]);
+  await expect(detail.locator('.case-study-navigation')).toHaveCount(0);
+  const retiredSections = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => `#case-${id}-${suffix}`);
+  await expect(detail.locator(retiredSections.join(', '))).toHaveCount(0);
   await expect(detail.locator('[data-study-step], [data-study-process], [data-study-process-select], [data-study-gallery], .study-process-note')).toHaveCount(0);
   await expect(detail.getByRole('tab')).toHaveCount(0);
   await expect(detail).not.toContainText(/select a (?:day|step)|choose a (?:day|step)|selected stage/i);
@@ -98,8 +151,8 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect(detail).not.toContainText(/Cabling tools and cable|Who handled each part of the work|Field service team record/i);
 }
 
-async function assertFieldPhotos(detail, photos) {
-  const grid = detail.locator('.case-work-photos-grid');
+async function assertTaskPhotos(task, photos) {
+  const grid = task.locator('.case-work-photos-grid');
   const pictures = grid.locator('figure');
   await expect(pictures).toHaveCount(photos.length);
   await expect(pictures.filter({ visible: true })).toHaveCount(photos.length);
@@ -114,15 +167,39 @@ async function assertFieldPhotos(detail, photos) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
     const imageUrl = await image.evaluate(node => node.src);
-    expect(new URL(imageUrl).origin).toBe(new URL(detail.page().url()).origin);
-    const fullSizePhoto = await picture.getByRole('link').evaluate(link => link.href);
-    expect(fullSizePhoto).toBe(imageUrl);
+    expect(new URL(imageUrl).origin).toBe(new URL(task.page().url()).origin);
+    const link = picture.getByRole('link', { name: /full size/i });
+    await expect(link).toHaveAttribute('target', '_blank');
+    expect(await link.evaluate(anchor => anchor.href)).toBe(imageUrl);
+  }
+}
+
+async function assertFieldTasks(detail, { id, tasks }) {
+  const process = detail.locator(`#case-${id}-process`);
+  const articles = process.locator('.case-field-task');
+  expect(await articles.evaluateAll(nodes => nodes.map(node => node.id)))
+    .toEqual(tasks.map(({ id: taskId }) => `case-${id}-task-${taskId}`));
+  for (const { id: taskId, title, photos, work, results } of tasks) {
+    const article = process.locator(`#case-${id}-task-${taskId}`);
+    await expect(article.getByRole('heading', { level: 3, name: title, exact: true })).toBeVisible();
+    const contentOrder = await article.locator('.case-field-task-work, .case-work-photos-grid, .case-field-task-result')
+      .evaluateAll(blocks => blocks.map(block => {
+        if (block.matches('.case-field-task-work')) return 'work';
+        return block.matches('.case-work-photos-grid') ? 'photos' : 'result';
+      }));
+    expect(contentOrder).toEqual(['work', 'photos', 'result']);
+    const workDetail = article.locator('.case-field-task-work');
+    for (const term of work) await expect(workDetail).toContainText(term);
+    await assertTaskPhotos(article, photos);
+    const result = article.locator('.case-field-task-result');
+    await expect(result.getByRole('heading', { level: 4, name: 'Result', exact: true })).toBeVisible();
+    for (const term of results) await expect(result).toContainText(term);
   }
 }
 
 async function assertFieldWidth(detail) {
   const overflowing = await detail.evaluate(dialog => {
-    const bounded = [document.documentElement, dialog, ...dialog.querySelectorAll('#dialog-content, .case-workflow-cover, .case-work-photos-grid, .case-work-photos-grid figure')];
+    const bounded = [document.documentElement, dialog, ...dialog.querySelectorAll('#dialog-content, .case-workflow-cover, .case-field-task, .case-field-task-work, .case-field-task-result, .case-work-photos-grid, .case-work-photos-grid figure')];
     return bounded.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.id || node.className || node.tagName);
   });
   expect(overflowing).toEqual([]);
@@ -166,24 +243,29 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
 });
 
-test('old field-service gallery bookmarks open and focus Work photos', async ({ page, baseURL }) => {
-  for (const { id, title } of fieldServiceCases) {
+test('old field-service section bookmarks open and focus the first task', async ({ page, baseURL }) => {
+  test.setTimeout(75_000);
+  for (const { id, title, tasks } of fieldServiceCases) {
     const processHash = `#case-${id}-process`;
     const detail = page.getByRole('dialog', { name: title, exact: true });
-    const photos = detail.locator(processHash).getByRole('heading', { name: 'Work photos', exact: true });
-    const oldIds = id === 'suzy-store-setup-lime-ridge-mall' ? ['retail-storage-installation', 'suzy-store-setup', id] : [id];
-    for (const oldId of oldIds) {
-      await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark#case-${oldId}-showcase`));
-      await expect(detail).toBeVisible();
-      const url = new URL(page.url());
-      expect(url.searchParams.get('project')).toBe(id);
-      expect(url.searchParams.get('ref')).toBe('bookmark');
-      expect(url.hash).toBe(processHash);
-      await expect(photos).toBeFocused();
-      await page.reload();
-      await expect(detail).toBeVisible();
-      await expect(photos).toBeFocused();
+    const { id: firstTaskId, title: firstTitle } = tasks[0];
+    const firstTask = detail.locator(`#case-${id}-task-${firstTaskId}`).getByRole('heading', { level: 3, name: firstTitle, exact: true });
+    const oldBookmarks = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => [id, suffix]);
+    if (id === 'suzy-store-setup-lime-ridge-mall') {
+      oldBookmarks.push(['retail-storage-installation', 'showcase'], ['suzy-store-setup', 'showcase']);
     }
+    for (const [oldId, suffix] of oldBookmarks) {
+      await page.goto(siteUrl(baseURL, `project=${oldId}&ref=bookmark&section=${suffix}#case-${oldId}-${suffix}`));
+      await expect(detail).toBeVisible();
+      await expect(page).toHaveURL(url => url.searchParams.get('project') === id && url.hash === processHash);
+      const url = new URL(page.url());
+      expect(url.searchParams.get('ref')).toBe('bookmark');
+      expect(url.searchParams.get('section')).toBe(suffix);
+      await expect(firstTask).toBeFocused();
+    }
+    await page.reload();
+    await expect(detail).toBeVisible();
+    await expect(firstTask).toBeFocused();
   }
 });
 
@@ -220,7 +302,8 @@ test('Projects opens each field case at its overview and close clears its case r
 test('field case bookmarks recover from a different case fragment and preserve valid fragments', async ({ page, baseURL }) => {
   const airLiquide = fieldServiceCases.find(item => item.id === 'industrial-network-support');
   const unrelatedHash = '#about-card';
-  const sectionHash = `#case-${airLiquide.id}-outcome`;
+  const { id: taskId, title: taskTitle } = airLiquide.tasks[2];
+  const sectionHash = `#case-${airLiquide.id}-task-${taskId}`;
   const reference = 'ref=bookmark';
   const direct = `${reference}&project=${airLiquide.id}`;
   await page.goto(siteUrl(baseURL, `${reference}${unrelatedHash}`));
@@ -237,16 +320,21 @@ test('field case bookmarks recover from a different case fragment and preserve v
 
   await page.goto(siteUrl(baseURL, `${direct}${sectionHash}`));
   await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === sectionHash);
-  await expect(detail.locator(sectionHash).getByRole('heading', { name: 'Result', exact: true })).toBeFocused();
+  await expect(detail.locator(sectionHash).getByRole('heading', { level: 3, name: taskTitle, exact: true })).toBeFocused();
 
-  await page.goto(siteUrl(baseURL, `${direct}&jump=result${sectionHash}`));
+  await page.goto(siteUrl(baseURL, `${direct}&jump=task${sectionHash}`));
   await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === sectionHash);
-  await expect(detail.locator(sectionHash).getByRole('heading', { name: 'Result', exact: true })).toBeFocused();
+  await expect(detail.locator(sectionHash).getByRole('heading', { level: 3, name: taskTitle, exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(detail).not.toBeVisible();
   await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === '');
   expect(new URL(page.url()).searchParams.get('ref')).toBe('bookmark');
-  expect(new URL(page.url()).searchParams.get('jump')).toBe('result');
+  expect(new URL(page.url()).searchParams.get('jump')).toBe('task');
+
+  const overviewHash = `#case-${airLiquide.id}-brief`;
+  await page.goto(siteUrl(baseURL, `${direct}${overviewHash}`));
+  await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === overviewHash);
+  await expect(detail.locator(overviewHash).getByRole('heading', { level: 2, name: airLiquide.title, exact: true })).toBeFocused();
 
   await page.goto(siteUrl(baseURL, `${direct}${unrelatedHash}`));
   await expect(detail).toBeVisible();
@@ -354,24 +442,14 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   await expect(reading.locator('[data-stop="innovibiz"] [data-project="mideast-fashion"]')).toBeVisible();
   const dynamic = reading.locator('[data-stop="dynamic"]');
   for (const fieldCase of fieldServiceCases) {
-    const { id, journeyLabel, photos, scope, troubleshooting, outcome } = fieldCase;
+    const { id, journeyLabel } = fieldCase;
     const button = dynamic.getByRole('button', { name: `Read ${journeyLabel} project story`, exact: true });
     await expect(button).toHaveAttribute('data-project', id);
     await button.click();
     const detail = await expectFieldOverview(page, fieldCase);
     await assertFieldLayout(detail, fieldCase);
     await assertFieldWidth(detail);
-    await assertFieldPhotos(detail, photos);
-    for (const [suffix, name] of fieldSections) {
-      const section = detail.locator(`#case-${id}-${suffix}`);
-      const link = detail.getByRole('link', { name, exact: true });
-      await expect(link).toHaveAttribute('href', `#case-${id}-${suffix}`);
-      await link.press('Enter');
-      await expect(section.getByRole('heading', { level: 3, name, exact: true })).toBeFocused();
-    }
-    for (const term of scope) await expect(detail.locator(`#case-${id}-productDetails`)).toContainText(term);
-    for (const term of troubleshooting) await expect(detail.locator(`#case-${id}-challenges`)).toContainText(term);
-    for (const term of outcome) await expect(detail.locator(`#case-${id}-outcome`)).toContainText(term);
+    await assertFieldTasks(detail, fieldCase);
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
   }
@@ -380,17 +458,15 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
 test.describe('Technical Support cases on touch screens', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
-  test('each Dynamic Infotech case fits and loads its static work photo grid', async ({ page, baseURL }) => {
+  test('each Dynamic Infotech case fits and loads the photos within each task', async ({ page, baseURL }) => {
     test.setTimeout(75_000);
     for (const fieldCase of fieldServiceCases) {
-      const { id, photos } = fieldCase;
+      const { id } = fieldCase;
       await page.setViewportSize({ width: 320, height: 780 });
       await page.goto(siteUrl(baseURL, `project=${id}`));
       const detail = await expectFieldOverview(page, fieldCase);
       await assertFieldLayout(detail, fieldCase);
-      await detail.getByRole('link', { name: 'Work photos', exact: true }).tap();
-      await expect(detail.locator(`#case-${id}-process`).getByRole('heading', { name: 'Work photos', exact: true })).toBeFocused();
-      await assertFieldPhotos(detail, photos);
+      await assertFieldTasks(detail, fieldCase);
       await assertFieldWidth(detail);
       await page.setViewportSize({ width: 768, height: 900 });
       await assertFieldWidth(detail);

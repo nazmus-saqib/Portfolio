@@ -98,7 +98,9 @@ function renderWorkflowCover(workflow) {
 
 function cover(project, options = {}) {
   const isFieldPhoto = project.storyType === 'field-service' && Boolean(project.image);
-  const photo = isFieldPhoto && project.richCaseStudy?.workPhotos?.find(picture => picture.image === project.image);
+  const photo = isFieldPhoto && project.richCaseStudy?.fieldTasks
+    ?.flatMap(task => task.pictures)
+    .find(picture => picture.image === project.image);
   const alt = photo?.alt || project.imageAlt || `${project.title} project preview`;
   const image = project.image
     ? `<img class="case-cover-image" src="${escapeHtml(resolveAsset(project.image, options))}" alt="${escapeHtml(alt)}" decoding="async">`
@@ -118,22 +120,17 @@ export function renderProjectCard(project, options = {}) {
 const paragraphs = value => (Array.isArray(value) ? value : value ? [value] : [])
   .map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
 
-function renderFieldWork(study, sectionId, assetUrl) {
-  const scope = study.productDetails;
-  const sections = [
-    ['process', 'Work photos', renderWorkPhotos(study.workPhotos, assetUrl)],
-    ['productDetails', 'Scope of work', scope?.areas?.length ? `<div class="case-field-notes">${scope.areas.map(area => `<div class="case-study-prose"><h4>${escapeHtml(area.title)}</h4>${paragraphs(area.body)}</div>`).join('')}</div>` : ''],
-    ['challenges', 'Troubleshooting', study.challenges?.length ? `<div class="case-field-notes">${study.challenges.map(item => `<div class="case-study-prose"><h4>${escapeHtml(item.title)}</h4>${paragraphs([item.detail, item.response].filter(Boolean))}</div>`).join('')}</div>` : ''],
-    ['outcome', 'Result', study.outcome?.body ? `<div class="case-study-prose">${paragraphs(study.outcome.body)}</div>` : ''],
-  ].filter(([, , content]) => content);
-
-  return sections.map(([key, title, content]) => {
-    const id = escapeHtml(sectionId(key));
-    return `<section class="case-study-section case-field-section" id="${id}" aria-labelledby="${id}-heading">
-      <h3 id="${id}-heading">${title}</h3>
-      ${content}
+function renderFieldWork(tasks, sectionId, assetUrl) {
+  const sections = tasks.map(task => {
+    const id = escapeHtml(sectionId(`task-${task.id}`));
+    return `<section class="case-study-section case-field-task" id="${id}" aria-labelledby="${id}-heading">
+      <h3 id="${id}-heading">${escapeHtml(task.title)}</h3>
+      <div class="case-study-prose case-field-task-work">${paragraphs(task.work)}</div>
+      ${renderWorkPhotos(task.pictures, assetUrl)}
+      <div class="case-study-prose case-field-task-result"><h4>Result</h4>${paragraphs(task.result)}</div>
     </section>`;
   }).join('');
+  return `<div class="case-field-tasks" id="${escapeHtml(sectionId('process'))}">${sections}</div>`;
 }
 
 function renderCaseStudy(project, options) {
@@ -157,12 +154,7 @@ function renderCaseStudy(project, options) {
   const processLink = study.process?.length && { id: 'process', label: study.navigationLabels?.process || 'Design thinking' };
   const metadata = `${isFieldService ? '' : renderProjectTools(project)}
     <dl class="case-study-facts">${facts.map(fact => `<div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`).join('')}</dl>`;
-  const navigation = (isFieldService ? [
-    study.workPhotos?.length && { id: 'process', label: 'Work photos' },
-    study.productDetails?.areas?.length && { id: 'productDetails', label: 'Scope of work' },
-    study.challenges?.length && { id: 'challenges', label: 'Troubleshooting' },
-    study.outcome?.body && { id: 'outcome', label: 'Result' },
-  ] : [
+  const navigation = isFieldService ? [] : [
     study.personas?.length && { id: 'personas', label: 'Personas' },
     processLink,
     study.challenges?.length && (study.navigationLabels?.challenges || study.challenges.some(item => item.pictures?.length)) && { id: 'challenges', label: study.navigationLabels?.challenges || 'Design solutions' },
@@ -172,7 +164,7 @@ function renderCaseStudy(project, options) {
     study.evaluation?.type === 'documented' && { id: 'evaluation', label: 'Testing and learnings' },
     study.requirements?.length && { id: 'requirements', label: study.navigationLabels?.requirements || 'Requirements and evidence' },
     study.productDetails && study.navigationLabels?.productDetails && { id: 'productDetails', label: study.navigationLabels.productDetails },
-  ]).filter(Boolean);
+  ].filter(Boolean);
   const contribution = typeof study.contribution === 'string'
     ? { paragraphs: [study.contribution] } : study.contribution;
   const evidence = isFieldService ? '' : ['needs','requirements','research','sitemap','planningArtifacts','wireframe','evaluation','competitive','productDetails']
@@ -197,7 +189,7 @@ function renderCaseStudy(project, options) {
       ${navigation.length ? `<nav class="case-study-navigation" aria-label="${escapeHtml(project.title)} case study">${navigation.map(item => `<a data-case-nav href="#${escapeHtml(sectionId(item.id))}"><span>${escapeHtml(item.label)}</span><span aria-hidden="true">↓</span></a>`).join('')}</nav>` : ''}
     </header>
     <div class="case-body case-study-body">
-      ${isFieldService ? renderFieldWork(study, sectionId, studyOptions.assetUrl) : `
+      ${isFieldService ? renderFieldWork(study.fieldTasks, sectionId, studyOptions.assetUrl) : `
       <section class="case-study-section case-study-brief" id="${escapeHtml(sectionId('brief'))}" aria-labelledby="${escapeHtml(sectionId('brief-heading'))}">
         <p class="case-study-label">The brief</p><h3 id="${escapeHtml(sectionId('brief-heading'))}">${escapeHtml(study.context?.heading || 'What we needed to solve')}</h3>
         <div class="case-study-prose">${paragraphs(study.context?.body)}</div>

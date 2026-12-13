@@ -33,60 +33,75 @@ export const suzyStoreSetup = {
       { label: 'Visit', value: 'Two-day visit' },
       { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
     ],
-    workPhotos: [
+    fieldTasks: [
       {
-        image: `${imageDirectory}/suzy-pos-and-extender.webp`,
-        title: 'POS registers and network extender',
-        alt: 'Suzy checkout registers and a technician checking the network extender',
+        id: 'pos-and-extender',
+        title: 'POS & Extender',
+        work: 'I set up three POS registers and worked with Store Tech Support on network registration. When the extender showed no signal, I troubleshot the connection with remote Level 2 support.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-pos-and-extender.webp`,
+            title: 'POS registers and network extender',
+            alt: 'Suzy checkout registers and a technician checking the network extender',
+          },
+        ],
+        result: 'All three registers were connected to the store network and the extender was back online.',
       },
       {
-        image: `${imageDirectory}/suzy-rack-setup.jpg`,
-        title: 'Server rack and music amplifier',
-        alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
-        caption: 'Illustration of the rack and music amplifier installation.',
+        id: 'switch-and-router',
+        title: 'Switch & Router Installation',
+        work: 'I installed the switch, router, UPS battery backup, Cloudcover and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-rack-setup.jpg`,
+            title: 'Server rack and music amplifier',
+            alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
+            caption: 'Illustration of the rack and music amplifier installation.',
+          },
+          {
+            image: `${imageDirectory}/suzy-router-installation.webp`,
+            title: 'Router installation',
+            alt: 'Technician working near a ceiling-mounted unit',
+          },
+        ],
+        result: 'The rack equipment and backup power were in place, and the store audio equipment was set up.',
       },
       {
-        image: `${imageDirectory}/suzy-router-installation.webp`,
-        title: 'Router installation',
-        alt: 'Technician working near a ceiling-mounted unit',
+        id: 'workstation-and-phones',
+        title: 'Workstation and telephones',
+        work: 'I set up the manager’s computer and printer and installed the store telephones.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-manager-workstation.jpg`,
+            title: 'Manager’s workstation',
+            alt: 'Laptop and office printer on a table',
+          },
+          {
+            image: `${imageDirectory}/suzy-telephones.jpg`,
+            title: 'Store telephones',
+            alt: 'Cordless desk phones in charging bases next to a power adapter',
+          },
+        ],
+        result: 'The office and phone equipment were in place at the end of the visit.',
       },
       {
-        image: `${imageDirectory}/suzy-manager-workstation.jpg`,
-        title: 'Manager’s workstation',
-        alt: 'Laptop and office printer on a table',
-      },
-      {
-        image: `${imageDirectory}/suzy-telephones.jpg`,
-        title: 'Store telephones',
-        alt: 'Cordless desk phones in charging bases next to a power adapter',
-      },
-      {
-        image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
-        title: 'Digital CCTV camera installation',
-        alt: 'A dome CCTV camera mounted on the ceiling',
-      },
-      {
-        image: `${imageDirectory}/suzy-counter-installation.webp`,
-        title: 'Installed counter',
-        alt: 'Installed counter unit beside a wall outlet',
+        id: 'cctv-and-counter',
+        title: 'CCTV & Counter',
+        work: 'The store setup included the digital CCTV camera and the counter.',
+        pictures: [
+          {
+            image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
+            title: 'Digital CCTV camera installation',
+            alt: 'A dome CCTV camera mounted on the ceiling',
+          },
+          {
+            image: `${imageDirectory}/suzy-counter-installation.webp`,
+            title: 'Installed counter',
+            alt: 'Installed counter unit beside a wall outlet',
+          },
+        ],
+        result: 'I installed both during the visit.',
       },
     ],
-    productDetails: {
-      areas: [
-        { title: 'Checkout setup', body: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.' },
-        { title: 'Network equipment and store audio', body: 'I installed the switch, router, UPS battery backup, Cloudcover and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.' },
-        { title: 'Workstation and telephones', body: 'I set up the computer and printer in the manager’s office and set up the store telephones.' },
-        { title: 'CCTV and counter', body: 'I installed the digital CCTV camera and the counter as part of the store setup.' },
-      ],
-    },
-    challenges: [
-      {
-        title: 'The network extender had no signal',
-        response: 'When the extender failed to connect during installation, I worked on site with remote Level 2 support to troubleshoot it.',
-      },
-    ],
-    outcome: {
-      body: 'All three registers were connected to the store network, the extender was back online, and the installation was complete by the end of the visit.',
-    },
   },
 };

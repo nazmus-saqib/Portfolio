@@ -34,44 +34,47 @@ export const industrialNetworkSupport = {
       { label: 'Visit', value: 'Two-day visit' },
       { label: 'Worked with', value: 'Client’s remote Level 2 support and site contact' },
     ],
-    workPhotos: [
+    fieldTasks: [
       {
-        image: industrialJackToolsImage,
-        title: 'Replacement RJ45 jack',
-        alt: 'An Ethernet cable and cable termination tools on the floor',
+        id: 'inactive-ports',
+        title: 'Traced two inactive ports',
+        work: 'I traced Port 1 and Port 6 with remote Level 2 support and found no signal on either line. We agreed to replace the affected wiring.',
+        pictures: [
+          {
+            image: industrialJackToolsImage,
+            title: 'Replacement RJ45 jack',
+            alt: 'An Ethernet cable and cable termination tools on the floor',
+          },
+        ],
+        result: 'I ran a new Ethernet cable and installed an RJ45 wall jack.',
       },
       {
-        image: industrialPatchPanelImage,
+        id: 'patch-panel-bypass',
         title: 'Bypassed the patch panel',
-        alt: 'Technician working at the network rack from a stepladder',
+        work: 'A workstation lost internet access, and Level 2 support and I traced the fault to the patch panel. When Port 1 and the dispatch desk also lost their connections, we agreed to bypass the patch panel for those lines as well.',
+        pictures: [
+          {
+            image: industrialPatchPanelImage,
+            title: 'Bypassed the patch panel',
+            alt: 'Technician working at the network rack from a stepladder',
+          },
+        ],
+        result: 'I connected the workstation, Port 1 and the dispatch desk directly to the switch.',
       },
       {
-        image: industrialDiningImage,
-        title: 'Dining-area TV cable run',
-        alt: 'A technician on a stepladder holding a cable near a wall',
-        caption: 'Illustration of the new TV cable run.',
+        id: 'new-tv',
+        title: 'Cabled for a new TV',
+        work: 'I ran a separate Ethernet cable for the new TV in the dining area.',
+        pictures: [
+          {
+            image: industrialDiningImage,
+            title: 'Dining-area TV cable run',
+            alt: 'A technician on a stepladder holding a cable near a wall',
+            caption: 'Illustration of the new TV cable run.',
+          },
+        ],
+        result: 'I documented the cabling and connection changes, and the site contact signed the service release at the end of the visit.',
       },
     ],
-    productDetails: {
-      areas: [
-        { title: 'Existing network runs', body: 'I traced inactive or intermittent connections from the affected outlets and desks back to the rack with Level 2 support.' },
-        { title: 'Dining-area TV cabling', body: 'I ran a separate Ethernet cable for the new TV in the dining area.' },
-      ],
-    },
-    challenges: [
-      {
-        title: 'Two ports had no signal',
-        detail: 'I traced Port 1 and Port 6 with Level 2 support and found no signal on either line.',
-        response: 'We agreed to replace the existing wiring, so I ran a new Ethernet cable and installed an RJ45 wall jack.',
-      },
-      {
-        title: 'Workstation and dispatch connections dropped',
-        detail: 'A workstation lost internet access, and Level 2 support and I traced the problem to the patch panel.',
-        response: 'I connected the workstation directly to the switch. When Port 1 had no connection and the dispatch desk’s connection also dropped, Level 2 and I agreed to bypass the patch panel for those lines as well.',
-      },
-    ],
-    outcome: {
-      body: 'I documented the cabling and connection changes. The site contact signed the service release at the end of the visit.',
-    },
   },
 };
