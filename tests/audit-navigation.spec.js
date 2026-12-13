@@ -197,12 +197,46 @@ async function assertFieldTasks(detail, { id, tasks }) {
   }
 }
 
+async function assertTaskPhotoSizing(detail) {
+  const viewportWidth = await detail.evaluate(() => innerWidth);
+  const grids = await detail.locator('.case-work-photos-grid').evaluateAll(nodes => nodes.map(grid => ({
+    width: grid.clientWidth,
+    photos: Array.from(grid.querySelectorAll('figure img'), image => {
+      const { width, height, left, top } = image.getBoundingClientRect();
+      return { width, height, left, top, fit: getComputedStyle(image).objectFit };
+    }),
+  })));
+  for (const { width, photos } of grids) {
+    const [first, second] = photos;
+    for (const photo of photos) expect(photo.fit).toBe('contain');
+    if (viewportWidth <= 360) {
+      for (const photo of photos) expect(photo.width).toBeGreaterThan(width * 0.85);
+      if (second) {
+        expect(second.top).toBeGreaterThan(first.top + first.height);
+        expect(Math.abs(second.left - first.left)).toBeLessThan(2);
+      }
+    } else if (second) {
+      for (const photo of photos) {
+        expect(photo.width).toBeGreaterThan(width * 0.4);
+        if (viewportWidth >= 1024) expect(photo.width).toBeGreaterThan(245);
+      }
+      expect(second.left).toBeGreaterThan(first.left + first.width);
+      expect(Math.abs(second.top - first.top)).toBeLessThan(2);
+      expect(Math.abs(second.width - first.width)).toBeLessThan(2);
+    } else {
+      expect(first.width).toBeGreaterThan(Math.min(360, width * 0.85));
+      if (viewportWidth >= 1024 && width > 400) expect(first.height).toBeGreaterThan(250);
+    }
+  }
+}
+
 async function assertFieldWidth(detail) {
   const overflowing = await detail.evaluate(dialog => {
     const bounded = [document.documentElement, dialog, ...dialog.querySelectorAll('#dialog-content, .case-workflow-cover, .case-field-task, .case-field-task-work, .case-field-task-result, .case-work-photos-grid, .case-work-photos-grid figure')];
     return bounded.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.id || node.className || node.tagName);
   });
   expect(overflowing).toEqual([]);
+  await assertTaskPhotoSizing(detail);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -284,6 +318,12 @@ test('Projects opens each field case at its overview and close clears its case r
     expect(opened.searchParams.get('ref')).toBe('recruiter');
     expect(opened.searchParams.get('view')).toBe('field');
     if (id === 'suzy-store-setup-lime-ridge-mall') {
+      const thumbnail = await project.locator('.case-thumb img').evaluate(image => image.src);
+      expect(new URL(thumbnail).pathname.split('/').at(-1)).toBe('suzy-pos-and-extender.webp');
+      const banner = detail.locator('.case-cover--photo img');
+      const taskPhoto = detail.locator(`#case-${id}-task-pos-and-extender .case-work-photos-grid img`);
+      expect(await banner.evaluate(image => image.src)).toBe(thumbnail);
+      expect(await taskPhoto.evaluate(image => image.src)).toBe(thumbnail);
       await page.goBack();
       await expect(detail).not.toBeVisible();
       await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.hash === '');
@@ -448,8 +488,8 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
     await button.click();
     const detail = await expectFieldOverview(page, fieldCase);
     await assertFieldLayout(detail, fieldCase);
-    await assertFieldWidth(detail);
     await assertFieldTasks(detail, fieldCase);
+    await assertFieldWidth(detail);
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
   }

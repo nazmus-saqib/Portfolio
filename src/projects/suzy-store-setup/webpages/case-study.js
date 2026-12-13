@@ -1,7 +1,7 @@
 import { fieldRole } from '../../dynamic-infotech/defaults.js';
 
 const imageDirectory = '/projects/suzy-store-setup/images';
-const suzyPosImage = `${imageDirectory}/suzy-pos-setup.jpg`;
+const suzyPosImage = `${imageDirectory}/suzy-pos-and-extender.webp`;
 
 export const suzyStoreSetup = {
   id: 'suzy-store-setup-lime-ridge-mall',
@@ -14,7 +14,6 @@ export const suzyStoreSetup = {
   role: fieldRole,
   tools: ['POS setup', 'Network registration', 'Extender troubleshooting', 'Rack installation'],
   image: suzyPosImage,
-  imageAlt: 'Checkout registers and peripherals on the Suzy store counter',
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
@@ -40,7 +39,7 @@ export const suzyStoreSetup = {
         work: 'I set up three POS registers and worked with Store Tech Support on network registration. When the extender showed no signal, I troubleshot the connection with remote Level 2 support.',
         pictures: [
           {
-            image: `${imageDirectory}/suzy-pos-and-extender.webp`,
+            image: suzyPosImage,
             title: 'POS registers and network extender',
             alt: 'Suzy checkout registers and a technician checking the network extender',
           },

@@ -5,6 +5,7 @@
 .case-open:focus-visible { outline:2px solid #1072AE; outline-offset:3px; border-radius:4px; }
 .case-thumb { display:block; position:relative; width:80px; height:76px; overflow:hidden; border-radius:7px; background:var(--case-accent,#EAF6FD); border:1px solid #173A5544; }
 .case-thumb>img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.case-open[data-project="suzy-store-setup-lime-ridge-mall"] .case-thumb>img { object-fit:contain; object-position:center; }
 .case-thumb>.case-illustration { display:block; height:100%; width:100%; object-fit:cover; }
 .case-card-copy { min-width:0; display:flex; flex-direction:column; gap:7px; overflow-wrap:anywhere; }
 .case-card-company { font-size:.875rem; line-height:1.5; letter-spacing:.4px; text-transform:uppercase; color:#526E82; }
@@ -229,15 +230,16 @@
 .case-field-task-result { margin-top:16px; padding:12px 16px; border-inline-start:3px solid #1072AE; border-radius:0 8px 8px 0; background:#F2F9FE; }
 .case-field-task-result h4 { margin:0 0 4px; font-size:1rem; }
 .case-work-photos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
-.case-work-photos-grid:has(> :only-child) { grid-template-columns:minmax(0, min(100%,360px)); }
+.case-work-photos-grid:has(> :only-child) { grid-template-columns:minmax(0,min(100%,600px)); }
 .case-work-photos-grid .study-picture-link { position:relative; }
-.case-work-photos-grid .study-picture-link>img { aspect-ratio:4/3; max-height:250px; object-fit:contain; background:#F2F9FE; }
+.case-work-photos-grid .study-picture-link>img { aspect-ratio:4/3; max-height:380px; object-fit:contain; background:#F2F9FE; }
 .case-work-photo-open { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#173A55; color:#FFFFFF; font-size:.875rem; }
 .case-work-photos-grid .study-picture>figcaption { margin-top:6px; }
 .case-work-photos-grid .study-picture>figcaption>h4 { margin:0; font-size:.875rem; line-height:1.45; }
 .case-work-photos-grid .study-picture>figcaption>p { margin-top:4px; color:#526E82; font-size:.8125rem; line-height:1.45; }
-@media(min-width:850px) {
-  .case-work-photos-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:560px) {
+  .case-work-photos-grid { grid-template-columns:minmax(0,1fr); }
+  .case-work-photos-grid .study-picture-link>img { aspect-ratio:auto 4/3; max-height:340px; }
 }
 
 /* Supporting evidence stays visible alongside the main story. */
