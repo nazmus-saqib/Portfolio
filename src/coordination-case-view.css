@@ -11,6 +11,7 @@
 .coordination-section ul { padding-left:20px; margin:8px 0 0; }
 .coordination-section li+li { margin-top:8px; }
 .coordination-pair { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px; }
+.coordination-pair > :only-child { grid-column:1/-1; }
 .coordination-actions { list-style:none; padding:0; margin:0; }
 .coordination-actions>li { display:flex; gap:16px; padding:18px 0; border-bottom:1px solid #D2E6F2; }
 .coordination-actions>li>span { flex-shrink:0; min-width:2ch; white-space:nowrap; color:#1072AE; font-size:.875rem; font-weight:600; padding-top:2px; }
