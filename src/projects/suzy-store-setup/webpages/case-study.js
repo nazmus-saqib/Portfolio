@@ -89,9 +89,9 @@ export const suzyStoreSetup = {
         work: 'The store setup included the digital CCTV camera and the counter.',
         pictures: [
           {
-            image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
+            image: `${imageDirectory}/suzy-cctv-camera-installation.jpg`,
             title: 'Digital CCTV camera installation',
-            alt: 'A dome CCTV camera mounted on the ceiling',
+            alt: 'A technician on a stepladder installing a dome CCTV camera in the ceiling',
           },
           {
             image: `${imageDirectory}/suzy-counter-installation.webp`,

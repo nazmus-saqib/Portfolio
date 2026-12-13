@@ -64,7 +64,7 @@ const fieldServiceCases = [
       {
         id: 'cctv-and-counter',
         title: 'CCTV & Counter',
-        photos: ['suzy-cctv-camera-installation.webp', 'suzy-counter-installation.webp'],
+        photos: ['suzy-cctv-camera-installation.jpg', 'suzy-counter-installation.webp'],
         work: [/digital CCTV camera/i, /counter/i],
         results: [/installed both|both.*installed/i],
       },
