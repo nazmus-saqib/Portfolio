@@ -14,117 +14,79 @@ export const suzyStoreSetup = {
   role: fieldRole,
   tools: ['POS setup', 'Network registration', 'Extender troubleshooting', 'Rack installation'],
   image: suzyPosImage,
+  imageAlt: 'Checkout registers and peripherals on the Suzy store counter',
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
     workflowCover: {
-      title: 'Checkout, network, and back-office setup',
+      title: 'Project overview',
       steps: [
-        { action: 'Checkout setup', detail: 'I set up three POS registers and worked with Store Tech Support to register them on the network.' },
-        { action: 'Connectivity troubleshooting', detail: 'I worked with Level 2 to resolve a connection issue with the extender.' },
-        { action: 'Store equipment', detail: 'I installed the rack equipment, a digital CCTV camera and the counter. I also set up the office workstation, printer, phones and music amplifier.' },
+        { action: 'Checkout', detail: 'Prepared the registers for use on the store network.' },
+        { action: 'Connectivity', detail: 'Set up the network equipment that supported the store’s devices.' },
+        { action: 'Store equipment', detail: 'Worked across the sales floor and back office.' },
       ],
     },
-    lead: 'I handled the on-site setup at Suzy in Lime Ridge Mall, Hamilton, during a two-day visit. The work included all three point-of-sale (POS) registers, the network rack, the manager’s office equipment, a digital CCTV camera and the counter. I worked with Store Tech Support to register the POS devices on the store network and with Level 2 to resolve a connection issue with the extender.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },
       { label: 'Site', value: 'Lime Ridge Mall, Hamilton' },
       { label: 'Visit', value: 'Two-day visit' },
-      { label: 'Scope', value: 'Checkout, network rack, office equipment, telephones, store audio, CCTV and counter' },
       { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
     ],
-    context: {
-      heading: 'The store’s checkout and back-office equipment needed setup',
-      body: 'The store needed its checkout, network and back-office equipment set up, along with a digital CCTV camera and the counter. During setup, the network extender had no signal and could not connect.',
-    },
-    sectionTitles: {
-      process: 'How I set up the store',
-      challenges: 'Resolving the extender connection issue',
-    },
-    sectionLabels: { process: 'Field workflow', challenges: 'Troubleshooting' },
-    navigationLabels: { process: 'Field workflow', challenges: 'Troubleshooting' },
-    processNote: 'Select a step to see the work and its photos.',
-    process: [
+    workPhotos: [
       {
-        stage: 'POS & Extender',
-        label: 'POS & Extender',
-        activity: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network. The network extender had no signal, so I worked with remote Level 2 support to restore its connection.',
-        output: 'Three POS registers were registered on the store network, and the extender connection was restored.',
-        pictures: [
-          {
-            image: `${imageDirectory}/suzy-pos-and-extender.webp`,
-            title: 'POS registers and network extender',
-            alt: 'Suzy checkout registers and a technician checking the network extender',
-          },
-        ],
+        image: `${imageDirectory}/suzy-pos-and-extender.webp`,
+        title: 'POS registers and network extender',
+        alt: 'Suzy checkout registers and a technician checking the network extender',
       },
       {
-        stage: 'Switch & Router Installation',
-        label: 'Switch & Router Installation',
-        activity: 'I installed the switch, router, UPS battery backup, Cloudcover, and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.',
-        output: 'Network and backup power equipment installed, with the music amplifier set up.',
-        pictures: [
-          {
-            image: `${imageDirectory}/suzy-rack-setup.jpg`,
-            title: 'Server rack and music amplifier',
-            alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
-            caption: 'Illustration of the rack installation and the music amplifier on the shelf.',
-          },
-          {
-            image: `${imageDirectory}/suzy-router-installation.webp`,
-            title: 'Router installation',
-            alt: 'Technician working near a ceiling-mounted unit',
-          },
-        ],
+        image: `${imageDirectory}/suzy-rack-setup.jpg`,
+        title: 'Server rack and music amplifier',
+        alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
+        caption: 'Illustration of the rack and music amplifier installation.',
       },
       {
-        stage: 'Manager’s workstation and telephones',
-        label: 'Workstation',
-        activity: 'I set up the computer and printer in the manager’s office and set up the store telephones.',
-        output: 'Manager’s workstation, printer, and store telephones set up.',
-        pictures: [
-          {
-            image: `${imageDirectory}/suzy-manager-workstation.jpg`,
-            title: 'Manager’s workstation',
-            alt: 'Laptop and office printer on a table',
-          },
-          {
-            image: `${imageDirectory}/suzy-telephones.jpg`,
-            title: 'Store telephones',
-            alt: 'Cordless desk phones in charging bases next to a power adapter',
-          },
-        ],
+        image: `${imageDirectory}/suzy-router-installation.webp`,
+        title: 'Router installation',
+        alt: 'Technician working near a ceiling-mounted unit',
       },
       {
-        stage: 'CCTV & Counter',
-        label: 'CCTV & Counter',
-        activity: 'I installed the digital CCTV camera and the counter as part of the store setup.',
-        output: 'Digital CCTV camera and counter installed.',
-        pictures: [
-          {
-            image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
-            title: 'Digital CCTV camera installation',
-            alt: 'A dome CCTV camera mounted on the ceiling',
-          },
-          {
-            image: `${imageDirectory}/suzy-counter-installation.webp`,
-            title: 'Installed counter',
-            alt: 'Installed counter unit beside a wall outlet',
-          },
-        ],
+        image: `${imageDirectory}/suzy-manager-workstation.jpg`,
+        title: 'Manager’s workstation',
+        alt: 'Laptop and office printer on a table',
+      },
+      {
+        image: `${imageDirectory}/suzy-telephones.jpg`,
+        title: 'Store telephones',
+        alt: 'Cordless desk phones in charging bases next to a power adapter',
+      },
+      {
+        image: `${imageDirectory}/suzy-cctv-camera-installation.webp`,
+        title: 'Digital CCTV camera installation',
+        alt: 'A dome CCTV camera mounted on the ceiling',
+      },
+      {
+        image: `${imageDirectory}/suzy-counter-installation.webp`,
+        title: 'Installed counter',
+        alt: 'Installed counter unit beside a wall outlet',
       },
     ],
+    productDetails: {
+      areas: [
+        { title: 'Checkout setup', body: 'I set up all three POS registers and worked with Store Tech Support to register each one on the store network.' },
+        { title: 'Network equipment and store audio', body: 'I installed the switch, router, UPS battery backup, Cloudcover and Grandstream equipment in the server rack. I set up the music amplifier on the shelf.' },
+        { title: 'Workstation and telephones', body: 'I set up the computer and printer in the manager’s office and set up the store telephones.' },
+        { title: 'CCTV and counter', body: 'I installed the digital CCTV camera and the counter as part of the store setup.' },
+      ],
+    },
     challenges: [
       {
-        title: 'The extender had no signal',
-        detail: 'The extender was unable to connect during the installation.',
-        response: 'I brought in Level 2 support, and we worked together to resolve the connection issue.',
+        title: 'The network extender had no signal',
+        response: 'When the extender failed to connect during installation, I worked on site with remote Level 2 support to troubleshoot it.',
       },
     ],
     outcome: {
-      heading: 'Checkout and store equipment setup completed',
-      body: 'I set up all three POS registers and worked with Store Tech Support to register them on the store network. Level 2 and I resolved the extender issue. I also finished the rack, office, telephone and music equipment setup and installed the digital CCTV camera and counter.',
+      body: 'All three registers were connected to the store network, the extender was back online, and the installation was complete by the end of the visit.',
     },
   },
 };

@@ -58,11 +58,12 @@ function sketchDrawing(variant, wireframe, regionCount) {
   return `${top}${content}`;
 }
 
-function renderPicture(picture, index, resolve, attributes = '') {
+function renderPicture(picture, index, resolve, attributes = '', showOpenLabel = true) {
   const image = resolve(picture.image);
   const fullSize = resolve(picture.fullSize || picture.image);
   const title = picture.title || picture.alt || `Project picture ${index + 1}`;
-  return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}"${attributes}><a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)"><img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async"><span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span></a><figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
+  const openLabel = showOpenLabel ? '<span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span>' : '<span class="case-work-photo-open" aria-hidden="true">↗</span>';
+  return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}"${attributes}><a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)"><img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async">${openLabel}</a><figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
 }
 
 let pictureGallerySequence = 0;
@@ -81,6 +82,11 @@ function renderPictures(pictures, assetUrl, label) {
 }
 
 export const renderStudyPictures = (pictures, assetUrl, label = 'Project images') => renderPictures(pictures, assetUrl, label);
+
+export function renderWorkPhotos(pictures, assetUrl) {
+  if (!pictures?.length) return '';
+  return `<div class="case-work-photos-grid">${pictures.map((picture, index) => renderPicture(picture, index, assetUrl, '', false)).join('')}</div>`;
+}
 
 /** Keep each role's screens together while retaining all content without JavaScript. */
 export function renderStudyPortals(portals, assetUrl, projectId = 'project') {
@@ -149,7 +155,7 @@ function renderMapNodes(nodes, prefix = '') {
 }
 
 /** Render an optional expanded section without changing the application shell. */
-export function renderStudySection(study, key, { projectId = 'project', assetUrl = value => value, isFieldService = false } = {}) {
+export function renderStudySection(study, key, { projectId = 'project', assetUrl = value => value } = {}) {
   if (!study?.[key]) return '';
   const data = study[key];
   if (key === 'sketches' || key === 'wireframe') return renderSketch(study,key,projectId,assetUrl);
@@ -172,7 +178,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     return section(study,key,projectId,`${visible ? `<div class="study-findings study-findings-primary">${visible}</div>` : ''}${methods}`,data.intro);
   }
   if (key === 'challenges') {
-    const cards = data.map((item,index)=>`<article class="study-challenge study-panel"><header class="study-panel-heading"><span class="study-mini-label">Challenge ${number(index)}</span><h4>${escapeHtml(item.title)}</h4></header><div class="study-panel-body"><p class="study-challenge-detail">${escapeHtml(item.detail)}</p><div class="study-challenge-response"><span class="study-mini-label">${isFieldService ? 'Response' : 'Design response'}</span><p>${escapeHtml(item.response)}</p></div>${renderPictures(item.pictures,assetUrl,`Solution ${number(index)} prototype`)}</div></article>`).join('');
+    const cards = data.map((item,index)=>`<article class="study-challenge study-panel"><header class="study-panel-heading"><span class="study-mini-label">Challenge ${number(index)}</span><h4>${escapeHtml(item.title)}</h4></header><div class="study-panel-body"><p class="study-challenge-detail">${escapeHtml(item.detail)}</p><div class="study-challenge-response"><span class="study-mini-label">Design response</span><p>${escapeHtml(item.response)}</p></div>${renderPictures(item.pictures,assetUrl,`Solution ${number(index)} prototype`)}</div></article>`).join('');
     return section(study,key,projectId,cards ? `<div class="study-challenges">${cards}</div>` : '',study.challengesNote);
   }
   if (key === 'personas') {
@@ -190,10 +196,6 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
   if (key === 'process') {
     if (!data.length) return '';
     const prefix = `case-${escapeHtml(projectId)}-process`;
-    const wideColumns = Math.ceil(data.length / 2);
-    const compactColumns = Math.min(wideColumns, Math.max(2, Math.ceil(data.length / 4)));
-    const mediumColumns = data.length <= 5 ? wideColumns : Math.ceil(data.length / 3);
-    const columns = isFieldService ? ` style="--workflow-compact-columns:${compactColumns};--workflow-medium-columns:${mediumColumns};--workflow-wide-columns:${wideColumns}"` : '';
     const initialIndex = Math.max(0, data.findIndex(step => step.initiallySelected));
     const controls = data.map((step, index) => `<button type="button" id="${prefix}-control-${index}" data-study-process-select="${index}" aria-pressed="${index === initialIndex}" aria-controls="${prefix}-detail-${index}"${step.label ? ` aria-label="${escapeHtml(step.stage)}"` : ''}><span>${number(index)}</span><strong>${escapeHtml(step.label || step.stage)}</strong></button>`).join('');
     const panels = data.map((step, index) => {
@@ -206,7 +208,7 @@ export function renderStudySection(study, key, { projectId = 'project', assetUrl
     }).join('');
     const body = `<p class="study-process-note">${escapeHtml(study.processNote || 'Here’s how the work moved from early research to prototypes.')}</p>
       <div class="study-process" data-study-process>
-        <div class="study-process-controls"${columns} role="group" aria-label="${isFieldService ? 'Explore the field workflow' : 'Explore the design process'}">${controls}</div>
+        <div class="study-process-controls" role="group" aria-label="Explore the design process">${controls}</div>
         <div class="study-process-panels">${panels}</div>
         <p class="study-interaction-status" role="status" aria-live="polite" data-study-process-status>Selected stage: ${escapeHtml(data[initialIndex].stage)}</p>
       </div>`;

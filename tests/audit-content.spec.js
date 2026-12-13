@@ -83,7 +83,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(digitalCase).toContainText(/admin/i);
   await expect(digitalCase.getByRole('link')).toHaveAttribute('href', /[?]project=mideast-fashion$/);
   for (const id of ['retail-health-checks', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support']) {
-    await expect(featured.locator(`.static-case a[href$="?project=${id}#case-${id}-process"]`)).toBeVisible();
+    await expect(featured.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
   }
   const employment = page.locator('#employment-history');
   await expect(employment.locator('dt')).toHaveCount(6);

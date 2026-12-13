@@ -392,16 +392,11 @@ function isCaseSectionHash(hash) {
   return /^#(?:case|coordination)-/.test(hash);
 }
 
-function projectWorkflowHash(id) {
-  return casesWithInlineWorkPhotos.has(id) ? `#case-${id}-process` : '';
-}
-
 function projectUrl(id) {
   const url = new URL(window.location.href);
   if (id) url.searchParams.set('project', id);
   else url.searchParams.delete('project');
-  const workflowHash = projectWorkflowHash(id);
-  if (workflowHash || isCaseSectionHash(url.hash)) url.hash = workflowHash;
+  if (isCaseSectionHash(url.hash)) url.hash = '';
   return url;
 }
 function openProject(id,trigger,{updateUrl=true}={}) {
@@ -410,19 +405,18 @@ function openProject(id,trigger,{updateUrl=true}={}) {
   if(trigger)dialogTrigger=trigger;
   const dialog=document.querySelector('#project-dialog');
   const content=document.querySelector('#dialog-content');
-  const changed=currentProjectId!==id;
+  const needsRender=currentProjectId!==id||!dialog.open;
   currentProjectId=id;
-  if(changed||!dialog.open){
+  if(needsRender){
     content.innerHTML=renderProjectDetail(project,{assetUrl});
     bindStudyInteractions(content);
-    content.scrollTop=0;
   }
   if(!dialog.open)dialog.showModal();
+  if(needsRender)content.scrollTop=0;
   if (updateUrl) {
     const url = projectUrl(id);
     if (url.href !== window.location.href) {
       history.pushState({ ...history.state, portfolioProject: id }, '', url);
-      if (isCaseSectionHash(url.hash)) focusStudySection(content, url.hash);
     }
   }
   updateMotion();return true;
@@ -442,12 +436,6 @@ const legacyProjectIds = new Map([
   ['conference', 'human-appeal-ris25-promotion'],
 ]);
 
-const casesWithInlineWorkPhotos = new Set([
-  'retail-health-checks',
-  'suzy-store-setup-lime-ridge-mall',
-  'industrial-network-support',
-]);
-
 function syncProjectFromUrl() {
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');
@@ -464,10 +452,11 @@ function syncProjectFromUrl() {
       url.searchParams.set('project', id);
     }
     const content = document.querySelector('#dialog-content');
-    const section = document.getElementById(url.hash.slice(1));
-    if (!url.hash || (isCaseSectionHash(url.hash) && !content.contains(section))) {
-      url.hash = projectWorkflowHash(id);
+    if (url.hash === `#case-${id}-showcase` && content.querySelector('.case-work-photos-grid')) {
+      url.hash = `#case-${id}-process`;
     }
+    const section = document.getElementById(url.hash.slice(1));
+    if (isCaseSectionHash(url.hash) && !content.contains(section)) url.hash = '';
     if (id !== requestedId || url.hash !== requestedHash) {
       history.replaceState({ ...history.state, portfolioProject: id }, '', url);
     }
