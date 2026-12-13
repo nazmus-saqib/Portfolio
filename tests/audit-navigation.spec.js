@@ -161,17 +161,62 @@ async function assertTaskPhotos(task, photos) {
     images.map(image => new URL(image.src).pathname.split('/').at(-1))
   )).toEqual(photos);
   for (const picture of await pictures.all()) {
-    const image = picture.getByRole('img');
+    const image = picture.locator('img');
     await expect(image).toBeVisible();
     await expect(image).toHaveAttribute('alt', /\S/);
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
     const imageUrl = await image.evaluate(node => node.src);
     expect(new URL(imageUrl).origin).toBe(new URL(task.page().url()).origin);
-    const link = picture.getByRole('link', { name: /full size/i });
-    await expect(link).toHaveAttribute('target', '_blank');
-    expect(await link.evaluate(anchor => anchor.href)).toBe(imageUrl);
+    const title = await picture.getByRole('heading', { level: 4 }).textContent();
+    const thumbnail = picture.getByRole('button', { name: `View ${title} full size`, exact: true });
+    await expect(thumbnail).toHaveAttribute('data-work-photo', /.*/);
+    await expect(thumbnail).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(picture.getByRole('link')).toHaveCount(0);
   }
+}
+
+async function assertInPagePhotoViewer(photo, useTouch = false) {
+  const page = photo.page();
+  const project = page.locator('#project-dialog');
+  const content = project.locator('#dialog-content');
+  const title = await photo.getByRole('heading', { level: 4 }).textContent();
+  const thumbnail = photo.getByRole('button', { name: `View ${title} full size`, exact: true });
+  const original = await thumbnail.locator('img').evaluate(image => ({ src: image.src, alt: image.alt }));
+  await thumbnail.scrollIntoViewIfNeeded();
+  if (!useTouch) await thumbnail.focus();
+  const projectUrl = page.url();
+  const projectScroll = await content.evaluate(node => node.scrollTop);
+  expect(projectScroll).toBeGreaterThan(0);
+
+  if (useTouch) await thumbnail.tap();
+  else await thumbnail.press('Enter');
+  const viewer = page.locator('#case-photo-dialog');
+  await expect(viewer).toBeVisible();
+  await expect(viewer).toHaveAccessibleName(title);
+  await expect(viewer.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(project).toHaveAttribute('open', '');
+  expect(await viewer.evaluate(dialog => dialog.matches(':modal') && dialog.contains(document.activeElement))).toBe(true);
+  const image = viewer.getByRole('img');
+  await expect(image).toHaveAttribute('alt', original.alt);
+  expect(await image.evaluate(node => node.src)).toBe(original.src);
+  await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
+  expect(await image.evaluate(node => {
+    const bounds = node.getBoundingClientRect();
+    return bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0 && bounds.bottom <= innerHeight;
+  })).toBe(true);
+  await expect(page).toHaveURL(projectUrl);
+  expect(page.context().pages()).toEqual([page]);
+
+  const close = viewer.getByRole('button', { name: 'Close photo', exact: true });
+  await expect(close).toHaveAttribute('id', 'case-photo-close');
+  if (useTouch) await close.tap();
+  else await page.keyboard.press('Escape');
+  await expect(viewer).not.toBeVisible();
+  await expect(project).toBeVisible();
+  await expect(thumbnail).toBeFocused();
+  await expect(page).toHaveURL(projectUrl);
+  await expect.poll(() => content.evaluate((node, previous) => Math.abs(node.scrollTop - previous), projectScroll)).toBeLessThanOrEqual(1);
 }
 
 async function assertFieldTasks(detail, { id, tasks }) {
@@ -495,6 +540,35 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   }
 });
 
+test('work photos for all three Technical Support cases open in place with keyboard controls', async ({ page, baseURL }) => {
+  test.setTimeout(75_000);
+  await page.goto(siteUrl(baseURL, 'ref=photo-test'));
+  await page.locator('#panel-nav [data-panel="projects"]').click();
+  await page.locator('button[data-filter="technical-support"]').click();
+  for (const fieldCase of fieldServiceCases) {
+    await page.locator(`#project-list [data-project="${fieldCase.id}"]`).click();
+    const detail = await expectFieldOverview(page, fieldCase);
+    const photos = detail.locator('.case-work-photos-grid figure');
+    await assertInPagePhotoViewer(photos.last());
+    if (fieldCase.id === 'suzy-store-setup-lime-ridge-mall') {
+      await assertInPagePhotoViewer(photos.first());
+      const viewer = page.locator('#case-photo-dialog');
+      await photos.first().locator('button[data-work-photo]').press('Enter');
+      await expect(viewer).toBeVisible();
+      await page.goBack();
+      await expect(viewer).not.toBeVisible();
+      await expect(detail).not.toBeVisible();
+      await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.searchParams.get('ref') === 'photo-test');
+      await page.goForward();
+      await expect(detail).toBeVisible();
+      await expect(viewer).not.toBeVisible();
+    }
+    await page.keyboard.press('Escape');
+    await expect(detail).not.toBeVisible();
+    await expect(page).toHaveURL(url => !url.searchParams.has('project') && url.searchParams.get('ref') === 'photo-test');
+  }
+});
+
 test.describe('Technical Support cases on touch screens', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
@@ -508,6 +582,7 @@ test.describe('Technical Support cases on touch screens', () => {
       await assertFieldLayout(detail, fieldCase);
       await assertFieldTasks(detail, fieldCase);
       await assertFieldWidth(detail);
+      await assertInPagePhotoViewer(detail.locator('.case-work-photos-grid figure').last(), true);
       await page.setViewportSize({ width: 768, height: 900 });
       await assertFieldWidth(detail);
     }

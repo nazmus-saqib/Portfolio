@@ -83,7 +83,16 @@ document.querySelector('#app').innerHTML = `
     </div>
 
   </main>
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close icon-button" id="dialog-close" aria-label="Close project">${icons.close}</button><div id="dialog-content"></div></dialog>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close icon-button" id="dialog-close" aria-label="Close project">${icons.close}</button>
+    <div id="dialog-content"></div>
+    <dialog class="case-photo-dialog" id="case-photo-dialog" aria-labelledby="case-photo-title">
+      <header class="case-photo-header">
+        <h2 id="case-photo-title"></h2>
+        <button type="button" class="icon-button" id="case-photo-close" aria-label="Close photo" autofocus>${icons.close}</button>
+      </header>
+    </dialog>
+  </dialog>
   <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-title" aria-describedby="email-description">
     <button type="button" class="email-close icon-button" id="email-close" aria-label="Close email options">${icons.close}</button>
     <p class="eyebrow">LET’S CONNECT</p><h2 id="email-title">Send an email</h2>
@@ -399,6 +408,30 @@ function projectUrl(id) {
   if (isCaseSectionHash(url.hash)) url.hash = '';
   return url;
 }
+
+const photoDialog = document.querySelector('#case-photo-dialog');
+const photoTitle = document.querySelector('#case-photo-title');
+const photoImage = document.createElement('img');
+
+function openCasePhoto(trigger) {
+  photoTitle.textContent = trigger.dataset.photoTitle;
+  photoImage.alt = trigger.querySelector('img').alt;
+  photoImage.src = trigger.dataset.workPhoto;
+  photoDialog.append(photoImage);
+  trigger.focus({ preventScroll: true });
+  photoDialog.showModal();
+}
+
+document.querySelector('#case-photo-close').addEventListener('click', () => photoDialog.close());
+photoDialog.addEventListener('close', () => {
+  if (!photoDialog.open) photoImage.remove();
+});
+photoDialog.addEventListener('click', event => {
+  if (event.target !== photoDialog) return;
+  const { left, right, top, bottom } = photoDialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) photoDialog.close();
+});
+
 function openProject(id,trigger,{updateUrl=true}={}) {
   const project=projects.find(item=>item.id===id);if(!project)return false;
   stopSpeech();
@@ -424,6 +457,7 @@ function openProject(id,trigger,{updateUrl=true}={}) {
 function closeProject({updateUrl=true}={}) {
   const dialog=document.querySelector('#project-dialog');
   currentProjectId=null;
+  photoDialog.close();
   if(dialog.open)dialog.close();
   if(updateUrl&&new URL(window.location.href).searchParams.has('project')){
     // Replace a direct-link entry safely; do not navigate to an unrelated previous site.
@@ -437,6 +471,7 @@ const legacyProjectIds = new Map([
 ]);
 
 function syncProjectFromUrl() {
+  photoDialog.close();
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');
   const id = legacyProjectIds.get(requestedId) ?? requestedId;
@@ -481,8 +516,10 @@ function syncProjectFromUrl() {
   }
 }
 document.querySelector('#dialog-close').addEventListener('click',()=>closeProject());
-document.querySelector('#project-dialog').addEventListener('cancel',event=>{event.preventDefault();closeProject();});
+document.querySelector('#project-dialog').addEventListener('cancel',event=>{if(event.target!==event.currentTarget)return;event.preventDefault();closeProject();});
 document.querySelector('#project-dialog').addEventListener('click',event=>{
+  const photoButton = event.target.closest('[data-work-photo]');
+  if (photoButton) { openCasePhoto(photoButton); return; }
   const projectButton=event.target.closest('[data-project]');if(projectButton){openProject(projectButton.dataset.project,projectButton);return;}
   if(event.target.closest('[data-contact]')){closeProject();panel='contact';renderPanel();document.querySelector('#sidebar-body').focus({preventScroll:true});return;}
   if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeProject();}

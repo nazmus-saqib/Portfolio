@@ -58,12 +58,17 @@ function sketchDrawing(variant, wireframe, regionCount) {
   return `${top}${content}`;
 }
 
-function renderPicture(picture, index, resolve, attributes = '', showOpenLabel = true) {
+function renderPicture(picture, index, resolve, attributes = '', openInCase = false) {
   const image = resolve(picture.image);
   const fullSize = resolve(picture.fullSize || picture.image);
   const title = picture.title || picture.alt || `Project picture ${index + 1}`;
-  const openLabel = showOpenLabel ? '<span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span>' : '<span class="case-work-photo-open" aria-hidden="true">↗</span>';
-  return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}"${attributes}><a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)"><img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async">${openLabel}</a><figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
+  const thumbnail = `<img src="${escapeHtml(image)}" alt="${escapeHtml(picture.alt || title)}" loading="lazy" decoding="async">`;
+  const trigger = openInCase
+    ? `<button type="button" class="study-picture-link case-screen-link" data-work-photo="${escapeHtml(fullSize)}" data-photo-title="${escapeHtml(title)}" aria-label="View ${escapeHtml(title)} full size" aria-haspopup="dialog" aria-controls="case-photo-dialog">
+        ${thumbnail}<span class="case-work-photo-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>`
+    : `<a class="study-picture-link case-screen-link" href="${escapeHtml(fullSize)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(title)} at full size (opens in a new tab)">${thumbnail}<span class="study-picture-open">View full-size image <span aria-hidden="true">↗</span></span></a>`;
+  return `<figure class="study-picture${picture.kind === 'phone' ? ' study-picture--phone' : ''}"${attributes}>${trigger}<figcaption>${picture.basis ? `<p class="study-picture-basis">${escapeHtml(picture.basis)}</p>` : ''}<h4>${escapeHtml(title)}</h4>${picture.caption ? `<p>${escapeHtml(picture.caption)}</p>` : ''}</figcaption></figure>`;
 }
 
 let pictureGallerySequence = 0;
@@ -85,7 +90,7 @@ export const renderStudyPictures = (pictures, assetUrl, label = 'Project images'
 
 export function renderWorkPhotos(pictures, assetUrl) {
   if (!pictures?.length) return '';
-  return `<div class="case-work-photos-grid">${pictures.map((picture, index) => renderPicture(picture, index, assetUrl, '', false)).join('')}</div>`;
+  return `<div class="case-work-photos-grid">${pictures.map((picture, index) => renderPicture(picture, index, assetUrl, '', true)).join('')}</div>`;
 }
 
 /** Keep each role's screens together while retaining all content without JavaScript. */

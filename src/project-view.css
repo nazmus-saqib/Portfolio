@@ -231,15 +231,46 @@
 .case-field-task-result h4 { margin:0 0 4px; font-size:1rem; }
 .case-work-photos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
 .case-work-photos-grid:has(> :only-child) { grid-template-columns:minmax(0,min(100%,600px)); }
-.case-work-photos-grid .study-picture-link { position:relative; }
+.case-work-photos-grid .study-picture-link { position:relative; width:100%; padding:0; cursor:zoom-in; }
 .case-work-photos-grid .study-picture-link>img { aspect-ratio:4/3; max-height:380px; object-fit:contain; background:#F2F9FE; }
-.case-work-photo-open { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#173A55; color:#FFFFFF; font-size:.875rem; }
+.case-work-photo-open { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#173A55; color:#FFFFFF; }
+.case-work-photo-open>svg { width:14px; height:14px; }
 .case-work-photos-grid .study-picture>figcaption { margin-top:6px; }
 .case-work-photos-grid .study-picture>figcaption>h4 { margin:0; font-size:.875rem; line-height:1.45; }
 .case-work-photos-grid .study-picture>figcaption>p { margin-top:4px; color:#526E82; font-size:.8125rem; line-height:1.45; }
 @media(max-width:560px) {
   .case-work-photos-grid { grid-template-columns:minmax(0,1fr); }
   .case-work-photos-grid .study-picture-link>img { aspect-ratio:auto 4/3; max-height:340px; }
+}
+
+.case-photo-dialog {
+  position:fixed;
+  width:max-content;
+  max-width:calc(100% - 24px);
+  max-height:calc(100dvh - 24px);
+  padding:10px 12px 12px;
+  border:1px solid #D2E6F2;
+  border-radius:12px;
+  color:#173A55;
+  background:#FFFFFF;
+  box-shadow:0 20px 55px #173A5540;
+  overscroll-behavior:contain;
+}
+.case-photo-dialog[open] { display:flex; flex-direction:column; }
+.case-photo-dialog::backdrop { background:#122b40c9; }
+.case-photo-header { display:flex; flex:none; align-items:center; justify-content:space-between; gap:12px; padding-bottom:8px; }
+.case-photo-header h2 { margin:0; font-size:clamp(1rem,2vw,1.25rem); line-height:1.35; overflow-wrap:anywhere; }
+#case-photo-close { width:44px; height:44px; }
+.case-photo-dialog>img {
+  display:block;
+  align-self:center;
+  width:auto;
+  height:auto;
+  min-height:0;
+  max-width:100%;
+  max-height:calc(100dvh - 100px);
+  border-radius:6px;
+  object-fit:contain;
 }
 
 /* Supporting evidence stays visible alongside the main story. */
