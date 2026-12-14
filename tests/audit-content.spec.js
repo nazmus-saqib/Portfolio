@@ -5,9 +5,10 @@ test('the Human Appeal case connects promotional materials to onsite support and
   await page.goto(`${baseURL}?project=human-appeal-ris25-promotion`);
   const dialog = page.locator('#project-dialog');
   await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials', exact: true })).toBeVisible();
-  await expect(dialog.locator('.case-summary')).toContainText(/marketing and promotional materials.*RIS 2025/i);
+  await expect(dialog.locator('.case-summary')).toHaveCount(0);
   const brief = dialog.locator('#coordination-human-appeal-ris25-promotion-brief');
-  await expect(brief).toContainText(/Platinum Sponsor at RIS 2025/i);
+  await expect(brief.getByRole('heading', { name: "Understanding Client's Requirements", exact: true })).toBeVisible();
+  await expect(brief.locator('h3 + p')).toHaveText(/Platinum Sponsor at RIS 2025.*marketing and promotional materials.*before the conference starts\.$/i);
   const actions = dialog.locator('.coordination-actions');
   await expect(actions).toContainText(/client’s quote request|initial quote request/i);
   await expect(actions).toContainText(/compared.*local and overseas vendors/i);
@@ -33,7 +34,20 @@ test('all coordination templates remain usable on a narrow phone without overflo
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const id of ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) {
     await page.goto(`${baseURL}?project=${id}`);
-    await expect(page.locator('[data-coordination-case]')).toHaveAttribute('data-coordination-case', id);
+    const caseStudy = page.locator('[data-coordination-case]');
+    await expect(caseStudy).toHaveAttribute('data-coordination-case', id);
+    await expect(caseStudy.locator('.case-summary')).toHaveCount(0);
+    const jumps = caseStudy.locator('.coordination-jumps a');
+    const sections = caseStudy.locator('.coordination-section');
+    await expect(jumps).toHaveCount(4);
+    await expect(jumps).toHaveText(await sections.locator(':scope > .case-study-label').allTextContents());
+    expect(await jumps.evaluateAll(links => links.map(link => link.hash))).toEqual(
+      await sections.evaluateAll(items => items.map(section => `#${section.id}`)),
+    );
+    if (id === 'multi-city-event') {
+      const brief = caseStudy.locator('#coordination-multi-city-event-brief h3 + p');
+      await expect(brief).toHaveText(/two Canadian cities.*quotes by location.*approved artwork.*ready for collection/i);
+    }
     for (const template of await page.locator('.coordination-template').all()) {
       const region = template.getByRole('region');
       await region.scrollIntoViewIfNeeded();
@@ -56,6 +70,9 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
   await expect(page.locator('p.static-summary')).toContainText(/Identify BDA.*first request to delivery.*supplier quotes.*approvals.*deadlines/i);
+  await expect(page.locator('.static-evidence')).toContainText('6–10 projects');
+  await expect(page.locator('.static-evidence')).toContainText('3 countries');
+  await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/saqibpronet/');
   await expect(page.locator('.static-case')).toHaveCount(13);
   await expect(page.getByRole('heading', { name: 'How I Work', exact: true })).toHaveCount(0);
   const featured = page.locator('#featured-projects');

@@ -181,7 +181,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-panel .button { margin-top: 9px; width: 100%; }
 .contact-email { display: block; font-size: 1rem; margin-top: 26px; color: #1072AE; }
 .copy-email { font-size: .875rem; color: #526E82; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
-.contact-links { display: flex; gap: 25px; padding-top: 22px; margin-top: 18px; border-top: 1px solid #D2E6F2; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 25px; padding-top: 22px; margin-top: 18px; border-top: 1px solid #D2E6F2; }
 .contact-links a { display: flex; align-items: center; gap: 8px; font-size: .875rem; }
 .contact-links svg { width: 13px; height: 13px; }
 .contact-panel .contact-location { font-size: 1rem; color: #526E82; margin-top: 25px; }

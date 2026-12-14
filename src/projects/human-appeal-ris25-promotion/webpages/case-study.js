@@ -20,15 +20,14 @@ export const conference = {
   featured: true,
   coordinationCaseStudy: {
     kind: 'Project example',
-    lead: 'I coordinated the marketing and promotional materials Human Appeal Canada needed for RIS 2025. I worked with the client from their initial quote request through delivery and billing.',
     facts: [
       { label: 'Project value', value: 'Approximately $55,000' },
       { label: 'Vendor network', value: '8 vendors' },
       { label: 'Coordination period', value: '3 weeks' },
       { label: 'Location', value: 'Metro Toronto Convention Centre' },
     ],
-    briefTitle: 'What the client needed',
-    brief: 'Human Appeal Canada was a Platinum Sponsor at RIS 2025 and needed its branded marketing and promotional materials ready before the conference opened at the Metro Toronto Convention Centre.',
+    briefTitle: "Understanding Client's Requirements",
+    brief: 'Human Appeal Canada was a Platinum Sponsor at RIS 2025 and needed its branded marketing and promotional materials ready before the conference starts.',
     constraints: [
       'A fixed event date and three-week coordination window.',
       'Production and delivery timelines across eight vendors.',

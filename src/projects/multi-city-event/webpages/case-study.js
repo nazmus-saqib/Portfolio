@@ -19,14 +19,13 @@ export const multiCityEvent = {
   featured: false,
   coordinationCaseStudy: {
     kind: 'Project example',
-    lead: 'I kept a two-city order organized by location so the client could review the right prices and suppliers had the approved artwork and quantities. I then followed up with the supplier on when the materials would be ready for collection.',
     facts: [
       { label: 'Period', value: 'Q3 2026' },
       { label: 'Scope', value: 'Two Canadian cities' },
       { label: 'My contribution', value: 'Quotations, approvals and readiness' },
       { label: 'Established result', value: 'Supplier-ready confirmation' },
     ],
-    brief: 'A client needed event materials in two Canadian cities on short notice. Each location had different artwork, quantities and production instructions.',
+    brief: 'A client needed event materials on short notice in two Canadian cities. I grouped quotes by location for the client to review, sent suppliers each city’s approved artwork, quantities and production instructions, and followed up on when the materials would be ready for collection.',
     responsibilities: [
       'Organized the quotation and requirements by city and deliverable.',
       'Obtained client approval and communicated current supplier instructions.',

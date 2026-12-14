@@ -19,14 +19,13 @@ export const invoiceInvestigation = {
   featured: false,
   coordinationCaseStudy: {
     kind: 'Project example',
-    lead: 'Two invoices listed similar products. I checked the original orders and wrote a clear explanation the office administrator could use to follow up.',
     facts: [
       { label: 'Period', value: '2025' },
       { label: 'Challenge', value: 'Apparent duplicate charges' },
       { label: 'My contribution', value: 'Order facts and clarification' },
       { label: 'Finance owner', value: 'Office administrator' },
     ],
-    brief: 'A client questioned whether two invoices for similar products were duplicates. I went back to the order records to see what each invoice covered.',
+    brief: 'A client asked if two invoices for similar products were duplicates. I checked the original order records to see what each invoice covered, then wrote an explanation the office administrator could use for payment follow-up.',
     responsibilities: [
       'Traced each invoice to the original project and order records.',
       'Compared dates, descriptions, quantities and deliverables.',

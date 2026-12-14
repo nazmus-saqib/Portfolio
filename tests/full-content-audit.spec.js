@@ -34,7 +34,7 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(handoff.description).toMatch(/illustrative.*not an original/i);
 
   const risk = caseData('change-coordination');
-  expect(risk.lead).toMatch(/Trello card descriptions/i);
+  expect(risk.brief).toMatch(/Trello card descriptions/i);
   expect(JSON.stringify(risk.actions)).toMatch(/dimensions.*bleed/i);
   const trello = risk.artifacts.find(artifact => artifact.id === 'trello-description');
   expect(trello.rows.map(row => row[0])).toEqual(['Concern', 'Potential impact', 'Next action', 'Decision required', 'Follow-up']);

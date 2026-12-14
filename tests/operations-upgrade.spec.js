@@ -111,8 +111,9 @@ test('risk notes describe the real Trello practice and clearly identify the prop
   await page.goto(siteUrl(baseURL, 'change-coordination'));
   const dialog = page.locator('#project-dialog');
   await expect(dialog.locator('#dialog-title')).toHaveText('Managing Project Risks, Changes & Delivery Dependencies');
-  await expect(dialog.locator('.case-summary')).toContainText(/Trello card descriptions/i);
-  await expect(dialog.locator('.case-summary')).toContainText(/CEO.*when needed/i);
+  const brief = dialog.locator('#coordination-change-coordination-brief h3 + p');
+  await expect(brief).toContainText(/Trello card descriptions/i);
+  await expect(brief).toContainText(/CEO.*when needed/i);
   await expect(dialog).toContainText(/risk.*(future|could|potential)/i);
   await expect(dialog).toContainText(/issue.*(occurred|happened|already)/i);
   const reconstructed = dialog.locator('[data-coordination-template="trello-description"]');

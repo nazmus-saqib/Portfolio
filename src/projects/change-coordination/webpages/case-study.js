@@ -19,14 +19,13 @@ export const changeCoordination = {
   featured: false,
   coordinationCaseStudy: {
     kind: 'Recurring workflow',
-    lead: 'I checked what could delay a job, recorded next steps in Trello card descriptions, and discussed risks or decisions with the CEO or suppliers when needed.',
     facts: [
       { label: 'Context', value: 'Ongoing client projects' },
       { label: 'Actual practice', value: 'Notes in Trello card descriptions' },
       { label: 'Discussion', value: 'CEO or suppliers as needed' },
       { label: 'Focus', value: 'Practical mitigation and follow-up' },
     ],
-    brief: 'Artwork approval, changes in quantity and supplier timing could affect fixed deadlines. I flagged each risk early and followed up on corrections when an issue had already occurred.',
+    brief: 'Artwork approval, quantity changes and supplier timing could affect fixed deadlines. I flagged risks early and recorded next steps in Trello card descriptions. I discussed risks or decisions with the CEO or suppliers when needed and followed up on corrections when an issue had already occurred.',
     responsibilities: [
       'Identified dependencies and warning signs before the next handoff.',
       'Recorded relevant concerns in Trello card descriptions and sought confirmation.',

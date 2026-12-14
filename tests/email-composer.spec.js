@@ -28,6 +28,9 @@ async function expectFocusInside(dialog) {
 
 test('contact links open visible email options, keep the background inert, and restore their trigger', async ({ page, baseURL }) => {
   await openContact(page, baseURL);
+  const contactLinks = page.locator('.contact-links');
+  await expect(contactLinks.locator('a')).toHaveText(['Résumé', 'GitHub', 'LinkedIn']);
+  await expect(contactLinks.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/saqibpronet/');
   const trigger = contactTrigger(page);
   const dialog = dialogFor(page);
   const originalURL = page.url();

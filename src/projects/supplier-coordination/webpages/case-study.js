@@ -19,13 +19,12 @@ export const supplierCoordination = {
   featured: false,
   coordinationCaseStudy: {
     kind: 'Recurring workflow',
-    lead: 'I turned client requests into a brief suppliers could quote on. I compared what each supplier could make, when they could deliver it and what it would cost.',
     facts: [
       { label: 'Context', value: 'Ongoing client projects' },
       { label: 'Supplier network', value: '20+ vendors' },
       { label: 'My role', value: 'Compare, recommend and coordinate' },
     ],
-    brief: 'I used the same brief to compare supplier quotes, coordinate client approval and give the selected supplier the correct production instructions.',
+    brief: 'I turned each client request into a brief and used it to compare what suppliers could produce, when they could deliver and what they would charge. The same brief guided client approval and the production instructions I sent to the selected supplier.',
     responsibilities: [
       'Clarified requirements and artwork needs.',
       'Compared quotations, negotiated options and recommended suppliers to the CEO.',

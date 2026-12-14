@@ -143,11 +143,10 @@ test('About Me opens at the centre and preserves the personal story outside the 
   const professionalCopy = about.locator('.professional-summary');
   await expect(professionalCopy).toContainText(/suppliers?/i);
   const evidence = about.locator('.professional-evidence > li');
-  await expect(evidence).toHaveCount(2);
-  await expect(evidence.first()).toContainText('25+');
-  await expect(evidence.first()).toContainText('Clients supported');
-  await expect(evidence.last()).toContainText('20+');
-  await expect(evidence.last()).toContainText('Suppliers coordinated');
+  await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '6–10', '3']);
+  await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
+    'Clients supported', 'Suppliers coordinated', 'Projects delivered per month', 'Countries in my journey',
+  ]);
   await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
