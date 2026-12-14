@@ -25,7 +25,9 @@ export const retailHealthChecks = {
         { action: 'Verification', detail: 'Asked staff to confirm fixes with live calls, test prints and checkout transactions.' },
       ],
     },
-    lead: 'I was the sole field technician on site and worked around store activity.',
+    context: {
+      body: 'Over 11 on-site days, I checked store equipment and investigated checkout and payment faults. I was the sole field technician on site and worked around store activity.',
+    },
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Site', value: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario' },

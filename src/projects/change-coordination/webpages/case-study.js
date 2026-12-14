@@ -36,6 +36,7 @@ export const changeCoordination = {
       'Rush options and scope changes could affect cost, quality and timing.',
       'I followed up on relevant concerns through the working Trello cards and direct conversations.',
     ],
+    actionsTitle: 'How I flagged risks and handled changes',
     actions: [
       { title: 'Checked what could hold up delivery', body: 'I checked artwork approvals, specifications, supplier capacity, stock, lead times, destinations and required dates before sending a job to the next step.' },
       { title: 'Recorded the risk and next step', body: 'I wrote down the concern and next step in the Trello card description, then followed up with the people involved.' },
@@ -50,6 +51,7 @@ export const changeCoordination = {
       { role: 'Clients and suppliers', body: 'Clients approved scope and artwork. Suppliers confirmed stock, production feasibility and delivery commitments.' },
       { role: 'Administrative colleagues', body: 'Handled accounting and invoicing.' },
     ],
+    resultTitle: 'How the team tracked corrective work',
     result: 'The Trello notes showed what could delay delivery and who needed to act. I used them to follow up on corrective work.',
     lessons: [
       'Distinguishing future risks from existing issues helped clarify when corrective action was needed.',

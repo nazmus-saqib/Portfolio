@@ -35,6 +35,7 @@ export const supplierCoordination = {
       'Design revisions and sourcing could progress in parallel. Production required final client artwork approval.',
       'Stock availability, split shipments and pickup arrangements could affect the handoff.',
     ],
+    actionsTitle: 'Comparing suppliers and coordinating production',
     actions: [
       { title: 'Confirmed the client’s brief', body: 'I confirmed the deliverable, quantity, intended use, artwork, specifications, destination and required date so suppliers could quote on the same requirements.' },
       { title: 'Compared quotes and negotiated terms', body: 'I compared cost, capability, quality, stock, production time and delivery options. I asked for better terms where appropriate.' },
@@ -51,6 +52,7 @@ export const supplierCoordination = {
       { title: 'Quantity change under a deadline', body: 'A client cut the quantity on a time-sensitive promotional order. I helped update pricing and present a better option, then followed up on production and shipment. The client accepted the revised offer and the supplier provided tracking. Final receipt before the event was still unconfirmed.' },
       { title: 'Stock and multiple destinations', body: 'For an apparel order, I compared supplier pricing and stock, asked for better terms and matched quantities and shipment instructions to each location. I tracked supplier confirmations. Management and the client handled commercial and payment decisions.' },
     ],
+    resultTitle: 'From approval to pickup or shipment',
     result: 'These checks helped me carry the approved client requirements into production and follow up with suppliers through pickup or shipment.',
     lessons: [
       'Delivery risk and capability mattered as much as price.',

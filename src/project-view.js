@@ -1,7 +1,7 @@
 // Project presentation only. Selection, focus management, and dialogs belong
 // to the application shell so the entire portfolio stays in one viewport.
 import { renderCoordinationCase } from './coordination-case-view.js';
-import { renderProjectTools } from './project-tools.js';
+import { renderCaseBrief, renderProjectHeader } from './project-case-layout.js';
 import './coordination-case-view.css';
 import { renderStudySection, renderStudyPictures, renderStudyPortals, renderWorkPhotos } from './case-study-sections.js';
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -9,7 +9,7 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
 }[character]));
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg>';
-const projectKind = project => project.coordinationCaseStudy?.kind || (project.id === 'identify' ? 'Role overview' : 'Project case study');
+const projectKind = project => project.coordinationCaseStudy?.kind || (project.id === 'identify' ? 'Role overview' : '');
 const isAcademic = project => /academic|centennial/i.test(`${project.category} ${project.company}`);
 const resolveAsset = (path, options) => (options.assetUrl || (value => value))(path);
 
@@ -89,7 +89,7 @@ function illustration(project) {
 function renderWorkflowCover(workflow) {
   if (!workflow) return '';
   return `<section class="case-workflow-cover" aria-labelledby="field-overview-heading">
-    <h3 id="field-overview-heading">${escapeHtml(workflow.title)}</h3>
+    <h4 id="field-overview-heading">${escapeHtml(workflow.title)}</h4>
     <ul class="case-workflow-cover-steps" role="list">${workflow.steps.map(step => `<li class="case-workflow-step">
       <strong>${escapeHtml(step.action)}</strong><span>${escapeHtml(step.detail)}</span>
     </li>`).join('')}</ul>
@@ -115,7 +115,8 @@ export function renderProjectCard(project, options = {}) {
   const thumbnail = project.image
     ? `<img src="${escapeHtml(resolveAsset(project.image, options))}" alt="" loading="lazy" decoding="async">`
     : illustration(project);
-  return `<article class="case-card"><button class="case-open" type="button" data-project="${escapeHtml(project.id)}"><span class="case-thumb" aria-hidden="true" style="--case-accent:${escapeHtml(project.accent || '#EAF6FD')}">${thumbnail}</span><span class="case-card-copy"><span class="case-card-company">${escapeHtml(project.company)}</span><span class="case-card-kind">${escapeHtml(projectKind(project))}</span><strong>${escapeHtml(options.displayTitle ?? project.title)}</strong><span class="case-card-summary">${escapeHtml(project.summary)}</span><span class="case-card-context">${escapeHtml(project.collaboration)}</span></span><span class="case-card-arrow">${arrow}</span></button></article>`;
+  const kind = projectKind(project);
+  return `<article class="case-card"><button class="case-open" type="button" data-project="${escapeHtml(project.id)}"><span class="case-thumb" aria-hidden="true" style="--case-accent:${escapeHtml(project.accent || '#EAF6FD')}">${thumbnail}</span><span class="case-card-copy"><span class="case-card-company">${escapeHtml(project.company)}</span>${kind ? `<span class="case-card-kind">${escapeHtml(kind)}</span>` : ''}<strong>${escapeHtml(options.displayTitle ?? project.title)}</strong><span class="case-card-summary">${escapeHtml(project.summary)}</span><span class="case-card-context">${escapeHtml(project.collaboration)}</span></span><span class="case-card-arrow">${arrow}</span></button></article>`;
 }
 
 const paragraphs = value => (Array.isArray(value) ? value : value ? [value] : [])
@@ -139,10 +140,13 @@ function renderCaseStudy(project, options, websiteLink) {
   const isFieldService = project.storyType === 'field-service';
   const studyOptions = { projectId: project.id, assetUrl: path => resolveAsset(path, options) };
   const sectionId = suffix => `case-${project.id}-${suffix}`;
-  const facts = study.facts?.length ? study.facts : [
+  const facts = [...(study.facts?.length ? study.facts : [
     { label: 'Context', value: isAcademic(project) ? 'Academic project' : 'Earlier digital work' },
     { label: 'My contribution', value: project.role },
-  ];
+  ])];
+  if (project.year && !facts.some(({ label }) => /period|year/i.test(label))) {
+    facts.push({ label: 'Period', value: project.year });
+  }
   const showcase = study.showcase?.length ? study.showcase : (project.gallery || []).map(image => ({
     image: image.src, alt: image.alt, caption: image.alt,
   }));
@@ -152,60 +156,56 @@ function renderCaseStudy(project, options, websiteLink) {
   const showcaseTitle = study.sectionTitles?.showcase || 'Prototype screens';
   const showcaseLink = hasShowcase && { id: 'showcase', label: study.navigationLabels?.showcase || 'Explore the prototype screens' };
   const processLink = study.process?.length && { id: 'process', label: study.navigationLabels?.process || 'Design thinking' };
-  const metadata = `${isFieldService ? '' : renderProjectTools(project)}
-    <dl class="case-study-facts">${facts.map(fact => `<div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`).join('')}</dl>`;
-  const navigation = isFieldService ? [] : [
+  const navigation = isFieldService ? [{ id: 'process', label: 'Field work and results' }] : [
     study.personas?.length && { id: 'personas', label: 'Personas' },
     processLink,
     study.challenges?.length && (study.navigationLabels?.challenges || study.challenges.some(item => item.pictures?.length)) && { id: 'challenges', label: study.navigationLabels?.challenges || 'Design solutions' },
     study.registrationJourneys && { id: 'registrationJourneys', label: 'Registration journeys' },
     study.sketches && { id: 'sketches', label: 'Sketches' },
     showcaseLink,
-    study.evaluation?.type === 'documented' && { id: 'evaluation', label: 'Testing and learnings' },
     study.requirements?.length && { id: 'requirements', label: study.navigationLabels?.requirements || 'Requirements and evidence' },
+    study.evaluation?.type === 'documented' && { id: 'evaluation', label: 'User testing' },
     study.productDetails && study.navigationLabels?.productDetails && { id: 'productDetails', label: study.navigationLabels.productDetails },
+    study.outcome && { id: 'outcome', label: 'The result' },
   ].filter(Boolean);
+  const sections = [{ id: 'brief', label: 'The brief' }, ...navigation]
+    .map(({ id, label }) => ({ target: sectionId(id), label }));
   const contribution = typeof study.contribution === 'string'
     ? { paragraphs: [study.contribution] } : study.contribution;
   const evidence = isFieldService ? '' : ['needs','requirements','research','sitemap','planningArtifacts','wireframe','evaluation','competitive','productDetails']
     .map(key => renderStudySection(study, key, studyOptions)).join('');
 
   const showcaseMarkup = hasShowcase ? `<section class="case-study-section case-study-showcase" id="${escapeHtml(sectionId('showcase'))}" aria-labelledby="${escapeHtml(sectionId('showcase-heading'))}">
-      <p class="case-study-label">${escapeHtml(study.sectionLabels?.showcase || 'The prototype')}</p>
       <h3 id="${escapeHtml(sectionId('showcase-heading'))}">${escapeHtml(showcaseTitle)}</h3>
       ${study.showcaseNote ? `<div class="case-study-prose case-showcase-note">${paragraphs(study.showcaseNote)}</div>` : ''}
       ${prototypeLink}<div class="project-gallery">${showcasePortals.length ? renderStudyPortals(showcasePortals, studyOptions.assetUrl, project.id) : renderStudyPictures(showcase, studyOptions.assetUrl, 'Prototype screens')}</div>
     </section>` : '';
 
+  const briefContribution = contribution?.items?.length ? `<div class="case-brief-contribution">
+    <h4>My contribution</h4><ul class="case-contribution-list">${contribution.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+  </div>` : '';
+  const brief = renderCaseBrief(sectionId('brief'), {
+    description: study.context?.heading,
+    body: study.context?.body,
+    supportingContent: `${websiteLink}${isFieldService ? renderWorkflowCover(study.workflowCover) : briefContribution}`,
+  });
+
   return `<article class="case-detail case-study-detail${isFieldService ? ' case-study-detail--field-service' : ''}">${cover(project, options)}
-    <header class="case-study-intro"${isFieldService ? ` id="${escapeHtml(sectionId('brief'))}"` : ''}>
-      <div class="case-study-topline"><p class="case-eyebrow">${escapeHtml(project.company)}${isFieldService ? '' : ` / ${escapeHtml(project.collaboration)}`}</p>${project.year ? `<span class="case-study-year">${escapeHtml(project.year)}</span>` : ''}</div>
-      ${isFieldService ? '' : '<p class="case-study-label">Project case study</p>'}
-      <h2 id="dialog-title">${escapeHtml(project.title)}</h2>
-      ${(!isFieldService || study.lead) ? `<div class="case-study-lead">${paragraphs(study.lead || project.summary)}</div>` : ''}
-      ${isFieldService ? renderWorkflowCover(study.workflowCover) : ''}
-      ${metadata}
-      ${websiteLink}
-      ${navigation.length ? `<nav class="case-study-navigation" aria-label="${escapeHtml(project.title)} case study">${navigation.map(item => `<a data-case-nav href="#${escapeHtml(sectionId(item.id))}"><span>${escapeHtml(item.label)}</span><span aria-hidden="true">↓</span></a>`).join('')}</nav>` : ''}
-    </header>
     <div class="case-body case-study-body">
+      ${renderProjectHeader(project, { context: isFieldService ? 'Field service' : project.collaboration, facts, sections })}
+      ${brief}
       ${isFieldService ? renderFieldWork(study.fieldTasks, sectionId, studyOptions.assetUrl) : `
-      <section class="case-study-section case-study-brief" id="${escapeHtml(sectionId('brief'))}" aria-labelledby="${escapeHtml(sectionId('brief-heading'))}">
-        <p class="case-study-label">The brief</p><h3 id="${escapeHtml(sectionId('brief-heading'))}">${escapeHtml(study.context?.heading || 'What we needed to solve')}</h3>
-        <div class="case-study-prose">${paragraphs(study.context?.body)}</div>
-        ${contribution?.items?.length ? `<div class="case-brief-contribution"><h4>My contribution</h4><ul class="case-contribution-list">${contribution.items.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
-      </section>
       ${renderStudySection(study, 'personas', studyOptions)}
       ${renderStudySection(study, 'process', studyOptions)}
       ${renderStudySection(study, 'challenges', studyOptions)}
       ${renderStudySection(study, 'registrationJourneys', studyOptions)}
       ${renderStudySection(study, 'sketches', studyOptions)}
       ${renderStudySection(study, 'inspiration', studyOptions)}
-      ${study.storyboard?.length ? `<section class="case-study-section" id="${escapeHtml(sectionId('storyboard'))}" aria-labelledby="${escapeHtml(sectionId('storyboard-heading'))}"><div class="case-study-section-heading"><span class="case-study-section-number" aria-hidden="true">01</span><div><p class="case-study-label">Prototype walkthrough</p><h3 id="${escapeHtml(sectionId('storyboard-heading'))}">How the prototype connected the tasks</h3></div></div><div class="case-study-prose case-storyboard-note">${paragraphs(study.storyboardIntro || 'Follow the tasks through the prototype.')}</div><ol class="case-storyboard">${study.storyboard.map((step, index) => `<li><span class="case-story-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${step.actor ? `<p class="case-story-actor">${escapeHtml(step.actor)}</p>` : ''}<h4>${escapeHtml(step.title)}</h4><p class="case-story-description">${escapeHtml(step.description)}</p></li>`).join('')}</ol></section>` : ''}
+      ${study.storyboard?.length ? `<section class="case-study-section" id="${escapeHtml(sectionId('storyboard'))}" aria-labelledby="${escapeHtml(sectionId('storyboard-heading'))}"><h3 id="${escapeHtml(sectionId('storyboard-heading'))}">How the prototype connected the tasks</h3><div class="case-study-prose case-storyboard-note">${paragraphs(study.storyboardIntro || 'Follow the tasks through the prototype.')}</div><ol class="case-storyboard">${study.storyboard.map((step, index) => `<li><span class="case-story-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${step.actor ? `<p class="case-story-actor">${escapeHtml(step.actor)}</p>` : ''}<h4>${escapeHtml(step.title)}</h4><p class="case-story-description">${escapeHtml(step.description)}</p></li>`).join('')}</ol></section>` : ''}
       ${showcaseMarkup}
-      ${evidence ? `<div class="case-study-evidence"><p class="case-evidence-intro">${escapeHtml(study.evidenceIntro || 'Research and design notes')}</p>${evidence}</div>` : ''}
-      ${study.outcome ? `<section class="case-study-section case-study-outcome" id="${escapeHtml(sectionId('outcome'))}" aria-labelledby="${escapeHtml(sectionId('outcome-heading'))}"><p class="case-study-label">The result</p><h3 id="${escapeHtml(sectionId('outcome-heading'))}">${escapeHtml(study.outcome.heading || 'What came out of the work')}</h3><div class="case-study-prose">${paragraphs(study.outcome.body)}</div></section>` : ''}
-      ${study.reflection ? `<section class="case-study-section case-study-reflection"><span class="case-reflection-symbol" aria-hidden="true">↗</span><div><p class="case-study-label">What I learned</p><div class="case-study-prose">${paragraphs(study.reflection)}</div></div></section>` : ''}`}
+      ${evidence ? `<div class="case-study-evidence">${study.evidenceIntro ? `<p class="case-evidence-intro">${escapeHtml(study.evidenceIntro)}</p>` : ''}${evidence}</div>` : ''}
+      ${study.outcome ? `<section class="case-study-section case-study-outcome" id="${escapeHtml(sectionId('outcome'))}" aria-labelledby="${escapeHtml(sectionId('outcome-heading'))}"><h3 id="${escapeHtml(sectionId('outcome-heading'))}">${escapeHtml(study.outcome.heading || 'What came out of the work')}</h3><div class="case-study-prose">${paragraphs(study.outcome.body)}</div></section>` : ''}
+      ${study.reflection ? `<section class="case-study-section case-study-reflection" id="${escapeHtml(sectionId('reflection'))}" aria-labelledby="${escapeHtml(sectionId('reflection-heading'))}"><span class="case-reflection-symbol" aria-hidden="true">↗</span><div><h3 id="${escapeHtml(sectionId('reflection-heading'))}">What I learned</h3><div class="case-study-prose">${paragraphs(study.reflection)}</div></div></section>` : ''}`}
       ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
       <button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button>
     </div>
@@ -213,16 +213,45 @@ function renderCaseStudy(project, options, websiteLink) {
 }
 
 /** Case-study markup; the shell supplies the accessible dialog and close button. */
-function renderWorkingControls(project) {
+function renderWorkingControls(project, id) {
   const controls = project.workingControls;
   if (!controls?.items?.length) return '';
-  return `<section class="case-section" data-working-controls><h3>${escapeHtml(controls.heading)}</h3><p>${escapeHtml(controls.note)}</p><ul>${controls.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`;
+  return `<section class="case-section" id="${escapeHtml(id)}" data-working-controls><h3>${escapeHtml(controls.heading)}</h3><p>${escapeHtml(controls.note)}</p><ul>${controls.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`;
 }
 
 export function renderProjectDetail(project, options = {}) {
   if (project.coordinationCaseStudy) return renderCoordinationCase(project, { ...options, coverHtml: cover(project, options) });
   const websiteLink = renderProjectLink(project.websiteLink, 'Live website', 'Visit the live website');
   if (project.richCaseStudy) return renderCaseStudy(project, options, websiteLink);
+  const sectionId = suffix => `case-${project.id}-${suffix}`;
   const context = project.id === 'identify' ? 'Current role' : isAcademic(project) ? 'Academic project' : 'Earlier digital work';
-  return `<article class="case-detail">${cover(project, options)}<div class="case-body"><p class="case-eyebrow">${escapeHtml(project.company)} / ${escapeHtml(project.collaboration)}</p><p class="case-study-label">${escapeHtml(projectKind(project))}</p><h2 id="dialog-title">${escapeHtml(project.title)}</h2><p class="case-summary">${escapeHtml(project.summary)}</p>${renderProjectTools(project)}<dl class="case-facts"><div><dt>Context</dt><dd>${context}</dd></div><div><dt>My contribution</dt><dd>${escapeHtml(project.role)}</dd></div></dl>${websiteLink}<section class="case-section"><h3>The challenge</h3><p>${escapeHtml(project.challenge)}</p></section><section class="case-section"><h3>What I did</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>${renderWorkingControls(project)}<section class="case-section"><h3>The result</h3><p>${escapeHtml(project.outcome)}</p></section>${project.gallery?.length ? `<section class="case-prototype"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${project.gallery.map(image => `<figure><img src="${escapeHtml(resolveAsset(image.src, options))}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(image.alt)}</figcaption></figure>`).join('')}</div></section>` : ''}${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}<button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button></div></article>`;
+  const facts = [
+    { label: 'Context', value: context },
+    { label: 'My contribution', value: project.role },
+  ];
+  if (project.year) facts.push({ label: 'Period', value: project.year });
+  const controls = renderWorkingControls(project, sectionId('controls'));
+  const gallery = project.gallery?.map(image => `<figure><img src="${escapeHtml(resolveAsset(image.src, options))}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(image.alt)}</figcaption></figure>`).join('');
+  const sections = [
+    { target: sectionId('brief'), label: 'The brief' },
+    { target: sectionId('process'), label: 'What I did' },
+    controls && { target: sectionId('controls'), label: 'Working controls' },
+    { target: sectionId('outcome'), label: 'The result' },
+    gallery && { target: sectionId('showcase'), label: 'Prototype screens' },
+  ].filter(Boolean);
+
+  return `<article class="case-detail">${cover(project, options)}
+    <div class="case-body">
+      ${renderProjectHeader(project, { facts, sections })}
+      ${renderCaseBrief(sectionId('brief'), { body: project.challenge, supportingContent: websiteLink })}
+      <section class="case-section" id="${escapeHtml(sectionId('process'))}">
+        <h3>${escapeHtml(project.approachTitle || 'What I did')}</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      </section>
+      ${controls}
+      <section class="case-section" id="${escapeHtml(sectionId('outcome'))}"><h3>${escapeHtml(project.outcomeTitle || 'The result')}</h3><p>${escapeHtml(project.outcome)}</p></section>
+      ${gallery ? `<section class="case-prototype" id="${escapeHtml(sectionId('showcase'))}"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${gallery}</div></section>` : ''}
+      ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
+      <button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button>
+    </div>
+  </article>`;
 }

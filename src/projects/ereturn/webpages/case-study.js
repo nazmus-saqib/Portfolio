@@ -4,7 +4,6 @@ import { sectionTitles } from '../../synesis-section-titles.js';
 export const ereturnCaseStudy = {
   ...ereturnExpansion,
   sectionTitles: sectionTitles,
-  lead: "I helped turn paper tax forms into an online process for preparing a return, with online submission optional.",
   facts: [
     {
       "label": "My role",

@@ -3,7 +3,6 @@
 import { signfyArtifacts } from './signfy-artifacts.js';
 
 export const signfyCaseStudy = {
-  lead: 'I designed a mobile prototype to help signers and non-signers keep a conversation going.',
   facts: [
     { label: 'My role', value: 'Individual UX / UI capstone project' },
     { label: 'Context', value: 'Interactive Media Management · Centennial College' },
@@ -28,7 +27,7 @@ export const signfyCaseStudy = {
   },
   context: {
     heading: 'Keep everyday communication within reach.',
-    body: 'For my capstone, I explored how one app could support translation, video calls, and learning. I focused on the steps someone would take in an everyday conversation.',
+    body: 'For my capstone, I designed a mobile prototype to help signers and non-signers keep a conversation going. I explored how translation, video calls, and learning could work together in one app.',
   },
   contribution: {
     items: [

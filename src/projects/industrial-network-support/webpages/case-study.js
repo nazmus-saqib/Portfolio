@@ -27,7 +27,9 @@ export const industrialNetworkSupport = {
         { action: 'New TV', detail: 'Added a separate connection for the dining area.' },
       ],
     },
-    lead: 'I was the sole field technician on site for the connectivity and cabling work.',
+    context: {
+      body: 'I was the sole field technician on site during a two-day visit to trace connectivity faults and replace affected cabling. I worked with remote Level 2 support and the site contact.',
+    },
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client site', value: 'Air Liquide Store, Hamilton' },

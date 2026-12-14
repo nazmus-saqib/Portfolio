@@ -22,7 +22,6 @@ export const mideastFashionProject = {
   },
   richCaseStudy: {
     coverCaption: 'Customer storefront and administrative panel',
-    lead: summary,
     facts: [
       { label: 'My role', value: 'UX Designer' },
       { label: 'Employer', value: 'Innovibiz Inc., a technology company in Toronto' },

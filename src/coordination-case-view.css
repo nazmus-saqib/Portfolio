@@ -1,13 +1,7 @@
-.coordination-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:28px 0; }
-.coordination-facts>div { padding:16px; border:1px solid #D2E6F2; border-radius:10px; background:#F2F9FE; }
-.coordination-facts dt { color:#526E82; font-size:.875rem; }
-.coordination-facts dd { color:#173A55; margin:5px 0 0; font-size:1.05rem; font-weight:600; line-height:1.45; }
-.coordination-jumps { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0; }
-.coordination-jumps a { display:inline-block; padding:10px 12px; border:1px solid #D2E6F2; border-radius:7px; color:#0D6296; font-size:.875rem; text-decoration:none; }
 .coordination-section { padding:28px 0; border-top:1px solid #D2E6F2; scroll-margin-top:24px; }
-.coordination-section h3 { color:#173A55; font-size:1.6rem; line-height:1.25; margin:10px 0 16px; letter-spacing:-.4px; }
+.coordination-section:not(.case-study-brief) h3 { color:#173A55; font-size:1.6rem; line-height:1.25; margin:10px 0 16px; letter-spacing:-.4px; }
 .coordination-section h4 { color:#173A55; font-size:1rem; margin:0 0 8px; }
-.coordination-section p,.coordination-section li,.coordination-ownership dd { color:#526E82; font-size:1rem; line-height:1.7; }
+.coordination-section:not(.case-study-brief) p,.coordination-section li,.coordination-ownership dd { color:#526E82; font-size:1rem; line-height:1.7; }
 .coordination-section ul { padding-left:20px; margin:8px 0 0; }
 .coordination-section li+li { margin-top:8px; }
 .coordination-pair { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px; }
@@ -39,4 +33,4 @@
 .coordination-table-scroll th,.coordination-table-scroll td { border-top:1px solid #D2E6F2; padding:12px; vertical-align:top; }
 .coordination-table-scroll thead { color:#173A55; background:#F2F9FE; }
 .coordination-table-scroll tbody { color:#526E82; }
-@media(max-width:620px) { .coordination-facts { gap:10px; } .coordination-facts>div { padding:12px; } .coordination-pair { grid-template-columns:1fr; gap:22px; } .coordination-section h3 { font-size:1.35rem; } .coordination-result { padding:18px; } }
+@media(max-width:620px) { .coordination-pair { grid-template-columns:1fr; gap:22px; } .coordination-section:not(.case-study-brief) h3 { font-size:1.35rem; } .coordination-result { padding:18px; } }

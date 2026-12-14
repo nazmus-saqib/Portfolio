@@ -9,6 +9,7 @@ export const identifyProject = {
   summary: 'I took client requests through supplier selection, approvals, production, delivery and billing follow-up.',
   role: 'Project Coordinator',
   challenge: 'I kept client requirements, supplier instructions and delivery dates current as projects moved between the client, designers, suppliers and accounts.',
+  approachTitle: 'Coordinating orders from request to delivery',
   approach: [
     'Confirmed client requirements, quantities, specifications, deadlines, artwork needs and who would approve the work.',
     'When a job needed artwork, I briefed designers, gathered client feedback, coordinated revisions and secured final client approval before production while vendor sourcing continued.',
@@ -31,6 +32,7 @@ export const identifyProject = {
       'Kept order facts and destination instructions available for supplier handoffs and invoice clarification.',
     ],
   },
+  outcomeTitle: 'Clients supported',
   outcome: 'I supported 25+ clients, including approximately 15 repeat clients, from initial request through production, delivery and billing follow-up.',
   tools: ['Trello', 'Microsoft Excel', 'Wave', 'Email & phone'],
   image: null,

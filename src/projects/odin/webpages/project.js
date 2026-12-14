@@ -7,12 +7,14 @@ export const odinProject = {
   collaboration: 'Individual project',
   summary: 'Interface prototypes for ODIN, an internal warehouse and fulfillment system.',
   role: 'UX designer',
-  challenge: 'The interface needed to reflect how the warehouse handled orders.',
+  challenge: 'ODIN was an internal warehouse and fulfillment system. I designed interface prototypes around how the warehouse handled orders.',
+  approachTitle: 'Prototyping the warehouse workflow',
   approach: [
     'Asked teams what the work needed to do and why.',
     'Worked with business and technical teams to design and review prototypes.',
     'Gathered feedback and coordinated design revisions as the work progressed.',
   ],
+  outcomeTitle: 'Warehouse prototype and design reviews',
   outcome: 'My work on ODIN at iStoreiSend covered warehouse requirements, interface design, and design reviews with the business and technical teams.',
   tools: ['Figma', 'Requirements', 'Enterprise UX'],
   websiteLink: {

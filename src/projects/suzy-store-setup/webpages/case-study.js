@@ -25,6 +25,9 @@ export const suzyStoreSetup = {
         { action: 'Store equipment', detail: 'Worked across the sales floor and back office.' },
       ],
     },
+    context: {
+      body: 'During a two-day visit, I set up checkout, network, and back-office equipment. I worked with Store Tech Support to register three checkout registers and with remote Level 2 to resolve an extender connection issue.',
+    },
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },

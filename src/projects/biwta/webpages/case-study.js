@@ -5,7 +5,6 @@ import { sectionTitles } from '../../synesis-section-titles.js';
 export const biwtaCaseStudy = {
   ...biwtaExpansion,
   sectionTitles: { ...sectionTitles, needs: 'Client needs and user stories' },
-  lead: "I designed four connected portals so passengers could book trips, agents could sell tickets, vessel authorities could request schedules, and owners could track sales.",
   facts: [
     {
       "label": "My role",
@@ -18,7 +17,7 @@ export const biwtaCaseStudy = {
   ],
   context: {
     "heading": "One booking connected several roles.",
-    "body": "The portals let passengers book journeys, agents assist with purchases, vessel authorities request schedules from BIWTA, and owners monitor sales and disbursements."
+    "body": "I designed four connected portals for inland water transport ticketing. Passengers could book trips, agents could sell tickets, vessel authorities could request schedules from BIWTA, and owners could track sales and disbursements."
   },
   storyboardIntro: "Follow a passenger from search to booking, then see how the other portals supported the journey.",
   storyboard: [

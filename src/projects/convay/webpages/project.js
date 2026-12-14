@@ -7,12 +7,14 @@ export const convayProject = {
   collaboration: 'Team project',
   summary: 'Design work for a video-conferencing platform with meetings, rooms, teams, and admin tools.',
   role: 'UX designer within the product team',
-  challenge: 'Meeting participants and organization administrators needed to find different features in the same tool.',
+  challenge: 'Convay combined meetings, rooms, teams, and admin tools in one video-conferencing platform. Meeting participants and organization administrators needed to find the tools for their own tasks.',
+  approachTitle: 'Designing for meetings and administration',
   approach: [
     'Reviewed the software requirements to understand the product, its users, and the business goals.',
     'Helped with personas, user stories, competitive and SWOT analysis, sitemaps, wireframes, and prototypes.',
     'Designed some website and desktop app screens and helped with user testing.',
   ],
+  outcomeTitle: 'What the prototypes covered',
   outcome: 'Our team’s prototypes covered the dashboard, rooms, roles, users, subscriptions, and billing.',
   tools: ['Adobe XD', 'Competitive analysis', 'Wireframing', 'Prototyping'],
   websiteLink: {

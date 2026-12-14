@@ -33,6 +33,7 @@ export const conference = {
       'Production and delivery timelines across eight vendors.',
       'An incorrect backdrop frame requiring attention before the conference.',
     ],
+    actionsTitle: 'How I moved the work forward',
     actions: [
       { title: 'Understood the project requirements', body: 'I received the order requirements from Pixel 8, Human Appeal Canada’s event management agency, and confirmed which branded materials were needed.' },
       { title: 'Compared vendor pricing and sent the quote', body: 'I compared quotes from local and overseas vendors to find the best price for the requested items, then sent the quote to Pixel 8.' },
@@ -45,6 +46,7 @@ export const conference = {
       { role: 'Shared delivery', body: 'Vendors produced the materials and the onsite team handled installation. I coordinated the handoffs and worked with the onsite team to resolve the frame issue.' },
       { role: 'Supplier decisions and artwork approval', body: 'I gave management the supplier quotes so they could decide which option to proceed with. I followed up on artwork approval through Pixel 8 before production.' },
     ],
+    resultTitle: 'Delivery and lessons learned',
     result: 'Human Appeal Canada received the marketing and promotional items they needed. I also helped resolve the backdrop-frame issue without delaying the conference.',
     lessons: [
       'The fixed deadline made it important to check vendor lead times early.',

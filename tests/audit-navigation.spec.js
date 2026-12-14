@@ -128,7 +128,8 @@ const fieldServiceCases = [
 async function expectFieldOverview(page, { id, title }) {
   await expect(page).toHaveURL(url => url.searchParams.get('project') === id && url.hash === '');
   const detail = page.getByRole('dialog', { name: title, exact: true });
-  await expect(detail.locator(`#case-${id}-brief`).getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(detail.locator('.case-header').getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible();
+  await expect(detail.locator(`#case-${id}-brief`).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeVisible();
   await expect.poll(() => detail.locator('#dialog-content').evaluate(node => node.scrollTop)).toBe(0);
   return detail;
 }
@@ -141,12 +142,13 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect.poll(() => banner.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await expect(detail.locator('.case-cover-credit')).toHaveCount(0);
 
-  const overview = detail.locator(`#case-${id}-brief`);
-  const heading = overview.getByRole('heading', { level: 2, name: title, exact: true });
-  const graphic = overview.locator('.case-workflow-cover');
+  const header = detail.locator('.case-header');
+  const brief = detail.locator(`#case-${id}-brief`);
+  const heading = header.getByRole('heading', { level: 2, name: title, exact: true });
+  const graphic = brief.locator('.case-workflow-cover');
   await expect(heading).toBeVisible();
   await expect(graphic).toBeVisible();
-  await expect(graphic.getByRole('heading', { level: 3, name: 'Project overview', exact: true })).toBeVisible();
+  await expect(graphic.getByRole('heading', { level: 4, name: 'Project overview', exact: true })).toBeVisible();
   await expect(graphic.getByRole('listitem')).toHaveCount(3);
   expect(await graphic.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   const order = await detail.locator('.case-cover--photo, #dialog-title, .case-workflow-cover').evaluateAll(nodes =>
@@ -154,17 +156,17 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   );
   expect(order).toEqual(['photo-banner', 'dialog-title', 'overview-cards']);
 
-  const facts = overview.locator('.case-study-facts');
+  const facts = header.locator('dl.case-fact-cards.case-study-facts');
   await expect(facts).toContainText('Field Technician, Level 1');
   await expect(facts).toContainText(site);
   await expect(facts).toContainText(duration);
   await expect(facts).toContainText(/Level 2/i);
-  await expect(overview).toContainText('Dynamic Infotech');
-  const layoutOrder = await detail.locator(`.case-study-facts, #case-${id}-process`).evaluateAll(nodes =>
-    nodes.map(node => node.id || 'metadata')
-  );
-  expect(layoutOrder).toEqual(['metadata', `case-${id}-process`]);
-  await expect(detail.locator('.case-study-navigation')).toHaveCount(0);
+  await expect(detail).toContainText('Dynamic Infotech');
+  const sectionLinks = header.locator('nav.case-section-links.case-study-navigation').getByRole('link');
+  await assertSectionLinkLabels(sectionLinks, ['The brief', 'Field work and results']);
+  await expect(sectionLinks.nth(0)).toHaveAttribute('href', `#case-${id}-brief`);
+  await expect(sectionLinks.nth(1)).toHaveAttribute('href', `#case-${id}-process`);
+  await assertCaseBlockOrder(detail, ['.case-header', `#case-${id}-brief`, `#case-${id}-process`]);
   const retiredSections = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => `#case-${id}-${suffix}`);
   await expect(detail.locator(retiredSections.join(', '))).toHaveCount(0);
   await expect(detail.locator('[data-study-step], [data-study-process], [data-study-process-select], [data-study-gallery], .study-process-note')).toHaveCount(0);
@@ -396,6 +398,72 @@ async function assertMidEastCover(detail) {
   await expect(credit).toHaveText('Current public storefront');
 }
 
+function caseBriefSelector(project) {
+  return `#${project.coordinationCaseStudy ? 'coordination' : 'case'}-${project.id}-brief`;
+}
+
+async function assertSectionLinkLabels(links, labels) {
+  await expect(links).toHaveCount(labels.length);
+  for (const [index, label] of labels.entries()) {
+    await expect(links.nth(index)).toHaveAccessibleName(label);
+  }
+}
+
+async function assertCaseBlockOrder(detail, order) {
+  const actualOrder = await detail.locator(order.join(', ')).evaluateAll(
+    (nodes, selectors) => nodes.map(node => selectors.find(selector => node.matches(selector))),
+    order,
+  );
+  expect(actualOrder).toEqual(order);
+}
+
+async function assertCaseHeader(detail, project) {
+  const header = detail.locator('.case-header');
+  await expect(header).toBeVisible();
+  await expect(header.getByRole('heading', { level: 2, name: project.title, exact: true })).toHaveAttribute('id', 'dialog-title');
+  await expect(detail.locator('.case-summary, .case-study-lead, .case-study-label')).toHaveCount(0);
+  await expect(detail.getByText('Project case study', { exact: true })).toHaveCount(0);
+  await expect(detail.getByText(/^0[1-4]\s*\/\s*(?:The Context|Actions & Decisions|Result & Reflection|Make the Method Visible)$/i)).toHaveCount(0);
+
+  const tools = header.locator('.case-project-tools');
+  await expect(tools.getByRole('heading', { name: 'Tools & methods', exact: true })).toBeVisible();
+  await expect(tools.getByRole('listitem')).toHaveText(project.tools);
+  const facts = header.locator('dl.case-fact-cards');
+  await expect(facts).toBeVisible();
+  const entries = await facts.locator('dt').evaluateAll(nodes => nodes.map(term => ({
+    label: term.textContent.trim(),
+    value: term.nextElementSibling?.matches('dd') ? term.nextElementSibling.textContent.trim() : '',
+  })));
+  expect(entries.length).toBeGreaterThan(0);
+  expect(entries.every(({ label, value }) => label && value)).toBe(true);
+
+  const brief = caseBriefSelector(project);
+  await assertCaseBlockOrder(detail, ['#dialog-title', '.case-project-tools', 'dl.case-fact-cards', 'nav.case-section-links', brief]);
+  await expect(detail.locator(brief).getByRole('heading', { level: 3 })).toHaveText('The brief');
+  const navigation = header.locator('nav.case-section-links');
+  await expect(navigation).toBeVisible();
+  const destinations = await navigation.getByRole('link').evaluateAll(links => links.map(link => {
+    const href = link.getAttribute('href');
+    const target = href?.startsWith('#') && document.getElementById(href.slice(1));
+    return { href, local: Boolean(target && link.closest('#project-dialog')?.contains(target)) };
+  }));
+  expect(destinations.map(item => item.href)).toContain(brief);
+  expect(destinations.every(item => item.local)).toBe(true);
+  expect(new Set(destinations.map(item => item.href)).size).toBe(destinations.length);
+
+  if (project.id === 'ereturn') {
+    await assertSectionLinkLabels(navigation.getByRole('link'), [
+      'The brief', 'Personas', 'Design thinking', 'Design solutions', 'Registration journeys',
+      'Sketches', 'Explore the prototype screens', 'Requirements and evidence', 'The result',
+    ]);
+    const formerHeading = 'Make paper forms easier to navigate digitally.';
+    const intro = detail.locator(brief).locator('p').first();
+    await expect(intro.locator('strong').first()).toHaveText(formerHeading);
+    await expect(intro).toContainText(/choose the forms they needed/i);
+    await expect(detail.getByRole('heading', { name: formerHeading, exact: true })).toHaveCount(0);
+  }
+}
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
@@ -404,8 +472,9 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   test.setTimeout(120_000);
   for (const project of projects) {
     await page.goto(siteUrl(baseURL, `ref=recruiter&project=${encodeURIComponent(project.id)}`));
-    await expect(page.locator('#project-dialog')).toBeVisible();
-    await expect(page.locator('#dialog-title')).toHaveText(project.title);
+    const detail = page.getByRole('dialog', { name: project.title, exact: true });
+    await expect(detail).toBeVisible();
+    await assertCaseHeader(detail, project);
     const fieldCase = fieldServiceCases.find(item => item.id === project.id);
     if (fieldCase) await expectFieldOverview(page, fieldCase);
     const cover = page.locator('#project-dialog .case-cover');
@@ -413,14 +482,6 @@ test('every project has a refreshable direct link, while invalid project IDs rec
     await expect(cover).toHaveCSS('background-image', 'none');
     await expect(page.locator('#project-dialog details, #project-dialog summary')).toHaveCount(0);
     await expect(page.locator('.case-share, [data-copy-project-link], [data-case-link-fallback]')).toHaveCount(0);
-    const tools = page.locator('.case-project-tools');
-    if (fieldCase) {
-      await expect(tools).toHaveCount(0);
-    } else {
-      await expect(tools).toHaveCount(1);
-      await expect(tools).toContainText('Tools & methods');
-      for (const tool of project.tools) await expect(tools).toContainText(tool);
-    }
     expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
     await page.locator('#dialog-close').click();
     await expect(page.locator('#project-dialog')).not.toBeVisible();
@@ -432,6 +493,23 @@ test('every project has a refreshable direct link, while invalid project IDs rec
   await expect(page.locator('#project-dialog')).not.toBeVisible();
   expect(new URL(page.url()).searchParams.has('project')).toBe(false);
   expect(new URL(page.url()).searchParams.get('ref')).toBe('recruiter');
+});
+
+test('the shared case header fits a narrow phone and the brief links focus their headings', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const id of ['human-appeal-ris25-promotion', 'ereturn', 'odin', 'retail-health-checks']) {
+    const project = projects.find(item => item.id === id);
+    await page.goto(siteUrl(baseURL, `project=${id}`));
+    const detail = page.getByRole('dialog', { name: project.title, exact: true });
+    await assertCaseHeader(detail, project);
+    const overflowing = await detail.locator(
+      '#dialog-content, .case-header, .case-fact-cards, .case-fact-cards > div, .case-section-links, .case-section-links a',
+    ).evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.id || node.className));
+    expect(overflowing).toEqual([]);
+    const brief = caseBriefSelector(project);
+    await detail.locator(`.case-section-links a[href="${brief}"]`).press('Enter');
+    await expect(detail.locator(brief).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeFocused();
+  }
 });
 
 for (const width of [1440, 320]) {
@@ -557,7 +635,7 @@ test('field case bookmarks recover from a different case fragment and preserve v
   const overviewHash = `#case-${airLiquide.id}-brief`;
   await page.goto(siteUrl(baseURL, `${direct}${overviewHash}`));
   await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === overviewHash);
-  await expect(detail.locator(overviewHash).getByRole('heading', { level: 2, name: airLiquide.title, exact: true })).toBeFocused();
+  await expect(detail.locator(overviewHash).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeFocused();
 
   await page.goto(siteUrl(baseURL, `${direct}${unrelatedHash}`));
   await expect(detail).toBeVisible();

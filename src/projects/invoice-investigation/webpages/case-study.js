@@ -36,6 +36,7 @@ export const invoiceInvestigation = {
       'The clarification needed to rely on the underlying order details.',
       'Accounting and payment follow-up remained with the office administrator.',
     ],
+    actionsTitle: 'How I traced the two invoices',
     actions: [
       { title: 'Traced each invoice to its order', body: 'I checked the dates and project records to see which order each invoice belonged to.' },
       { title: 'Checked where the orders differed', body: 'I lined up the product descriptions, quantities and specifications for the two orders.' },
@@ -46,6 +47,7 @@ export const invoiceInvestigation = {
       { role: 'My contribution', body: 'I reviewed the orders, compared what each covered and wrote the clarification.' },
       { role: 'Administrative responsibility', body: 'The office administrator handled invoices, account statements and payment follow-up.' },
     ],
+    resultTitle: 'What the invoice review confirmed',
     result: 'The office administrator confirmed that the invoices covered different work and followed up on the outstanding balance.',
     resultNote: 'Final payment status was still unconfirmed. The office administrator handled accounting and payment follow-up.',
     lessons: [

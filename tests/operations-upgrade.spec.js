@@ -46,9 +46,11 @@ test('Projects filters the selected cases and Journey retains the employer proje
     expect(await cards.evaluateAll(buttons => buttons.map(button => button.dataset.project))).toEqual(cases.map(([id]) => id));
     await expect(cards.locator('strong')).toHaveText(cases.map(([, title]) => title));
   }
-  for (const selector of ['.case-thumb', '.case-card-company', '.case-card-kind', '.case-card-summary', '.case-card-context']) {
+  for (const selector of ['.case-thumb', '.case-card-company', '.case-card-summary', '.case-card-context']) {
     await expect(cards.locator(selector)).toHaveCount(12);
   }
+
+  await expect(cards.getByText('Project case study', { exact: true })).toHaveCount(0);
 
   await expect(cards.and(page.locator('[data-project="industrial-network-support"]')).locator('.case-thumb img'))
     .toHaveAttribute('src', /industrial-dining-cable\.jpg$/);
@@ -111,7 +113,7 @@ test('risk notes describe the real Trello practice and clearly identify the prop
   await page.goto(siteUrl(baseURL, 'change-coordination'));
   const dialog = page.locator('#project-dialog');
   await expect(dialog.locator('#dialog-title')).toHaveText('Managing Project Risks, Changes & Delivery Dependencies');
-  const brief = dialog.locator('#coordination-change-coordination-brief h3 + p');
+  const brief = dialog.locator('#coordination-change-coordination-brief > .case-study-prose > p').first();
   await expect(brief).toContainText(/Trello card descriptions/i);
   await expect(brief).toContainText(/CEO.*when needed/i);
   await expect(dialog).toContainText(/risk.*(future|could|potential)/i);

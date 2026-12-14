@@ -36,6 +36,7 @@ export const multiCityEvent = {
       'Near-term event deadlines and a required pickup time.',
       'Supplier readiness, collection and client acceptance were separate checkpoints.',
     ],
+    actionsTitle: 'Coordinating quotes, approvals, and collection',
     actions: [
       { title: 'Organized the order by city', body: 'I clarified what each location needed and organized the itemized quotes by city and deliverable.' },
       { title: 'Turned client approval into supplier instructions', body: 'I got the client’s approval and passed the correct artwork, quantities and specifications to the suppliers for each location.' },
@@ -46,6 +47,7 @@ export const multiCityEvent = {
       { role: 'My contribution', body: 'I coordinated quotes and client approvals, sent production instructions and followed up on readiness.' },
       { role: 'Shared delivery', body: 'The client approved the work, and suppliers produced the materials.' },
     ],
+    resultTitle: 'Materials ready for collection',
     result: 'The supplier confirmed the tracked materials for the two locations were ready for collection.',
     resultNote: 'Final pickup, receipt and acceptance of every item were still unconfirmed in the records I reviewed.',
     lessons: [

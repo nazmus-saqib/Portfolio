@@ -17,22 +17,12 @@ const titles = {
   registrationJourneys: 'Registration journeys and service handoffs',
   evaluation: 'Evaluation tasks and success criteria',
 };
-const labels = {
-  needs: 'Start with the need', requirements: 'Make the scope concrete', research: 'Research and understanding',
-  challenges: 'Connect the problem and response', personas: 'People and responsibilities',
-  process: 'How the work developed', sitemap: 'Information architecture', inspiration: 'Visual direction',
-  sketches: 'Explore the structure', wireframe: 'From sketch to layout', competitive: 'Other approaches',
-  productDetails: 'Product design',
-  planningArtifacts: 'Flows and planning material',
-  registrationJourneys: 'Follow the access scenarios',
-  evaluation: 'Check the design against the task',
-};
 
 function section(study, key, projectId, body, intro = '', className = '') {
   if (!body) return '';
   const id = `case-${projectId}-${key}`;
   return `<section class="case-study-section study-expansion ${className}" id="${escapeHtml(id)}" aria-labelledby="${escapeHtml(id)}-heading" data-study-section="${escapeHtml(key)}">
-    <header class="study-expansion-heading"><p class="case-study-label">${escapeHtml(study.sectionLabels?.[key] || labels[key] || 'Explore the work')}</p><h3 id="${escapeHtml(id)}-heading">${escapeHtml(study.sectionTitles?.[key] || titles[key] || key)}</h3></header>
+    <header class="study-expansion-heading"><h3 id="${escapeHtml(id)}-heading">${escapeHtml(study.sectionTitles?.[key] || titles[key] || key)}</h3></header>
     ${intro ? `<div class="case-study-prose study-expansion-intro">${paragraphs(intro)}</div>` : ''}${body}
   </section>`;
 }
