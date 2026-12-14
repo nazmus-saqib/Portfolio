@@ -1,14 +1,13 @@
 // Project presentation only. Selection, focus management, and dialogs belong
 // to the application shell so the entire portfolio stays in one viewport.
 import { renderCoordinationCase } from './coordination-case-view.js';
-import { renderCaseBrief, renderProjectHeader } from './project-case-layout.js';
+import { diagonalArrow, renderCaseBrief, renderCaseFooter, renderProjectHeader } from './project-case-layout.js';
 import './coordination-case-view.css';
 import { renderStudySection, renderStudyPictures, renderStudyPortals, renderWorkPhotos } from './case-study-sections.js';
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
 
-const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg>';
 const projectKind = project => project.coordinationCaseStudy?.kind || (project.id === 'identify' ? 'Role overview' : '');
 const isAcademic = project => /academic|centennial/i.test(`${project.category} ${project.company}`);
 const resolveAsset = (path, options) => (options.assetUrl || (value => value))(path);
@@ -18,7 +17,7 @@ function renderProjectLink(link, sectionLabel = 'Interactive prototype', default
   let url;
   try { url = new URL(link.url); } catch { return ''; }
   if (url.protocol !== 'https:' || url.username || url.password) return '';
-  return `<aside class="case-prototype-entry" aria-label="${escapeHtml(sectionLabel)}"><a class="case-prototype-launch" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(link.label || defaultLabel)}</span>${arrow}<span class="case-prototype-new-tab">Opens in a new tab</span></a>${link.description ? `<div class="case-prototype-description">${paragraphs(link.description)}</div>` : ''}</aside>`;
+  return `<aside class="case-prototype-entry" aria-label="${escapeHtml(sectionLabel)}"><a class="case-prototype-launch" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(link.label || defaultLabel)}</span>${diagonalArrow}<span class="case-prototype-new-tab">Opens in a new tab</span></a>${link.description ? `<div class="case-prototype-description">${paragraphs(link.description)}</div>` : ''}</aside>`;
 }
 
 function illustration(project) {
@@ -116,7 +115,7 @@ export function renderProjectCard(project, options = {}) {
     ? `<img src="${escapeHtml(resolveAsset(project.image, options))}" alt="" loading="lazy" decoding="async">`
     : illustration(project);
   const kind = projectKind(project);
-  return `<article class="case-card"><button class="case-open" type="button" data-project="${escapeHtml(project.id)}"><span class="case-thumb" aria-hidden="true" style="--case-accent:${escapeHtml(project.accent || '#EAF6FD')}">${thumbnail}</span><span class="case-card-copy"><span class="case-card-company">${escapeHtml(project.company)}</span>${kind ? `<span class="case-card-kind">${escapeHtml(kind)}</span>` : ''}<strong>${escapeHtml(options.displayTitle ?? project.title)}</strong><span class="case-card-summary">${escapeHtml(project.summary)}</span><span class="case-card-context">${escapeHtml(project.collaboration)}</span></span><span class="case-card-arrow">${arrow}</span></button></article>`;
+  return `<article class="case-card"><button class="case-open" type="button" data-project="${escapeHtml(project.id)}"><span class="case-thumb" aria-hidden="true" style="--case-accent:${escapeHtml(project.accent || '#EAF6FD')}">${thumbnail}</span><span class="case-card-copy"><span class="case-card-company">${escapeHtml(project.company)}</span>${kind ? `<span class="case-card-kind">${escapeHtml(kind)}</span>` : ''}<strong>${escapeHtml(options.displayTitle ?? project.title)}</strong><span class="case-card-summary">${escapeHtml(project.summary)}</span><span class="case-card-context">${escapeHtml(project.collaboration)}</span></span><span class="case-card-arrow">${diagonalArrow}</span></button></article>`;
 }
 
 const paragraphs = value => (Array.isArray(value) ? value : value ? [value] : [])
@@ -207,7 +206,7 @@ function renderCaseStudy(project, options, websiteLink) {
       ${study.outcome ? `<section class="case-study-section case-study-outcome" id="${escapeHtml(sectionId('outcome'))}" aria-labelledby="${escapeHtml(sectionId('outcome-heading'))}"><h3 id="${escapeHtml(sectionId('outcome-heading'))}">${escapeHtml(study.outcome.heading || 'What came out of the work')}</h3><div class="case-study-prose">${paragraphs(study.outcome.body)}</div></section>` : ''}
       ${study.reflection ? `<section class="case-study-section case-study-reflection" id="${escapeHtml(sectionId('reflection'))}" aria-labelledby="${escapeHtml(sectionId('reflection-heading'))}"><span class="case-reflection-symbol" aria-hidden="true">↗</span><div><h3 id="${escapeHtml(sectionId('reflection-heading'))}">What I learned</h3><div class="case-study-prose">${paragraphs(study.reflection)}</div></div></section>` : ''}`}
       ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
-      <button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button>
+      ${renderCaseFooter()}
     </div>
   </article>`;
 }
@@ -251,7 +250,7 @@ export function renderProjectDetail(project, options = {}) {
       <section class="case-section" id="${escapeHtml(sectionId('outcome'))}"><h3>${escapeHtml(project.outcomeTitle || 'The result')}</h3><p>${escapeHtml(project.outcome)}</p></section>
       ${gallery ? `<section class="case-prototype" id="${escapeHtml(sectionId('showcase'))}"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${gallery}</div></section>` : ''}
       ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
-      <button class="case-contact" type="button" data-contact>Let’s talk about the work ${arrow}</button>
+      ${renderCaseFooter()}
     </div>
   </article>`;
 }

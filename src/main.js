@@ -567,6 +567,13 @@ document.querySelector('#project-dialog').addEventListener('click',event=>{
   const photoButton = event.target.closest('[data-work-photo]');
   if (photoButton) { openCasePhoto(photoButton); return; }
   const projectButton=event.target.closest('[data-project]');if(projectButton){openProject(projectButton.dataset.project,projectButton);return;}
+  const topButton = event.target.closest('[data-case-top]');
+  if (topButton) {
+    const content = topButton.closest('#dialog-content');
+    content.querySelector('#dialog-title').focus({ preventScroll: true });
+    content.scrollTo({ top: 0, behavior: motionPreference.matches ? 'auto' : 'smooth' });
+    return;
+  }
   if(event.target.closest('[data-contact]')){closeProject();panel='contact';renderPanel();document.querySelector('#sidebar-body').focus({preventScroll:true});return;}
   if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeProject();}
 });

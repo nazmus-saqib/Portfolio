@@ -475,6 +475,9 @@ test('every project has a refreshable direct link, while invalid project IDs rec
     const detail = page.getByRole('dialog', { name: project.title, exact: true });
     await expect(detail).toBeVisible();
     await assertCaseHeader(detail, project);
+    const footer = detail.locator('.case-footer');
+    await expect(footer.getByRole('button', { name: 'Let’s talk about the work', exact: true })).toHaveCount(1);
+    await expect(footer.getByRole('button', { name: 'Back to top of case study', exact: true })).toHaveCount(1);
     const fieldCase = fieldServiceCases.find(item => item.id === project.id);
     if (fieldCase) await expectFieldOverview(page, fieldCase);
     const cover = page.locator('#project-dialog .case-cover');
@@ -511,6 +514,52 @@ test('the shared case header fits a narrow phone and the brief links focus their
     await expect(detail.locator(brief).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeFocused();
   }
 });
+
+for (const { width, touch, id } of [
+  { width: 1440, touch: false, id: 'ereturn' },
+  { width: 320, touch: true, id: 'retail-health-checks' },
+]) {
+  test.describe(`case footer at ${width}px`, () => {
+    test.use({ viewport: { width, height: 780 }, hasTouch: touch });
+
+    test('Back to top resets the case scroll and moves focus to the title', async ({ page, baseURL }) => {
+      if (!touch) await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const brief = `#case-${id}-brief`;
+      await page.goto(siteUrl(baseURL, `project=${id}&ref=recruiter${brief}`));
+      const dialog = page.locator('#project-dialog');
+      const content = dialog.locator('#dialog-content');
+      const footer = content.locator('.case-footer');
+      const contact = footer.getByRole('button', { name: 'Let’s talk about the work', exact: true });
+      const backToTop = footer.getByRole('button', { name: 'Back to top of case study', exact: true });
+      const readPosition = () => content.evaluate(element => element.scrollTop);
+      await expect(content.locator(`${brief} h3`)).toBeFocused();
+      await content.evaluate(element => { element.scrollTop = element.scrollHeight; });
+      expect(await readPosition()).toBeGreaterThan(0);
+
+      const [footerBox, contactBox, topBox] = await Promise.all([footer.boundingBox(), contact.boundingBox(), backToTop.boundingBox()]);
+      expect(topBox.x).toBeGreaterThan(contactBox.x + contactBox.width);
+      expect(topBox.x + topBox.width).toBeCloseTo(footerBox.x + footerBox.width, 0);
+      expect(topBox.y + topBox.height / 2).toBeCloseTo(contactBox.y + contactBox.height / 2, 0);
+      expect(topBox.width).toBeGreaterThanOrEqual(44);
+      expect(topBox.height).toBeGreaterThanOrEqual(44);
+      await expect(backToTop).toBeInViewport();
+      const outsideScroll = await page.evaluate(() => window.scrollY);
+      const caseUrl = page.url();
+
+      if (touch) await backToTop.tap();
+      else await backToTop.press('Enter');
+      await expect.poll(readPosition).toBe(0);
+      await expect(dialog.locator('#dialog-title')).toBeFocused();
+      await expect(dialog).toBeVisible();
+      await expect(page).toHaveURL(caseUrl);
+      expect(await page.evaluate(() => window.scrollY)).toBe(outsideScroll);
+
+      await contact.click();
+      await expect(dialog).not.toBeVisible();
+      await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
+    });
+  });
+}
 
 for (const width of [1440, 320]) {
   test(`public website links stay separate from portfolio prototypes at ${width}px`, async ({ page, baseURL }) => {

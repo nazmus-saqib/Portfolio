@@ -82,9 +82,25 @@
 .case-confidential { margin:24px 0 0; padding:14px 16px; border-left:2px solid #1072AE; border-radius:0 5px 5px 0; font-size:1rem; line-height:1.75; color:#173A55; background:#F2F9FE; }
 .case-tools { list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:22px 0 0; padding:0; }
 .case-tools>li { border:1px solid #D2E6F2; border-radius:4px; padding:5px 8px; font-size:.875rem; line-height:1.5; color:#173A55; }
-.case-contact { display:inline-flex; gap:18px; align-items:center; padding:0 0 7px; border:0; border-bottom:1px solid #1072AE; margin-top:27px; font:inherit; font-size:1rem; line-height:1.6; font-weight:500; color:#173A55; background:transparent; cursor:pointer; }
-.case-contact>svg { width:16px; height:16px; }
+.case-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:27px; }
+.case-contact { display:inline-flex; gap:18px; align-items:center; min-width:0; text-align:left; padding:0 0 7px; border:0; border-bottom:1px solid #1072AE; font:inherit; font-size:1rem; line-height:1.6; font-weight:500; color:#173A55; background:transparent; cursor:pointer; }
+.case-contact>svg { flex:none; width:16px; height:16px; }
 .case-contact:hover { color:#173A55; border-color:#1072AE; }
+.case-back-to-top {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  color:#0D6296;
+  background:#F2F9FE;
+  cursor:pointer;
+}
+.case-back-to-top>svg { width:100%; height:100%; }
+.case-back-to-top:hover { color:#173A55; background:#EAF6FD; }
 .case-study-detail { background:#FFFFFF; }
 .case-study-section { margin-top:40px; scroll-margin-top:24px; }
 .case-study-section h3 { margin:0 0 13px; font-size:clamp(24px,3vw,30px); line-height:1.25; font-weight:500; letter-spacing:-.7px; }
