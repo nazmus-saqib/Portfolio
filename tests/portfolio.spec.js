@@ -43,6 +43,56 @@ async function selectCompany(page, company) {
   await expect(page.locator('#company-name')).toHaveText(company);
 }
 
+async function readRoutePosition(world) {
+  const { start, end, position } = await world.evaluate(node => ({
+    start: Number(node.dataset.routeStart),
+    end: Number(node.dataset.routeEnd),
+    position: Number(node.dataset.routePosition),
+  }));
+  expect(start).toBe(0);
+  expect(end).toBe(1);
+  expect(position).toBeGreaterThanOrEqual(start);
+  expect(position).toBeLessThanOrEqual(end);
+  return position;
+}
+
+async function expectRoadTravel(world, navigate, direction) {
+  await readRoutePosition(world);
+  await world.evaluate(node => {
+    const positions = [Number(node.dataset.routePosition)];
+    const collectPosition = () => {
+      const position = Number(node.dataset.routePosition);
+      if (position !== positions.at(-1)) positions.push(position);
+    };
+    const observer = new MutationObserver(collectPosition);
+    observer.observe(node, { attributes: true, attributeFilter: ['data-route-position'] });
+    node.routeTrace = { positions, collectPosition, observer };
+  });
+  await navigate();
+  await expect(world).toHaveAttribute('data-traveling', 'true');
+  await expect(world).toHaveAttribute('data-traveling', 'false', { timeout: 30_000 });
+  const positions = await world.evaluate(node => {
+    const trace = node.routeTrace;
+    trace.collectPosition();
+    trace.observer.disconnect();
+    delete node.routeTrace;
+    return trace.positions;
+  });
+  expect(positions.length, 'Walking visits positions between the origin and destination').toBeGreaterThan(2);
+  expect(positions.every(position => position >= 0 && position <= 1), 'Travel stays between the ends of the road').toBe(true);
+  expect(direction * (positions.at(-1) - positions[0])).toBeGreaterThan(0);
+  expect(positions.slice(1).every((position, index) => direction * (position - positions[index]) >= -0.0001),
+    'Travel follows the chronological road in the chosen direction').toBe(true);
+}
+
+function worldLabelPeriod(stop) {
+  const startYear = stop.start.slice(0, 4);
+  const endYear = stop.end?.slice(0, 4) || 'present';
+  const dates = startYear === endYear ? startYear : `${startYear}–${endYear}`;
+  const country = stop.location === 'Toronto' ? 'Canada' : stop.location.split(', ').at(-1);
+  return `${dates} · ${country}`;
+}
+
 async function assertSingleViewport(page) {
   const dimensions = await page.evaluate(() => ({
     width: innerWidth, height: innerHeight,
@@ -127,11 +177,12 @@ test('Meet me today offers email options without changing the selected panel or 
   expect(page.url()).toBe(originalURL);
 });
 
-test('About Me opens at the centre and preserves the personal story outside the employer Journey', async ({ page, baseURL }) => {
+test('About Me opens at the start of the road and preserves the personal story outside the employer Journey', async ({ page, baseURL }) => {
   await loadHome(page, baseURL);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
   await expect(page.locator('[data-world-home]')).toHaveAttribute('aria-pressed', 'true');
+  expect(await readRoutePosition(page.locator('#world'))).toBe(0);
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('About Me');
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
@@ -268,19 +319,23 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await assertSingleViewport(page);
 });
 
-test('the centre About Me control returns from every workplace and preserves the remembered Journey stop', async ({ page, baseURL }) => {
+test('the About Me control returns to the start from every workplace and preserves the remembered Journey stop', async ({ page, baseURL }) => {
   await loadHome(page, baseURL);
   const home = page.getByRole('button', { name: 'Go to About Me', exact: true });
   await expect(home).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
+  expect(await readRoutePosition(page.locator('#world'))).toBe(0);
 
   for (const company of companies) {
     await selectCompany(page, company);
     await expect(page.locator('#company-name')).toHaveText(company);
+    const companyPosition = await readRoutePosition(page.locator('#world'));
+    expect(companyPosition).toBeGreaterThan(0);
     await expect(home).toHaveAttribute('aria-pressed', 'false');
     await home.click();
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
+    expect(await readRoutePosition(page.locator('#world'))).toBe(0);
     await expect(home).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
@@ -288,6 +343,7 @@ test('the centre About Me control returns from every workplace and preserves the
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText(company);
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(companies.indexOf(company)));
+    expect(await readRoutePosition(page.locator('#world'))).toBeCloseTo(companyPosition, 6);
   }
 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
@@ -312,32 +368,36 @@ test('the centre About Me control returns from every workplace and preserves the
   await assertSingleViewport(page);
 });
 
-test('returning to the centre walks home and exits free exploration', async ({ page, baseURL }) => {
+test('animated travel follows the chronological road in both directions and returns home from exploration', async ({ page, baseURL }) => {
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await loadHome(page, baseURL);
-  const campus = page.locator('#world');
-  await expect(campus).toHaveAttribute('data-active-station', '-1');
-  await expect(campus).toHaveAttribute('data-traveling', 'false');
-  await page.locator('.professional-current[data-current-experience]').click();
+  const world = page.locator('#world');
+  await expect(world).toHaveAttribute('data-active-station', '-1');
+  await expect(world).toHaveAttribute('data-traveling', 'false');
+  expect(await readRoutePosition(world)).toBe(0);
+  await expectRoadTravel(world, () => page.locator('.professional-current[data-current-experience]').click(), 1);
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-  await expect(campus).toHaveAttribute('data-traveling', 'false', { timeout: 15_000 });
-  for (const [station, company] of [[4, 'Dynamic Infotech'], [3, 'Innovibiz Inc.']]) {
-    await page.locator('#next-stop').click();
-    await expect(campus).toHaveAttribute('data-active-station', String(station));
-    await expect(campus).toHaveAttribute('data-traveling', 'true');
-    await expect(page.getByRole('button', { name: `Visit company 0${station + 1} ${company}`, exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(campus).toHaveAttribute('data-traveling', 'false', { timeout: 15_000 });
-    await expect(page.locator('#travel-status')).toHaveText(`At ${company}`);
-  }
+  expect(await readRoutePosition(world)).toBe(1);
+  await expectRoadTravel(world, () => selectCompany(page, 'Synesis IT'), -1);
+  await expect(world).toHaveAttribute('data-active-station', '0');
+  await expect(page.getByRole('button', { name: 'Visit company 01 Synesis IT', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#travel-status')).toHaveText('At Synesis IT');
+  const firstEmployer = await readRoutePosition(world);
+  expect(firstEmployer).toBeGreaterThan(0);
+  expect(firstEmployer).toBeLessThan(1);
+  await expectRoadTravel(world, () => page.locator('#previous-stop').click(), 1);
+  await expect(page.locator('#company-name')).toHaveText('iQuantile');
+  await expect(world).toHaveAttribute('data-active-station', '1');
+  await expect(page.locator('#travel-status')).toHaveText('At iQuantile');
   await page.locator('#explore-toggle').click();
   await expect(page.locator('#explore-toggle')).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Go to About Me', exact: true }).click();
-  await expect(campus).toHaveAttribute('data-traveling', 'true');
-  await expect(campus).toHaveAttribute('data-active-station', '-1');
+  await expectRoadTravel(world, () => page.getByRole('button', { name: 'Go to About Me', exact: true }).click(), -1);
+  await expect(world).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#explore-toggle')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#touch-controls')).toBeHidden();
   await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
-  await expect(campus).toHaveAttribute('data-traveling', 'false', { timeout: 15_000 });
+  expect(await readRoutePosition(world)).toBe(0);
   await expect(page.getByRole('button', { name: 'Go to About Me', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await assertSingleViewport(page);
 });
@@ -345,7 +405,13 @@ test('returning to the centre walks home and exits free exploration', async ({ p
 test('Journey and the map show six employers in reverse career order', async ({ page, baseURL }) => {
   expect(careerStops.map(stop => stop.company)).toEqual(companies);
   await loadWorld(page, baseURL);
-  await expect(page.locator('.world-label')).toHaveText(companies.map((company, index) => `0${index + 1} ${company}`).reverse());
+  const labels = page.locator('.world-label');
+  await expect(labels).toHaveCount(companies.length);
+  await expect(labels.locator('.world-label-name')).toHaveText(companies.map((company, index) => `0${index + 1} ${company}`).reverse());
+  await expect(labels.locator('.world-label-period')).toHaveText([...careerStops].reverse().map(worldLabelPeriod));
+  const home = page.getByRole('button', { name: 'Go to About Me', exact: true });
+  await expect(home).toHaveText('About Me');
+  await expect(home).toBeVisible();
   await expect(page.locator('.journey-footer')).toHaveCount(0);
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
@@ -364,6 +430,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#previous-stop')).toHaveAttribute('aria-label', 'More recent role');
   await expect(page.locator('#previous-stop')).toBeDisabled();
 
+  const positions = [];
   for (const [index, company] of journeyCompanies.entries()) {
     if (index > 0) {
       await expect(page.locator('#next-stop')).toContainText('Previous role');
@@ -384,6 +451,8 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     expect(await projectLinks.evaluateAll(links => links.map(link => link.dataset.project))).toEqual(stop.projectIds);
     await expect(page.locator('#world')).toHaveAttribute('data-active-company', company);
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(station));
+    positions[station] = await readRoutePosition(page.locator('#world'));
+    if (index > 0) expect(positions[station]).toBeLessThan(positions[station + 1]);
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
     if (company === 'Dynamic Infotech') {
       await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time · Overlapping roles');
@@ -396,16 +465,21 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     await expect(page.locator('#company-card .profile-stat-grid')).toHaveCount(company === 'Identify BDA' ? 1 : 0);
     if (index > 0) await expect(page.locator('#previous-stop')).toBeEnabled();
   }
+  expect(positions[0]).toBeGreaterThan(0);
+  expect(positions.at(-1)).toBe(1);
   await expect(page.locator('#company-dates')).toHaveText('Aug 2020–Nov 2021');
   await expect(page.locator('#company-tenure')).toHaveText('1 yr 4 mos');
   await expect(page.locator('#next-stop')).toContainText('Back to current role');
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('iQuantile');
   await expect(page.locator('#stop-counter')).toHaveText('02 / 06');
+  expect(await readRoutePosition(page.locator('#world'))).toBeCloseTo(positions[1], 6);
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Synesis IT');
+  expect(await readRoutePosition(page.locator('#world'))).toBeCloseTo(positions[0], 6);
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
+  expect(await readRoutePosition(page.locator('#world'))).toBe(1);
   await expect(page.locator('#stop-counter')).toHaveText('06 / 06');
   await expect(page.locator('#previous-stop')).toBeDisabled();
 
@@ -594,19 +668,62 @@ test('contribution takeaways open on the first phone tap and close on the next t
 
 test('the character renders movement with on-screen and focused keyboard controls', async ({ page, baseURL }) => {
   await loadWorld(page, baseURL);
+  await selectCompany(page, 'iStoreiSend');
   await expect(page.locator('#pause-world')).toHaveAttribute('aria-label', 'Resume scene animation');
   await page.locator('#explore-toggle').click();
   await expect(page.locator('#explore-toggle')).toHaveAttribute('aria-pressed', 'true');
   const canvas = page.locator('canvas.world-canvas');
+  const world = page.locator('#world');
+  const buttons = page.locator('#touch-controls button:visible');
+  await expect(buttons).toHaveCount(2);
+  const forward = page.getByRole('button', { name: 'Move forward', exact: true });
+  const back = page.getByRole('button', { name: 'Move back', exact: true });
+  await expect(forward).toHaveAttribute('data-direction', 'up');
+  await expect(back).toHaveAttribute('data-direction', 'down');
   await expect(canvas).toBeFocused();
+  const beforePosition = await readRoutePosition(world);
   const beforeTouch = await canvas.screenshot();
-  await page.getByRole('button', { name: 'Move forward', exact: true }).click();
+  await forward.click();
+  const forwardPosition = await readRoutePosition(world);
+  expect(forwardPosition).toBeGreaterThan(beforePosition);
   const afterTouch = await canvas.screenshot();
   expect(beforeTouch.equals(afterTouch), 'A single step changes the rendered character').toBe(false);
   await canvas.focus();
   await page.keyboard.press('ArrowRight');
+  const keyboardPosition = await readRoutePosition(world);
+  expect(keyboardPosition).toBeGreaterThan(forwardPosition);
   const afterKeyboard = await canvas.screenshot();
   expect(afterTouch.equals(afterKeyboard), 'Focused arrow keys move the rendered character').toBe(false);
+  await page.keyboard.press('ArrowLeft');
+  const arrowBackPosition = await readRoutePosition(world);
+  expect(arrowBackPosition).toBeLessThan(keyboardPosition);
+  await back.click();
+  const backPosition = await readRoutePosition(world);
+  expect(backPosition).toBeLessThan(arrowBackPosition);
+  await canvas.focus();
+  await page.keyboard.press('d');
+  const wasdPosition = await readRoutePosition(world);
+  expect(wasdPosition).toBeGreaterThan(backPosition);
+  await page.keyboard.press('a');
+  expect(await readRoutePosition(world)).toBeLessThan(wasdPosition);
+
+  await page.locator('#explore-toggle').click();
+  await selectCompany(page, 'Identify BDA');
+  await page.locator('#explore-toggle').click();
+  expect(await readRoutePosition(world)).toBe(1);
+  await forward.click();
+  expect(await readRoutePosition(world)).toBe(1);
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  expect(await readRoutePosition(world)).toBe(1);
+  await page.getByRole('button', { name: 'Go to About Me', exact: true }).click();
+  await page.locator('#explore-toggle').click();
+  expect(await readRoutePosition(world)).toBe(0);
+  await back.click();
+  expect(await readRoutePosition(world)).toBe(0);
+  await canvas.focus();
+  await page.keyboard.press('ArrowLeft');
+  expect(await readRoutePosition(world)).toBe(0);
   await assertSingleViewport(page);
 });
 

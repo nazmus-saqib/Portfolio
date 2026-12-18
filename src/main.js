@@ -9,6 +9,8 @@ import { renderRoleContributions, activateRoleContribution } from './contributio
 import { renderIdentifyWorkflow } from './projects/identify/webpages/workflow-view.js';
 import { renderProfessionalOverview } from './recruiter-view.js';
 import { renderManagementUpdates } from './career-context.js';
+import { jobSimulatorMarkup, bindJobSimulator } from './job-simulator.js';
+import './job-simulator.css';
 import './project-view.css';
 import './case-study-sections.css';
 import './story-view.css';
@@ -61,7 +63,7 @@ document.querySelector('#app').innerHTML = `
   <main class="portfolio-shell" aria-label="Nazmus Saqib’s interactive portfolio">
     <header class="shell-header">
       <button type="button" class="wordmark" data-home aria-label="Nazmus Saqib, About Me">saqib<span></span></button>
-      <div class="header-actions"><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false">${icons.cube}<span>Focus on content</span></button></div>
+      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job<span class="job-launch-duration">: 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false">${icons.cube}<span>Focus on content</span></button></div>
     </header>
 
     <div class="experience-layout" id="scene-layout">
@@ -71,7 +73,7 @@ document.querySelector('#app').innerHTML = `
         <div id="world" class="world-container"></div>
         <div class="world-loading" id="world-loading"><span class="loading-orbit"></span><p>A small world is taking shape.</p></div>
         <div class="stage-tools"><a id="go-today" href="mailto:${email}" data-email-compose aria-haspopup="dialog" aria-controls="email-dialog" aria-label="Meet me today — send email">Meet me today ${icons.arrow}</a><div class="scene-hint" id="scene-hint" role="status">Choose a company. I’ll take you there.</div><div class="stage-controls"><button type="button" id="explore-toggle" aria-pressed="false">Explore <span class="toggle-track"><i></i></span></button><button type="button" class="icon-button" id="pause-world" aria-label="Pause scene animation">${icons.pause}</button></div></div>
-        <div class="touch-controls" id="touch-controls" aria-label="Move character" hidden><button type="button" data-direction="up" aria-label="Move forward">↑</button><button type="button" data-direction="left" aria-label="Move left">←</button><button type="button" data-direction="down" aria-label="Move back">↓</button><button type="button" data-direction="right" aria-label="Move right">→</button></div>
+        <div class="touch-controls" id="touch-controls" aria-label="Move character" hidden><button type="button" data-direction="down" aria-label="Move back">←</button><button type="button" data-direction="up" aria-label="Move forward">→</button></div>
       </section>
 
       <aside class="sidebar" aria-label="About me and career details">
@@ -113,8 +115,18 @@ document.querySelector('#app').innerHTML = `
     <div class="email-copy"><p id="email-address" tabindex="-1">${esc(email).replace('@','<wbr>@')}</p><button type="button" class="copy-email" data-copy-email>Copy email address</button></div>
     <p class="email-status" id="email-status" role="status"></p>
   </dialog>
+  ${jobSimulatorMarkup}
   <div class="toast" id="toast" role="status"></div>
 `;
+
+const jobSimulator = bindJobSimulator({
+  onCase: (id, trigger) => openProject(id, trigger),
+  onOpenChange: () => updateMotion(),
+});
+document.querySelector('#job-simulator-open').addEventListener('click', event => {
+  stopSpeech();
+  jobSimulator.open(event.currentTarget);
+});
 
 function projectsById(ids) {
   return ids.map(id => projects.find(project => project.id === id)).filter(Boolean);
@@ -235,12 +247,12 @@ function stopSpeech() {
   speaking=false;const button=document.querySelector('#listen');button.classList.remove('speaking');button.setAttribute('aria-label','Listen to this company story');
 }
 
-function updateMotion() { world?.setPaused(paused||reading||document.hidden||getComputedStyle(document.querySelector('#world-pane')).display==='none'||document.querySelector('#project-dialog').open||document.querySelector('#email-dialog').open);document.querySelector('#pause-world').innerHTML=paused?icons.play:icons.pause;document.querySelector('#pause-world').setAttribute('aria-label',`${paused?'Resume':'Pause'} scene animation`); }
+function updateMotion() { world?.setPaused(paused||reading||document.hidden||getComputedStyle(document.querySelector('#world-pane')).display==='none'||document.querySelector('#project-dialog').open||document.querySelector('#email-dialog').open||jobSimulator.isOpen());document.querySelector('#pause-world').innerHTML=paused?icons.play:icons.pause;document.querySelector('#pause-world').setAttribute('aria-label',`${paused?'Resume':'Pause'} scene animation`); }
 function setExploring(value) {
   exploring=!!value;
   document.querySelector('#explore-toggle').setAttribute('aria-pressed',exploring);
   document.querySelector('#touch-controls').hidden=!exploring;
-  document.querySelector('#scene-hint').textContent=exploring?'Move with WASD, arrows, or the controls.':'Choose a company. I’ll take you there.';
+  document.querySelector('#scene-hint').textContent=exploring?'Move forward or back with WASD, arrows, or the controls.':'Choose a company. I’ll take you there.';
   world?.setExploring(exploring);
 }
 function updateTravelStatus(arrived = false) {
@@ -517,6 +529,7 @@ const legacyProjectIds = new Map([
 ]);
 
 function syncProjectFromUrl() {
+  if (jobSimulator.isOpen()) jobSimulator.close();
   photoDialog.close();
   const url = new URL(window.location.href);
   const requestedId = url.searchParams.get('project');

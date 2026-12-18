@@ -27,11 +27,13 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   homeTarget.setAttribute('aria-label', 'Go to About Me');
   homeTarget.setAttribute('aria-pressed', 'true');
   homeTarget.title = 'About Me';
+  homeTarget.textContent = 'About Me';
   homeTarget.addEventListener('click', () => onSelect(-1));
   container.append(homeTarget);
 
   const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, 0.1, 100);
-  const cameraBase = new THREE.Vector3(13, 15, 18);
+  const cameraBase = new THREE.Vector3(-22, 22, 23);
+  const idleYaw = Math.atan2(cameraBase.x, cameraBase.z);
   camera.position.copy(cameraBase);
   const lookAt = new THREE.Vector3(0, 0.35, 0);
   camera.lookAt(lookAt);
@@ -41,7 +43,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   sunlight.position.set(-5, 12, 9);
   sunlight.castShadow = true;
   sunlight.shadow.mapSize.set(1536, 1536);
-  Object.assign(sunlight.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 0.5, far: 38 });
+  Object.assign(sunlight.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 0.5, far: 38 });
   sunlight.shadow.bias = -0.0005;
   sunlight.shadow.normalBias = 0.025;
   sunlight.shadow.radius = 4;
@@ -55,6 +57,8 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     sage: 0xb9c8b5, moss: 0x7b9474, terracotta: 0xd69c7a, amber: 0x1479b8,
     paper: 0xffffff, gray: 0x8694a7, dark: 0x222c2d, skin: 0xb87b52,
     wood: 0xe5c79e, white: 0xffffff,
+    terrain: 0xbfd6e6, warmTerrain: 0xe4d4b6,
+    road: 0xd7ba80, laneMark: 0xa98746, pad: 0xd2eaf7,
   };
   const materials = {};
   function material(color, extras = {}) {
@@ -141,80 +145,96 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   const world = new THREE.Group();
   world.position.y = -0.55;
   scene.add(world);
-  // A floating architectural model, with a softly bevelled edge and recessed base.
-  box(world, 13.9, 0.5, 11.7, 0, -0.1, 0, 'stone', 0.23);
-  box(world, 13.55, 0.36, 11.35, 0, -0.44, 0, 'edge', 0.17);
-  box(world, 13.05, 0.14, 10.85, 0, -0.66, 0, 'navy', 0.06);
-  // A subtle radial grounding shadow also works when real-time shadows are off.
+  const defaultStations = [
+    { id: 'synesis', company: 'Synesis IT', color: 'navy' },
+    { id: 'iquantile', company: 'iQuantile', color: 'sage' },
+    { id: 'istoreisend', company: 'iStoreiSend', color: 'wood' },
+    { id: 'innovibiz', company: 'Innovibiz Inc.', color: 'amber' },
+    { id: 'dynamic', company: 'Dynamic Infotech', color: 'gray' },
+    { id: 'identify', company: 'Identify BDA', color: 'moss' },
+  ];
+  const companyStations = stations?.length ? stations : defaultStations;
+  const stopSpacing = 2.95;
+  const routeLength = companyStations.length * stopSpacing;
+  const routeStart = -routeLength / 2;
+  const routeEnd = routeLength / 2;
+  const slabLength = routeLength + 3.7;
+  const slabDepth = 7.8;
+  const roadWidth = 1.64;
+  const roadMargin = roadWidth / 2;
+  const roadLength = routeLength + 2 * roadMargin;
+  const walkingHeight = 0.08;
+
+  // The miniature is a long strip, with one road and a clear beginning and end.
+  box(world, slabLength, 0.5, slabDepth, 0, -0.1, 0, 'terrain', 0.035);
+  box(world, slabLength, 0.26, slabDepth, 0, -0.46, 0, 'edge', 0.045);
+  const warmLength = stopSpacing * 2.35;
+  box(world, warmLength, 0.018, slabDepth - 0.08, -slabLength / 2 + warmLength / 2, 0.144, 0, 'warmTerrain', 0.005);
+
+  // The road shares the same coordinates used by the character's movement.
+  box(world, roadLength - roadWidth, 0.038, roadWidth, 0, 0.17, 0, 'road', 0.012);
+  for (const x of [routeStart, routeEnd]) {
+    const cap = cylinder(world, roadWidth / 2, roadWidth / 2, 0.038, x, 0.17, 0, 'road', 64);
+    cap.castShadow = false;
+  }
+  for (let x = routeStart + 0.55; x < routeEnd - 0.35; x += 0.54) {
+    const dash = box(world, 0.29, 0.008, 0.043, x, 0.193, 0, 'laneMark', 0.003);
+    dash.castShadow = false;
+  }
+
+  // A broad, soft shadow grounds the long base when real-time shadows are off.
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = 128; shadowCanvas.height = 128;
   const sctx = shadowCanvas.getContext('2d');
   const gradient = sctx.createRadialGradient(64, 64, 12, 64, 64, 63);
   gradient.addColorStop(0, 'rgba(23,58,85,0.08)'); gradient.addColorStop(1, 'rgba(23,58,85,0)');
   sctx.fillStyle = gradient; sctx.fillRect(0, 0, 128, 128);
-  const groundShadow = new THREE.Mesh(new THREE.PlaneGeometry(21, 18), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }));
+  const groundShadow = new THREE.Mesh(new THREE.PlaneGeometry(slabLength + 5, slabDepth + 5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }));
   groundShadow.rotation.x = -Math.PI / 2; groundShadow.position.y = -1.3; scene.add(groundShadow);
 
-  // The six station slots follow the journey order around the hexagon.
-  const defaultStations = [
-    { id: 'synesis', company: 'Synesis IT', slot: 0, color: 'navy' },
-    { id: 'iquantile', company: 'iQuantile', slot: 1, color: 'sage' },
-    { id: 'istoreisend', company: 'iStoreiSend', slot: 2, color: 'wood', labelHeight: -0.75 },
-    { id: 'innovibiz', company: 'Innovibiz Inc.', slot: 3, color: 'amber', labelHeight: -0.35 },
-    { id: 'dynamic', company: 'Dynamic Infotech', slot: 4, color: 'gray' },
-    { id: 'identify', company: 'Identify BDA', slot: 5, color: 'moss' },
-  ];
-  const companyStations = stations?.length ? stations : defaultStations;
   const stationData = companyStations.map((station, index) => {
     const id = station.id || defaultStations.find(item => item.company === station.company)?.id || `company-${index + 1}`;
     const layout = defaultStations.find(item => item.id === id);
-    const ringPosition = layout ? layout.slot / defaultStations.length : index / companyStations.length;
-    const angle = -Math.PI + Math.PI * 2 * ringPosition;
-    const x = Math.cos(angle), z = Math.sin(angle);
+    const x = routeStart + (index + 1) * stopSpacing;
+    const side = index % 2 === 0 ? -1 : 1;
+    const startYear = station.start?.slice(0, 4);
+    const endYear = station.end?.slice(0, 4);
+    const period = startYear ? [startYear, endYear === startYear ? '' : endYear || 'present'].filter(Boolean).join('–') : '';
+    const country = station.location === 'Toronto' ? 'Canada' : station.location?.split(',').at(-1).trim();
     return {
       id,
       name: station.label || station.company || defaultStations[index]?.company || `Company ${index + 1}`,
       company: station.company || station.label || defaultStations[index]?.company,
       journeyNumber: station.journeyNumber ?? index + 1,
-      ringPosition,
-      position: [x * 5.05, 0, z * 4.05],
-      stop: [x * 3.0, 0, z * 2.4],
-      labelAnchor: new THREE.Vector3(x * 6.15, layout?.labelHeight ?? 0.5, z * 5.0),
+      period: [period, country].filter(Boolean).join(' · '),
+      position: [x, 0, side * 2.45],
+      stop: [x, walkingHeight, 0],
+      labelAnchor: new THREE.Vector3(x + (side > 0 ? 0.5 : -0.12), side > 0 ? 0.0 : 2.55, side * (side > 0 ? 4.02 : 2.62)),
+      side,
       color: layout?.color || 'sage',
     };
   });
-  const ring = [...stationData].sort((a, b) => a.ringPosition - b.ringPosition);
   const stationGroupsById = new Map(), hits = [], labels = [], markers = [];
   const targetMarkers = [];
-  // Drawing and walking use the same spatially ordered route.
-  ring.forEach((station, index) => {
-    const next = ring[(index + 1) % ring.length];
-    const a = new THREE.Vector3(station.stop[0], 0.17, station.stop[2]);
-    const b = new THREE.Vector3(next.stop[0], 0.17, next.stop[2]);
-    const middle = a.clone().add(b).multiplyScalar(0.5);
-    const path = box(world, 0.64, 0.024, a.distanceTo(b), middle.x, middle.y, middle.z, 'wood', 0.035);
-    path.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
-    // Inlaid guide marks give the route a quiet sense of direction.
-    const guide = box(world, 0.065, 0.012, 0.25, middle.x, 0.189, middle.z, 'paper', 0.012);
-    guide.rotation.y = path.rotation.y;
-  });
-  const introductionPlaza = box(world, 1.6, 0.035, 1.6, 0, 0.174, 0, 'chalk', 0.2);
-  introductionPlaza.rotation.y = Math.PI / 4;
-  introductionPlaza.userData.station = -1;
-  hits.push(introductionPlaza);
-  const homeMarker = cylinder(world, 0.39, 0.39, 0.018, 0, 0.207, 0, 'amber', 48);
+  const padOutline = new THREE.MeshBasicMaterial({color: 0x1072ae, transparent: true, opacity: 0.55, side: THREE.DoubleSide});
+  const homeMarker = cylinder(world, 0.41, 0.41, 0.025, routeStart, 0.202, 0, 'amber', 48);
   homeMarker.userData.station = -1;
   hits.push(homeMarker);
-  for (let i = 0; i < 4; i++) {
-    const inset = box(world, 0.05, 0.015, 0.22, Math.sin(i * Math.PI / 2) * 0.57, 0.205, Math.cos(i * Math.PI / 2) * 0.57, 'navy', 0.01);
-    inset.rotation.y = i * Math.PI / 2;
-  }
 
   stationData.forEach((station, index) => {
     const group = new THREE.Group(); group.position.set(...station.position); group.scale.setScalar(0.78);
     group.name = `workplace-${station.id}`;
     world.add(group); stationGroupsById.set(station.id, group);
-    const platform = box(group, 3.25, 0.15, 2.82, 0, 0.225, 0, 'chalk', 0.12);
+    const platform = cylinder(group, 1.72, 1.72, 0.15, 0, 0.225, 0, 'pad', 64);
     platform.userData.station = index; hits.push(platform);
+    const outline = new THREE.Mesh(new THREE.RingGeometry(1.665, 1.72, 64), padOutline);
+    outline.rotation.x = -Math.PI / 2;
+    outline.position.y = 0.305;
+    group.add(outline);
+    // A short connection visually ties the off-road workplace to its stop.
+    const connectorLength = Math.abs(station.position[2]) - roadWidth / 2 - 1.25;
+    const connector = box(world, 0.11, 0.016, connectorLength, station.stop[0], 0.174,
+      station.side * (roadWidth / 2 + connectorLength / 2), 'amber', 0.004);
+    connector.castShadow = false;
     const hit = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.4, 2.9), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = 1.2; hit.userData.station = index; group.add(hit); hits.push(hit);
     const marker = cylinder(world, 0.29, 0.29, 0.035, station.stop[0], 0.198, station.stop[2], 'chalk', 32);
@@ -223,8 +243,12 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     const label = document.createElement('button');
     label.type = 'button'; label.className = 'world-label';
     const journeyNumber = String(station.journeyNumber).padStart(2, '0');
-    const count = document.createElement('span'); count.textContent = journeyNumber;
-    label.append(count, document.createTextNode(` ${station.name}`));
+    const name = document.createElement('span'); name.className = 'world-label-name';
+    name.textContent = `${journeyNumber} ${station.name}`;
+    const period = document.createElement('span'); period.className = 'world-label-period';
+    period.textContent = station.period;
+    label.append(name);
+    if (station.period) label.append(period);
     label.setAttribute('aria-label', `Visit company ${journeyNumber} ${station.company}`);
     label.style.position = 'absolute'; label.style.zIndex = '2';
     label.style.transform = 'translate(-50%, -50%)';
@@ -400,7 +424,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     group.name = 'dynamic-infotech-network-workplace';
 
     // The open-front rack makes switches, patch ports and server trays legible
-    // at the normal campus camera distance.
+    // at the normal road overview distance.
     const rack = new THREE.Group(); rack.position.set(-0.82, 0, -0.62); group.add(rack);
     rack.name = 'network-server-rack';
     box(rack, 1.02, 0.13, 0.76, 0, 0.36, 0, 'navy');
@@ -479,59 +503,42 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     plant(group, 1.17, 0.7, 0.85);
   }
 
-  // Small landscape details connect the separate workplaces into one quiet campus.
-  tree(world, -6, -3.7, 0.75);
-  tree(world, 5.96, 3.9, 0.72, 'terracotta');
-  tree(world, -5.9, 3.8, 0.64);
-  tree(world, 5.85, -3.6, 0.68);
-  for (const [x, z] of [[-1.6, -2.9], [2.55, 1.35]]) {
-    cylinder(world, 0.045, 0.065, 1.25, x, 0.81, z, 'navy', 12);
-    sphere(world, 0.13, x, 1.48, z, materials.white);
-    cylinder(world, 0.19, 0.19, 0.06, x, 1.58, z, 'navy', 20);
-  }
+  // Place greenery beside the route and away from the six workplace models.
+  tree(world, routeStart - 0.24, -2.75, 0.7);
+  tree(world, routeStart - 0.15, 2.83, 0.62);
+  tree(world, routeEnd + 0.65, -2.8, 0.68);
+  if (stationData.length >= 4) tree(world, stationData[2].stop[0] + 1.35, 3.25, 0.52);
 
   // The reference-inspired character keeps the same walking rig and path controls.
   const { person, personBody, leftLeg, rightLeg, leftArm, rightArm } = createCharacter();
   world.add(person);
+  person.scale.setScalar(1.12);
 
   // The sky-blue location halo stays under the person as he walks.
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.39, 48), new THREE.MeshBasicMaterial({ color: palette.amber, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = 0.194; world.add(halo);
-  person.position.set(0, 0.08, 0);
-  // The character's boot soles rest just above the platform's walking surface.
-  person.position.y = 0.08;
-  person.rotation.y = 0.45;
+  // The character starts at the About Me end of the road.
+  person.position.set(routeStart, walkingHeight, 0);
+  person.rotation.y = idleYaw;
 
   const clock = new THREE.Clock();
   let frame, disposed = false, paused = false, exploring = false, activeIndex = -1;
-  let desiredYaw = 0.45, walkPhase = 0, walkPath = [], pointer = new THREE.Vector2();
+  let desiredYaw = idleYaw, walkPhase = 0, walkPath = [], pointer = new THREE.Vector2();
   const heldKeys = new Set();
   const moveVector = new THREE.Vector3();
   const projected = new THREE.Vector3();
   const raycaster = new THREE.Raycaster();
   let lastAutoSelect = 0;
   let userMoved = false;
+  let selectingFromMovement = false;
   let size = { width: 1, height: 1 };
 
-  // Camera framing uses the complete miniature rather than four fixed corners.
+  // Measure the actual road and workplaces in the orthographic view.
   scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
-  const modelBounds = new THREE.Box3().setFromObject(world);
-  const frameExtent = new THREE.Vector2();
-  for (const x of [modelBounds.min.x, modelBounds.max.x]) {
-    for (const y of [modelBounds.min.y, modelBounds.max.y]) {
-      for (const z of [modelBounds.min.z, modelBounds.max.z]) {
-        const corner = new THREE.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse);
-        frameExtent.x = Math.max(frameExtent.x, Math.abs(corner.x));
-        frameExtent.y = Math.max(frameExtent.y, Math.abs(corner.y));
-      }
-    }
-  }
-  // Measure the visible model's top so spare desktop headroom can be used
-  // without cutting off its trees, equipment, or character.
-  let modelTop = -Infinity;
+  const frameBounds = new THREE.Box2();
   const viewMatrix = new THREE.Matrix4(), viewCorner = new THREE.Vector3();
   world.traverse(object => {
-    if (!object.isMesh) return;
+    if (!object.isMesh || !object.material.visible) return;
     if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
     const bounds = object.geometry.boundingBox;
     viewMatrix.multiplyMatrices(camera.matrixWorldInverse, object.matrixWorld);
@@ -539,84 +546,94 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       for (const y of [bounds.min.y, bounds.max.y]) {
         for (const z of [bounds.min.z, bounds.max.z]) {
           viewCorner.set(x, y, z).applyMatrix4(viewMatrix);
-          modelTop = Math.max(modelTop, viewCorner.y);
+          frameBounds.expandByPoint(new THREE.Vector2(viewCorner.x, viewCorner.y));
         }
       }
     }
   });
-  function updateLabels() {
+  const frameCenter = frameBounds.getCenter(new THREE.Vector2());
+  const frameSize = frameBounds.getSize(new THREE.Vector2());
+  const homeAnchor = new THREE.Vector3(routeStart - 0.5, 0.16, 1.8);
+  function footerInset() {
     const footer = container.parentElement?.querySelector('.stage-tools');
-    const footerInset = Math.min(footer ? Math.max(8, size.height - footer.offsetTop + 8) : 8, size.height / 2);
-    projected.set(0, 0.23, 0); world.localToWorld(projected); projected.project(camera);
-    homeTarget.style.left = `${(projected.x * 0.5 + 0.5) * size.width}px`;
-    homeTarget.style.top = `${(-projected.y * 0.5 + 0.5) * size.height}px`;
+    const controls = container.parentElement?.querySelector('.touch-controls');
+    const start = Math.min(footer?.offsetTop ?? size.height, controls && !controls.hidden ? controls.offsetTop : size.height);
+    return Math.min(Math.max(10, size.height - start + 9), size.height * 0.48);
+  }
+  function labelTopInset() {
+    if (size.width < 480 && size.height >= 205) return 62;
+    return size.width >= 480 && size.height > 300 ? 71 : 9;
+  }
+  function updateLabels() {
+    const topInset = labelTopInset(), bottomInset = footerInset();
+    const placements = [];
+    const narrow = size.width < 480 || size.height - bottomInset < 180;
+    const compact = size.width < 480 && size.height >= 205;
+    const positionLabel = (label, anchor, visible) => {
+      label.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
+      projected.copy(anchor); world.localToWorld(projected); projected.project(camera);
+      const halfWidth = label.offsetWidth / 2;
+      const halfHeight = label.offsetHeight / 2;
+      const x = compact
+        ? (label === homeTarget ? halfWidth + 10 : size.width - halfWidth - 10)
+        : THREE.MathUtils.clamp((projected.x * 0.5 + 0.5) * size.width, halfWidth + 8, Math.max(halfWidth + 8, size.width - halfWidth - 8));
+      const lowest = Math.max(topInset + halfHeight, size.height - bottomInset - halfHeight);
+      const y = compact ? 10 + halfHeight : THREE.MathUtils.clamp((-projected.y * 0.5 + 0.5) * size.height, topInset + halfHeight, lowest);
+      placements.push({ label, left: x, top: y, width: label.offsetWidth, height: label.offsetHeight });
+    };
     homeTarget.hidden = size.width < 44 || size.height < 44;
     homeTarget.setAttribute('aria-pressed', String(activeIndex === -1));
+    positionLabel(homeTarget, homeAnchor, !homeTarget.hidden);
     stationData.forEach((station, index) => {
-      projected.copy(station.labelAnchor); world.localToWorld(projected); projected.project(camera);
       const label = labels[index];
-      const narrow = size.width < 480 || size.height - footerInset < 240;
-      // Previous/Next chapter controls provide access on compact screens;
-      // showing one world label keeps the small scene and character legible.
-      label.style.visibility = size.height < 180 || (narrow && index !== activeIndex) ? 'hidden' : 'visible';
-      // Measure the actual readable label instead of estimating from the old
-      // miniature font size. Clamp both axes so larger text stays in the scene.
-      const marginX = Math.min(8, size.width / 2), marginY = Math.min(8, size.height / 2);
-      const halfWidth = Math.min(label.offsetWidth / 2, size.width / 2 - marginX);
-      const halfHeight = Math.min(label.offsetHeight / 2, size.height / 2 - marginY);
-      const left = narrow && station.id === 'istoreisend'
-        ? halfWidth + marginX
-        : THREE.MathUtils.clamp((projected.x * 0.5 + 0.5) * size.width, halfWidth + marginX, size.width - halfWidth - marginX);
-      // Keep labels above the instruction and controls, including wrapped footers.
-      const bottomMargin = footerInset;
-      const top = THREE.MathUtils.clamp((-projected.y * 0.5 + 0.5) * size.height, halfHeight + marginY, size.height - halfHeight - bottomMargin);
-      label.style.left = `${left}px`; label.style.top = `${top}px`;
       label.classList.toggle('is-active', index === activeIndex);
       label.setAttribute('aria-pressed', String(index === activeIndex));
+      positionLabel(label, station.labelAnchor, !narrow || (activeIndex === index && size.height >= 155));
     });
+
     const placed = [];
-    const visibleLabels = labels.filter(label=>label.style.visibility==='visible')
-      .map(label=>({label,left:parseFloat(label.style.left),top:parseFloat(label.style.top),width:label.offsetWidth,height:label.offsetHeight}))
-      .sort((a,b)=>a.top-b.top);
-    for (const item of visibleLabels) {
+    placements.sort((a, b) => a.top - b.top);
+    for (const item of placements) {
       const gap = 8;
-      const overlaps = (top,other) => Math.abs(item.left-other.left)<(item.width+other.width)/2+gap
-        && Math.abs(top-other.top)<(item.height+other.height)/2+gap;
-      const candidates = [item.top,...placed.flatMap(other=>[
-        other.top+(item.height+other.height)/2+gap,
-        other.top-(item.height+other.height)/2-gap,
-      ])].filter(top=>top>=item.height/2+8&&top<=size.height-item.height/2-footerInset)
-        .sort((a,b)=>Math.abs(a-item.top)-Math.abs(b-item.top));
-      const top = candidates.find(candidate=>placed.every(other=>!overlaps(candidate,other))) ?? item.top;
+      const overlaps = (top, other) => Math.abs(item.left - other.left) < (item.width + other.width) / 2 + gap
+        && Math.abs(top - other.top) < (item.height + other.height) / 2 + gap;
+      const lowest = size.height - bottomInset - item.height / 2;
+      const candidates = [item.top, ...placed.flatMap(other => [
+        other.top + (item.height + other.height) / 2 + gap,
+        other.top - (item.height + other.height) / 2 - gap,
+      ])].filter(top => top >= (compact ? 8 : topInset) + item.height / 2 && top <= lowest)
+        .sort((a, b) => Math.abs(a - item.top) - Math.abs(b - item.top));
+      const top = candidates.find(candidate => placed.every(other => !overlaps(candidate, other))) ?? item.top;
+      item.label.style.left = `${item.left}px`;
       item.label.style.top = `${top}px`;
-      placed.push({...item,top});
+      placed.push({ ...item, top });
     }
   }
   function resize() {
     if (disposed) return;
     size = { width: Math.max(container.clientWidth, 1), height: Math.max(container.clientHeight, 1) };
     renderer.setSize(size.width, size.height, false);
-    const aspect = size.width / size.height;
-    const vertical = Math.max(frameExtent.y + 0.6, (frameExtent.x + 0.8) / aspect);
-    const pixelsPerUnit = size.height / (2 * vertical);
-    const headroom = (vertical - modelTop) * pixelsPerUnit;
-    const liftPixels = window.innerWidth > 860
-      ? Math.min(96, size.height * 0.12, Math.max(0, headroom - 88))
-      : 0;
-    const lift = liftPixels / pixelsPerUnit;
-    camera.left = -vertical * aspect; camera.right = vertical * aspect;
-    camera.top = vertical - lift; camera.bottom = -vertical - lift;
+    const topInset = labelTopInset(), bottomInset = footerInset();
+    const availableWidth = Math.max(1, size.width - 28);
+    const availableHeight = Math.max(1, size.height - topInset - bottomInset);
+    const pixelsPerUnit = Math.min(availableWidth / frameSize.x, availableHeight / frameSize.y);
+    const halfWidth = size.width / (2 * pixelsPerUnit), halfHeight = size.height / (2 * pixelsPerUnit);
+    const screenCenter = topInset + availableHeight / 2;
+    const centerY = frameCenter.y + (screenCenter - size.height / 2) / pixelsPerUnit;
+    camera.left = frameCenter.x - halfWidth; camera.right = frameCenter.x + halfWidth;
+    camera.top = centerY + halfHeight; camera.bottom = centerY - halfHeight;
     camera.updateProjectionMatrix();
-    updateLabels(); renderer.render(scene, camera);
+    renderOnce();
   }
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
 
   function updateCanvasDescription() {
     const controls = exploring
-      ? 'Explore Saqib’s career world. Move using the arrow keys or W, A, S and D.'
-      : 'A three-dimensional world of Saqib’s career. Choose a company to visit a workplace, or the centre point to return to About Me.';
+      ? 'Explore Saqib’s career road. Move forward with Right, Up, D or W and back with Left, Down, A or S.'
+      : 'A three-dimensional road through Saqib’s career in chronological order. Choose a company to visit its workplace, or About Me to return to the start.';
     const workplace = activeIndex === -1
-      ? ' Meet Saqib at the central compass for About Me & My Story: his journey from Bangladesh to Canada and into project coordination.'
+      ? ' Meet Saqib at the start of the road for About Me & My Story: his journey from Bangladesh to Canada and into project coordination.'
       : stationData[activeIndex]?.id === 'istoreisend'
       ? ' The iStoreiSend illustration shows automated fulfillment with a robotic parcel handler, moving conveyor, illuminated scanner, and automated storage.'
       : stationData[activeIndex]?.id === 'dynamic'
@@ -627,7 +644,6 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     canvas.setAttribute('aria-label', controls + workplace);
   }
   function select(index) {
-    const previousIndex = activeIndex;
     const requestedIndex = Number(index);
     activeIndex = requestedIndex === -1 ? -1 : Math.max(0, Math.min(stationData.length - 1, requestedIndex || 0));
     container.dataset.activeCompany = activeIndex === -1 ? 'About Me & My Story' : stationData[activeIndex].company;
@@ -635,84 +651,72 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     updateCanvasDescription();
     labels.forEach((label, i) => label.classList.toggle('is-active', i === activeIndex));
     markers.forEach((marker, i) => marker.material = i === activeIndex ? materials.amber : materials.chalk);
-    const destination = activeIndex === -1
-      ? new THREE.Vector3(0, 0.08, 0)
-      : new THREE.Vector3(...stationData[activeIndex].stop);
-    destination.y = 0.08;
-    if (reducedMotion || paused) {
-      person.position.copy(destination); walkPath = [];
-      if (activeIndex === -1) person.rotation.y = desiredYaw = 0.45;
+    if (selectingFromMovement) {
       onArrival(activeIndex);
-    } else if (activeIndex === -1 || previousIndex === -1) {
-      // The central introduction is inside the ring, clear of the workplaces.
-      // Start the career journey directly at the selected employer, and return
-      // through the open plaza without changing any company indices.
-      walkPath = person.position.distanceTo(destination) > 0.035 ? [destination] : [];
-      if (!walkPath.length && activeIndex === -1) desiredYaw = 0.45;
-    } else {
-      // Reach the nearest ring vertex, then follow the visible edges to the selected workplace.
-      let closest = 0, distance = Infinity;
-      ring.forEach((station, i) => {
-        const d = Math.hypot(person.position.x - station.stop[0], person.position.z - station.stop[2]);
-        if (d < distance) { distance = d; closest = i; }
-      });
+      renderOnce();
+      return;
+    }
+
+    const destination = new THREE.Vector3(activeIndex === -1 ? routeStart : stationData[activeIndex].stop[0], walkingHeight, 0);
+    userMoved = false;
+    clearKeys();
+    if (reducedMotion || paused) {
+      person.position.copy(destination);
       walkPath = [];
-      if (distance > 0.035) {
-        const first = new THREE.Vector3(...ring[closest].stop); first.y = 0.08;
-        walkPath.push(first);
-      }
-      const destinationIndex = ring.indexOf(stationData[activeIndex]);
-      const forward = (destinationIndex - closest + ring.length) % ring.length;
-      const step = forward <= ring.length / 2 ? 1 : -1;
-      let cursor = closest;
-      while (cursor !== destinationIndex) {
-        cursor = (cursor + step + ring.length) % ring.length;
-        const next = new THREE.Vector3(...ring[cursor].stop); next.y = 0.08;
-        walkPath.push(next);
+      person.rotation.y = desiredYaw = idleYaw;
+      onArrival(activeIndex);
+    } else {
+      walkPath = person.position.distanceTo(destination) > 0.035 ? [destination] : [];
+      if (!walkPath.length) {
+        desiredYaw = idleYaw;
+        onArrival(activeIndex);
       }
     }
     container.dataset.traveling = String(walkPath.length > 0);
-    if (!walkPath.length && !reducedMotion && !paused) onArrival(activeIndex);
-    userMoved = false;
-    updateLabels(); renderOnce();
+    renderOnce();
   }
-  function clampToCampus(vector) {
-    const radius = Math.hypot(vector.x / 3.3, vector.z / 2.7);
-    if (radius > 1) { vector.x /= radius; vector.z /= radius; }
+
+  function clampToRoad(vector) {
+    vector.x = THREE.MathUtils.clamp(vector.x, routeStart, routeEnd);
+    vector.y = walkingHeight;
+    vector.z = 0;
     return vector;
   }
   function directionVector(direction) {
-    // Screen-relative directions on an isometric ground plane.
-    switch (direction) {
-      case 'up': return new THREE.Vector3(-1, 0, -1).normalize();
-      case 'down': return new THREE.Vector3(1, 0, 1).normalize();
-      case 'left': return new THREE.Vector3(-1, 0, 1).normalize();
-      case 'right': return new THREE.Vector3(1, 0, -1).normalize();
-      default: return new THREE.Vector3();
-    }
+    const forward = direction === 'up' || direction === 'right';
+    return new THREE.Vector3(forward ? 1 : -1, 0, 0);
   }
   function move(direction) {
     const vector = directionVector(direction);
-    const destination = person.position.clone().addScaledVector(vector, 0.62);
-    clampToCampus(destination);
-    walkPath = [destination]; userMoved = true;
-    if (reducedMotion || paused) { person.position.copy(destination); walkPath = []; checkStation(); }
+    const destination = clampToRoad(person.position.clone().addScaledVector(vector, 0.62));
+    userMoved = true;
+    if (reducedMotion || paused) {
+      if (destination.distanceTo(person.position) > 0.001) person.rotation.y = desiredYaw = Math.atan2(vector.x, vector.z);
+      person.position.copy(destination);
+      walkPath = [];
+      checkStation();
+    } else {
+      walkPath = person.position.distanceTo(destination) > 0.001 ? [destination] : [];
+    }
+    container.dataset.traveling = String(walkPath.length > 0);
     renderOnce();
   }
   function checkStation() {
     if (!userMoved) return;
     const now = performance.now();
-    stationData.forEach((station, i) => {
-      const distance = Math.hypot(person.position.x - station.stop[0], person.position.z - station.stop[2]);
-      if (i !== activeIndex && distance < 0.45 && now - lastAutoSelect > 900) {
-        lastAutoSelect = now; activeIndex = i; onSelect(i);
-      }
-    });
+    const index = stationData.findIndex(station => Math.abs(person.position.x - station.stop[0]) < 0.45);
+    if (index >= 0 && index !== activeIndex && now - lastAutoSelect > 450) {
+      lastAutoSelect = now;
+      selectingFromMovement = true;
+      try { onSelect(index); }
+      finally { selectingFromMovement = false; }
+    }
   }
   const keyDirections = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
   function onKeyDown(event) {
     if (!exploring || document.activeElement !== canvas || !keyDirections[event.key]) return;
     event.preventDefault(); heldKeys.add(event.key); walkPath = []; userMoved = true;
+    container.dataset.traveling = 'false';
     if ((reducedMotion || paused) && !event.repeat) move(keyDirections[event.key]);
   }
   function onKeyUp(event) { heldKeys.delete(event.key); }
@@ -743,6 +747,9 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   function renderOnce() {
     if (disposed) return;
     halo.position.x = person.position.x; halo.position.z = person.position.z;
+    container.dataset.routeStart = '0';
+    container.dataset.routeEnd = '1';
+    container.dataset.routePosition = String(THREE.MathUtils.clamp((person.position.x - routeStart) / routeLength, 0, 1));
     updateLabels(); renderer.render(scene, camera);
   }
   function animate() {
@@ -758,9 +765,11 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       moveVector.set(0, 0, 0);
       for (const key of heldKeys) moveVector.add(directionVector(keyDirections[key]));
       if (moveVector.lengthSq()) {
-        moveVector.normalize(); person.position.addScaledVector(moveVector, delta * 1.65);
-        clampToCampus(person.position);
-        desiredYaw = Math.atan2(moveVector.x, moveVector.z); walking = true;
+        const previousX = person.position.x;
+        moveVector.normalize();
+        clampToRoad(person.position.addScaledVector(moveVector, delta * 2.25));
+        desiredYaw = Math.atan2(moveVector.x, moveVector.z);
+        walking = Math.abs(person.position.x - previousX) > 0.00001;
       }
     } else if (!reducedMotion && walkPath.length) {
       moveVector.copy(walkPath[0]).sub(person.position); moveVector.y = 0;
@@ -769,15 +778,15 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
         person.position.copy(walkPath.shift());
         if (!walkPath.length) {
           container.dataset.traveling = 'false';
-          if (activeIndex === -1) desiredYaw = 0.45;
-          if (!userMoved) onArrival(activeIndex);
+          if (!userMoved) { desiredYaw = idleYaw; onArrival(activeIndex); }
         }
       }
       else {
-        moveVector.normalize(); person.position.addScaledVector(moveVector, Math.min(distance, delta * 3.0));
+        moveVector.normalize(); person.position.addScaledVector(moveVector, Math.min(distance, delta * 4.25));
         desiredYaw = Math.atan2(moveVector.x, moveVector.z); walking = true;
       }
     }
+    container.dataset.traveling = String(walking || walkPath.length > 0);
     if (!reducedMotion) {
       const angleDelta = Math.atan2(Math.sin(desiredYaw - person.rotation.y), Math.cos(desiredYaw - person.rotation.y));
       person.rotation.y += angleDelta * Math.min(1, delta * 10);
@@ -788,8 +797,6 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -stride * 0.8, 0.3);
       rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, stride * 0.8, 0.3);
       personBody.position.y = walking ? Math.abs(Math.sin(walkPhase)) * 0.035 : Math.sin(clock.elapsedTime * 1.7) * 0.006;
-      const camTarget = cameraBase.clone().add(new THREE.Vector3(pointer.x * 0.12, -pointer.y * 0.05, -pointer.x * 0.1));
-      camera.position.lerp(camTarget, 0.025); camera.lookAt(lookAt);
       targetMarkers.forEach((marker, index) => {
         const scale = index === activeIndex ? 1 + Math.sin(clock.elapsedTime * 2.5) * 0.07 : 1;
         marker.scale.set(scale, 1, scale);
@@ -820,7 +827,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       if (exploring) { walkPath = []; container.dataset.traveling = 'false'; }
       updateCanvasDescription();
       if (exploring) canvas.focus({ preventScroll: true });
-      renderOnce();
+      resize();
     },
     move,
     dispose() {
