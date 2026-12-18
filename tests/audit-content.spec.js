@@ -119,7 +119,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(employment.locator('dt').nth(2)).toHaveText('UX Designer · Innovibiz Inc.');
   for (const [role, dates] of [
     ['Project Coordinator · Identify BDA', 'Oct 2024–Present'],
-    ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present'],
+    ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present · Canada · Part-time'],
     ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto · Part-time'],
     ['UX Designer · iStoreiSend', 'Jun 2022–Feb 2023'],
     ['UX Designer · iQuantile', 'Dec 2021–May 2022'],
@@ -130,6 +130,10 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.locator('.static-overview')).not.toContainText(/\bUPS\b|Staples/i);
   const email = page.locator('a[href="mailto:saqibmollanazmus@gmail.com"]').first();
   await expect(email).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /Hamilton|Ontario/i);
+  const resumePage = await request.get(`${baseURL}pages/resume.html`);
+  expect(resumePage.ok()).toBe(true);
+  expect(await resumePage.text()).not.toMatch(/Hamilton, Ontario/i);
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
   expect(canonical).toBe('https://nazmus-saqib.github.io/Portfolio/');
   const image = await request.get(`${baseURL}images/social-preview.png`);

@@ -184,7 +184,6 @@ summary::-webkit-details-marker { display: none; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 25px; padding-top: 22px; margin-top: 18px; border-top: 1px solid #D2E6F2; }
 .contact-links a { display: flex; align-items: center; gap: 8px; font-size: .875rem; }
 .contact-links svg { width: 13px; height: 13px; }
-.contact-panel .contact-location { font-size: 1rem; color: #526E82; margin-top: 25px; }
 .reading-mode .experience-layout { grid-template-columns: minmax(0, 1fr); }
 .reading-mode .world-pane { display: none; }
 .reading-mode .sidebar { border: 0; }

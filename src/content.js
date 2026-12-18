@@ -46,7 +46,7 @@ export const aboutMe = {
   name: 'Molla Nazmus Saqib',
   position: 'Project & Operations Coordinator',
   company: 'Identify BDA',
-  introduction: 'I’m Saqib. I’m from Bangladesh and now live in Ontario, Canada. I started in computer science and UX design, then moved into project coordination.',
+  introduction: 'I’m Saqib. I’m from Bangladesh. I started in computer science and UX design, then moved into project coordination.',
   tagline: 'Bringing it all together.',
   motivation: 'I like finding out how things work. I learn best when I can try something myself.',
   handsOnLearning: {
@@ -144,7 +144,8 @@ export const experience = [
     period: 'Mar 2023–Present',
     title: 'Field Technician, Level 1',
     company: 'Dynamic Infotech · Canada',
-    description: 'I confirm what customers need on site, install and support equipment, and troubleshoot issues on call.',
+    employment: 'Part-time',
+    description: 'I confirm what customers need on site, install and support equipment, and troubleshoot issues.',
   },
   {
     period: innovibizExperience.period,
@@ -303,9 +304,9 @@ export const careerStops = [
     end: null,
     period: 'Mar 2023–Present',
     location: 'Canada',
-    employment: 'On-call · Overlapping roles',
+    employment: 'Part-time · Overlapping roles',
     headline: 'Install, troubleshoot, and hand off',
-    story: 'On call, I confirm what the site needs and how to get access, then install or troubleshoot equipment. I document completed work, troubleshooting steps, and exceptions. I escalate unresolved issues to Level 2 support.',
+    story: 'I confirm what the site needs and how to get access, then install or troubleshoot equipment. I document completed work, troubleshooting steps, and exceptions. I escalate unresolved issues to Level 2 support.',
     highlights: [
       'Help install computers, peripherals, network devices, point-of-sale systems, and connected equipment.',
       'Check requirements and site access with the customer’s contact.',
@@ -338,7 +339,6 @@ export const careerStops = [
 export const professionalSummary = {
   headline: 'Project & Operations Coordinator',
   body: 'At Identify BDA, I help take projects from the first request to delivery. I compare supplier quotes, get approvals, track deadlines, and follow up on issues and invoices. My background includes UX design, technical work, and project management training.',
-  location: 'Hamilton, Ontario, Canada',
   qualifications: [
     'Bachelor of Science in Computer Science & Engineering · North South University · 2019',
     'Ontario Graduate Certificate in Project Management · Sir Sandford Fleming College · 2024',

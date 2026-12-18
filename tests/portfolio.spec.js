@@ -139,6 +139,7 @@ test('About Me opens at the centre and preserves the personal story outside the 
   await expect(about).toBeVisible();
   await expect(about.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
+  await expect(about.locator('#about-personal .profile-preview-excerpt')).not.toContainText(/\b(?:Hamilton|Ontario|now live)\b/i);
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
   await expect(professionalCopy).toContainText(/suppliers?/i);
@@ -385,6 +386,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(station));
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
     if (company === 'Dynamic Infotech') {
+      await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time · Overlapping roles');
       await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
       await expect(projectLinks).toHaveText(dynamicProjectTitles);
     }
@@ -418,6 +420,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(readingCards.locator(':scope > .job-dates + .company-projects')).toHaveCount(companies.length);
   await expect(readingCards.first().locator('.project-chips button')).toHaveText(identifyProjectTitles);
   await expect(page.locator('#reading-view [data-stop="dynamic"] .project-chips button')).toHaveText(dynamicProjectTitles);
+  await expect(page.locator('#reading-view [data-stop="dynamic"] .employment-type')).toHaveText('Part-time · Overlapping roles');
   await expect(readingCards.locator(':scope > .job-dates + .company-projects [data-project="identify"]')).toBeVisible();
   await expect(page.locator('#reading-view [data-stop="innovibiz"] .employment-type')).toHaveText('Part-time');
   await expect(page.locator('#reading-view')).not.toContainText(/\bUPS\b|Staples/i);
@@ -893,6 +896,7 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');
   await expect(page.locator('.contact-panel').getByRole('heading', { name: 'Let’s talk.', exact: true })).toBeVisible();
   await expect(page.locator('.contact-panel')).toContainText('a project you’d like to discuss');
+  await expect(page.locator('.contact-panel')).not.toContainText(/Hamilton|Based in|Ontario/i);
   await expect(page.getByRole('link', { name: 'Start a conversation' })).toHaveAttribute('href', 'mailto:saqibmollanazmus@gmail.com');
   await expect(page.locator('.contact-panel')).not.toContainText(/seeking opportunities|Assistant Project Manager|Implementation Coordinator/i);
   await assertSingleViewport(page);
