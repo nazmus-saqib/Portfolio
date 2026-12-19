@@ -75,7 +75,7 @@ function renderTools(professionalTools) {
   </section>`;
 }
 
-function renderLearning(teaching) {
+function renderLearning() {
   return `<section id="profile-learning" class="profile-learning profile-section" aria-labelledby="profile-learning-title">
     <h2 class="profile-section-title" id="profile-learning-title">Continued learning</h2>
     <div class="profile-learning-list">
@@ -87,16 +87,12 @@ function renderLearning(teaching) {
         <span class="profile-education-icon">${icon('skills')}</span>
         <div><h3>How I use AI</h3><p>I use Claude for research and analysis and Manus for creating presentations. I also use AI for document reviews and problem-solving. I used Codex and GitHub to build this portfolio. I check AI outputs before using them.</p></div>
       </article>
-      ${teaching.description ? `<article class="profile-learning-card profile-teaching">
-        <span class="profile-education-icon">${icon('learning')}</span>
-        <div><h3>${escapeHtml(teaching.title || 'Knowledge sharing')}</h3><p>${escapeHtml(teaching.description)}</p></div>
-      </article>` : ''}
     </div>
   </section>`;
 }
 
 export function renderProfile(
-  { skills = [], education = [], teaching = {}, professionalTools = [] } = {},
+  { skills = [], education = [], professionalTools = [] } = {},
   { selectedIndex = 0, assetUrl = path => path, aboutHtml = '', storyHtml = '' } = {}
 ) {
   const selected = Number.isInteger(selectedIndex) ? Math.max(0, Math.min(tabs.length - 1, selectedIndex)) : 0;
@@ -108,7 +104,7 @@ export function renderProfile(
         ${renderEducation(education)}
         ${renderSkills(skills)}
         ${renderTools(professionalTools)}
-        ${renderLearning(teaching)}
+        ${renderLearning()}
       </section>
       <section class="profile-view profile-view-story" id="profile-view-1" role="tabpanel" aria-labelledby="profile-tab-1" tabindex="0" ${selected === 1 ? '' : 'hidden'}>${storyHtml}</section>
     </div>

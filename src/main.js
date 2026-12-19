@@ -1,6 +1,6 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif/latin-400-italic.css';
-import { aboutMe, careerStops, formatTenure, projects, skills, education, teaching, professionalSummary, professionalTools } from './content.js';
+import { aboutMe, careerStops, formatTenure, projects, skills, education, professionalSummary, professionalTools } from './content.js';
 import { renderProjectCard, renderProjectDetail } from './project-view.js';
 import { bindStudyInteractions, focusStudySection } from './case-study-sections.js';
 import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
@@ -72,7 +72,7 @@ document.querySelector('#app').innerHTML = `
         <button type="button" data-panel="projects" aria-pressed="false">Projects</button>
         <button type="button" data-panel="contact" aria-pressed="false">Contact</button>
       </nav>
-      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job:<span class="job-launch-duration"> 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
+      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second">Run a job:<span class="job-launch-duration"> 60-second</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
     </header>
 
     <div class="experience-layout" id="scene-layout">
@@ -212,7 +212,7 @@ function companyMarkup(stop, index, compact = false) {
 
 function profileMarkup() {
   const educationWithProjects = education.map(item => item.projectIds ? { ...item, projects: projectsById(item.projectIds) } : item);
-  return renderProfile({skills,education:educationWithProjects,teaching,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup(),storyHtml:storyMarkup()});
+  return renderProfile({skills,education:educationWithProjects,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup(),storyHtml:storyMarkup()});
 }
 
 function projectCardsMarkup() {

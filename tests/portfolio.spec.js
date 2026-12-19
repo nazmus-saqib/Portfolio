@@ -961,7 +961,8 @@ test('personal profile, qualifications, Identify coordination, projects, and con
     await expect(tools).toContainText(tool);
   }
   await expect(profile.locator('.profile-ai-practice')).toContainText(/How I use AI/i);
-  await expect(profile.locator('.profile-teaching')).toContainText('August 17, 2021');
+  await expect(profile.getByRole('heading', { name: 'Teaching design skills', exact: true })).toHaveCount(0);
+  await expect(profile.locator('.profile-learning-card')).toHaveCount(2);
   await expect(profile.locator('.credentials')).toHaveCount(0);
   await expect(profile).not.toContainText(/UI \/ UX Design Specialization|CalArts · Coursera|Complete Web & Mobile Designer|User Experience Design Essentials/i);
   await page.locator('[data-profile-tab="0"]').focus();

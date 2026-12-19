@@ -155,8 +155,8 @@ export function renderHowIWork() {
         <div class="how-work-issues">${issues.map(renderIssue).join('')}</div>
       </section>
     </div>
+    <section class="how-work-learning" aria-label="Currently building"><strong>Currently building</strong><ul aria-label="Skills in development"><li>Advanced Excel</li><li>Process mapping</li><li>Power BI</li></ul></section>
     <section class="how-work-tools" aria-labelledby="work-tools-title"><h2 id="work-tools-title">Tools and templates</h2><p class="how-work-description">Illustrative previews with fictional sample values, based on my coordination methods.</p><div class="how-work-tools-grid">${templates.map(renderTemplate).join('')}</div></section>
-    <footer class="how-work-learning"><strong>Currently building</strong><ul aria-label="Skills in development"><li>Advanced Excel</li><li>Process mapping</li><li>Power BI</li></ul><p>Practice projects use fictional data.</p></footer>
   </section>`;
 }
 

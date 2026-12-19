@@ -37,9 +37,8 @@
 .profile-skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .profile-skill-tags > li { min-width: 0; max-width: 100%; padding: 4px 8px; border: 1px solid #D2E6F2; border-radius: 6px; background: #FFFFFF; color: #173A55; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
 
-.profile-learning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.profile-learning-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .profile-learning-card { background: #F2F9FE; }
-.profile-current-course { grid-column: 1 / -1; }
 .profile-learning-card .profile-education-icon { background: #FFFFFF; }
 .profile-learning-card p { font-size: .875rem; }
 .profile-download { width: 100%; margin-top: 24px; font-size: 1rem; }

@@ -216,11 +216,6 @@ export const ongoingLearning = {
   status: 'In progress',
 };
 
-export const teaching = {
-  title: 'Teaching design skills',
-  description: 'On August 17, 2021, I led “Wireframe & Prototype in XD” at Synesis IT. I showed how to turn requirements into interface components, wireframes, and connected prototypes.',
-};
-
 // This array determines the employer stop numbers and navigation order.
 // Dates have month precision. Ended-role tenure counts listed calendar months;
 // ongoing-role tenure counts elapsed months as of the current Toronto month.

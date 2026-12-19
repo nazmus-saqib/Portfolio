@@ -109,7 +109,8 @@ for (const width of [1440, 320]) {
       await expect(work).toContainText(/illustrative/i);
       await expect(work.locator('.how-work-learning')).toContainText('Currently building');
       await expect(work.locator('.how-work-learning li')).toHaveText(['Advanced Excel', 'Process mapping', 'Power BI']);
-      await expect(work.locator('.how-work-learning')).toContainText('Practice projects use fictional data.');
+      await expect(work).not.toContainText('Practice projects use fictional data.');
+      await expect(work.locator('.how-work-learning + .how-work-tools')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(await work.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 
