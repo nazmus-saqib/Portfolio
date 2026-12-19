@@ -67,12 +67,12 @@ document.querySelector('#app').innerHTML = `
       <button type="button" class="wordmark" data-home aria-label="Nazmus Saqib, About Me">saqib<span></span></button>
       <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections">
         <button type="button" data-panel="profile" class="active" aria-pressed="true">Home</button>
-        <button type="button" data-panel="work" aria-pressed="false">How I work</button>
+        <button type="button" data-panel="work" aria-pressed="false">Work Process</button>
         <button type="button" data-panel="journey" aria-pressed="false">Journey</button>
         <button type="button" data-panel="projects" aria-pressed="false">Projects</button>
         <button type="button" data-panel="contact" aria-pressed="false">Contact</button>
       </nav>
-      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job<span class="job-launch-duration">: 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
+      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job:<span class="job-launch-duration"> 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
     </header>
 
     <div class="experience-layout" id="scene-layout">
@@ -255,7 +255,7 @@ function renderPanel() {
   if(panel==='work'){body.innerHTML=renderHowIWork();bindHowIWork(body);}
   if(panel==='projects') body.innerHTML=projectsMarkup();
   if(panel==='contact') body.innerHTML=contactMarkup();
-  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me and my story':panel==='work'?'How I work':panel==='contact'?'Contact':panel} details`);
+  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me and my story':panel==='work'?'Work Process':panel==='contact'?'Contact':panel} details`);
   document.querySelectorAll('#panel-nav [data-panel]').forEach(button=>{const selected=button.dataset.panel===panel;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',selected);});
   document.querySelector('#company-navigation').hidden=panel!=='journey'||reading;
   document.querySelector('.portfolio-shell').dataset.panel=panel;

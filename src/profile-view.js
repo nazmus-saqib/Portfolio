@@ -1,3 +1,5 @@
+import { ongoingLearning } from './content.js';
+
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
 const iconPaths = {
@@ -77,9 +79,13 @@ function renderLearning(teaching) {
   return `<section id="profile-learning" class="profile-learning profile-section" aria-labelledby="profile-learning-title">
     <h2 class="profile-section-title" id="profile-learning-title">Continued learning</h2>
     <div class="profile-learning-list">
+      <article class="profile-learning-card profile-current-course">
+        <span class="profile-education-icon">${icon('learning')}</span>
+        <div><h3>${escapeHtml(ongoingLearning.title)}</h3><p>${escapeHtml(ongoingLearning.provider)} · ${escapeHtml(ongoingLearning.status)}</p></div>
+      </article>
       <article class="profile-learning-card profile-ai-practice">
         <span class="profile-education-icon">${icon('skills')}</span>
-        <div><h3>How I use AI</h3><p>I use AI to help with research, document reviews and problem-solving. I used Codex and GitHub to build this portfolio. I check AI outputs before using them.</p></div>
+        <div><h3>How I use AI</h3><p>I use Claude for research and analysis and Manus for creating presentations. I also use AI for document reviews and problem-solving. I used Codex and GitHub to build this portfolio. I check AI outputs before using them.</p></div>
       </article>
       ${teaching.description ? `<article class="profile-learning-card profile-teaching">
         <span class="profile-education-icon">${icon('learning')}</span>

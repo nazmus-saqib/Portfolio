@@ -18,7 +18,7 @@ const storyMilestones = [
     label: 'Foundation',
     period: 'Bangladesh',
     title: 'From computer science to UX',
-    body: 'I studied Computer Science & Engineering at North South University in Bangladesh. In UX, I learned to ask better questions and turn the answers into something a team could build.',
+    body: 'Studying Computer Science & Engineering at North South University in Bangladesh taught me how to solve problems systematically. Working in UX taught me to understand the problems people face and propose solutions based on their needs.',
     skill: 'Requirements & listening',
     icon: 'code',
   },
@@ -199,7 +199,7 @@ export const skills = [
 
 export const professionalTools = [
   { title: 'Planning & tracking', context: 'Schedules, approvals and progress.', items: ['Trello', 'ClickUp', 'Microsoft Project', 'Miro'] },
-  { title: 'Analysis & reporting', context: 'Quote comparison and reporting.', items: ['Microsoft Excel', 'Word', 'PowerPoint'] },
+  { title: 'Analysis & reporting', context: 'Quote comparison, reporting, research and presentations.', items: ['Microsoft Excel', 'Word', 'PowerPoint', 'Claude', 'Manus'] },
   { title: 'Communication & files', context: 'Updates, meeting notes and files.', items: ['Outlook', 'SharePoint', 'Google Drive'] },
   { title: 'Finance & design collaboration', context: 'Invoice follow-up and design review.', items: ['Wave', 'Canva', 'Figma', 'Adobe XD'] },
 ];
@@ -209,6 +209,12 @@ export const education = [
   { title: 'Interactive Media Management', school: 'Centennial College', qualification: 'Ontario Graduate Certificate', year: '2023' },
   { title: 'Computer Science & Engineering', school: 'North South University', qualification: 'Bachelor of Science', year: '2019' },
 ];
+
+export const ongoingLearning = {
+  title: 'ITIL Version 5',
+  provider: 'Global Skills Development Agency',
+  status: 'In progress',
+};
 
 export const teaching = {
   title: 'Teaching design skills',

@@ -83,6 +83,9 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.locator('p.static-summary')).toContainText(/Identify BDA.*first request to delivery.*supplier quotes.*approvals.*deadlines/i);
   await expect(page.locator('.static-evidence')).toContainText('6–10 projects');
   await expect(page.locator('.static-evidence')).toContainText('3 countries');
+  const learning = page.locator('#static-learning-title').locator('..');
+  await expect(learning).toContainText('ITIL Version 5 · Global Skills Development Agency · In progress');
+  await expect(learning).toContainText('Claude for research and analysis and Manus for creating presentations.');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/saqibpronet/');
   await expect(page.locator('.static-case')).toHaveCount(13);
   await expect(page.getByRole('heading', { name: 'How I Work', exact: true })).toHaveCount(0);

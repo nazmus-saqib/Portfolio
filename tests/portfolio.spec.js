@@ -253,6 +253,8 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(page.locator('#about-story-title')).toBeFocused();
   await expect(page.locator('#story-panel-0')).toBeVisible();
   await expect(page.locator('#story-panel-0')).toContainText('North South University');
+  await expect(page.locator('#story-panel-0')).toContainText('solve problems systematically');
+  await expect(page.locator('#story-panel-0')).toContainText('propose solutions based on their needs');
   await page.locator('[data-story-milestone="1"]').click();
   await expect(page.locator('#story-panel-1')).toBeVisible();
   await expect(page.locator('#story-panel-1')).toContainText('2022');
@@ -1015,7 +1017,7 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await expect(page.locator('button[data-filter]')).toHaveCount(4);
   await expect(page.locator('[data-show-tools]')).toHaveCount(0);
 
-  await expect(page.locator('header #panel-nav > button')).toHaveText(['Home', 'How I work', 'Journey', 'Projects', 'Contact']);
+  await expect(page.locator('header #panel-nav > button')).toHaveText(['Home', 'Work Process', 'Journey', 'Projects', 'Contact']);
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');

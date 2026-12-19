@@ -8,6 +8,22 @@ const scenarios = [
   { supplier: 'a', next: 'Try to release now', kind: 'hold', outcome: 'Approvals needed' },
 ];
 
+const quoteCosts = {
+  a: { unit: '$5.50', products: '$2,750', delivery: 'Included', total: '$2,750' },
+  b: { unit: '$4.50', products: '$2,250', delivery: 'Included', total: '$2,250' },
+  c: { unit: '$3.50', products: '$1,750', delivery: '$200', total: '$1,950' },
+};
+
+async function expectTrackerCosts(dialog, supplier) {
+  const tracker = dialog.locator('.job-sim-tracker dl');
+  const costs = quoteCosts[supplier];
+  const localPickup = supplier === 'c';
+  const field = label => tracker.locator('dt', { hasText: new RegExp(`^${label}$`) }).locator('..').locator('dd');
+  await expect(field('Products')).toHaveText(`${costs.products} CAD`);
+  await expect(field(localPickup ? 'Local pickup & delivery' : 'Delivery')).toHaveText(localPickup ? '$200 CAD' : 'Included');
+  await expect(field(localPickup ? 'Estimated total with local pickup' : 'Estimated delivered total')).toHaveText(`${costs.total} CAD`);
+}
+
 async function expectStep(dialog, number) {
   await expect(dialog.locator('[data-job-step]')).toHaveAttribute('data-job-step', String(number));
   await expect(dialog.locator('[data-job-step]')).toContainText(new RegExp(`\\b${number} of 4\\b`));
@@ -27,6 +43,17 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(dialog.getByRole('radio', { name: /Supplier A/ })).not.toBeChecked();
   await expect(dialog.getByRole('radio', { name: /Supplier B/ })).not.toBeChecked();
   await expect(dialog.getByRole('radio', { name: /Supplier C/ })).not.toBeChecked();
+  for (const [id, costs] of Object.entries(quoteCosts)) {
+    const price = dialog.locator(`#job-supplier-${id}-price`);
+    const breakdown = dialog.locator(`#job-supplier-${id}-costs`);
+    await expect(price.locator('small').first()).toHaveText('Total delivered cost');
+    await expect(price).toContainText(costs.total);
+    await expect(price.locator('small').last()).toHaveText(`${costs.unit} per item`);
+    const rows = breakdown.locator('.job-sim-cost-line');
+    await expect(rows.locator(':scope > span')).toHaveText(['Products', id === 'c' ? 'Local pickup & delivery' : 'Delivery']);
+    await expect(rows.locator(':scope > strong')).toHaveText([costs.products, costs.delivery]);
+    expect(await breakdown.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  }
   await expect(dialog.locator('#job-supplier-c-lead')).toHaveText('3-day delivery');
   await expect(dialog.locator('#job-supplier-c-note')).toContainText('Courier delivery would arrive after the event');
   const recommendation = dialog.getByRole('button', { name: 'Recommend supplier', exact: true });
@@ -36,12 +63,14 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(recommendation).toBeEnabled();
   await activate(recommendation);
   await expectStep(dialog, 3);
+  await expectTrackerCosts(dialog, supplier);
   if (supplier === 'b') {
     await activate(dialog.getByRole('button', { name: 'Compare again', exact: true }));
     await expectStep(dialog, 2);
     await expect(selected).toBeChecked();
     await activate(recommendation);
     await expectStep(dialog, 3);
+    await expectTrackerCosts(dialog, supplier);
   }
   await activate(dialog.getByRole('button', { name: next, exact: true }));
   await expectStep(dialog, 4);
@@ -50,6 +79,11 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(result).toContainText('Simulated result');
   await expect(result).toContainText(outcome);
   if (supplier === 'c') await expect(result).toContainText(/local pickup.*delivery partner/i);
+  await expectTrackerCosts(dialog, supplier);
+  if (supplier === 'c' && kind === 'late') {
+    await expect(result).toContainText('The local pickup alternative has an estimated total of $1,950 CAD.');
+    await expect(result).toContainText('Courier charges would need a separate quote.');
+  }
   await expect(dialog.getByRole('heading', { name: outcome, exact: true })).toBeVisible();
 }
 
@@ -66,6 +100,8 @@ for (const width of [1440, 320]) {
       await page.locator('button[data-filter="technical-support"]').click();
       const launcher = page.locator('.header-actions #job-simulator-open');
       await expect(launcher).toHaveAccessibleName('Run a job: 60-second simulation');
+      await expect(launcher).toHaveText('Run a job: 60-second simulation');
+      await expect(launcher.locator('.job-launch-duration')).toBeVisible();
       await expect(launcher).toBeInViewport();
       const resume = page.locator('.header-actions .resume-link');
       await expect(resume).toBeInViewport();

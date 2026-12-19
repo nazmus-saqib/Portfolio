@@ -143,7 +143,7 @@ function renderTemplate(template) {
 
 export function renderHowIWork() {
   return `<section id="how-i-work" class="how-i-work" data-how-i-work aria-labelledby="work-title">
-    <header class="how-work-header"><h1 id="work-title">How I work</h1><p>How a job moves from request to invoice at Identify BDA. Select a stage.</p></header>
+    <header class="how-work-header"><h1 id="work-title">Work Process</h1><p>How a job moves from request to invoice at Identify BDA. Select a stage.</p></header>
     <div class="how-work-grid">
       <section class="how-work-card" aria-label="A job from quote to delivery">
         <div class="how-work-stages-layout">

@@ -144,9 +144,18 @@ test('personal AI fluency and practical risk awareness remain distinct from work
   await expect(skills.getByText('Risk & dependency checks', { exact: true })).toBeVisible();
   const learning = page.locator('#profile-learning');
   await expect(learning).toBeVisible();
-  await expect(learning).toContainText(/How I use AI/i);
-  await expect(learning).toContainText(/Codex/);
-  await expect(learning).toContainText(/GitHub/);
-  await expect(learning).toContainText(/check AI outputs before using them/i);
+  const ai = learning.locator('.profile-ai-practice');
+  await expect(ai.getByRole('heading', { name: 'How I use AI', exact: true })).toBeVisible();
+  await expect(ai).toContainText('I use Claude for research and analysis and Manus for creating presentations.');
+  await expect(ai).toContainText(/Codex/);
+  await expect(ai).toContainText(/GitHub/);
+  await expect(ai).toContainText(/check AI outputs before using them/i);
+  const tools = page.locator('#profile-tools');
+  for (const tool of ['Claude', 'Manus']) {
+    await expect(tools.getByText(tool, { exact: true })).toBeVisible();
+  }
+  const course = learning.locator('.profile-current-course');
+  await expect(course.getByRole('heading', { name: 'ITIL Version 5', exact: true })).toBeVisible();
+  await expect(course).toContainText('Global Skills Development Agency · In progress');
   await expect(learning).not.toContainText(/employer-wide AI automation|saved \d+ hours/i);
 });

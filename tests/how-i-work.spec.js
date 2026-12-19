@@ -19,7 +19,7 @@ const commonIssues = [
 ];
 
 for (const width of [1440, 320]) {
-  test.describe(`How I work at ${width}px`, () => {
+  test.describe(`Work Process at ${width}px`, () => {
     test.use({ viewport: { width, height: 780 }, hasTouch: width === 320, isMobile: width === 320 });
 
     test('global navigation opens the workflow, interactive stages, issues and tools', async ({ page, baseURL }) => {
@@ -28,18 +28,18 @@ for (const width of [1440, 320]) {
       await page.goto(baseURL);
 
       const navigation = page.locator('header #panel-nav');
-      await expect(navigation.getByRole('button')).toHaveText(['Home', 'How I work', 'Journey', 'Projects', 'Contact']);
+      await expect(navigation.getByRole('button')).toHaveText(['Home', 'Work Process', 'Journey', 'Projects', 'Contact']);
       await expect(navigation.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute('aria-pressed', 'true');
       for (const link of await navigation.getByRole('button').all()) {
         await expect(link).toBeInViewport();
       }
 
-      const workLink = navigation.getByRole('button', { name: 'How I work', exact: true });
+      const workLink = navigation.getByRole('button', { name: 'Work Process', exact: true });
       await activate(workLink);
       await expect(workLink).toHaveAttribute('aria-pressed', 'true');
       await expect(navigation.locator('[aria-pressed="true"]')).toHaveCount(1);
       const work = page.locator('#how-i-work');
-      await expect(work.getByRole('heading', { name: 'How I work', exact: true, level: 1 })).toBeVisible();
+      await expect(work.getByRole('heading', { name: 'Work Process', exact: true, level: 1 })).toBeVisible();
       await expect(page.locator('#world-pane')).toBeHidden();
       await expect(page.locator('#mobile-world-toggle')).toBeHidden();
       expect(await page.locator('#scene-layout').evaluate(layout => {

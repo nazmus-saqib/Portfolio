@@ -374,20 +374,6 @@ summary::-webkit-details-marker { display: none; }
   }
 }
 
-@media (max-width: 860px) {
-  .job-launch-duration { display:none; }
-  .job-simulator-launch { padding-inline:12px; }
-}
-@media (max-width: 520px) {
-  .portfolio-shell { grid-template-rows:98px minmax(0,1fr); }
-  .shell-header { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:44px 44px; gap:0 8px; padding:4px 12px; }
-  .shell-header .wordmark { grid-column:1; grid-row:1; justify-self:start; }
-  .shell-header .header-actions { display:contents; }
-  .shell-header .job-simulator-launch { grid-column:2; grid-row:1; justify-self:end; min-height:40px; }
-  .shell-header .resume-link { grid-column:1; grid-row:2; justify-self:start; }
-  .shell-header .view-toggle { grid-column:2; grid-row:2; justify-self:end; }
-}
-
 /* The primary navigation is shared by every page in the portfolio header. */
 .shell-header > .wordmark { flex-shrink:0; }
 .shell-header > .panel-nav { align-self:stretch; flex:0 1 auto; justify-content:center; align-items:stretch; gap:9px; margin-inline:auto; padding:0; border:0; }
@@ -400,35 +386,39 @@ summary::-webkit-details-marker { display: none; }
 .portfolio-shell[data-panel=work] .sidebar { border:0; }
 .portfolio-shell[data-panel=work] .sidebar-body { padding:clamp(18px,2vw,28px); }
 
-@media (max-width: 1150px) and (min-width: 861px) {
-  .shell-header { gap:14px; padding-inline:18px; }
-  .shell-header > .panel-nav { gap:4px; }
-  .shell-header > .panel-nav button { padding-inline:7px; }
-  .shell-header .header-actions { gap:12px; }
-  .shell-header .job-launch-duration { display:none; }
-}
-@media (max-width: 860px) {
+@media (max-width: 1150px) {
   .portfolio-shell { grid-template-rows:100px minmax(0,1fr); }
   .shell-header { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:50px 46px; gap:0 10px; padding:2px 12px; }
   .shell-header .wordmark { grid-column:1; grid-row:1; justify-self:start; }
   .shell-header .header-actions { grid-column:2; grid-row:1; justify-self:end; display:flex; align-items:center; gap:10px; }
-  .shell-header > .panel-nav { grid-column:1 / -1; grid-row:2; margin:0; width:100%; gap:2px; justify-content:space-between; }
+  .shell-header > .panel-nav { grid-column:1 / -1; grid-row:2; margin:0; min-width:0; width:100%; gap:2px; justify-content:space-between; }
   .shell-header > .panel-nav button { padding:9px 6px; font-size:.875rem; }
+}
+@media (max-width: 860px) {
   .portfolio-shell[data-panel=work] .sidebar-body { padding:16px; }
 }
-@media (max-width: 520px) {
+@media (max-width: 700px) {
   .shell-header { padding-inline:9px; gap:0 8px; }
-  .shell-header .header-actions { display:flex; gap:8px; }
-  .shell-header .job-simulator-launch { min-height:40px; padding-inline:10px; }
+  .shell-header .header-actions { display:flex; width:100%; min-width:0; justify-content:flex-end; gap:8px; }
+  .shell-header .job-simulator-launch { flex:0 1 230px; min-width:0; min-height:40px; padding:6px 8px; font-size:.8125rem; line-height:1.2; white-space:normal; }
+  .shell-header .job-launch-duration { display:block; font-size:.75rem; }
   .shell-header .resume-link { min-height:40px; gap:4px; }
   .shell-header .resume-link svg { display:none; }
   .shell-header .view-toggle { width:40px; height:40px; min-height:40px; justify-content:center; padding:6px; }
   .shell-header .view-toggle > svg { display:block; width:18px; height:18px; }
   .shell-header .view-toggle > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 }
+@media (max-width: 390px) {
+  .shell-header > .panel-nav { gap:0; }
+  .shell-header > .panel-nav button { min-width:0; padding-inline:3px; font-size:.8125rem; }
+}
 @media (max-width: 340px) {
-  .shell-header > .panel-nav button { padding-inline:3px; font-size:.8125rem; }
+  .portfolio-shell { grid-template-rows:108px minmax(0,1fr); }
+  .portfolio-shell .shell-header { grid-template-rows:58px 46px; row-gap:0; }
+  .shell-header > .panel-nav button { padding-inline:2px; font-size:.75rem; }
   .shell-header .header-actions { gap:6px; }
+  .shell-header .job-simulator-launch { padding-inline:5px; }
+  .shell-header .job-launch-duration { font-size:.6875rem; }
 }
 
 .profile-story-content > .about-narrative { margin-top:0; padding-top:0; border:0; }

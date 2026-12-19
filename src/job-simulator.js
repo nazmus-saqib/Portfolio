@@ -4,9 +4,9 @@ const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD
 const unitMoney = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
 
 const suppliers = [
-  { id: 'a', name: 'Supplier A', unitPrice: 5.50, leadDays: 1, risk: 'Low', note: 'Stock confirmed. Production and delivery fit the deadline comfortably.' },
-  { id: 'b', name: 'Supplier B', unitPrice: 4.50, leadDays: 2, risk: 'Medium', note: 'A better price, but stock availability still needs confirmation.' },
-  { id: 'c', name: 'Supplier C', unitPrice: 3.50, leadDays: 3, risk: 'High', pickupRequired: true, note: 'Lowest price. Items are ready on event day. Courier delivery would arrive after the event, so local pickup is required.' },
+  { id: 'a', name: 'Supplier A', unitPrice: 5.50, deliveryFee: 0, leadDays: 1, risk: 'Low', note: 'Stock confirmed. Production and delivery fit the deadline comfortably.' },
+  { id: 'b', name: 'Supplier B', unitPrice: 4.50, deliveryFee: 0, leadDays: 2, risk: 'Medium', note: 'A better price, but stock availability still needs confirmation.' },
+  { id: 'c', name: 'Supplier C', unitPrice: 3.50, deliveryFee: 200, leadDays: 3, risk: 'High', pickupRequired: true, note: 'Lowest price. Items are ready on event day. Courier delivery would arrive after the event, so local pickup is required.' },
 ];
 const steps = ['Brief', 'Quotes', 'Approval', 'Outcome'];
 const realCaseId = 'human-appeal-ris25-promotion';
@@ -26,8 +26,12 @@ export const jobSimulatorMarkup = `<dialog id="job-simulator-dialog" class="job-
   </div>
 </dialog>`;
 
-function total(supplier) {
+function productSubtotal(supplier) {
   return quantity * supplier.unitPrice;
+}
+
+function total(supplier) {
+  return productSubtotal(supplier) + supplier.deliveryFee;
 }
 
 function button(action, label, type = 'primary', disabled = false) {
@@ -41,9 +45,13 @@ function quote(supplier, selected) {
     : `${daysRemaining} ${daysRemaining === 1 ? 'day' : 'days'} before deadline`;
   const quoteId = `job-supplier-${supplier.id}`;
   return `<label class="job-sim-quote">
-    <span class="job-sim-quote-heading"><input type="radio" name="job-supplier" value="${supplier.id}" aria-labelledby="${quoteId}-name" aria-describedby="${quoteId}-price ${quoteId}-lead ${quoteId}-risk ${quoteId}-date ${quoteId}-note"${selected ? ' checked' : ''}><strong id="${quoteId}-name">${supplier.name}</strong></span>
-    <span class="job-sim-price" id="${quoteId}-price">${money.format(total(supplier))}<small>${unitMoney.format(supplier.unitPrice)} per item</small></span>
+    <span class="job-sim-quote-heading"><input type="radio" name="job-supplier" value="${supplier.id}" aria-labelledby="${quoteId}-name" aria-describedby="${quoteId}-price ${quoteId}-costs ${quoteId}-lead ${quoteId}-risk ${quoteId}-date ${quoteId}-note"${selected ? ' checked' : ''}><strong id="${quoteId}-name">${supplier.name}</strong></span>
+    <span class="job-sim-price" id="${quoteId}-price"><small>Total delivered cost</small>${money.format(total(supplier))}<small>${unitMoney.format(supplier.unitPrice)} per item</small></span>
     <span class="job-sim-quote-lead" id="${quoteId}-lead">${supplier.leadDays}-day delivery</span>
+    <span class="job-sim-costs" id="${quoteId}-costs">
+      <span class="job-sim-cost-line"><span>Products</span><strong>${money.format(productSubtotal(supplier))}</strong></span>
+      <span class="job-sim-cost-line"><span>${supplier.pickupRequired ? 'Local pickup & delivery' : 'Delivery'}</span><strong>${supplier.deliveryFee ? money.format(supplier.deliveryFee) : 'Included'}</strong></span>
+    </span>
     <span class="job-sim-risk job-sim-risk--${supplier.risk.toLowerCase()}" id="${quoteId}-risk">${supplier.risk} risk</span>
     <span class="job-sim-date-fit" id="${quoteId}-date">${deadlineStatus}</span>
     <span class="job-sim-quote-note" id="${quoteId}-note">${supplier.note}</span>
@@ -67,7 +75,7 @@ function renderQuotes(selectedId) {
   return `<section class="job-sim-step" aria-labelledby="job-sim-step-title">
     <h3 id="job-sim-step-title" tabindex="-1">Compare supplier quotes</h3>
     <div class="job-sim-request job-sim-request--compact"><p><strong>Client request</strong> · ${quantity} branded promotional items with delivery in ${deadline} days.</p></div>
-    <p>Prices are in CAD. Lead times assume prompt artwork approval. Supplier C needs same-day local pickup to meet the delivery deadline.</p>
+    <p>Estimated totals in CAD include delivery to the event location. Lead times assume prompt artwork approval. Supplier C includes a simulated local pickup and delivery fee.</p>
     <fieldset class="job-sim-suppliers">
       <legend>Choose which supplier to recommend</legend>
       <div class="job-sim-quotes">${suppliers.map(supplier => quote(supplier, supplier.id === selectedId)).join('')}</div>
@@ -81,7 +89,7 @@ function renderCard(supplier, status, nextAction) {
     <p class="job-sim-label">Trello-style job card</p>
     <h4>500 branded items · 3-day deadline</h4>
     <div class="job-sim-tracker-labels"><span class="job-sim-risk job-sim-risk--${supplier.risk.toLowerCase()}">${supplier.risk} risk</span><span class="job-sim-status">${status}</span></div>
-    <dl><div><dt>Recommended supplier</dt><dd>${supplier.name}</dd></div><div><dt>Quote</dt><dd>${money.format(total(supplier))} CAD</dd></div><div><dt>Lead time</dt><dd>${supplier.leadDays} ${supplier.leadDays === 1 ? 'day' : 'days'}</dd></div><div><dt>Next action</dt><dd>${nextAction}</dd></div></dl>
+    <dl><div><dt>Recommended supplier</dt><dd>${supplier.name}</dd></div><div><dt>${supplier.pickupRequired ? 'Estimated total with local pickup' : 'Estimated delivered total'}</dt><dd><strong>${money.format(total(supplier))} CAD</strong></dd></div><div><dt>Products</dt><dd>${money.format(productSubtotal(supplier))} CAD</dd></div><div><dt>${supplier.pickupRequired ? 'Local pickup & delivery' : 'Delivery'}</dt><dd>${supplier.deliveryFee ? `${money.format(supplier.deliveryFee)} CAD` : 'Included'}</dd></div><div><dt>Lead time</dt><dd>${supplier.leadDays} ${supplier.leadDays === 1 ? 'day' : 'days'}</dd></div><div><dt>Next action</dt><dd>${nextAction}</dd></div></dl>
   </div>`;
 }
 
@@ -108,7 +116,7 @@ function getOutcome(supplier, approvalRequested, deliveryMethod) {
     if (deliveryMethod === 'courier') {
       return {
         kind: 'late', title: 'Courier delivery misses the event', status: 'Timing decision needed',
-        explanation: 'Supplier C finishes the order on Day 3, the day of the event. Even with prompt approval, shipping via courier arrives after the event. I would flag the risk and arrange local pickup through our delivery partner.',
+        explanation: `Supplier C finishes the order on Day 3, the day of the event. Even with prompt approval, shipping via courier arrives after the event. I would flag the risk and arrange local pickup through our delivery partner. The local pickup alternative has an estimated total of ${money.format(total(supplier))} CAD. Courier charges would need a separate quote.`,
         nextAction: 'Confirm the event delivery time and book local pickup with the delivery partner',
         lesson: 'Production readiness and delivery are separate milestones.',
       };

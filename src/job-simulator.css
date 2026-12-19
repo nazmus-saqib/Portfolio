@@ -52,6 +52,9 @@
 .job-sim-quote input { margin: 0; width: 18px; height: 18px; flex: 0 0 18px; accent-color: #1072ae; cursor: pointer; }
 .job-sim-price { color: #173a55; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; }
 .job-sim-price small { display: block; margin-top: 3px; color: #526e82; font-size: .82rem; font-weight: 400; letter-spacing: 0; }
+.job-sim-costs { display:grid; align-self:stretch; width:100%; gap:5px; padding:9px 0; border-block:1px solid #d2e6f2; font-size:.8rem; color:#526e82; }
+.job-sim-cost-line { display:flex; justify-content:space-between; align-items:baseline; gap:7px; line-height:1.4; }
+.job-sim-cost-line strong { color:#173a55; font-weight:650; white-space:nowrap; }
 .job-sim-quote-lead { font-size: .9rem; font-weight: 650; }
 .job-sim-risk, .job-sim-status { width: fit-content; max-width: 100%; padding: 3px 8px; border-radius: 5px; font-size: .82rem; font-weight: 550; line-height: 1.4; }
 .job-sim-risk--low { color: #246743; background: #e8f6ee; }
@@ -90,13 +93,16 @@
   .job-sim-quote { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 11px; }
   .job-sim-quote-heading { align-self: center; }
   .job-sim-price { grid-column: 2; grid-row: 1 / span 2; text-align: right; align-self: center; }
-  .job-sim-risk, .job-sim-date-fit, .job-sim-quote-note { grid-column: 1 / -1; }
+  .job-sim-costs, .job-sim-risk, .job-sim-date-fit, .job-sim-quote-note { grid-column: 1 / -1; }
   .job-sim-tracker-labels .job-sim-risk { grid-column: auto; }
   .job-sim-actions { justify-content: flex-start; }
   .job-sim-actions .job-sim-button--primary { margin-left: auto; }
 }
 @media (max-width: 360px) {
   .job-sim-request { padding: 12px; }
+  .job-sim-quote-heading { grid-column: 1 / -1; }
+  .job-sim-price { grid-row: 2; }
+  .job-sim-quote-lead { grid-column: 1; grid-row: 2; align-self: center; }
   .job-sim-header { gap: 7px; }
   .job-sim-scenario { font-size: .78rem; }
   .job-sim-progress li { font-size: .78rem; }

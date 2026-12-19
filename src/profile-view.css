@@ -39,6 +39,7 @@
 
 .profile-learning-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
 .profile-learning-card { background: #F2F9FE; }
+.profile-current-course { grid-column: 1 / -1; }
 .profile-learning-card .profile-education-icon { background: #FFFFFF; }
 .profile-learning-card p { font-size: .875rem; }
 .profile-download { width: 100%; margin-top: 24px; font-size: 1rem; }
