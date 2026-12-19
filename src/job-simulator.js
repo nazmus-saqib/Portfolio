@@ -6,7 +6,7 @@ const unitMoney = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 
 const suppliers = [
   { id: 'a', name: 'Supplier A', unitPrice: 5.50, leadDays: 1, risk: 'Low', note: 'Stock confirmed. Production and delivery fit the deadline comfortably.' },
   { id: 'b', name: 'Supplier B', unitPrice: 4.50, leadDays: 2, risk: 'Medium', note: 'A better price, but stock availability still needs confirmation.' },
-  { id: 'c', name: 'Supplier C', unitPrice: 3.50, leadDays: 4, risk: 'High', note: 'Lowest price. The quoted delivery date falls after the event.' },
+  { id: 'c', name: 'Supplier C', unitPrice: 3.50, leadDays: 3, risk: 'High', pickupRequired: true, note: 'Lowest price. Items are ready on event day. Courier delivery would arrive after the event, so local pickup is required.' },
 ];
 const steps = ['Brief', 'Quotes', 'Approval', 'Outcome'];
 const realCaseId = 'human-appeal-ris25-promotion';
@@ -36,9 +36,9 @@ function button(action, label, type = 'primary', disabled = false) {
 
 function quote(supplier, selected) {
   const daysRemaining = deadline - supplier.leadDays;
-  const deadlineStatus = daysRemaining >= 0
-    ? `${daysRemaining} ${daysRemaining === 1 ? 'day' : 'days'} before deadline`
-    : `${-daysRemaining} ${daysRemaining === -1 ? 'day' : 'days'} late`;
+  const deadlineStatus = supplier.pickupRequired
+    ? 'Event day · local pickup required'
+    : `${daysRemaining} ${daysRemaining === 1 ? 'day' : 'days'} before deadline`;
   const quoteId = `job-supplier-${supplier.id}`;
   return `<label class="job-sim-quote">
     <span class="job-sim-quote-heading"><input type="radio" name="job-supplier" value="${supplier.id}" aria-labelledby="${quoteId}-name" aria-describedby="${quoteId}-price ${quoteId}-lead ${quoteId}-risk ${quoteId}-date ${quoteId}-note"${selected ? ' checked' : ''}><strong id="${quoteId}-name">${supplier.name}</strong></span>
@@ -55,7 +55,7 @@ function renderBrief() {
     <h3 id="job-sim-step-title" tabindex="-1">The brief</h3>
     <div class="job-sim-request">
       <p class="job-sim-label">Client request</p>
-      <p>We need 500 branded promotional items for our event in 3 days. Can you find a supplier and arrange delivery?</p>
+      <p>We need 500 branded promotional items for our event in 3 days. Will it be possible? Please quote and could you please deliver to our event location?</p>
       <dl class="job-sim-request-facts"><div><dt>Quantity</dt><dd>500 items</dd></div><div><dt>Deadline</dt><dd>3 days</dd></div><div><dt>Artwork</dt><dd>Awaiting approval</dd></div></dl>
     </div>
     <p>Start by confirming the quantity, deadline and approval requirements. Then compare three supplier quotes for the same order.</p>
@@ -67,7 +67,7 @@ function renderQuotes(selectedId) {
   return `<section class="job-sim-step" aria-labelledby="job-sim-step-title">
     <h3 id="job-sim-step-title" tabindex="-1">Compare supplier quotes</h3>
     <div class="job-sim-request job-sim-request--compact"><p><strong>Client request</strong> · ${quantity} branded promotional items with delivery in ${deadline} days.</p></div>
-    <p>Prices are in CAD. Lead times include production and delivery after artwork approval.</p>
+    <p>Prices are in CAD. Lead times assume prompt artwork approval. Supplier C needs same-day local pickup to meet the delivery deadline.</p>
     <fieldset class="job-sim-suppliers">
       <legend>Choose which supplier to recommend</legend>
       <div class="job-sim-quotes">${suppliers.map(supplier => quote(supplier, supplier.id === selectedId)).join('')}</div>
@@ -89,12 +89,13 @@ function renderApproval(supplier) {
   return `<section class="job-sim-step" aria-labelledby="job-sim-step-title">
     <h3 id="job-sim-step-title" tabindex="-1">Make a recommendation</h3>
     <p>You selected ${supplier.name}. As the coordinator, I recommend a supplier to management for the commercial decision and follow up on client artwork approval before releasing production.</p>
-    ${renderCard(supplier, 'Awaiting approvals', 'Confirm supplier decision and artwork approval')}
-    <div class="job-sim-actions">${button('quotes', 'Compare again', 'secondary')}${button('release', 'Try to release now', 'secondary')}${button('approve', 'Request approvals')}</div>
+    ${supplier.pickupRequired ? '<p>Supplier C completes production on event day. I would confirm the pickup time and arrange local collection and delivery to the event through our delivery partner.</p>' : ''}
+    ${renderCard(supplier, 'Awaiting approvals', supplier.pickupRequired ? 'Confirm approvals, Day 3 readiness and local pickup with the delivery partner' : 'Confirm supplier decision and artwork approval')}
+    <div class="job-sim-actions">${button('quotes', 'Compare again', 'secondary')}${button('release', 'Try to release now', 'secondary')}${supplier.pickupRequired ? button('courier', 'Use supplier courier', 'secondary') : ''}${button('approve', supplier.pickupRequired ? 'Request approvals & arrange local pickup' : 'Request approvals')}</div>
   </section>`;
 }
 
-function getOutcome(supplier, approvalRequested) {
+function getOutcome(supplier, approvalRequested, deliveryMethod) {
   if (!approvalRequested) {
     return {
       kind: 'hold', title: 'Approvals needed', status: 'Release on hold',
@@ -103,12 +104,20 @@ function getOutcome(supplier, approvalRequested) {
       lesson: 'Clear approval ownership helps avoid preventable rework.',
     };
   }
-  if (supplier.leadDays > deadline) {
+  if (supplier.pickupRequired) {
+    if (deliveryMethod === 'courier') {
+      return {
+        kind: 'late', title: 'Courier delivery misses the event', status: 'Timing decision needed',
+        explanation: 'Supplier C finishes the order on Day 3, the day of the event. Even with prompt approval, shipping via courier arrives after the event. I would flag the risk and arrange local pickup through our delivery partner.',
+        nextAction: 'Confirm the event delivery time and book local pickup with the delivery partner',
+        lesson: 'Production readiness and delivery are separate milestones.',
+      };
+    }
     return {
-      kind: 'late', title: 'Deadline needs review', status: 'Timing decision needed',
-      explanation: `This quote would arrive on Day ${supplier.leadDays}, one day after the requested deadline even with prompt approval. The release stays on hold while management reviews an alternative supplier or the client agrees to revised timing.`,
-      nextAction: 'Escalate the timing conflict and agree a revised plan',
-      lesson: 'The lowest quote is only helpful when the supplier can meet the brief.',
+      kind: 'watch', title: 'On track for event day with local pickup', status: 'Local pickup to confirm',
+      explanation: 'With prompt management and artwork approvals, Supplier C will have all 500 items ready on Day 3. I arrange local pickup through our delivery partner and coordinate delivery directly to the event location. The schedule has no buffer, so I confirm readiness, pickup and arrival times in advance.',
+      nextAction: 'Confirm Day 3 readiness and arrange local pickup and event delivery with the delivery partner',
+      lesson: 'Coordinating the final handoff can help a supplier meet a tight deadline.',
     };
   }
   if (supplier.risk === 'Medium') {
@@ -127,8 +136,8 @@ function getOutcome(supplier, approvalRequested) {
   };
 }
 
-function renderOutcome(supplier, approvalRequested) {
-  const result = getOutcome(supplier, approvalRequested);
+function renderOutcome(supplier, approvalRequested, deliveryMethod) {
+  const result = getOutcome(supplier, approvalRequested, deliveryMethod);
   return `<section class="job-sim-step" aria-labelledby="job-sim-step-title">
     <h3 id="job-sim-step-title" tabindex="-1">Outcome</h3>
     <div class="job-sim-outcome job-sim-outcome--${result.kind}" data-job-outcome="${result.kind}"><p class="job-sim-label">Simulated result</p><h4>${result.title}</h4><p>${result.explanation}</p></div>
@@ -147,6 +156,7 @@ export function bindJobSimulator({ onCase = () => {}, onOpenChange = () => {} } 
   let step = 0;
   let selectedId = null;
   let approvalRequested = true;
+  let deliveryMethod = null;
   let opener = null;
   let pendingCase = false;
 
@@ -159,7 +169,7 @@ export function bindJobSimulator({ onCase = () => {}, onOpenChange = () => {} } 
       case 0: content.innerHTML = renderBrief(); break;
       case 1: content.innerHTML = renderQuotes(selectedId); break;
       case 2: content.innerHTML = renderApproval(supplier); break;
-      case 3: content.innerHTML = renderOutcome(supplier, approvalRequested); break;
+      case 3: content.innerHTML = renderOutcome(supplier, approvalRequested, deliveryMethod); break;
     }
     dialog.scrollTop = 0;
     if (focus) content.querySelector('h3').focus({ preventScroll: true });
@@ -169,6 +179,7 @@ export function bindJobSimulator({ onCase = () => {}, onOpenChange = () => {} } 
     step = 0;
     selectedId = null;
     approvalRequested = true;
+    deliveryMethod = null;
   }
 
   function open(trigger = document.activeElement) {
@@ -204,8 +215,10 @@ export function bindJobSimulator({ onCase = () => {}, onOpenChange = () => {} } 
         step = 2;
         break;
       case 'approve':
+      case 'courier':
       case 'release':
-        approvalRequested = action === 'approve';
+        approvalRequested = action !== 'release';
+        deliveryMethod = action === 'courier' ? 'courier' : 'pickup';
         step = 3;
         break;
       case 'retry': reset(); break;

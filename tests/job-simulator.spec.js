@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test';
 const scenarios = [
   { supplier: 'a', next: 'Request approvals', kind: 'ready', outcome: 'On track for Day 1' },
   { supplier: 'b', next: 'Request approvals', kind: 'watch', outcome: 'On track, with stock to confirm' },
-  { supplier: 'c', next: 'Request approvals', kind: 'late', outcome: 'Deadline needs review' },
+  { supplier: 'c', next: 'Request approvals & arrange local pickup', kind: 'watch', outcome: 'On track for event day with local pickup' },
+  { supplier: 'c', next: 'Use supplier courier', kind: 'late', outcome: 'Courier delivery misses the event' },
   { supplier: 'a', next: 'Try to release now', kind: 'hold', outcome: 'Approvals needed' },
 ];
 
@@ -17,6 +18,7 @@ async function expectStep(dialog, number) {
 async function completeJob(dialog, { supplier, next, kind, outcome }, touch = false) {
   const activate = button => touch ? button.tap() : button.click();
   await expectStep(dialog, 1);
+  await expect(dialog.locator('.job-sim-request')).toContainText('We need 500 branded promotional items for our event in 3 days. Will it be possible? Please quote and could you please deliver to our event location?');
   await expect(dialog.locator('.job-sim-scenario')).toContainText('simulated');
   await activate(dialog.getByRole('button', { name: 'Compare suppliers', exact: true }));
   await expectStep(dialog, 2);
@@ -25,6 +27,8 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(dialog.getByRole('radio', { name: /Supplier A/ })).not.toBeChecked();
   await expect(dialog.getByRole('radio', { name: /Supplier B/ })).not.toBeChecked();
   await expect(dialog.getByRole('radio', { name: /Supplier C/ })).not.toBeChecked();
+  await expect(dialog.locator('#job-supplier-c-lead')).toHaveText('3-day delivery');
+  await expect(dialog.locator('#job-supplier-c-note')).toContainText('Courier delivery would arrive after the event');
   const recommendation = dialog.getByRole('button', { name: 'Recommend supplier', exact: true });
   await expect(recommendation).toBeDisabled();
   const selected = dialog.locator(`input[name="job-supplier"][value="${supplier}"]`);
@@ -45,6 +49,7 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(result).toHaveAttribute('data-job-outcome', kind);
   await expect(result).toContainText('Simulated result');
   await expect(result).toContainText(outcome);
+  if (supplier === 'c') await expect(result).toContainText(/local pickup.*delivery partner/i);
   await expect(dialog.getByRole('heading', { name: outcome, exact: true })).toBeVisible();
 }
 

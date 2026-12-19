@@ -32,14 +32,14 @@ test('single-viewport company journey preserves public assets and résumé links
   }));
   expect(positions.today).toBeLessThan(positions.explore);
   expect(positions.explore).toBeLessThan(positions.pause);
-  await expect(page.locator('#about-personal')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#profile-view-1 #about-personal')).toBeHidden();
   await expect(page.locator('.professional-personal-links')).toHaveCount(0);
-  await expect(page.locator('.professional-quick-view > summary .profile-preview-excerpt')).toBeVisible();
-  await expect(page.locator('#about-personal > summary .profile-preview-excerpt')).toBeVisible();
+  await expect(page.locator('.professional-quick-view').getByRole('heading', { name: 'My work in 30 seconds', exact: true })).toBeVisible();
+  await expect(page.locator('.professional-quick-view, #about-personal').locator('details, summary')).toHaveCount(0);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
   await expect(page.locator('[data-world-home]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('About Me');
+  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
   await expect(page.locator('.world-label')).toHaveCount(6);
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');

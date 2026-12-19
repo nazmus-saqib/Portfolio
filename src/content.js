@@ -177,49 +177,31 @@ export const experience = [
 export const skills = [
   {
     title: 'Project planning & follow-up',
-    description: 'I break requests into steps, check who needs to approve each one, and follow up when dates or scope change.',
-    items: ['Requirements gathering', 'Deadlines & approvals', 'Risks & delivery dependencies', 'Scope changes & issues'],
+    description: 'Plan requests, approvals and deadlines.',
+    items: ['Requirements gathering', 'Deadlines & approvals', 'Risk & dependency checks', 'Scope changes & issues'],
   },
   {
     title: 'Suppliers & orders',
-    description: 'I compare quotes, stock, quality, lead times, and what each supplier can do. I recommend options to management and follow orders through production and delivery.',
-    items: ['Finding suppliers', 'Comparing quotes', 'Pricing negotiation', 'Production & delivery follow-up'],
+    description: 'Compare suppliers and recommend options to management.',
+    items: ['Finding suppliers', 'Comparing quotes', 'Pricing negotiation', 'Production & delivery'],
   },
   {
     title: 'Client & team updates',
-    description: 'I keep clients, suppliers, and colleagues up to date, track who agreed to do what, and bring open decisions to the person responsible.',
+    description: 'Keep stakeholders informed and follow up on decisions.',
     items: ['Client & supplier updates', 'Approvals & feedback', 'Meeting notes & next steps', 'Decision follow-up'],
   },
   {
     title: 'Reporting & invoice support',
-    description: 'I use Excel, order logs, and Trello to keep job details easy to find. I also help with reports and check invoice or payment questions with finance.',
-    items: ['Risk notes in Trello', 'Tracking & quotes in Excel', 'Order & invoice questions', 'Reporting & finance support'],
+    description: 'Track job records, reports and invoice follow-up.',
+    items: ['Risk notes in Trello', 'Excel tracking & quotes', 'Order & invoice questions', 'Reporting & finance support'],
   },
 ];
 
 export const professionalTools = [
-  { title: 'Planning & tracking', context: 'Plan the work, check approvals, and track what’s due.', items: ['Trello', 'ClickUp', 'Microsoft Project', 'Miro'] },
-  { title: 'Analysis & reporting', context: 'Compare quotes and order records in Excel and prepare reports and presentations.', items: ['Microsoft Excel', 'Word', 'PowerPoint'] },
-  { title: 'Communication & files', context: 'Share updates, meeting notes, and approved project files.', items: ['Outlook', 'SharePoint', 'Google Drive'] },
-  { title: 'Finance & design collaboration', context: 'Follow up on invoices and payments, review artwork, and work with prototypes.', items: ['Wave', 'Canva', 'Figma', 'Adobe XD'] },
-];
-
-export const certificates = [
-  {
-    title: 'UI / UX Design Specialization',
-    issuer: 'CalArts · Coursera',
-    date: 'July 2022',
-  },
-  {
-    title: 'Complete Web & Mobile Designer: UI/UX, Figma, +more',
-    issuer: 'Udemy · Zero To Mastery',
-    date: 'July 2022',
-  },
-  {
-    title: 'User Experience Design Essentials · Adobe XD',
-    issuer: 'Udemy · Daniel Walter Scott',
-    date: 'August 2021',
-  },
+  { title: 'Planning & tracking', context: 'Schedules, approvals and progress.', items: ['Trello', 'ClickUp', 'Microsoft Project', 'Miro'] },
+  { title: 'Analysis & reporting', context: 'Quote comparison and reporting.', items: ['Microsoft Excel', 'Word', 'PowerPoint'] },
+  { title: 'Communication & files', context: 'Updates, meeting notes and files.', items: ['Outlook', 'SharePoint', 'Google Drive'] },
+  { title: 'Finance & design collaboration', context: 'Invoice follow-up and design review.', items: ['Wave', 'Canva', 'Figma', 'Adobe XD'] },
 ];
 
 export const education = [

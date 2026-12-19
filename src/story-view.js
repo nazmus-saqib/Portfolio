@@ -14,7 +14,7 @@ export function renderStoryJourney(aboutMe, { selectedIndex = 0 } = {}) {
   const selected = Math.max(0, Math.min(milestones.length - 1, Number(selectedIndex) || 0));
   return `<section class="about-narrative" aria-labelledby="about-story-title">
     <p class="eyebrow">BANGLADESH → CANADA</p>
-    <h3 id="about-story-title" tabindex="-1">${escapeHtml(aboutMe.storyTitle)}</h3>
+    <h1 id="about-story-title" tabindex="-1">${escapeHtml(aboutMe.storyTitle)}</h1>
     <div class="story-journey" id="story-journey" data-story-step="${selected}">
       <div class="story-route" aria-hidden="true">
         <span class="story-country"><span class="story-flag story-flag-bd"><i></i></span><span>Bangladesh</span></span>
@@ -23,7 +23,7 @@ export function renderStoryJourney(aboutMe, { selectedIndex = 0 } = {}) {
       </div>
       <div class="story-tabs" role="tablist" aria-label="My story milestones">${milestones.map((milestone, index) => `<button type="button" class="story-tab" id="story-tab-${index}" role="tab" aria-controls="story-panel-${index}" aria-selected="${index === selected}" tabindex="${index === selected ? 0 : -1}" data-story-milestone="${index}" aria-label="${escapeHtml(tabLabels[index] || milestone.label)}: ${escapeHtml(milestone.period)}"><span class="story-tab-icon">${icon(milestone.icon)}</span><strong>${escapeHtml(tabLabels[index] || milestone.label)}</strong><small>${escapeHtml(tabPeriods[index] || milestone.period)}</small></button>`).join('')}</div>
       <div class="story-moment-progress"><span class="story-moment-number" aria-live="polite">Moment ${String(selected + 1).padStart(2, '0')} / ${String(milestones.length).padStart(2, '0')}</span><span class="story-progress-track" aria-hidden="true"><i style="width:${((selected + 1) / milestones.length) * 100}%"></i></span></div>
-      ${milestones.map((milestone, index) => `<section class="story-panel" id="story-panel-${index}" role="tabpanel" aria-labelledby="story-tab-${index}" tabindex="0" ${index === selected ? '' : 'hidden'}><p class="story-period">${escapeHtml(milestone.period)}</p><h4>${escapeHtml(milestone.title)}</h4><p class="about-story-paragraph">${escapeHtml(milestone.body)}</p><span class="story-skill">${icon('checklist')}${escapeHtml(milestone.skill)}</span></section>`).join('')}
+      ${milestones.map((milestone, index) => `<section class="story-panel" id="story-panel-${index}" role="tabpanel" aria-labelledby="story-tab-${index}" tabindex="0" ${index === selected ? '' : 'hidden'}><p class="story-period">${escapeHtml(milestone.period)}</p><h2>${escapeHtml(milestone.title)}</h2><p class="about-story-paragraph">${escapeHtml(milestone.body)}</p><span class="story-skill">${icon('checklist')}${escapeHtml(milestone.skill)}</span></section>`).join('')}
     </div>
   </section>`;
 }

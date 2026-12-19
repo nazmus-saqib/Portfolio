@@ -183,14 +183,13 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
   await expect(page.locator('[data-world-home]')).toHaveAttribute('aria-pressed', 'true');
   expect(await readRoutePosition(page.locator('#world'))).toBe(0);
-  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('About Me');
+  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
   const about = page.locator('#profile-view-0 #about-card');
   await expect(about).toBeVisible();
   await expect(about.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
-  await expect(about.locator('#about-personal .profile-preview-excerpt')).not.toContainText(/\b(?:Hamilton|Ontario|now live)\b/i);
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
   await expect(professionalCopy).toContainText(/suppliers?/i);
@@ -215,39 +214,39 @@ test('About Me opens at the start of the road and preserves the personal story o
     return boxes.reduce((total,a,i)=>total+boxes.slice(i+1).filter(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)).length,0);
   })).toBe(0);
   await page.setViewportSize({width:1440,height:1000});
-  const personal = about.locator('#about-personal');
   const quickWork = about.locator('.professional-quick-view');
   await expect(about.locator('.professional-personal-links')).toHaveCount(0);
   await expect(about.getByRole('button', { name: 'My story: Bangladesh to Canada', exact: true })).toHaveCount(0);
-  for (const card of [quickWork, personal]) {
-    await expect(card).not.toHaveAttribute('open', '');
-    await expect(card.locator('summary .profile-preview-excerpt')).toBeVisible();
-    await expect(card.locator('summary .profile-preview-excerpt')).not.toHaveText('');
-    await expect(card.locator('summary .profile-preview-toggle')).toBeVisible();
-  }
-  const quickWorkBody = quickWork.locator(':scope > div');
-  await expect(quickWorkBody).toBeHidden();
-  await quickWork.locator('summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(quickWorkBody).toBeVisible();
-  await expect(quickWorkBody).toContainText(/\$55,000/);
-  await expect(quickWorkBody).toContainText(/15 repeat/i);
-  await page.keyboard.press('Space');
-  await expect(quickWork).not.toHaveAttribute('open', '');
-  await expect(quickWorkBody).toBeHidden();
-  await expect(personal.locator('.about-motivation')).toBeHidden();
+  await expect(quickWork).toHaveJSProperty('tagName', 'SECTION');
+  await expect(quickWork.getByRole('heading', { level: 2, name: 'My work in 30 seconds', exact: true })).toBeVisible();
+  await expect(quickWork.locator('details, summary')).toHaveCount(0);
+  await expect(quickWork.getByText(/\$55,000/)).toBeVisible();
+  await expect(quickWork.getByText(/15 repeat/i)).toBeVisible();
+  const storyPanel = page.locator('#profile-view-1');
+  const personal = storyPanel.locator('#about-personal');
+  await expect(personal).toBeHidden();
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
   await expect(about.locator('.about-position')).toHaveCount(0);
-  await personal.locator(':scope > summary').click();
-  await expect(personal).toHaveAttribute('open', '');
-  expect(await personal.locator('summary .profile-preview-excerpt').evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
-  for (const text of ['About Me & My Story', 'Molla Nazmus Saqib', 'Bringing it all together.', 'Bangladesh', 'Canada', '2022', 'Centennial College', 'Sir Sandford Fleming College', 'October 2024', 'Fine Tuned Autos']) {
-    await expect(about).toContainText(text);
+  const storyTab = page.getByRole('tab', { name: 'How I got here', exact: true });
+  await storyTab.click();
+  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(about).toBeHidden();
+  await expect(personal).toBeVisible();
+  await expect(personal).toHaveJSProperty('tagName', 'SECTION');
+  await expect(personal.getByRole('heading', { name: 'My story & beyond work', exact: true })).toBeVisible();
+  await expect(personal.locator('details, summary')).toHaveCount(0);
+  await expect(personal.locator('.about-motivation')).toBeVisible();
+  await expect(personal).not.toContainText(/\b(?:Hamilton|Ontario|now live)\b/i);
+  expect(await storyPanel.locator('#story-journey, #about-personal').evaluateAll(elements => elements.map(element => element.id)))
+    .toEqual(['story-journey', 'about-personal']);
+  for (const text of ['Bringing it all together.', 'Bangladesh', 'Canada', '2022', 'Centennial College', 'Sir Sandford Fleming College', 'October 2024', 'Fine Tuned Autos']) {
+    await expect(storyPanel).toContainText(text);
   }
-  await expect(about).toContainText(/two months/i);
-  await expect(about.getByRole('link', { name: 'Fine Tuned Autos', exact: true })).toHaveAttribute('href', 'https://finetunedautos.ca/');
+  await expect(personal).toContainText(/two months/i);
+  await expect(personal.getByRole('link', { name: 'Fine Tuned Autos', exact: true })).toHaveAttribute('href', 'https://finetunedautos.ca/');
+  await expect(storyPanel.locator('.story-country')).toHaveText(['Bangladesh', 'Canada']);
   await expect(personal).not.toContainText('Assistant Project Manager');
-  await expect(about).not.toContainText('Where I’m headed');
+  await expect(personal).not.toContainText('Where I’m headed');
   await expect(page.locator('.profile-target')).toHaveCount(0);
   await page.getByRole('button', { name: 'Read my story: Bangladesh to Canada', exact: true }).click();
   await expect(page.locator('#about-story-title')).toBeInViewport();
@@ -311,11 +310,10 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'Profile', exact: true }).click();
-  await expect(about).toBeVisible();
-  await personal.locator(':scope > summary').click();
+  await storyTab.click();
+  await expect(personal).toBeVisible();
   await page.locator('[data-story-milestone="2"]').click();
-  await about.getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
+  await storyPanel.getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
   await assertSingleViewport(page);
 });
 
@@ -347,11 +345,11 @@ test('the About Me control returns to the start from every workplace and preserv
   }
 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'Skills', exact: true }).click();
+  await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await expect(page.getByRole('tab', { name: 'Skills', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'How I got here', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -921,50 +919,60 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await loadWorld(page, baseURL);
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('.profile-stat-grid')).toHaveCount(1);
-  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('About Me');
+  await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   const detail = page.locator('#sidebar-body');
-  await expect(page.locator('#profile-view-0 #about-card')).toContainText('Fine Tuned Autos');
+  const profile = page.locator('#profile-view-0');
+  await expect(profile.locator('#about-card')).toBeVisible();
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
-  await expect(page.locator('#profile-view-0')).toBeVisible();
-  await expect(page.locator('#profile-explorer > [role="tablist"] [role="tab"]')).toHaveText(['Profile', 'Skills', 'Learning']);
-
-  await page.locator('[data-profile-tab="1"]').click();
-  const skillsPanel = page.locator('#profile-view-1');
+  await expect(profile).toBeVisible();
+  await expect(page.locator('#profile-explorer > [role="tablist"] [role="tab"]')).toHaveText(['Profile', 'How I got here']);
+  await expect(page.locator('#profile-explorer > .profile-view')).toHaveCount(2);
+  const sectionIds = await profile.locator('#about-card, #profile-education, #profile-skills, #profile-tools, #profile-learning')
+    .evaluateAll(elements => elements.map(element => element.id));
+  expect(sectionIds).toEqual(['about-card', 'profile-education', 'profile-skills', 'profile-tools', 'profile-learning']);
+  await expect(profile.locator('details, summary')).toHaveCount(0);
+  const education = profile.locator('#profile-education');
+  await expect(education.getByRole('heading', { level: 2, name: 'Education', exact: true })).toBeVisible();
+  await expect(education.locator('.profile-education-card')).toHaveCount(3);
+  for (const qualification of ['Computer Science & Engineering', 'Sir Sandford Fleming College', 'Centennial College']) {
+    await expect(education.getByText(qualification, { exact: true })).toBeVisible();
+  }
+  await expect(education.getByText('Interactive Media Management', { exact: true })).toBeVisible();
+  await expect(education.locator('[data-project="cozey"]')).toHaveCount(0);
+  const skillsPanel = profile.locator('#profile-skills');
   await expect(skillsPanel).toBeVisible();
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
   const strengthCards = skillsPanel.locator('.profile-skill-card');
   await expect(strengthCards).toHaveCount(4);
   await expect(skillsPanel.locator('details, summary')).toHaveCount(0);
   for (const card of await strengthCards.all()) {
-    await expect(card.getByRole('heading', { level: 2 })).toBeVisible();
+    await expect(card.getByRole('heading', { level: 3 })).toBeVisible();
     await expect(card.locator('.profile-skill-body > p')).toBeVisible();
-    for (const tag of await card.locator('.profile-skill-tags > span').all()) await expect(tag).toBeVisible();
+    for (const tag of await card.locator('.profile-skill-tags > li').all()) await expect(tag).toBeVisible();
   }
   await expect(skillsPanel).toContainText(/pric[^.]*negotiat|negotiat[^.]*pric/i);
-  await expect(skillsPanel.locator('#profile-tools-title')).toBeVisible();
-  await expect(skillsPanel.locator('.profile-tools-groups > article')).toHaveCount(4);
+  const tools = profile.locator('#profile-tools');
+  await expect(tools.locator('#profile-tools-title')).toBeVisible();
+  await expect(tools.locator('.profile-tools-groups > article')).toHaveCount(4);
   for (const tool of ['Microsoft Project', 'Trello', 'Microsoft Excel', 'Wave', 'SharePoint', 'Adobe XD']) {
-    await expect(skillsPanel.locator('.profile-tools')).toContainText(tool);
+    await expect(tools).toContainText(tool);
   }
-  await page.locator('[data-profile-tab="1"]').focus();
+  await expect(profile.locator('.profile-ai-practice')).toContainText(/How I use AI/i);
+  await expect(profile.locator('.profile-teaching')).toContainText('August 17, 2021');
+  await expect(profile.locator('.credentials')).toHaveCount(0);
+  await expect(profile).not.toContainText(/UI \/ UX Design Specialization|CalArts · Coursera|Complete Web & Mobile Designer|User Experience Design Essentials/i);
+  await page.locator('[data-profile-tab="0"]').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-profile-tab="2"]')).toBeFocused();
-  await expect(page.locator('[data-profile-tab="2"]')).toHaveAttribute('aria-selected', 'true');
-  const learningPanel = page.locator('#profile-view-2');
-  await expect(learningPanel).toBeVisible();
+  await expect(page.locator('[data-profile-tab="1"]')).toBeFocused();
+  await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
+  const storyPanel = page.locator('#profile-view-1');
+  await expect(storyPanel).toBeVisible();
+  await expect(storyPanel).toContainText('Fine Tuned Autos');
+  await expect(profile).toBeHidden();
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
-  for (const qualification of ['Computer Science & Engineering', 'Sir Sandford Fleming College', 'Centennial College']) {
-    await expect(learningPanel.getByText(qualification, { exact: true })).toBeVisible();
-  }
-  await expect(learningPanel.getByText('Interactive Media Management', { exact: true })).toBeVisible();
-  await expect(learningPanel.locator('[data-project="cozey"]')).toHaveCount(0);
-  const credentials = learningPanel.locator('.credentials');
-  await credentials.locator('summary').click();
-  await expect(credentials.getByText('CalArts · Coursera', { exact: false })).toBeVisible();
-  await expect(credentials).toContainText('August 17, 2021');
   await expect(page.locator('#profile-explorer > .profile-view:visible')).toHaveCount(1);
-  await page.locator('[data-profile-tab="2"]').focus();
+  await page.locator('[data-profile-tab="1"]').focus();
   await page.keyboard.press('Home');
   await expect(page.locator('[data-profile-tab="0"]')).toBeFocused();
   await expect(page.locator('#profile-view-0')).toBeVisible();
@@ -1007,7 +1015,7 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await expect(page.locator('button[data-filter]')).toHaveCount(4);
   await expect(page.locator('[data-show-tools]')).toHaveCount(0);
 
-  await expect(page.locator('#panel-nav > button')).toHaveText(['About Me', 'Journey', 'Projects 12', 'Contact']);
+  await expect(page.locator('header #panel-nav > button')).toHaveText(['Home', 'How I work', 'Journey', 'Projects', 'Contact']);
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');
@@ -1041,12 +1049,16 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await expect(page.locator('canvas.world-canvas')).toBeVisible();
     await page.locator('#mobile-world-toggle').click();
     await expect(page.locator('#world-pane')).toBeHidden();
-    await page.locator('#about-personal > summary').click();
+    await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
+    const story = page.locator('#profile-view-1');
+    await expect(story).toBeVisible();
+    await expect(story.locator('#about-personal')).toBeVisible();
+    expect(await story.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
     await page.locator('[data-story-milestone="2"]').click();
     await expect(page.locator('#story-panel-2')).toBeVisible();
     await expect(page.locator('#story-journey [role="tabpanel"]:visible')).toHaveCount(1);
     expect(await page.locator('#story-panel-2 .about-story-paragraph').evaluate(element => getComputedStyle(element).fontSize)).toBe('16px');
-    await page.locator('#about-card').getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
+    await story.getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -1088,17 +1100,22 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#dialog-close').click();
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="profile"]').click();
-    await page.locator('[data-profile-tab="2"]').click();
-    await expect(page.locator('#profile-view-2')).toBeVisible();
-    await expect(page.locator('#profile-view-2')).toContainText('Centennial College');
-    expect(await page.locator('#profile-view-2').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await page.getByRole('tab', { name: 'Profile', exact: true }).click();
+    const profile = page.locator('#profile-view-0');
+    await expect(profile).toBeVisible();
+    await expect(profile.locator('#profile-education')).toContainText('Centennial College');
+    const overflowing = await profile.locator('#profile-education, #profile-skills, #profile-tools, #profile-learning').evaluateAll(
+      elements => elements.filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.id),
+    );
+    expect(overflowing).toEqual([]);
     await page.locator('#sidebar-body').evaluate(element => element.scrollTop = element.scrollHeight);
     await expect(page.getByRole('link', { name: 'Download my résumé' })).toBeVisible();
     await assertSingleViewport(page);
+    await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
     await page.locator('#reading-toggle').click();
     await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-profile-tab="2"]')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#profile-view-2')).toBeVisible();
+    await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(story).toBeVisible();
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
     await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
@@ -1133,9 +1150,9 @@ test('without WebGL the complete career and clickable projects remain available 
   await expect(page.locator('#dialog-title')).toHaveText('From request to delivery');
   await page.locator('#dialog-close').click();
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'Profile', exact: true }).click();
-  await expect(page.locator('#about-card')).toContainText('Bangladesh');
-  await expect(page.locator('#about-card')).toContainText('Canada');
+  await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
+  await expect(page.locator('#profile-view-1')).toContainText('Bangladesh');
+  await expect(page.locator('#profile-view-1')).toContainText('Canada');
   await assertSingleViewport(page);
 });
 

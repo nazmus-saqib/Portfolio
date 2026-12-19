@@ -727,16 +727,18 @@ test('project links follow back/forward, survive reload, and Escape removes only
 
 test('Reading view preserves the About tab, Projects filter, Contact, and their reading positions', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  await page.locator('[data-profile-tab="1"]').click();
+  const storyTab = page.getByRole('tab', { name: 'How I got here', exact: true });
+  await storyTab.click();
   await page.locator('#sidebar-body').evaluate(node => { node.scrollTop = 160; });
   const before = await page.locator('#sidebar-body').evaluate(node => node.scrollTop);
   await page.locator('#reading-toggle').click();
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#profile-view-1 #about-personal')).toBeVisible();
   const position = await page.locator('#sidebar-body').evaluate(node => ({ top: node.scrollTop, max: node.scrollHeight - node.clientHeight }));
   expect(position.top).toBeCloseTo(Math.min(before, position.max), 0);
   await page.locator('#reading-toggle').click();
-  await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
   await page.setViewportSize({ width: 390, height: 560 });
   await page.locator('#panel-nav [data-panel="projects"]').click();
   const projectsPanel = page.locator('#sidebar-body');

@@ -2,6 +2,10 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
 
 const iconPaths = {
   about: '<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',
+  story: '<path d="M12 5c-3-3-7-3-10-2v17c3-1 7-1 10 2 3-3 7-3 10-2V3c-3-1-7-1-10 2Zm0 0v17"/>',
+  report: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-4m4 4V8m4 9v-6"/>',
+  files: '<path d="M3 7h7l2 2h9v11H3V7Zm0 0V4h8l2 2h8v3"/>',
+  design: '<path d="M4 17v3h3L20 7l-3-3L4 17Zm11-11 3 3M4 12V4h8m8 8v8h-8"/>',
   work: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12c5 4 13 4 18 0m-11 1h4v4h-4z"/>',
   skills: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
   learning: '<path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v7c4 4 8 4 12 0v-7m4-2v9"/>',
@@ -14,8 +18,7 @@ const iconPaths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.work}</svg>`;
 const tabs = [
   { label: 'Profile', icon: 'about' },
-  { label: 'Skills', icon: 'skills' },
-  { label: 'Learning', icon: 'learning' },
+  { label: 'How I got here', icon: 'story' },
 ];
 
 export function renderCoordinationMetrics() {
@@ -25,29 +28,83 @@ export function renderCoordinationMetrics() {
   </div>`;
 }
 
-export function renderProfile({ skills = [], education = [], certificates = [], teaching = {}, professionalTools = [] } = {}, { selectedIndex = 0, assetUrl = path => path, aboutHtml = '' } = {}) {
+const skillIcons = ['plan', 'vendor', 'people', 'report'];
+const toolIcons = ['plan', 'report', 'files', 'design'];
+
+function renderEducation(education) {
+  if (!education.length) return '';
+  return `<section id="profile-education" class="profile-education-section profile-section" aria-labelledby="profile-education-title">
+    <h2 id="profile-education-title" class="profile-section-title">Education</h2>
+    <ul class="profile-education">${education.map(item => `<li class="profile-education-card">
+      <span class="profile-education-icon">${icon('learning')}</span>
+      <div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.school)}</p>
+        <p class="profile-qualification">${escapeHtml(item.qualification)}${item.year ? ` · ${escapeHtml(item.year)}` : ''}</p>
+        ${(item.projects || []).map(project => `<button type="button" class="button button-secondary" data-project="${escapeHtml(project.id)}">${escapeHtml(project.title)} case study</button>`).join('')}
+      </div>
+    </li>`).join('')}</ul>
+  </section>`;
+}
+
+function renderSkills(skills) {
+  if (!skills.length) return '';
+  return `<section id="profile-skills" class="profile-skills profile-section" aria-labelledby="profile-skills-title">
+    <h2 id="profile-skills-title" class="profile-section-title">Skills</h2>
+    <div class="profile-skill-list">${skills.map((skill, index) => `<article class="profile-skill-card">
+      <h3 class="profile-skill-heading"><span class="profile-skill-symbol">${icon(skillIcons[index])}</span><span>${escapeHtml(skill.title)}</span></h3>
+      <div class="profile-skill-body">
+        <p>${escapeHtml(skill.description)}</p>
+        <ul class="profile-skill-tags">${skill.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+      </div>
+    </article>`).join('')}</div>
+  </section>`;
+}
+
+function renderTools(professionalTools) {
+  if (!professionalTools.length) return '';
+  return `<section id="profile-tools" class="profile-tools profile-section" aria-labelledby="profile-tools-title">
+    <h2 id="profile-tools-title" class="profile-section-title" tabindex="-1">Tools &amp; methods</h2>
+    <div class="profile-tools-groups">${professionalTools.map((group, index) => `<article>
+      <h3><span class="profile-skill-symbol">${icon(toolIcons[index])}</span><span>${escapeHtml(group.title)}</span></h3>
+      <p>${escapeHtml(group.context)}</p>
+      <ul>${group.items.map(tool => `<li>${escapeHtml(tool)}</li>`).join('')}</ul>
+    </article>`).join('')}</div>
+  </section>`;
+}
+
+function renderLearning(teaching) {
+  return `<section id="profile-learning" class="profile-learning profile-section" aria-labelledby="profile-learning-title">
+    <h2 class="profile-section-title" id="profile-learning-title">Continued learning</h2>
+    <div class="profile-learning-list">
+      <article class="profile-learning-card profile-ai-practice">
+        <span class="profile-education-icon">${icon('skills')}</span>
+        <div><h3>How I use AI</h3><p>I use AI to help with research, document reviews and problem-solving. I used Codex and GitHub to build this portfolio. I check AI outputs before using them.</p></div>
+      </article>
+      ${teaching.description ? `<article class="profile-learning-card profile-teaching">
+        <span class="profile-education-icon">${icon('learning')}</span>
+        <div><h3>${escapeHtml(teaching.title || 'Knowledge sharing')}</h3><p>${escapeHtml(teaching.description)}</p></div>
+      </article>` : ''}
+    </div>
+  </section>`;
+}
+
+export function renderProfile(
+  { skills = [], education = [], teaching = {}, professionalTools = [] } = {},
+  { selectedIndex = 0, assetUrl = path => path, aboutHtml = '', storyHtml = '' } = {}
+) {
   const selected = Number.isInteger(selectedIndex) ? Math.max(0, Math.min(tabs.length - 1, selectedIndex)) : 0;
   return `<section class="profile-detail" aria-label="About Me &amp; My Story">
     <div class="profile-explorer" id="profile-explorer" data-profile-view="${selected}">
       <div class="profile-tabs" role="tablist" aria-label="Explore About Me">${tabs.map((tab, index) => `<button type="button" class="profile-tab" id="profile-tab-${index}" data-profile-tab="${index}" role="tab" aria-controls="profile-view-${index}" aria-selected="${index === selected}" tabindex="${index === selected ? 0 : -1}"><span class="profile-tab-icon">${icon(tab.icon)}</span><strong>${tab.label}</strong></button>`).join('')}</div>
-      <div class="profile-explorer-status"><span class="profile-explorer-count" aria-live="polite">View ${String(selected + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}</span><span class="profile-explorer-progress" aria-hidden="true"><i style="width:${((selected + 1) / tabs.length) * 100}%"></i></span></div>
-      <section class="profile-view profile-view-about" id="profile-view-0" role="tabpanel" aria-labelledby="profile-tab-0" tabindex="0" ${selected === 0 ? '' : 'hidden'}>${aboutHtml}</section>
-      <section class="profile-view" id="profile-view-1" role="tabpanel" aria-labelledby="profile-tab-1" tabindex="0" ${selected === 1 ? '' : 'hidden'}>
-        <h1 class="profile-view-title">Skills</h1>
-        <div class="profile-skill-list">${skills.map((skill, index) => `<article class="profile-skill-card"><h2 class="profile-skill-heading"><span class="profile-skill-symbol">${icon(['plan', 'vendor', 'people', 'delivery'][index])}</span><span>${escapeHtml(skill.title)}</span></h2><div class="profile-skill-body"><p>${escapeHtml(skill.description)}</p><div class="profile-skill-tags">${skill.items.map(item => `<span>${escapeHtml(item)}</span>`).join('')}</div></div></article>`).join('')}</div>
-        <section class="profile-tools" aria-labelledby="profile-tools-title"><h2 id="profile-tools-title" tabindex="-1">Tools &amp; methods</h2><p>What I use to plan work, keep records and review designs.</p><div class="profile-tools-groups">${professionalTools.map(group=>`<article><h3>${escapeHtml(group.title)}</h3><p>${escapeHtml(group.context)}</p><ul>${group.items.map(tool=>`<li>${escapeHtml(tool)}</li>`).join('')}</ul></article>`).join('')}</div></section>
+      <section class="profile-view profile-view-about" id="profile-view-0" role="tabpanel" aria-labelledby="profile-tab-0" tabindex="0" ${selected === 0 ? '' : 'hidden'}>
+        ${aboutHtml}
+        ${renderEducation(education)}
+        ${renderSkills(skills)}
+        ${renderTools(professionalTools)}
+        ${renderLearning(teaching)}
       </section>
-      <section class="profile-view" id="profile-view-2" role="tabpanel" aria-labelledby="profile-tab-2" tabindex="0" ${selected === 2 ? '' : 'hidden'}>
-        <h1 class="profile-view-title">Education &amp; training</h1>
-        <div class="profile-education">${education.map(item => `<article class="profile-education-card">
-          <span class="profile-education-icon">${icon('learning')}</span><div>
-            <p class="profile-qualification">${escapeHtml(item.qualification)}${item.year ? ` · ${escapeHtml(item.year)}` : ''}</p>
-            <h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.school)}</p>
-            ${(item.projects || []).map(project => `<button type="button" class="button button-secondary" data-project="${escapeHtml(project.id)}">${escapeHtml(project.title)} case study</button>`).join('')}
-          </div>
-        </article>`).join('')}<article class="profile-education-card profile-ai-practice"><span class="profile-education-icon">${icon('skills')}</span><div><p class="profile-qualification">Personal practice · Codex &amp; GitHub</p><h2>How I use AI</h2><p>I use AI to help with research, document reviews and problem-solving. I used Codex and GitHub to build this portfolio. I check AI outputs before using them.</p></div></article></div>
-        <details class="profile-learning-credentials credentials"><summary>Courses &amp; teaching <span aria-hidden="true">+</span></summary>${certificates.map(certificate => `<article><h2>${escapeHtml(certificate.title)}</h2><p>${escapeHtml(certificate.issuer)} · <span>${escapeHtml(certificate.date)}</span></p></article>`).join('')}${teaching.description ? `<article><h2>${escapeHtml(teaching.title || 'Knowledge sharing')}</h2><p>${escapeHtml(teaching.description)}</p></article>` : ''}</details>
-      </section>
+      <section class="profile-view profile-view-story" id="profile-view-1" role="tabpanel" aria-labelledby="profile-tab-1" tabindex="0" ${selected === 1 ? '' : 'hidden'}>${storyHtml}</section>
     </div>
     <a class="button button-dark profile-download" href="${escapeHtml(assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf'))}" download>Download my résumé ${icon('download')}</a>
   </section>`;
@@ -64,10 +121,6 @@ export function activateProfileTab(container, index, { focus = false } = {}) {
     button.tabIndex = selected ? 0 : -1;
   });
   container.querySelectorAll(':scope > .profile-view').forEach((panel, panelIndex) => { panel.hidden = panelIndex !== index; });
-  const progress = container.querySelector('.profile-explorer-progress > i');
-  if (progress) progress.style.width = `${((index + 1) / buttons.length) * 100}%`;
-  const counter = container.querySelector('.profile-explorer-count');
-  if (counter) counter.textContent = `View ${String(index + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
   if (focus) buttons[index].focus({ preventScroll: true });
   return true;
 }

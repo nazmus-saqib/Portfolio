@@ -111,7 +111,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, canvas:focus-visib
 .about-learning a { color: #0D6296; text-decoration: underline; text-underline-offset: 3px; }
 .about-learning a:hover { color: #173A55; }
 .about-narrative { margin-top: 28px; padding-top: 26px; border-top: 1px solid #D2E6F2; }
-.about-narrative > h3 { font-size: 1.375rem; font-weight: 500; letter-spacing: -.4px; line-height: 1.35; margin: 10px 0 18px; }
+.about-narrative > h1 { font-size: 1.375rem; font-weight: 500; letter-spacing: -.4px; line-height: 1.35; margin: 10px 0 18px; }
 .about-story-paragraph + .about-story-paragraph { margin-top: 18px; }
 .card-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .card-topline .eyebrow { font-size: .875rem; }
@@ -387,3 +387,48 @@ summary::-webkit-details-marker { display: none; }
   .shell-header .resume-link { grid-column:1; grid-row:2; justify-self:start; }
   .shell-header .view-toggle { grid-column:2; grid-row:2; justify-self:end; }
 }
+
+/* The primary navigation is shared by every page in the portfolio header. */
+.shell-header > .wordmark { flex-shrink:0; }
+.shell-header > .panel-nav { align-self:stretch; flex:0 1 auto; justify-content:center; align-items:stretch; gap:9px; margin-inline:auto; padding:0; border:0; }
+.shell-header > .panel-nav button { padding:12px 10px; white-space:nowrap; }
+.shell-header > .panel-nav button.active:after { left:0; right:0; }
+.shell-header .header-actions { flex-shrink:0; margin-left:0; }
+.portfolio-shell[data-panel=work] #scene-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.portfolio-shell[data-panel=work] .world-pane,
+.portfolio-shell[data-panel=work] .mobile-world-toggle { display:none; }
+.portfolio-shell[data-panel=work] .sidebar { border:0; }
+.portfolio-shell[data-panel=work] .sidebar-body { padding:clamp(18px,2vw,28px); }
+
+@media (max-width: 1150px) and (min-width: 861px) {
+  .shell-header { gap:14px; padding-inline:18px; }
+  .shell-header > .panel-nav { gap:4px; }
+  .shell-header > .panel-nav button { padding-inline:7px; }
+  .shell-header .header-actions { gap:12px; }
+  .shell-header .job-launch-duration { display:none; }
+}
+@media (max-width: 860px) {
+  .portfolio-shell { grid-template-rows:100px minmax(0,1fr); }
+  .shell-header { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:50px 46px; gap:0 10px; padding:2px 12px; }
+  .shell-header .wordmark { grid-column:1; grid-row:1; justify-self:start; }
+  .shell-header .header-actions { grid-column:2; grid-row:1; justify-self:end; display:flex; align-items:center; gap:10px; }
+  .shell-header > .panel-nav { grid-column:1 / -1; grid-row:2; margin:0; width:100%; gap:2px; justify-content:space-between; }
+  .shell-header > .panel-nav button { padding:9px 6px; font-size:.875rem; }
+  .portfolio-shell[data-panel=work] .sidebar-body { padding:16px; }
+}
+@media (max-width: 520px) {
+  .shell-header { padding-inline:9px; gap:0 8px; }
+  .shell-header .header-actions { display:flex; gap:8px; }
+  .shell-header .job-simulator-launch { min-height:40px; padding-inline:10px; }
+  .shell-header .resume-link { min-height:40px; gap:4px; }
+  .shell-header .resume-link svg { display:none; }
+  .shell-header .view-toggle { width:40px; height:40px; min-height:40px; justify-content:center; padding:6px; }
+  .shell-header .view-toggle > svg { display:block; width:18px; height:18px; }
+  .shell-header .view-toggle > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+}
+@media (max-width: 340px) {
+  .shell-header > .panel-nav button { padding-inline:3px; font-size:.8125rem; }
+  .shell-header .header-actions { gap:6px; }
+}
+
+.profile-story-content > .about-narrative { margin-top:0; padding-top:0; border:0; }

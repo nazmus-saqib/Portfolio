@@ -21,12 +21,17 @@ export function renderProfessionalOverview({ aboutMe, professionalSummary }) {
       <li><span class="professional-evidence-icon">${evidenceIcon('projects')}</span><strong>6–10</strong><span>Projects delivered per month</span><small>Identify BDA</small></li>
       <li><span class="professional-evidence-icon">${evidenceIcon('countries')}</span><strong>3</strong><span>Countries in my journey</span><small>Bangladesh, Malaysia and Canada</small></li>
     </ul>
-    <details class="professional-quick-view"><summary><span class="profile-preview-title">My work in 30 seconds</span><span class="profile-preview-excerpt">I help move client requests from quotes and approvals through production and delivery.</span><span class="profile-preview-toggle"><span class="profile-preview-expand">Read more</span><span class="profile-preview-collapse">Show less</span><span class="profile-preview-icon" aria-hidden="true">+</span></span></summary><div>
+    <section class="professional-quick-view" aria-labelledby="professional-quick-title">
+      <header>
+        <h2 class="profile-preview-title" id="professional-quick-title">My work in 30 seconds</h2>
+        <p class="profile-preview-excerpt">I help move client requests from quotes and approvals through production and delivery.</p>
+      </header>
+      <div>
       <ul><li><strong>Conference:</strong> I coordinated an approximately $55,000 project with eight vendors over three weeks.</li><li><strong>Client work:</strong> I’ve supported 25+ clients, including about 15 repeat clients.</li><li><strong>On site:</strong> I helped resolve an incorrect item without delaying the conference.</li></ul>
       <p><strong>Handling risks:</strong> I note what might hold up a job in Trello card descriptions and discuss options with the CEO or suppliers.</p>
       <p><strong>Tools:</strong> I follow up in Trello, compare quotes and track work in Excel, and follow up on payments in Wave.</p>
-      <p><strong>Education:</strong> I studied Computer Science &amp; Engineering, Interactive Media Management, and Project Management.</p>
       <div class="professional-inline-actions"><button type="button" data-current-experience>Current experience ${arrow}</button><button type="button" data-panel="projects">View projects ${arrow}</button></div>
-    </div></details>
+      </div>
+    </section>
   </section>`;
 }

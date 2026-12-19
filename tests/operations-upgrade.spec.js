@@ -25,7 +25,7 @@ test('Projects filters the selected cases and Journey retains the employer proje
   await page.locator('#panel-nav [data-panel="projects"]').click();
   const panel = page.locator('#sidebar-body');
   await expect(panel.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
-  await expect(page.locator('#panel-nav [data-panel="projects"]')).toHaveText('Projects 12');
+  await expect(page.locator('#panel-nav [data-panel="projects"]')).toHaveText('Projects');
   await expect(panel.locator('[data-show-tools]')).toHaveCount(0);
   await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
   const cards = panel.locator('#project-list .case-open');
@@ -135,14 +135,15 @@ test('risk notes describe the real Trello practice and clearly identify the prop
 
 test('personal AI fluency and practical risk awareness remain distinct from workplace results', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  await page.locator('.professional-quick-view > summary').click();
-  await expect(page.locator('.professional-quick-view')).toContainText(/risk/i);
-  await expect(page.locator('.professional-quick-view')).toContainText(/Trello card descriptions/i);
-  await page.locator('[data-profile-tab="1"]').click();
-  const skills = page.locator('#profile-view-1');
-  await expect(skills).toContainText(/Risks.*delivery dependencies/i);
-  await page.locator('[data-profile-tab="2"]').click();
-  const learning = page.locator('#profile-view-2');
+  const workSummary = page.locator('.professional-quick-view');
+  await expect(workSummary).toBeVisible();
+  await expect(workSummary).toContainText(/risk/i);
+  await expect(workSummary).toContainText(/Trello card descriptions/i);
+  const skills = page.locator('#profile-skills');
+  await expect(skills).toBeVisible();
+  await expect(skills.getByText('Risk & dependency checks', { exact: true })).toBeVisible();
+  const learning = page.locator('#profile-learning');
+  await expect(learning).toBeVisible();
   await expect(learning).toContainText(/How I use AI/i);
   await expect(learning).toContainText(/Codex/);
   await expect(learning).toContainText(/GitHub/);

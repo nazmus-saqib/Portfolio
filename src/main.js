@@ -1,6 +1,6 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif/latin-400-italic.css';
-import { aboutMe, careerStops, formatTenure, projects, skills, education, certificates, teaching, professionalSummary, professionalTools } from './content.js';
+import { aboutMe, careerStops, formatTenure, projects, skills, education, teaching, professionalSummary, professionalTools } from './content.js';
 import { renderProjectCard, renderProjectDetail } from './project-view.js';
 import { bindStudyInteractions, focusStudySection } from './case-study-sections.js';
 import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
@@ -10,6 +10,8 @@ import { renderIdentifyWorkflow } from './projects/identify/webpages/workflow-vi
 import { renderProfessionalOverview } from './recruiter-view.js';
 import { renderManagementUpdates } from './career-context.js';
 import { jobSimulatorMarkup, bindJobSimulator } from './job-simulator.js';
+import { renderHowIWork, bindHowIWork } from './how-i-work.js';
+import './how-i-work.css';
 import './job-simulator.css';
 import './project-view.css';
 import './case-study-sections.css';
@@ -63,7 +65,14 @@ document.querySelector('#app').innerHTML = `
   <main class="portfolio-shell" aria-label="Nazmus Saqib’s interactive portfolio">
     <header class="shell-header">
       <button type="button" class="wordmark" data-home aria-label="Nazmus Saqib, About Me">saqib<span></span></button>
-      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job<span class="job-launch-duration">: 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false">${icons.cube}<span>Focus on content</span></button></div>
+      <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections">
+        <button type="button" data-panel="profile" class="active" aria-pressed="true">Home</button>
+        <button type="button" data-panel="work" aria-pressed="false">How I work</button>
+        <button type="button" data-panel="journey" aria-pressed="false">Journey</button>
+        <button type="button" data-panel="projects" aria-pressed="false">Projects</button>
+        <button type="button" data-panel="contact" aria-pressed="false">Contact</button>
+      </nav>
+      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second simulation">Run a job<span class="job-launch-duration">: 60-second simulation</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
     </header>
 
     <div class="experience-layout" id="scene-layout">
@@ -78,7 +87,6 @@ document.querySelector('#app').innerHTML = `
 
       <aside class="sidebar" aria-label="About me and career details">
         <button type="button" id="mobile-world-toggle" class="mobile-world-toggle" aria-expanded="false" aria-controls="world-pane">Explore the 3D journey</button>
-        <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections"><button type="button" data-panel="profile" class="active" aria-pressed="true">About Me</button><button type="button" data-panel="journey" aria-pressed="false">Journey</button><button type="button" data-panel="projects" aria-pressed="false">Projects <span>${allCatalogProjects.length}</span></button><button type="button" data-panel="contact" aria-pressed="false">Contact</button></nav>
         <div class="sidebar-body" id="sidebar-body" tabindex="-1" role="region" aria-label="Career details"></div>
         <div class="company-navigation" id="company-navigation" hidden><button type="button" class="icon-button" id="previous-stop" aria-label="More recent role">${icons.previous}</button><span id="stop-counter" aria-live="polite">${number(latest)} / ${number(latest)}</span><button type="button" class="button button-secondary" id="next-stop">Previous role ${icons.next}</button><button type="button" class="icon-button" id="listen" aria-label="Listen to this company story">${icons.sound}</button></div>
       </aside>
@@ -135,13 +143,32 @@ function projectsById(ids) {
 function aboutMarkup() {
   return `<article class="about-story" id="about-card" aria-labelledby="about-title">
     ${renderProfessionalOverview({aboutMe,professionalSummary})}
-    <details class="about-personal" id="about-personal"><summary><span class="profile-preview-title">My story &amp; beyond work</span><span class="profile-preview-excerpt">${esc(aboutMe.introduction)}</span><span class="profile-preview-toggle"><span class="profile-preview-expand">Read more</span><span class="profile-preview-collapse">Show less</span><span class="profile-preview-icon" aria-hidden="true">+</span></span></summary><div class="about-personal-body">
-      <div class="about-overview"><header><p class="eyebrow">About Me &amp; My Story</p><h2 class="about-tagline">${esc(aboutMe.tagline)}</h2><div class="about-links"><button type="button" data-about-jump="story" aria-label="Read my story: Bangladesh to Canada">My story ${icons.next}</button><button type="button" data-about-jump="learning" aria-label="Read about my auto repair learning">Beyond the screen ${icons.next}</button></div></header>
-      <section class="about-motivation"><h3>What keeps me curious</h3><p>${esc(aboutMe.motivation)}</p></section>
-      <section class="about-learning"><h3 id="about-learning-title" tabindex="-1">${esc(aboutMe.handsOnLearning.title)}</h3><p>${esc(aboutMe.handsOnLearning.introduction)} <a href="${esc(aboutMe.handsOnLearning.url)}" target="_blank" rel="noopener noreferrer">${esc(aboutMe.handsOnLearning.organization)}</a>.</p></section></div>
-      ${renderStoryJourney(aboutMe,{selectedIndex:selectedStoryMilestone})}
-    </div></details>
   </article>`;
+}
+
+function storyMarkup() {
+  return `<div class="profile-story-content">
+    ${renderStoryJourney(aboutMe,{selectedIndex:selectedStoryMilestone})}
+    <section class="about-personal" id="about-personal" aria-labelledby="personal-story-title">
+    <header class="about-personal-header">
+      <h2 id="personal-story-title" class="profile-preview-title">My story &amp; beyond work</h2>
+      <p class="profile-preview-excerpt">${esc(aboutMe.introduction)}</p>
+    </header>
+    <div class="about-personal-body">
+      <div class="about-overview">
+        <header>
+          <h2 class="about-tagline">${esc(aboutMe.tagline)}</h2>
+          <div class="about-links">
+            <button type="button" data-about-jump="story" aria-label="Read my story: Bangladesh to Canada">My story ${icons.next}</button>
+            <button type="button" data-about-jump="learning" aria-label="Read about my auto repair learning">Beyond the screen ${icons.next}</button>
+          </div>
+        </header>
+        <section class="about-motivation"><h3>What keeps me curious</h3><p>${esc(aboutMe.motivation)}</p></section>
+        <section class="about-learning"><h3 id="about-learning-title" tabindex="-1">${esc(aboutMe.handsOnLearning.title)}</h3><p>${esc(aboutMe.handsOnLearning.introduction)} <a href="${esc(aboutMe.handsOnLearning.url)}" target="_blank" rel="noopener noreferrer">${esc(aboutMe.handsOnLearning.organization)}</a>.</p></section>
+      </div>
+    </div>
+    </section>
+  </div>`;
 }
 
 const journeyProjectTitles = {
@@ -185,7 +212,7 @@ function companyMarkup(stop, index, compact = false) {
 
 function profileMarkup() {
   const educationWithProjects = education.map(item => item.projectIds ? { ...item, projects: projectsById(item.projectIds) } : item);
-  return renderProfile({skills,education:educationWithProjects,certificates,teaching,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup()});
+  return renderProfile({skills,education:educationWithProjects,teaching,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup(),storyHtml:storyMarkup()});
 }
 
 function projectCardsMarkup() {
@@ -225,9 +252,10 @@ function renderPanel() {
   const body=document.querySelector('#sidebar-body');
   if(panel==='journey') body.innerHTML='<h1 class="sr-only">Career experience</h1>'+(reading?`<div id="reading-view">${careerStops.map((s,i)=>companyMarkup(s,i,true)).reverse().join('')}</div>`:companyMarkup(careerStops[active],active));
   if(panel==='profile') body.innerHTML=profileMarkup();
+  if(panel==='work'){body.innerHTML=renderHowIWork();bindHowIWork(body);}
   if(panel==='projects') body.innerHTML=projectsMarkup();
   if(panel==='contact') body.innerHTML=contactMarkup();
-  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me and my story':panel==='contact'?'Contact':panel} details`);
+  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me and my story':panel==='work'?'How I work':panel==='contact'?'Contact':panel} details`);
   document.querySelectorAll('#panel-nav [data-panel]').forEach(button=>{const selected=button.dataset.panel===panel;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',selected);});
   document.querySelector('#company-navigation').hidden=panel!=='journey'||reading;
   document.querySelector('.portfolio-shell').dataset.panel=panel;
@@ -316,7 +344,7 @@ document.querySelector('#app').addEventListener('click',event=>{
   const contribution=event.target.closest('[data-contribution-index]');if(contribution){showRoleContribution(contribution.closest('[data-role-contributions]'),contribution.getAttribute('aria-expanded')==='true'?-1:Number(contribution.dataset.contributionIndex));return;}
   const profileTab=event.target.closest('[data-profile-tab]');if(profileTab){showProfileTab(Number(profileTab.dataset.profileTab));return;}
   const milestone=event.target.closest('[data-story-milestone]');if(milestone){showStoryMilestone(Number(milestone.dataset.storyMilestone));return;}
-  const aboutJump=event.target.closest('[data-about-jump]');if(aboutJump){stopSpeech();const body=document.querySelector('#sidebar-body');const personal=body.querySelector('#about-personal');if(personal)personal.open=true;const target=body.querySelector(aboutJump.dataset.aboutJump==='story'?'#about-story-title':'#about-learning-title');if(target){target.focus({preventScroll:true});body.scrollTo({top:body.scrollTop+target.getBoundingClientRect().top-body.getBoundingClientRect().top-12,behavior:motionPreference.matches?'instant':'smooth'});}return;}
+  const aboutJump=event.target.closest('[data-about-jump]');if(aboutJump){stopSpeech();const body=document.querySelector('#sidebar-body');const target=body.querySelector(aboutJump.dataset.aboutJump==='story'?'#about-story-title':'#about-learning-title');if(target){target.focus({preventScroll:true});body.scrollTo({top:body.scrollTop+target.getBoundingClientRect().top-body.getBoundingClientRect().top-12,behavior:motionPreference.matches?'instant':'smooth'});}return;}
   if(event.target.closest('[data-current-experience]')){selectChapter(latest);return;}
   const project=event.target.closest('[data-project]');if(project){openProject(project.dataset.project,project);return;}
   const filter = event.target.closest('.project-filter button[data-filter]');
@@ -400,6 +428,7 @@ function toggleReading(force) {
   document.querySelector('.portfolio-shell').classList.toggle('reading-mode',reading);
   document.querySelector('#reading-toggle').setAttribute('aria-pressed',reading);
   document.querySelector('#reading-toggle span').textContent=reading?'Return to 3D':'Focus on content';
+  document.querySelector('#reading-toggle').title=reading?'Return to 3D':'Focus on content';
   if(panel==='journey'){
     renderPanel();updateChapterControls();
     if(reading){const card=body.querySelector('.reading-company.is-current');const first=body.querySelector('.reading-company');if(card&&first)body.scrollTop=card.offsetTop-first.offsetTop+chapterOffset;}
