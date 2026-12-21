@@ -80,7 +80,10 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await page.goto(baseURL);
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
-  await expect(page.locator('p.static-summary')).toContainText(/Identify BDA.*first request to delivery.*supplier quotes.*approvals.*deadlines/i);
+  const staticSummary = page.locator('p.static-summary');
+  await expect(staticSummary).toContainText(/Identify BDA.*marketing, promotional and print jobs.*client requests through delivery and invoicing follow-up/i);
+  await expect(staticSummary).toContainText(/Trello/i);
+  await expect(staticSummary).toContainText(/local same-day delivery/i);
   await expect(page.locator('.static-evidence')).toContainText('6–10 projects');
   await expect(page.locator('.static-evidence')).toContainText('3 countries');
   const learning = page.locator('#static-learning-title').locator('..');

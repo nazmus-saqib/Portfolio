@@ -1,6 +1,6 @@
 .professional-overview h1 { font-size:clamp(2rem,3vw,3.1rem); line-height:1.08; letter-spacing:-1.5px; margin:14px 0 12px; }
 .professional-position { color:var(--ink,#173A55); font-size:1.22rem; line-height:1.35; font-weight:650; margin:0; }
-.professional-summary { font-size:1.05rem; line-height:1.65; margin:16px 0 20px; color:#526E82; }
+.professional-summary { font-size:1.05rem; line-height:1.65; margin:16px 0 10px; color:#526E82; }
 .professional-inline-actions button { border:0; background:transparent; color:#0D6296; text-align:left; font-size:.9rem; line-height:1.45; padding:10px 2px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
 .professional-evidence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; margin:22px 0 12px; padding:0; gap:12px; }
 .professional-evidence li { position:relative; min-width:0; display:flex; flex-direction:column; gap:4px; padding:19px 17px 17px; border:1px solid #D2E6F2; border-radius:10px; background:linear-gradient(135deg,#FFFFFF,#F2F9FE); }
@@ -42,7 +42,7 @@
   .portfolio-shell[data-panel=journey] .mobile-world-toggle,.portfolio-shell.reading-mode .mobile-world-toggle { display:none; }
   .professional-overview h1 { font-size:2rem; letter-spacing:-1px; }
   .professional-position { font-size:1.13rem; }
-  .professional-summary { font-size:1rem; margin:12px 0 16px; }
+  .professional-summary { font-size:1rem; margin:12px 0 10px; }
   .professional-evidence { gap:10px; margin-top:18px; }
   .professional-evidence li { padding:16px 13px 14px; }
   .professional-evidence strong { font-size:1.875rem; }
@@ -74,3 +74,32 @@
 .static-case h4 { font-size:1.15rem; line-height:1.4; margin:0 0 8px; }
 @media(max-width:860px) { .shell-header .view-toggle { gap:5px; padding:8px; font-size:.875rem; } }
 @media(max-width:340px) { .header-actions { gap:7px; } .shell-header { gap:8px; padding-inline:10px; } .shell-header .view-toggle { gap:4px; padding-inline:5px; } .view-toggle svg { display:none; } }
+
+.professional-background { margin: 0 0 20px; color: #526E82; font-size: .92rem; line-height: 1.6; }
+.professional-quick-view .professional-workflow { position: relative; display: grid; gap: 12px; list-style: none; margin: 16px 0; padding: 0; }
+.professional-workflow::before { content: ''; position: absolute; inset: 18px auto 18px 18px; width: 2px; background: #D2E6F2; }
+.professional-workflow > li { position: relative; min-width: 0; display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 12px; }
+.professional-quick-view .professional-workflow > li + li { margin: 0; }
+.professional-workflow-icon { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #BDDCEE; border-radius: 9px; background: #EAF6FD; color: #0D6296; }
+.professional-workflow-icon svg { width: 22px; height: 22px; }
+.professional-workflow-step { min-width: 0; padding: 11px 12px; border: 1px solid #D2E6F2; border-radius: 8px; background: #F8FBFD; }
+.professional-workflow-step h3, .professional-risk-controls h3 { color: #173A55; font-size: .98rem; font-weight: 650; line-height: 1.4; }
+.professional-quick-view .professional-workflow-stages { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 7px 0; list-style: none; }
+.professional-quick-view .professional-workflow-stages li { min-width: 0; max-width: 100%; margin: 0; padding: 3px 7px; background: #FFFFFF; border: 1px solid #D2E6F2; border-radius: 5px; color: #0D6296; font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
+.professional-quick-view .professional-workflow-step p { margin: 0; color: #526E82; font-size: .875rem; line-height: 1.55; }
+.professional-risk-controls { padding: 13px 12px; border: 1px solid #D2E6F2; border-radius: 9px; }
+.professional-risk-controls dl { display: grid; gap: 10px; margin: 12px 0; }
+.professional-risk-controls dl > div { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 9px; min-width: 0; }
+.professional-risk-controls dt { flex: 0 0 104px; line-height: 1.4; }
+.professional-risk-controls dd { flex: 1 1 180px; margin: 0; font-size: .875rem; line-height: 1.5; }
+.professional-risk-label { display: inline-block; padding: 4px 8px; color: #173A55; background: #EAF6FD; border-radius: 5px; font-size: .78rem; line-height: 1.35; font-weight: 650; }
+.professional-risk-label.missing { color: #825109; background: #FFF2D7; }
+.professional-risk-label.urgent { color: #9A3838; background: #FDEAE8; }
+.professional-risk-label.delivery { color: #0D6296; background: #EAF6FD; }
+.professional-quick-view .professional-risk-note { margin: 0; color: #526E82; font-size: .82rem; line-height: 1.5; }
+.professional-quick-view .professional-proof-list { display: grid; gap: 6px; }
+.professional-quick-view .professional-proof-list li { margin: 0; font-size: .875rem; line-height: 1.55; }
+.professional-proof-list strong, .professional-tool-note strong { color: #173A55; font-weight: 650; }
+.professional-quick-view .professional-tool-note { margin: 12px 0 6px; font-size: .875rem; }
+.professional-inline-actions .professional-work-process-link { flex-basis: 100%; justify-content: space-between; width: fit-content; max-width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #BFDCEC; border-radius: 7px; background: #F2F9FE; font-weight: 600; text-decoration: none; }
+.professional-inline-actions .professional-work-process-link:hover { background: #E3F3FD; }

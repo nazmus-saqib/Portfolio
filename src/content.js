@@ -308,12 +308,12 @@ export const careerStops = [
     location: 'Canada',
     employment: 'Full-time · Permanent',
     headline: 'Turn the plan into progress.',
-    story: 'As a Project Coordinator, I turn client requests into clear requirements, compare supplier options and coordinate approvals, schedules and production handoffs. I look beyond price to supplier capability, stock, lead times and delivery risk, then explain trade-offs to management. I track work in Trello and Excel, record relevant risk notes in Trello card descriptions and follow up with suppliers and clients before key deadlines. When requirements change or issues arise, I clarify options and escalate decisions when needed. I also help connect project records with invoice clarification, client communication and management follow-up.',
+    story: 'As a Project Coordinator, I clarify specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and coordinate client design approvals. I compare vendor prices, capabilities, stock and lead times and select the vendor based on their commitment to the order. I discuss trade-offs with management and escalate commercial decisions when needed. I move each Trello card through seven lists as work progresses, record risks in card descriptions, and use Excel to track work and compare quotes. I follow up on production, arrange pickup or delivery, check supplier invoices and keep records ready for the accounts team, which owns invoicing and payment administration.',
     highlights: [
       'Clarify client requirements, quantities, artwork, timing and acceptance needs; coordinate designer revisions and obtain final client approval before releasing work to suppliers.',
-      'Compare supplier quotations, capabilities, stock and lead times; seek improved terms when appropriate and recommend viable options to management.',
-      'Track deadlines and dependencies in Trello and Excel, record relevant risk concerns in Trello card descriptions, and coordinate mitigation or escalation with suppliers and the CEO.',
-      'Communicate project status and outstanding decisions, coordinate meeting actions, and investigate order or invoice discrepancies with the colleagues responsible for finance.',
+      'Compare supplier quotations, capabilities, stock and lead times. Negotiate pricing, confirm delivery commitments, and select the vendor, bringing commercial trade-offs to management when needed.',
+      'Track seven Trello workflow lists and use labels for missing information, rush orders and delivery status. Record risk concerns in card descriptions and coordinate mitigation or escalation with suppliers and management.',
+      'Confirm pickup or delivery with clients, keep sell price, delivery charges and quantities ready for accounts, check supplier invoices for discrepancies, and follow up with clients on outstanding payments.',
     ],
     projectIds: ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify'],
   },
@@ -321,7 +321,8 @@ export const careerStops = [
 
 export const professionalSummary = {
   headline: 'Project & Operations Coordinator',
-  body: 'At Identify BDA, I help take projects from the first request to delivery. I compare supplier quotes, get approvals, track deadlines, and follow up on issues and invoices. My background includes UX design, technical work, and project management training.',
+  body: 'At Identify BDA, I coordinate marketing, promotional and print jobs, from client requests through delivery and invoicing follow-up. I clarify product specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and negotiate costs and production timelines with local and overseas vendors. I coordinate design work and client approvals, select suppliers, and arrange pickup, courier or local same-day delivery. I track every stage and risk in Trello, verify supplier invoices, and keep job details ready for the accounts team.',
+  background: 'My background includes UX design, on-site technical support and project management training.',
   qualifications: [
     'Bachelor of Science in Computer Science & Engineering · North South University · 2019',
     'Ontario Graduate Certificate in Project Management · Sir Sandford Fleming College · 2024',

@@ -96,9 +96,9 @@ function renderCard(supplier, status, nextAction) {
 function renderApproval(supplier) {
   return `<section class="job-sim-step" aria-labelledby="job-sim-step-title">
     <h3 id="job-sim-step-title" tabindex="-1">Make a recommendation</h3>
-    <p>You selected ${supplier.name}. As the coordinator, I recommend a supplier to management for the commercial decision and follow up on client artwork approval before releasing production.</p>
+    <p>You selected ${supplier.name}. As the coordinator, I check supplier commitment and select the vendor based on cost, timing and delivery risk. I confirm the client’s quote and artwork approvals before releasing production.</p>
     ${supplier.pickupRequired ? '<p>Supplier C completes production on event day. I would confirm the pickup time and arrange local collection and delivery to the event through our delivery partner.</p>' : ''}
-    ${renderCard(supplier, 'Awaiting approvals', supplier.pickupRequired ? 'Confirm approvals, Day 3 readiness and local pickup with the delivery partner' : 'Confirm supplier decision and artwork approval')}
+    ${renderCard(supplier, 'Awaiting approvals', supplier.pickupRequired ? 'Confirm quote and artwork approvals, Day 3 readiness and local pickup with the delivery partner' : 'Confirm supplier commitment and client quote and artwork approvals')}
     <div class="job-sim-actions">${button('quotes', 'Compare again', 'secondary')}${button('release', 'Try to release now', 'secondary')}${supplier.pickupRequired ? button('courier', 'Use supplier courier', 'secondary') : ''}${button('approve', supplier.pickupRequired ? 'Request approvals & arrange local pickup' : 'Request approvals')}</div>
   </section>`;
 }
@@ -107,8 +107,8 @@ function getOutcome(supplier, approvalRequested, deliveryMethod) {
   if (!approvalRequested) {
     return {
       kind: 'hold', title: 'Approvals needed', status: 'Release on hold',
-      explanation: 'The job is still awaiting a management supplier decision and client artwork approval. In this simulation the order stays on hold, and the three-day deadline is still ticking.',
-      nextAction: 'Follow up on both approvals before releasing production',
+      explanation: 'The job is still awaiting supplier confirmation and the client’s quote and artwork approvals. In this simulation the order stays on hold, and the three-day deadline is still ticking.',
+      nextAction: 'Confirm supplier commitment and follow up on client approvals before releasing production',
       lesson: 'Clear approval ownership helps avoid preventable rework.',
     };
   }
@@ -123,7 +123,7 @@ function getOutcome(supplier, approvalRequested, deliveryMethod) {
     }
     return {
       kind: 'watch', title: 'On track for event day with local pickup', status: 'Local pickup to confirm',
-      explanation: 'With prompt management and artwork approvals, Supplier C will have all 500 items ready on Day 3. I arrange local pickup through our delivery partner and coordinate delivery directly to the event location. The schedule has no buffer, so I confirm readiness, pickup and arrival times in advance.',
+      explanation: 'With prompt client quote and artwork approvals and confirmed supplier commitment, Supplier C will have all 500 items ready on Day 3. I arrange local pickup through our delivery partner and coordinate delivery directly to the event location. The schedule has no buffer, so I confirm readiness, pickup and arrival times in advance.',
       nextAction: 'Confirm Day 3 readiness and arrange local pickup and event delivery with the delivery partner',
       lesson: 'Coordinating the final handoff can help a supplier meet a tight deadline.',
     };
@@ -131,14 +131,14 @@ function getOutcome(supplier, approvalRequested, deliveryMethod) {
   if (supplier.risk === 'Medium') {
     return {
       kind: 'watch', title: 'On track, with stock to confirm', status: 'Stock check pending',
-      explanation: 'If stock is confirmed and both approvals arrive today, the quoted delivery is Day 2 with one day available before the deadline. Management has a lower-cost option to consider, and the client must still approve artwork.',
-      nextAction: 'Verify stock and both approvals before releasing production',
+      explanation: 'If stock is confirmed and the client approves the quote and artwork today, the quoted delivery is Day 2 with one day available before the deadline. I confirm that the supplier can commit to the timing before selecting this lower-cost option.',
+      nextAction: 'Verify stock, supplier commitment and client approvals before releasing production',
       lesson: 'Price and timing need to be checked against what the supplier can actually deliver.',
     };
   }
   return {
     kind: 'ready', title: 'On track for Day 1', status: 'Ready for production',
-    explanation: 'In this simulated run, management accepts the recommended supplier and the client approves the artwork today. Stock is confirmed and the quoted delivery is Day 1, leaving two days before the deadline.',
+    explanation: 'In this simulated run, I confirm the supplier’s commitment and the client approves the quote and artwork today. Stock is confirmed and the quoted delivery is Day 1, leaving two days before the deadline.',
     nextAction: 'Send approved production instructions and follow up on delivery',
     lesson: 'A more expensive quote can offer additional time and lower delivery risk for a fixed deadline.',
   };

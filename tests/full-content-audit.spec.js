@@ -14,9 +14,10 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(professionalSummary.headline).toBe('Project & Operations Coordinator');
   const identify = careerStops.find(stop => stop.id === 'identify');
   expect(identify.highlights).toHaveLength(4);
-  expect(identify.story).toMatch(/trade-offs to management/i);
-  expect(identify.story).toMatch(/risk notes in Trello card descriptions/i);
-  expect(identify.story).toMatch(/invoice clarification.*management follow-up/i);
+  expect(identify.story).toMatch(/select the vendor based on their commitment/i);
+  expect(identify.story).toMatch(/trade-offs with management.*escalate commercial decisions when needed/i);
+  expect(identify.story).toMatch(/move each Trello card through seven lists.*record risks in card descriptions/i);
+  expect(identify.story).toMatch(/check supplier invoices.*accounts team.*owns invoicing and payment administration/i);
   expect(project('identify').workingControls.items).toHaveLength(6);
   expect(project('identify').workingControls.note).toMatch(/not a measured before\/after/i);
   expect(managementUpdate.fields).toHaveLength(5);

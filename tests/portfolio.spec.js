@@ -192,7 +192,10 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
+  await expect(professionalCopy).toContainText(/marketing, promotional and print jobs.*client requests through delivery and invoicing follow-up/i);
   await expect(professionalCopy).toContainText(/suppliers?/i);
+  await expect(professionalCopy).toContainText(/Trello/i);
+  await expect(professionalCopy).toContainText(/local same-day delivery/i);
   const evidence = about.locator('.professional-evidence > li');
   await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '6–10', '3']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
@@ -222,6 +225,23 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(quickWork.locator('details, summary')).toHaveCount(0);
   await expect(quickWork.getByText(/\$55,000/)).toBeVisible();
   await expect(quickWork.getByText(/15 repeat/i)).toBeVisible();
+  const workGraphic = quickWork.locator('.professional-workflow');
+  await expect(workGraphic).toBeVisible();
+  await expect(workGraphic.locator('.professional-workflow-stages li')).toHaveText([
+    'Hold / Quoted', 'Order Processing', 'Production', 'Finishing',
+    'Ready for delivery/Pick up', 'Invoicing', 'Accounts Payable',
+  ]);
+  const riskControls = quickWork.locator('.professional-risk-controls');
+  await expect(riskControls).toBeVisible();
+  for (const label of ['Missing info', 'Rush/Urgent', 'Delivery plan']) {
+    await expect(riskControls.getByText(label, { exact: true })).toBeVisible();
+  }
+  await expect(riskControls).toContainText(/invoic/i);
+  await quickWork.getByRole('button', { name: 'Explore Work Process', exact: true }).click();
+  await expect(page.locator('#how-i-work')).toBeVisible();
+  await expect(page.locator('header #panel-nav [data-panel="work"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('header #panel-nav [data-panel="profile"]').click();
+  await expect(about).toBeVisible();
   const storyPanel = page.locator('#profile-view-1');
   const personal = storyPanel.locator('#about-personal');
   await expect(personal).toBeHidden();
@@ -1046,6 +1066,12 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#panel-nav button[data-panel="profile"]').click();
     await page.getByRole('tab', { name: 'Profile', exact: true }).click();
     await expect(page.locator('#about-card')).toBeVisible();
+    const workGraphic = page.locator('.professional-quick-view .professional-workflow');
+    await expect(workGraphic).toBeVisible();
+    for (const graphic of [workGraphic, page.locator('.professional-risk-controls')]) {
+      expect(await graphic.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+    }
+    await expect(workGraphic.locator('.professional-workflow-stages li')).toHaveCount(7);
     await expect(page.locator('#world-pane')).toBeHidden();
     await page.locator('#mobile-world-toggle').click();
     await expect(page.locator('#mobile-world-toggle')).toHaveAttribute('aria-expanded', 'true');

@@ -63,6 +63,8 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(recommendation).toBeEnabled();
   await activate(recommendation);
   await expectStep(dialog, 3);
+  await expect(dialog.locator('.job-sim-step')).toContainText(/select the vendor based on cost, timing and delivery risk/i);
+  await expect(dialog.locator('.job-sim-step')).toContainText(/client’s quote and artwork approvals/i);
   await expectTrackerCosts(dialog, supplier);
   if (supplier === 'b') {
     await activate(dialog.getByRole('button', { name: 'Compare again', exact: true }));
