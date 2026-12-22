@@ -101,9 +101,14 @@ for (const width of [1440, 320]) {
       await page.locator('#panel-nav [data-panel="projects"]').click();
       await page.locator('button[data-filter="technical-support"]').click();
       const launcher = page.locator('.header-actions #job-simulator-open');
-      await expect(launcher).toHaveAccessibleName('Run a job: 60-second');
-      await expect(launcher).toHaveText('Run a job: 60-second');
-      await expect(launcher.locator('.job-launch-duration')).toBeVisible();
+      await expect(launcher).toHaveAccessibleName('Run a job: 60 seconds');
+      if (width === 320) {
+        await expect(launcher).toHaveText('Run a job', { useInnerText: true });
+        await expect(launcher.locator('.job-launch-duration')).toBeHidden();
+      } else {
+        await expect(launcher).toHaveText('Run a job: 60 seconds', { useInnerText: true });
+        await expect(launcher.locator('.job-launch-duration')).toBeVisible();
+      }
       await expect(launcher).toBeInViewport();
       const resume = page.locator('.header-actions .resume-link');
       await expect(resume).toBeInViewport();

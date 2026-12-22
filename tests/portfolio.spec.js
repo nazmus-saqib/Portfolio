@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { careerStops, formatTenure } from '../src/content.js';
+import { aboutMe, careerStops, education, formatTenure, ongoingLearning, professionalSummary, professionalTools, projects, skills, workflow } from '../src/content.js';
 
 const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Innovibiz Inc.', 'Dynamic Infotech', 'Identify BDA'];
 const journeyCompanies = [...companies].reverse();
@@ -30,6 +30,18 @@ async function loadHome(page, baseURL) {
   }
 }
 
+async function expectFocusedHome(page) {
+  const home = page.locator('#about-card');
+  await expect(home).toBeVisible();
+  await expect(page.locator('#sidebar-body [data-profile-tab], #profile-view-1, #story-journey, #about-personal')).toHaveCount(0);
+  for (const name of ['Profile', 'How I got here']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+    await expect(page.getByRole('tab', { name, exact: true })).toHaveCount(0);
+  }
+  await expect(page.locator('#sidebar-body #profile-education, #sidebar-body #profile-skills, #sidebar-body #profile-tools, #sidebar-body #profile-learning, #sidebar-body #profile-currently-building, #sidebar-body .workflow-reference, #sidebar-body .professional-coordination-evidence')).toHaveCount(0);
+  return home;
+}
+
 async function loadWorld(page, baseURL) {
   await loadHome(page, baseURL);
   await page.locator('#panel-nav button[data-panel="journey"]').click();
@@ -38,8 +50,7 @@ async function loadWorld(page, baseURL) {
 }
 
 async function selectCompany(page, company) {
-  const chapter = String(companies.indexOf(company) + 1).padStart(2, '0');
-  await page.getByRole('button', { name: `Visit company ${chapter} ${company}`, exact: true }).click();
+  await page.getByRole('button', { name: worldLabelName(company), exact: true }).click();
   await expect(page.locator('#company-name')).toHaveText(company);
 }
 
@@ -91,6 +102,11 @@ function worldLabelPeriod(stop) {
   const dates = startYear === endYear ? startYear : `${startYear}–${endYear}`;
   const country = stop.location === 'Toronto' ? 'Canada' : stop.location.split(', ').at(-1);
   return `${dates} · ${country}`;
+}
+
+function worldLabelName(company) {
+  const index = companies.indexOf(company);
+  return `Visit company: ${String(index + 1).padStart(2, '0')} ${company} ${worldLabelPeriod(careerStops[index])}`;
 }
 
 async function assertSingleViewport(page) {
@@ -158,7 +174,7 @@ test('Meet me today offers email options without changing the selected panel or 
   await expect(emailDialog).not.toBeVisible();
   await expect(meetMe).toBeFocused();
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
+  await expect(page.locator('#about-card')).toBeVisible();
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   expect(page.url()).toBe(originalURL);
 
@@ -177,7 +193,7 @@ test('Meet me today offers email options without changing the selected panel or 
   expect(page.url()).toBe(originalURL);
 });
 
-test('About Me opens at the start of the road and preserves the personal story outside the employer Journey', async ({ page, baseURL }) => {
+test('About Me opens at the start of the road with the focused Home overview', async ({ page, baseURL }) => {
   await loadHome(page, baseURL);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
@@ -185,22 +201,20 @@ test('About Me opens at the start of the road and preserves the personal story o
   expect(await readRoutePosition(page.locator('#world'))).toBe(0);
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
-  const about = page.locator('#profile-view-0 #about-card');
+  await expectFocusedHome(page);
+  const about = page.locator('#about-card');
   await expect(about).toBeVisible();
   await expect(about.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
-  await expect(professionalCopy).toContainText(/marketing, promotional and print jobs.*client requests through delivery and invoicing follow-up/i);
-  await expect(professionalCopy).toContainText(/suppliers?/i);
-  await expect(professionalCopy).toContainText(/Trello/i);
-  await expect(professionalCopy).toContainText(/local same-day delivery/i);
+  await expect(professionalCopy).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
   const evidence = about.locator('.professional-evidence > li');
   await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '6–10', '3']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
     'Clients supported', 'Suppliers coordinated', 'Projects delivered per month', 'Countries in my journey',
   ]);
+  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada and abroad', 'Identify BDA', 'Bangladesh, Malaysia and Canada']);
   await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
@@ -217,85 +231,30 @@ test('About Me opens at the start of the road and preserves the personal story o
     return boxes.reduce((total,a,i)=>total+boxes.slice(i+1).filter(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)).length,0);
   })).toBe(0);
   await page.setViewportSize({width:1440,height:1000});
-  const quickWork = about.locator('.professional-quick-view');
+  const workGraphic = about.locator('[data-home-workflow]');
   await expect(about.locator('.professional-personal-links')).toHaveCount(0);
   await expect(about.getByRole('button', { name: 'My story: Bangladesh to Canada', exact: true })).toHaveCount(0);
-  await expect(quickWork).toHaveJSProperty('tagName', 'SECTION');
-  await expect(quickWork.getByRole('heading', { level: 2, name: 'My work in 30 seconds', exact: true })).toBeVisible();
-  await expect(quickWork.locator('details, summary')).toHaveCount(0);
-  await expect(quickWork.getByText(/\$55,000/)).toBeVisible();
-  await expect(quickWork.getByText(/15 repeat/i)).toBeVisible();
-  const workGraphic = quickWork.locator('.professional-workflow');
-  await expect(workGraphic).toBeVisible();
-  await expect(workGraphic.locator('.professional-workflow-stages li')).toHaveText([
-    'Hold / Quoted', 'Order Processing', 'Production', 'Finishing',
-    'Ready for delivery/Pick up', 'Invoicing', 'Accounts Payable',
-  ]);
-  const riskControls = quickWork.locator('.professional-risk-controls');
-  await expect(riskControls).toBeVisible();
-  for (const label of ['Missing info', 'Rush/Urgent', 'Delivery plan']) {
-    await expect(riskControls.getByText(label, { exact: true })).toBeVisible();
-  }
-  await expect(riskControls).toContainText(/invoic/i);
-  await quickWork.getByRole('button', { name: 'Explore Work Process', exact: true }).click();
-  await expect(page.locator('#how-i-work')).toBeVisible();
-  await expect(page.locator('header #panel-nav [data-panel="work"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('header #panel-nav [data-panel="profile"]').click();
-  await expect(about).toBeVisible();
-  const storyPanel = page.locator('#profile-view-1');
-  const personal = storyPanel.locator('#about-personal');
-  await expect(personal).toBeHidden();
+  await expect(workGraphic).toHaveJSProperty('tagName', 'SECTION');
+  await expect(workGraphic.getByRole('heading', { level: 2, name: 'How I run a job', exact: true })).toBeVisible();
+  await expect(workGraphic.locator('[data-workflow-stage]')).toHaveCount(7);
+  await expect(workGraphic.locator('[data-workflow-label="missing"]')).toHaveText('Missing info');
+  await expect(about.getByText(/\$55,000/)).toHaveCount(0);
+  await expect(about.getByText(/15 repeat/i)).toHaveCount(0);
+  expect(await about.locator('.professional-summary, [data-home-workflow], .professional-evidence, [data-workflow-disclosure]').evaluateAll(elements =>
+    elements.map(element => element.matches('.professional-summary') ? 'intro' : element.matches('[data-home-workflow]') ? 'workflow' :
+      element.matches('.professional-evidence') ? 'stats' : element.dataset.workflowDisclosure),
+  )).toEqual(['intro', 'workflow', 'stats', 'issues', 'templates']);
+  await expect(about.locator('[data-workflow-disclosure][open]')).toHaveCount(0);
+  await expect(page.locator('header #panel-nav [data-panel="work"]')).toHaveCount(0);
+  await expectFocusedHome(page);
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
   await expect(about.locator('.about-position')).toHaveCount(0);
-  const storyTab = page.getByRole('tab', { name: 'How I got here', exact: true });
-  await storyTab.click();
-  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
-  await expect(about).toBeHidden();
-  await expect(personal).toBeVisible();
-  await expect(personal).toHaveJSProperty('tagName', 'SECTION');
-  await expect(personal.getByRole('heading', { name: 'My story & beyond work', exact: true })).toBeVisible();
-  await expect(personal.locator('details, summary')).toHaveCount(0);
-  await expect(personal.locator('.about-motivation')).toBeVisible();
-  await expect(personal).not.toContainText(/\b(?:Hamilton|Ontario|now live)\b/i);
-  expect(await storyPanel.locator('#story-journey, #about-personal').evaluateAll(elements => elements.map(element => element.id)))
-    .toEqual(['story-journey', 'about-personal']);
-  for (const text of ['Bringing it all together.', 'Bangladesh', 'Canada', '2022', 'Centennial College', 'Sir Sandford Fleming College', 'October 2024', 'Fine Tuned Autos']) {
-    await expect(storyPanel).toContainText(text);
-  }
-  await expect(personal).toContainText(/two months/i);
-  await expect(personal.getByRole('link', { name: 'Fine Tuned Autos', exact: true })).toHaveAttribute('href', 'https://finetunedautos.ca/');
-  await expect(storyPanel.locator('.story-country')).toHaveText(['Bangladesh', 'Canada']);
-  await expect(personal).not.toContainText('Assistant Project Manager');
-  await expect(personal).not.toContainText('Where I’m headed');
+  await expect(about).not.toContainText(/(?:Hamilton|now live)/i);
+  await expect(about).not.toContainText('Assistant Project Manager');
+  await expect(about).not.toContainText('Where I’m headed');
   await expect(page.locator('.profile-target')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Read my story: Bangladesh to Canada', exact: true }).click();
-  await expect(page.locator('#about-story-title')).toBeInViewport();
-  await expect(page.locator('#about-story-title')).toBeFocused();
-  await expect(page.locator('#story-panel-0')).toBeVisible();
-  await expect(page.locator('#story-panel-0')).toContainText('North South University');
-  await expect(page.locator('#story-panel-0')).toContainText('solve problems systematically');
-  await expect(page.locator('#story-panel-0')).toContainText('propose solutions based on their needs');
-  await page.locator('[data-story-milestone="1"]').click();
-  await expect(page.locator('#story-panel-1')).toBeVisible();
-  await expect(page.locator('#story-panel-1')).toContainText('2022');
-  await expect(page.locator('#story-panel-1')).toContainText('Centennial College');
-  await expect(page.locator('#story-panel-1')).toContainText('Sir Sandford Fleming College');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-story-milestone="2"]')).toBeFocused();
-  await expect(page.locator('[data-story-milestone="2"]')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#story-panel-2')).toBeVisible();
-  await expect(page.locator('#story-panel-2')).toContainText('Project Coordinator');
-  await expect(page.locator('#story-panel-2')).toContainText('Identify BDA');
-  await expect(page.locator('#story-journey [role="tabpanel"]:visible')).toHaveCount(1);
-  await page.keyboard.press('Home');
-  await expect(page.locator('[data-story-milestone="0"]')).toBeFocused();
-  await expect(page.locator('#story-panel-0')).toBeVisible();
-  await page.keyboard.press('End');
-  await expect(page.locator('[data-story-milestone="2"]')).toBeFocused();
-  await expect(page.locator('#story-panel-2')).toBeVisible();
-  await page.getByRole('button', { name: 'Read about my auto repair learning', exact: true }).click();
-  await expect(page.locator('#about-learning-title')).toBeInViewport();
-  await expect(page.locator('#about-learning-title')).toBeFocused();
+  await expect(about.locator('[data-current-experience]')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download my résumé' })).toBeVisible();
   await assertSingleViewport(page);
 
   await page.locator('#panel-nav button[data-panel="journey"]').click();
@@ -312,7 +271,6 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(page.locator('#previous-stop')).toBeDisabled();
 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'Profile', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(about).toBeVisible();
   await page.locator('#panel-nav button[data-panel="journey"]').click();
@@ -332,10 +290,10 @@ test('About Me opens at the start of the road and preserves the personal story o
   await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await storyTab.click();
-  await expect(personal).toBeVisible();
-  await page.locator('[data-story-milestone="2"]').click();
-  await storyPanel.getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
+  await expectFocusedHome(page);
+  await expect(about.locator('[data-workflow-reading] > li')).toHaveCount(7);
+  await expect(about.locator('[data-workflow-stage]')).toHaveCount(0);
+  await about.locator('[data-workflow-disclosure="templates"] > summary').scrollIntoViewIfNeeded();
   await assertSingleViewport(page);
 });
 
@@ -358,8 +316,8 @@ test('the About Me control returns to the start from every workplace and preserv
     expect(await readRoutePosition(page.locator('#world'))).toBe(0);
     await expect(home).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
+    await expectFocusedHome(page);
+    await expect(page.locator('#about-card')).toBeVisible();
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText(company);
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', String(companies.indexOf(company)));
@@ -367,22 +325,22 @@ test('the About Me control returns to the start from every workplace and preserv
   }
 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
+  await expectFocusedHome(page);
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await expect(page.getByRole('tab', { name: 'How I got here', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expectFocusedHome(page);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await home.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('tab', { name: 'Profile', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expectFocusedHome(page);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await page.getByRole('button', { name: 'Nazmus Saqib, About Me', exact: true }).click();
-  await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
+  await expect(page.locator('#about-card')).toBeVisible();
   await expect(home).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await assertSingleViewport(page);
@@ -401,7 +359,7 @@ test('animated travel follows the chronological road in both directions and retu
   expect(await readRoutePosition(world)).toBe(1);
   await expectRoadTravel(world, () => selectCompany(page, 'Synesis IT'), -1);
   await expect(world).toHaveAttribute('data-active-station', '0');
-  await expect(page.getByRole('button', { name: 'Visit company 01 Synesis IT', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: worldLabelName('Synesis IT'), exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#travel-status')).toHaveText('At Synesis IT');
   const firstEmployer = await readRoutePosition(world);
   expect(firstEmployer).toBeGreaterThan(0);
@@ -416,7 +374,7 @@ test('animated travel follows the chronological road in both directions and retu
   await expect(world).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#explore-toggle')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#touch-controls')).toBeHidden();
-  await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
+  await expect(page.locator('#about-card')).toBeVisible();
   expect(await readRoutePosition(world)).toBe(0);
   await expect(page.getByRole('button', { name: 'Go to About Me', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await assertSingleViewport(page);
@@ -429,6 +387,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(labels).toHaveCount(companies.length);
   await expect(labels.locator('.world-label-name')).toHaveText(companies.map((company, index) => `0${index + 1} ${company}`).reverse());
   await expect(labels.locator('.world-label-period')).toHaveText([...careerStops].reverse().map(worldLabelPeriod));
+  expect(await labels.evaluateAll(elements => elements.map(label => label.getAttribute('aria-label')))).toEqual(journeyCompanies.map(worldLabelName));
   const home = page.getByRole('button', { name: 'Go to About Me', exact: true });
   await expect(home).toHaveText('About Me');
   await expect(home).toBeVisible();
@@ -479,7 +438,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
       await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
       await expect(projectLinks).toHaveText(dynamicProjectTitles);
     }
-    const worldLabel = page.getByRole('button', { name: `Visit company ${chapter} ${company}`, exact: true });
+    const worldLabel = page.getByRole('button', { name: worldLabelName(company), exact: true });
     await expect(worldLabel).toHaveAttribute('aria-pressed', 'true');
     await assertContributionDescriptionsVisible(page, stop);
     await expect(page.locator('#company-card .profile-stat-grid')).toHaveCount(company === 'Identify BDA' ? 1 : 0);
@@ -937,69 +896,25 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 740
   });
 }
 
-test('personal profile, qualifications, Identify coordination, projects, and contact remain in one viewport', async ({ page, request, baseURL }) => {
+test('focused Home, Identify coordination, projects, and contact remain in one viewport', async ({ page, request, baseURL }) => {
   await loadWorld(page, baseURL);
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('.profile-stat-grid')).toHaveCount(1);
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   const detail = page.locator('#sidebar-body');
-  const profile = page.locator('#profile-view-0');
-  await expect(profile.locator('#about-card')).toBeVisible();
+  const profile = page.locator('#about-card');
+  await expect(profile).toBeVisible();
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
   await expect(profile).toBeVisible();
-  await expect(page.locator('#profile-explorer > [role="tablist"] [role="tab"]')).toHaveText(['Profile', 'How I got here']);
-  await expect(page.locator('#profile-explorer > .profile-view')).toHaveCount(2);
-  const sectionIds = await profile.locator('#about-card, #profile-education, #profile-skills, #profile-tools, #profile-learning')
-    .evaluateAll(elements => elements.map(element => element.id));
-  expect(sectionIds).toEqual(['about-card', 'profile-education', 'profile-skills', 'profile-tools', 'profile-learning']);
-  await expect(profile.locator('details, summary')).toHaveCount(0);
-  const education = profile.locator('#profile-education');
-  await expect(education.getByRole('heading', { level: 2, name: 'Education', exact: true })).toBeVisible();
-  await expect(education.locator('.profile-education-card')).toHaveCount(3);
-  for (const qualification of ['Computer Science & Engineering', 'Sir Sandford Fleming College', 'Centennial College']) {
-    await expect(education.getByText(qualification, { exact: true })).toBeVisible();
-  }
-  await expect(education.getByText('Interactive Media Management', { exact: true })).toBeVisible();
-  await expect(education.locator('[data-project="cozey"]')).toHaveCount(0);
-  const skillsPanel = profile.locator('#profile-skills');
-  await expect(skillsPanel).toBeVisible();
-  await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
-  const strengthCards = skillsPanel.locator('.profile-skill-card');
-  await expect(strengthCards).toHaveCount(4);
-  await expect(skillsPanel.locator('details, summary')).toHaveCount(0);
-  for (const card of await strengthCards.all()) {
-    await expect(card.getByRole('heading', { level: 3 })).toBeVisible();
-    await expect(card.locator('.profile-skill-body > p')).toBeVisible();
-    for (const tag of await card.locator('.profile-skill-tags > li').all()) await expect(tag).toBeVisible();
-  }
-  await expect(skillsPanel).toContainText(/pric[^.]*negotiat|negotiat[^.]*pric/i);
-  const tools = profile.locator('#profile-tools');
-  await expect(tools.locator('#profile-tools-title')).toBeVisible();
-  await expect(tools.locator('.profile-tools-groups > article')).toHaveCount(4);
-  for (const tool of ['Microsoft Project', 'Trello', 'Microsoft Excel', 'Wave', 'SharePoint', 'Adobe XD']) {
-    await expect(tools).toContainText(tool);
-  }
-  await expect(profile.locator('.profile-ai-practice')).toContainText(/How I use AI/i);
+  await expectFocusedHome(page);
+  await expect(profile.locator('[data-home-workflow]')).toBeVisible();
+  await expect(profile.locator('[data-workflow-disclosure]')).toHaveCount(2);
+  await expect(profile.locator('[data-workflow-disclosure][open]')).toHaveCount(0);
+  await expect(profile.locator('.professional-evidence > li')).toHaveCount(4);
   await expect(profile.getByRole('heading', { name: 'Teaching design skills', exact: true })).toHaveCount(0);
-  await expect(profile.locator('.profile-learning-card')).toHaveCount(2);
   await expect(profile.locator('.credentials')).toHaveCount(0);
   await expect(profile).not.toContainText(/UI \/ UX Design Specialization|CalArts · Coursera|Complete Web & Mobile Designer|User Experience Design Essentials/i);
-  await page.locator('[data-profile-tab="0"]').focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-profile-tab="1"]')).toBeFocused();
-  await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
-  const storyPanel = page.locator('#profile-view-1');
-  await expect(storyPanel).toBeVisible();
-  await expect(storyPanel).toContainText('Fine Tuned Autos');
-  await expect(profile).toBeHidden();
-  await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
-  await expect(page.locator('#profile-explorer > .profile-view:visible')).toHaveCount(1);
-  await page.locator('[data-profile-tab="1"]').focus();
-  await page.keyboard.press('Home');
-  await expect(page.locator('[data-profile-tab="0"]')).toBeFocused();
-  await expect(page.locator('#profile-view-0')).toBeVisible();
-  await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
 
   await detail.evaluate(element => element.scrollTop = element.scrollHeight);
   await expect(page.getByRole('link', { name: 'Download my résumé' })).toBeVisible();
@@ -1038,7 +953,7 @@ test('personal profile, qualifications, Identify coordination, projects, and con
   await expect(page.locator('button[data-filter]')).toHaveCount(4);
   await expect(page.locator('[data-show-tools]')).toHaveCount(0);
 
-  await expect(page.locator('header #panel-nav > button')).toHaveText(['Home', 'Work Process', 'Journey', 'Projects', 'Contact']);
+  await expect(page.locator('header #panel-nav > button')).toHaveText(['Home', 'Journey', 'Projects', 'Contact']);
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');
@@ -1064,43 +979,40 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
     await expect(page.locator('#company-card .eyebrow')).toHaveText('06 / Canada');
     await page.locator('#panel-nav button[data-panel="profile"]').click();
-    await page.getByRole('tab', { name: 'Profile', exact: true }).click();
     await expect(page.locator('#about-card')).toBeVisible();
-    const workGraphic = page.locator('.professional-quick-view .professional-workflow');
+    const workGraphic = page.locator('#about-card [data-home-workflow]');
     await expect(workGraphic).toBeVisible();
-    for (const graphic of [workGraphic, page.locator('.professional-risk-controls')]) {
+    for (const graphic of [workGraphic, workGraphic.locator('[data-workflow-detail]')]) {
       expect(await graphic.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     }
-    await expect(workGraphic.locator('.professional-workflow-stages li')).toHaveCount(7);
+    await expect(workGraphic.locator('[data-workflow-stage]')).toHaveCount(7);
     await expect(page.locator('#world-pane')).toBeHidden();
     await page.locator('#mobile-world-toggle').click();
     await expect(page.locator('#mobile-world-toggle')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('canvas.world-canvas')).toBeVisible();
     await page.locator('#mobile-world-toggle').click();
     await expect(page.locator('#world-pane')).toBeHidden();
-    await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
-    const story = page.locator('#profile-view-1');
-    await expect(story).toBeVisible();
-    await expect(story.locator('#about-personal')).toBeVisible();
-    expect(await story.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
-    await page.locator('[data-story-milestone="2"]').click();
-    await expect(page.locator('#story-panel-2')).toBeVisible();
-    await expect(page.locator('#story-journey [role="tabpanel"]:visible')).toHaveCount(1);
-    expect(await page.locator('#story-panel-2 .about-story-paragraph').evaluate(element => getComputedStyle(element).fontSize)).toBe('16px');
-    await story.getByText('In October 2024,', { exact: false }).scrollIntoViewIfNeeded();
+    await expectFocusedHome(page);
+    expect(await workGraphic.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+    const production = workGraphic.locator('[data-workflow-stage="production"]');
+    await production.click();
+    await expect(production).toHaveAttribute('aria-current', 'step');
+    await expect(workGraphic.locator('[data-workflow-title]')).toHaveText('Production');
+    await expect(workGraphic.locator('[data-workflow-detail]:visible')).toHaveCount(1);
+    await workGraphic.locator('[data-workflow-detail]').scrollIntoViewIfNeeded();
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
     await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', '4');
-    await expect(page.locator('.world-label[aria-label="Visit company 05 Dynamic Infotech"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: worldLabelName('Dynamic Infotech'), exact: true })).toHaveAttribute('aria-pressed', 'true');
     await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
     await expect(page.locator('#company-dates')).toHaveText('Mar 2023–Sep 2023');
     await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time');
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
-    const innovibizMarker = page.locator('.world-label[aria-label="Visit company 04 Innovibiz Inc."]');
+    const innovibizMarker = page.getByRole('button', { name: worldLabelName('Innovibiz Inc.'), exact: true });
     await expect(innovibizMarker).toHaveAttribute('aria-pressed', 'true');
     const mideastCase = page.locator('#company-card [data-project="mideast-fashion"]');
     await mideastCase.click();
@@ -1129,22 +1041,22 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#dialog-close').click();
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="profile"]').click();
-    await page.getByRole('tab', { name: 'Profile', exact: true }).click();
-    const profile = page.locator('#profile-view-0');
+    const profile = page.locator('#about-card');
     await expect(profile).toBeVisible();
-    await expect(profile.locator('#profile-education')).toContainText('Centennial College');
-    const overflowing = await profile.locator('#profile-education, #profile-skills, #profile-tools, #profile-learning').evaluateAll(
-      elements => elements.filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.id),
+    await expect(profile.locator('#profile-education, #profile-skills, #profile-tools, #profile-learning')).toHaveCount(0);
+    await expectFocusedHome(page);
+    const overflowing = await profile.locator('[data-home-workflow], [data-workflow-detail], .professional-evidence, [data-workflow-disclosure]').evaluateAll(
+      elements => elements.filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.className),
     );
     expect(overflowing).toEqual([]);
     await page.locator('#sidebar-body').evaluate(element => element.scrollTop = element.scrollHeight);
     await expect(page.getByRole('link', { name: 'Download my résumé' })).toBeVisible();
     await assertSingleViewport(page);
-    await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
     await page.locator('#reading-toggle').click();
     await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-profile-tab="1"]')).toHaveAttribute('aria-selected', 'true');
-    await expect(story).toBeVisible();
+    await expectFocusedHome(page);
+    await expect(profile.locator('[data-workflow-reading] > li')).toHaveCount(7);
+    await expect(profile.locator('[data-workflow-stage]')).toHaveCount(0);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
     await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
@@ -1179,10 +1091,44 @@ test('without WebGL the complete career and clickable projects remain available 
   await expect(page.locator('#dialog-title')).toHaveText('From request to delivery');
   await page.locator('#dialog-close').click();
   await page.locator('#panel-nav button[data-panel="profile"]').click();
-  await page.getByRole('tab', { name: 'How I got here', exact: true }).click();
-  await expect(page.locator('#profile-view-1')).toContainText('Bangladesh');
-  await expect(page.locator('#profile-view-1')).toContainText('Canada');
+  const home = await expectFocusedHome(page);
+  await expect(home.locator('[data-workflow-reading] > li')).toHaveCount(7);
+  await expect(home.locator('.professional-evidence')).toContainText('Bangladesh, Malaysia and Canada');
   await assertSingleViewport(page);
+});
+
+test('personal story, qualifications and tools remain in the portfolio data', () => {
+  expect(aboutMe.storyMilestones.map(milestone => milestone.id)).toEqual(['roots', 'canada', 'coordination']);
+  expect(aboutMe.story[0]).toMatch(/North South University.*solve problems systematically.*understand the problems.*propose solutions/i);
+  expect(aboutMe.story[1]).toMatch(/Canada in 2022.*Centennial College.*Sir Sandford Fleming College/i);
+  expect(aboutMe.story[2]).toMatch(/October 2024.*Identify BDA.*Project Coordinator/i);
+  expect(aboutMe.handsOnLearning).toMatchObject({
+    introduction: 'I spent two months learning auto repair at',
+    organization: 'Fine Tuned Autos',
+    url: 'https://finetunedautos.ca/',
+  });
+  expect(JSON.stringify(aboutMe)).not.toMatch(/Hamilton|now live|Assistant Project Manager/i);
+  expect(education.map(({ title, school, year }) => [title, school, year])).toEqual([
+    ['Project Management', 'Sir Sandford Fleming College', '2024'],
+    ['Interactive Media Management', 'Centennial College', '2023'],
+    ['Computer Science & Engineering', 'North South University', '2019'],
+  ]);
+  expect(education).toHaveLength(3);
+  expect(professionalSummary.background).toBe('My background includes UX design, on-site technical support and project management training.');
+  expect(skills.flatMap(skill => skill.items)).toEqual(expect.arrayContaining(['Pricing negotiation', 'Risk & dependency checks']));
+  expect(professionalTools.flatMap(group => group.items)).toEqual(expect.arrayContaining([
+    'Trello', 'Microsoft Project', 'Microsoft Excel', 'Wave', 'SharePoint', 'Adobe XD', 'Claude', 'Manus',
+  ]));
+  expect(ongoingLearning).toEqual({
+    title: 'ITIL Version 5', provider: 'Global Skills Development Agency', status: 'In progress',
+  });
+  expect(workflow.currentlyBuilding).toEqual(['Advanced Excel', 'Process mapping', 'Power BI']);
+  expect(workflow.previousOverview).toMatch(/marketing, promotional and print jobs.*local same-day delivery.*Trello/i);
+  const conference = projects.find(project => project.id === 'human-appeal-ris25-promotion');
+  expect(JSON.stringify(conference)).toMatch(/Approximately \$55,000/i);
+  expect(conference.approach.join(' ')).toMatch(/eight vendors over three weeks/i);
+  expect(conference.outcome).toMatch(/resolved.*backdrop-frame issue without delaying the conference/i);
+  expect(projects.find(project => project.id === 'identify').outcome).toMatch(/approximately 15 repeat clients/i);
 });
 
 test('month-level tenure remains consistent for completed and current roles', () => {

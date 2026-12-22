@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { workflow } from '../src/content.js';
 
 test('the Human Appeal case connects promotional materials to onsite support and reusable templates', async ({ page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -81,12 +82,43 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
   const staticSummary = page.locator('p.static-summary');
-  await expect(staticSummary).toContainText(/Identify BDA.*marketing, promotional and print jobs.*client requests through delivery and invoicing follow-up/i);
-  await expect(staticSummary).toContainText(/Trello/i);
-  await expect(staticSummary).toContainText(/local same-day delivery/i);
-  await expect(page.locator('.static-evidence')).toContainText('6–10 projects');
-  await expect(page.locator('.static-evidence')).toContainText('3 countries');
+  await expect(staticSummary).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
+  const staticWorkflow = page.locator('#static-workflow ol[data-workflow-reading]');
+  await expect(staticWorkflow).toBeVisible();
+  await expect(page.locator('#static-workflow .workflow-footnote')).toHaveText(workflow.footnote);
+  await expect(page.locator('#static-workflow .workflow-footnote')).toBeVisible();
+  const stages = staticWorkflow.locator(':scope > li');
+  await expect(stages).toHaveCount(7);
+  expect(workflow.stages).toHaveLength(7);
+  for (const [index, stage] of workflow.stages.entries()) {
+    const item = stages.nth(index);
+    await expect(item).toContainText(stage.name);
+    await expect(item).toContainText(stage.what);
+    await expect(item).toContainText(stage.guard);
+  }
+  await expect(stages.first()).toContainText('Details missing? I ask.');
+  await expect(stages.nth(5)).toContainText('The Missing info label blocks invoicing.');
+  await expect(stages.last()).toContainText('Open payments are followed up until they are cleared.');
+  const stats = page.locator('.static-evidence > li');
+  await expect(stats).toHaveCount(4);
+  for (const [index, stat] of workflow.stats.entries()) {
+    await expect(stats.nth(index)).toContainText(stat.detail);
+  }
+  for (const [index, value, label] of [[0, '25+', 'Clients supported'], [1, '20+', 'Suppliers coordinated'], [2, '6–10', 'Projects delivered per month'], [3, '3', 'Countries in my journey']]) {
+    await expect(stats.nth(index)).toContainText(value);
+    await expect(stats.nth(index)).toContainText(label);
+  }
   const learning = page.locator('#static-learning-title').locator('..');
+  await expect(learning).toContainText('My background includes UX design, on-site technical support and project management training.');
+  await expect(learning).toContainText('Advanced Excel, Process mapping, Power BI');
+  for (const school of ['Sir Sandford Fleming College', 'Centennial College', 'North South University']) {
+    await expect(learning).toContainText(school);
+  }
+  for (const tool of ['Trello', 'Microsoft Project', 'Excel', 'Wave', 'SharePoint', 'Adobe XD']) {
+    await expect(learning).toContainText(tool);
+  }
+  await expect(page.locator('[data-profile-tab], #profile-view-1, #about-personal')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'How I got here', exact: true })).toHaveCount(0);
   await expect(learning).toContainText('ITIL Version 5 · Global Skills Development Agency · In progress');
   await expect(learning).toContainText('Claude for research and analysis and Manus for creating presentations.');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/saqibpronet/');

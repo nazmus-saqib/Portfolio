@@ -13,7 +13,7 @@ test('single-viewport company journey preserves public assets and résumé links
   await page.goto(site.href);
   await expect(page.locator('#world-loading')).toHaveClass(/loaded/);
   await expect(page.locator('canvas.world-canvas')).toBeVisible();
-  await expect(page.locator('#profile-view-0 #about-card')).toBeVisible();
+  await expect(page.locator('#about-card')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
   await expect(page.locator('.professional-actions')).toHaveCount(0);
@@ -32,10 +32,11 @@ test('single-viewport company journey preserves public assets and résumé links
   }));
   expect(positions.today).toBeLessThan(positions.explore);
   expect(positions.explore).toBeLessThan(positions.pause);
-  await expect(page.locator('#profile-view-1 #about-personal')).toBeHidden();
+  await expect(page.locator('[data-profile-tab], #profile-view-1, #about-personal, #story-journey')).toHaveCount(0);
   await expect(page.locator('.professional-personal-links')).toHaveCount(0);
-  await expect(page.locator('.professional-quick-view').getByRole('heading', { name: 'My work in 30 seconds', exact: true })).toBeVisible();
-  await expect(page.locator('.professional-quick-view, #about-personal').locator('details, summary')).toHaveCount(0);
+  await expect(page.locator('[data-home-workflow]').getByRole('heading', { name: 'How I run a job', exact: true })).toBeVisible();
+  await expect(page.locator('#about-card [data-workflow-disclosure]')).toHaveCount(2);
+  await expect(page.locator('#about-card [data-workflow-disclosure][open]')).toHaveCount(0);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
   await expect(page.locator('[data-world-home]')).toHaveAttribute('aria-pressed', 'true');
@@ -59,7 +60,7 @@ test('single-viewport company journey preserves public assets and résumé links
   expect(resume.headers()['content-type']).toContain('application/pdf');
   expect((await resume.body()).subarray(0, 5).toString()).toBe('%PDF-');
 
-  await page.getByRole('button', { name: 'Visit company 01 Synesis IT', exact: true }).click();
+  await page.getByRole('button', { name: 'Visit company: 01 Synesis IT 2020–2021 · Bangladesh', exact: true }).click();
   await page.getByRole('button', { name: 'Read BIWTA project story' }).click();
   await page.getByText('Explore the prototype screens', { exact: true }).click();
   const previews = await page.locator('.project-gallery figure img').evaluateAll(images => images.map(image => image.getAttribute('src')));

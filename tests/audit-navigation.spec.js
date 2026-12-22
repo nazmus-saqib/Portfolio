@@ -725,20 +725,20 @@ test('project links follow back/forward, survive reload, and Escape removes only
   expect(new URL(page.url()).searchParams.get('ref')).toBe('career');
 });
 
-test('Reading view preserves the About tab, Projects filter, Contact, and their reading positions', async ({ page, baseURL }) => {
+test('Reading view preserves Home, Projects filter, Contact, and their reading positions', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  const storyTab = page.getByRole('tab', { name: 'How I got here', exact: true });
-  await storyTab.click();
+  const home = page.locator('#about-card');
+  await expect(home.locator('[data-home-workflow]')).toBeVisible();
   await page.locator('#sidebar-body').evaluate(node => { node.scrollTop = 160; });
   const before = await page.locator('#sidebar-body').evaluate(node => node.scrollTop);
   await page.locator('#reading-toggle').click();
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#profile-view-1 #about-personal')).toBeVisible();
+  await expect(home.locator('[data-workflow-reading] > li')).toHaveCount(7);
+  await expect(page.locator('[data-profile-tab], #profile-view-1, #about-personal')).toHaveCount(0);
   const position = await page.locator('#sidebar-body').evaluate(node => ({ top: node.scrollTop, max: node.scrollHeight - node.clientHeight }));
   expect(position.top).toBeCloseTo(Math.min(before, position.max), 0);
   await page.locator('#reading-toggle').click();
-  await expect(storyTab).toHaveAttribute('aria-selected', 'true');
+  await expect(home.locator('[data-home-workflow]')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 560 });
   await page.locator('#panel-nav [data-panel="projects"]').click();
   const projectsPanel = page.locator('#sidebar-body');
@@ -762,7 +762,7 @@ test('Reading view preserves the About tab, Projects filter, Contact, and their 
 
 test('Innovibiz and Dynamic Infotech link their case studies from the work history', async ({ page, baseURL }) => {
   await page.goto(baseURL);
-  await page.getByRole('button', { name: 'Visit company 04 Innovibiz Inc.', exact: true }).click();
+  await page.getByRole('button', { name: 'Visit company: 04 Innovibiz Inc. 2023 · Canada', exact: true }).click();
   const innovibiz = page.locator('#company-card[data-stop="innovibiz"]');
   await expect(innovibiz.locator('.employment-type')).toHaveText('Part-time');
   await expect(innovibiz).toContainText(/\btech(?:nology)? company\b/i);

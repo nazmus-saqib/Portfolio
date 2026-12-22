@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { careerStops } from '../src/content.js';
+import { careerStops, skills, workflow } from '../src/content.js';
 
 const siteUrl = (baseURL, project) => `${baseURL.replace(/\/?$/, '/')}?project=${project}`;
 const operationCases = [
@@ -133,29 +133,27 @@ test('risk notes describe the real Trello practice and clearly identify the prop
   await expect(comparison).toContainText(/approval owner/i);
 });
 
-test('personal AI fluency and practical risk awareness remain distinct from workplace results', async ({ page, baseURL }) => {
+test('personal AI fluency and practical risk awareness remain distinct from workplace results', async ({ browser, page, baseURL }) => {
   await page.goto(baseURL);
-  const workSummary = page.locator('.professional-quick-view');
+  const workSummary = page.locator('[data-home-workflow]');
   await expect(workSummary).toBeVisible();
-  await expect(workSummary).toContainText(/risk/i);
-  await expect(workSummary).toContainText(/Trello card descriptions/i);
-  const skills = page.locator('#profile-skills');
-  await expect(skills).toBeVisible();
-  await expect(skills.getByText('Risk & dependency checks', { exact: true })).toBeVisible();
-  const learning = page.locator('#profile-learning');
-  await expect(learning).toBeVisible();
-  const ai = learning.locator('.profile-ai-practice');
-  await expect(ai.getByRole('heading', { name: 'How I use AI', exact: true })).toBeVisible();
-  await expect(ai).toContainText('I use Claude for research and analysis and Manus for creating presentations.');
-  await expect(ai).toContainText(/Codex/);
-  await expect(ai).toContainText(/GitHub/);
-  await expect(ai).toContainText(/check AI outputs before using them/i);
-  const tools = page.locator('#profile-tools');
-  for (const tool of ['Claude', 'Manus']) {
-    await expect(tools.getByText(tool, { exact: true })).toBeVisible();
+  await expect(workSummary.locator('.workflow-risk-guard').getByText('Risk guard', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-profile-tab], #profile-view-1, #profile-skills, #profile-learning, #profile-tools')).toHaveCount(0);
+  expect(workflow.reference.riskNote).toMatch(/Trello card descriptions/i);
+  expect(skills.flatMap(group => group.items)).toContain('Risk & dependency checks');
+
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const staticPage = await context.newPage();
+    await staticPage.goto(baseURL);
+    const learning = staticPage.locator('#static-learning-title').locator('..');
+    await expect(learning).toContainText('I use Claude for research and analysis and Manus for creating presentations.');
+    await expect(learning).toContainText(/Codex/);
+    await expect(learning).toContainText(/GitHub/);
+    await expect(learning).toContainText(/review AI outputs before using them/i);
+    await expect(learning).toContainText('ITIL Version 5 · Global Skills Development Agency · In progress');
+    await expect(learning).not.toContainText(/employer-wide AI automation|saved \d+ hours/i);
+  } finally {
+    await context.close();
   }
-  const course = learning.locator('.profile-current-course');
-  await expect(course.getByRole('heading', { name: 'ITIL Version 5', exact: true })).toBeVisible();
-  await expect(course).toContainText('Global Skills Development Agency · In progress');
-  await expect(learning).not.toContainText(/employer-wide AI automation|saved \d+ hours/i);
 });
