@@ -59,3 +59,15 @@ Successful, unique same-origin resources loaded before interaction were collecte
 | 390 × 844 | 466,269 | 439,375 | 145,670 | 139,963 | −5,707 |
 
 Both results meet the +10 KB gzip target. No dependencies, fonts or external assets were added. The branch is local and no deployment was performed.
+
+## Follow-up compact design
+
+The second pasted request supplied Part A only and ended midway through its Reading View instruction. The implemented update uses the available Part A requirements and the user's subsequent screenshots and publishing instruction. The new branch `home-workflow-character` descends from the reviewed workflow branch and published main. The requested character and Identify stop changes were mentioned in the commit outline, but their implementation requirements were absent from the supplied text.
+
+- Home opens directly to the professional overview, with both Profile and How I got here controls and the personal story view removed. Independent education, tools and professional facts remain in data, the résumé and the static fallback as applicable.
+- The availability chip and three proof tiles match the supplied text. The earlier monthly project and country tiles are retained behind `SHOW_MONTHLY_PROJECTS = false`.
+- The stage detail now stacks the green risk guard, short action, Read more and responsible party. Only the Trello tracking chip remains in the toolbar. The previous field/label dashboard and its controls were removed. The full stage wording, existing issue and template previews, simulator and career road are preserved.
+- The production build and static markup check passed, all 68 browser tests passed, and axe-core returned zero violations on eight desktop/mobile screens. The existing Three.js size warning remains.
+- The revised first-load gzip totals are 305,661 bytes at 1440 × 900 and 139,057 at 390 × 844. Both are 906 bytes below the previous workflow review build.
+
+Updated desktop and mobile screenshots are named `compact-*.png`. See the review commands above for a local reproduction.

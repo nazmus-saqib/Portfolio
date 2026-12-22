@@ -209,12 +209,13 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
   await expect(professionalCopy).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
+  await expect(about.locator('.professional-availability')).toHaveText('Open to project and operations coordinator roles');
   const evidence = about.locator('.professional-evidence > li');
-  await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '6–10', '3']);
+  await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$200–$12,000']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
-    'Clients supported', 'Suppliers coordinated', 'Projects delivered per month', 'Countries in my journey',
+    'Clients supported', 'Suppliers coordinated', 'Typical project value',
   ]);
-  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada and abroad', 'Identify BDA', 'Bangladesh, Malaysia and Canada']);
+  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada, the US and overseas', 'Identify BDA']);
   await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
@@ -237,7 +238,8 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(workGraphic).toHaveJSProperty('tagName', 'SECTION');
   await expect(workGraphic.getByRole('heading', { level: 2, name: 'How I run a job', exact: true })).toBeVisible();
   await expect(workGraphic.locator('[data-workflow-stage]')).toHaveCount(7);
-  await expect(workGraphic.locator('[data-workflow-label="missing"]')).toHaveText('Missing info');
+  await expect(workGraphic.getByText('Tracked in Trello', { exact: true })).toBeVisible();
+  await expect(workGraphic.locator('[data-workflow-label], [data-workflow-field]')).toHaveCount(0);
   await expect(about.getByText(/\$55,000/)).toHaveCount(0);
   await expect(about.getByText(/15 repeat/i)).toHaveCount(0);
   expect(await about.locator('.professional-summary, [data-home-workflow], .professional-evidence, [data-workflow-disclosure]').evaluateAll(elements =>
@@ -911,7 +913,7 @@ test('focused Home, Identify coordination, projects, and contact remain in one v
   await expect(profile.locator('[data-home-workflow]')).toBeVisible();
   await expect(profile.locator('[data-workflow-disclosure]')).toHaveCount(2);
   await expect(profile.locator('[data-workflow-disclosure][open]')).toHaveCount(0);
-  await expect(profile.locator('.professional-evidence > li')).toHaveCount(4);
+  await expect(profile.locator('.professional-evidence > li')).toHaveCount(3);
   await expect(profile.getByRole('heading', { name: 'Teaching design skills', exact: true })).toHaveCount(0);
   await expect(profile.locator('.credentials')).toHaveCount(0);
   await expect(profile).not.toContainText(/UI \/ UX Design Specialization|CalArts · Coursera|Complete Web & Mobile Designer|User Experience Design Essentials/i);
@@ -1093,7 +1095,7 @@ test('without WebGL the complete career and clickable projects remain available 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   const home = await expectFocusedHome(page);
   await expect(home.locator('[data-workflow-reading] > li')).toHaveCount(7);
-  await expect(home.locator('.professional-evidence')).toContainText('Bangladesh, Malaysia and Canada');
+  await expect(home.locator('.professional-evidence')).toContainText('$200–$12,000');
   await assertSingleViewport(page);
 });
 

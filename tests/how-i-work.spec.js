@@ -17,10 +17,7 @@ const rushCopy = {
   delivery: { what: 'Once the vendor confirms it is complete, I email the pickup details or the same-day delivery time.', guard: 'Same rule: I tell the client only when the job is complete.' },
 };
 
-const fillRules = [
-  ['quantity', 0], ['size', 0], ['deadline', 0], ['sell-price', 1],
-  ['vendor', 2], ['cost', 2], ['delivery-by', 4],
-];
+
 
 const commonIssues = [
   'Client changes the order', 'A vendor makes an error', 'Deadline at risk',
@@ -36,7 +33,7 @@ const cardLabels = [
   ['invoiced', 'Invoiced', /client invoice has been sent/i],
 ];
 
-const footnote = 'Illustrative job. Other labels I use: Design, Pick-up details sent. Accounts can invoice at any stage once the sell price, delivery charge (if any) and quantity are on the card, unless the Missing info label is on. Trello column for the last stage: Accounts Payable.';
+const footnote = 'Illustrative example. The last stage is the Accounts Payable column on my board.';
 
 function stageButton(work, index) {
   return work.locator(`[data-workflow-stage="${stageCopy[index].id}"]`);
@@ -75,21 +72,10 @@ async function expectStage(work, index, rush = false) {
   await expect(detail.locator('[data-workflow-who]')).toContainText(stage.who);
   await expect(work.locator('[data-workflow-progress]')).toHaveJSProperty('value', index + 1);
   await expect(work.locator('[data-workflow-progress]')).toHaveJSProperty('max', 7);
-  const filled = fillRules.filter(([, threshold]) => index >= threshold).length;
-  await expect(work.locator('[data-workflow-filled-count]')).toHaveText(`${filled} of 7 filled`);
-  for (const [field, threshold] of fillRules) {
-    const chip = work.locator(`[data-workflow-field="${field}"]`);
-    await expect(chip).toHaveAttribute('data-filled', String(index >= threshold));
-    await expect(chip.locator('[aria-hidden="true"]')).toHaveText(index >= threshold ? '✓' : '○');
-  }
-  const labels = [];
-  if (index <= 3) labels.push('Missing info');
-  if (rush) labels.push('Rush / Urgent');
-  if (index >= 4) labels.push('Shipping');
-  if (index >= 5) labels.push('Invoiced');
-  const visibleLabels = work.locator('[data-workflow-label]:visible');
-  await expect(visibleLabels).toHaveCount(labels.length);
-  expect((await visibleLabels.allTextContents()).map(text => text.trim()).sort()).toEqual(labels.sort());
+  await expect(work.locator('[data-workflow-field], [data-workflow-label], [data-workflow-card-details]')).toHaveCount(0);
+  const rushTag = detail.locator('[data-workflow-rush-tag]');
+  if (rush) await expect(rushTag).toBeVisible();
+  else await expect(rushTag).toBeHidden();
 }
 
 async function expandStage(work, index, rush, activate) {
@@ -116,7 +102,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test.describe(`Home workflow at ${viewport.width}px`, () => {
     test.use({ viewport, hasTouch: viewport.width === 390, isMobile: viewport.width === 390 });
 
-    test('stages, rush mode, Trello rules and disclosures work on Home', async ({ page, baseURL }) => {
+    test('stages, rush mode, simplified workflow and disclosures work on Home', async ({ page, baseURL }) => {
       const activate = locator => viewport.width === 390 ? locator.tap() : locator.click();
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(baseURL);
@@ -129,18 +115,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const work = profile.locator('[data-home-workflow]');
       await expect(work.getByRole('heading', { name: 'How I run a job', exact: true })).toBeVisible();
       await expect(work.locator('[data-workflow-stage]')).toHaveCount(7);
-      await expect(work.locator('[data-workflow-field]')).toHaveCount(7);
-      await expect(work).toContainText(footnote);
-      const cardDetail = work.locator('[data-workflow-card-details]');
-      await expect(cardDetail).toHaveJSProperty('open', false);
-      await expect(cardDetail.locator('[data-workflow-fields]')).toBeHidden();
-      await expect(cardDetail.getByText(footnote, { exact: true })).toBeHidden();
+      await expect(work.locator('[data-workflow-field], [data-workflow-label], [data-workflow-card-details]')).toHaveCount(0);
+      await expect(work.getByText(footnote, { exact: true })).toBeVisible();
+      await expect(work.getByText('Tracked in Trello', { exact: true })).toBeVisible();
       const trackTop = await stageButton(work, 0).evaluate(el => el.getBoundingClientRect().top);
-      for (const action of ['previous', 'play', 'next']) {
-        const control = work.locator(`[data-workflow-action="${action}"]`);
-        await expect(control).toBeVisible();
-        expect(await control.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(trackTop);
-      }
+      const playControl = work.locator('[data-workflow-action="play"]');
+      await expect(playControl).toBeVisible();
+      expect(await playControl.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(trackTop);
       const mode = name => work.locator(`[data-workflow-mode="${name}"]`);
       await expect(mode('regular')).toHaveAttribute('aria-pressed', 'true');
       const movingCard = work.locator('[data-workflow-job-card]');
@@ -150,15 +131,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         const stage = stageButton(work, index);
         await expect(stage).toHaveJSProperty('tagName', 'BUTTON');
         await expect(stage).toContainText(stageCopy[index].short);
+        await expect(stage).toHaveAttribute('title', stageCopy[index].name);
         const size = await stage.boundingBox();
         expect(size.width).toBeGreaterThanOrEqual(44);
         expect(size.height).toBeGreaterThanOrEqual(44);
       }
       await expectStage(work, 0);
-      await activate(cardDetail.locator(':scope > summary'));
-      await expect(cardDetail).toHaveJSProperty('open', true);
-      await expect(cardDetail.locator('[data-workflow-fields]')).toBeVisible();
-      await expect(cardDetail.getByText(footnote, { exact: true })).toBeVisible();
       for (let index = 0; index < stageCopy.length; index++) {
         await activate(stageButton(work, index));
         await expectStage(work, index);
@@ -182,10 +160,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expandStage(work, 4, false, activate);
       await activate(work.locator('[data-workflow-details-toggle]'));
       await expectStage(work, 4);
-      await expect(cardDetail).toHaveJSProperty('open', true);
-      await activate(cardDetail.locator(':scope > summary'));
-      await expect(cardDetail.locator('[data-workflow-fields]')).toBeHidden();
-      await expect(cardDetail.getByText(footnote, { exact: true })).toBeHidden();
       if (viewport.width !== 390) {
         await stageButton(work, 0).focus();
         await page.keyboard.press('ArrowRight');
@@ -196,17 +170,14 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         await expect(stageButton(work, 0)).toBeFocused();
       }
       await activate(stageButton(work, 0));
-      await activate(work.locator('[data-workflow-action="next"]'));
-      await expectStage(work, 1);
-      await activate(work.locator('[data-workflow-action="previous"]'));
       await expectStage(work, 0);
 
       const issuesOuter = profile.locator('[data-workflow-disclosure="issues"]');
       const toolsOuter = profile.locator('[data-workflow-disclosure="templates"]');
       const issues = issuesOuter.locator('details[data-work-issue]');
       const templates = toolsOuter.locator('[data-work-template]');
-      await expect(issuesOuter.locator(':scope > summary')).toHaveText('When things go wrong (6 situations)');
-      await expect(toolsOuter.locator(':scope > summary')).toHaveText('Templates and tools I use (illustrative previews)');
+      await expect(issuesOuter.locator(':scope > summary')).toHaveText('When things go wrong');
+      await expect(toolsOuter.locator(':scope > summary')).toHaveText('Templates and tools I use');
       for (const disclosure of [issuesOuter, toolsOuter]) {
         await expect(disclosure).toHaveJSProperty('open', false);
       }

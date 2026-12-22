@@ -100,11 +100,12 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(stages.nth(5)).toContainText('The Missing info label blocks invoicing.');
   await expect(stages.last()).toContainText('Open payments are followed up until they are cleared.');
   const stats = page.locator('.static-evidence > li');
-  await expect(stats).toHaveCount(4);
+  await expect(stats).toHaveCount(3);
+  await expect(page.locator('.professional-availability')).toHaveText('Open to project and operations coordinator roles');
   for (const [index, stat] of workflow.stats.entries()) {
     await expect(stats.nth(index)).toContainText(stat.detail);
   }
-  for (const [index, value, label] of [[0, '25+', 'Clients supported'], [1, '20+', 'Suppliers coordinated'], [2, '6–10', 'Projects delivered per month'], [3, '3', 'Countries in my journey']]) {
+  for (const [index, value, label] of [[0, '25+', 'Clients supported'], [1, '20+', 'Suppliers coordinated'], [2, '$200–$12,000', 'Typical project value']]) {
     await expect(stats.nth(index)).toContainText(value);
     await expect(stats.nth(index)).toContainText(label);
   }
