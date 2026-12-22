@@ -3,7 +3,7 @@ import { workflow } from './content.js';
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&#34;', "'": '&#39;',
 }[character]));
-const { stages, fields, labels, ui } = workflow;
+const { stages, ui } = workflow;
 const lastIndex = stages.length - 1;
 
 function activeStage(index, rush) {
@@ -11,43 +11,28 @@ function activeStage(index, rush) {
   return rush && stage.rush ? { ...stage, ...stage.rush } : stage;
 }
 
-function renderFields(index) {
-  return fields.map(field => {
-    const filled = index >= field.filledAt;
-    return `<li class="workflow-field" data-workflow-field="${field.id}" data-filled="${filled}">${escapeHtml(field.name)}<span aria-hidden="true">${filled ? '✓' : '○'}</span><span class="sr-only"> ${escapeHtml(filled ? ui.filled : ui.missing)}</span></li>`;
-  }).join('');
-}
-
-function filledCount(index) {
-  return `${fields.filter(field => index >= field.filledAt).length} ${ui.of} ${fields.length} ${ui.filled}`;
-}
-
-function renderLabels(index, rush) {
-  return labels
-    .filter(label => index >= label.from && (label.until === undefined || index <= label.until) && (!label.rushOnly || rush))
-    .map(label => `<li class="workflow-label" data-workflow-label="${label.id}">${escapeHtml(label.name)}</li>`)
-    .join('');
-}
-
 function renderDetail(index, rush) {
   const stage = activeStage(index, rush);
   return `<section id="workflow-detail" class="workflow-detail" data-workflow-detail aria-live="off" aria-atomic="true">
     <div class="workflow-detail-heading">
-      <h3 data-workflow-title>${escapeHtml(stage.name)}</h3>
       <p class="workflow-stage-count" data-workflow-count>${ui.stage} ${index + 1} ${ui.of} ${stages.length}</p>
+      <h3 data-workflow-title>${escapeHtml(stage.name)}</h3>
+      <span class="workflow-rush-tag" data-workflow-rush-tag ${rush ? '' : 'hidden'}>${escapeHtml(ui.rush)}</span>
     </div>
-    <div class="workflow-detail-summary">
-      <div class="workflow-risk-guard"><strong>${escapeHtml(ui.guard)}</strong><p data-workflow-guard-summary>${escapeHtml(stage.riskSummary)}</p></div>
-      <div class="workflow-what"><strong>${escapeHtml(ui.what)}</strong><p data-workflow-what-summary>${escapeHtml(stage.summary)}</p></div>
+    <div class="workflow-risk-guard">
+      <strong>${escapeHtml(ui.guard)}</strong>
+      <p data-workflow-guard-summary>${escapeHtml(stage.riskSummary)}</p>
+      <p data-workflow-guard hidden>${escapeHtml(stage.guard)}</p>
     </div>
-    <div class="workflow-detail-actions">
-      <p class="workflow-who"><strong>${escapeHtml(ui.who)}</strong> <span data-workflow-who>${escapeHtml(stage.who)}</span></p>
+    <div class="workflow-what">
+      <strong>${escapeHtml(ui.what)}</strong>
+      <p data-workflow-what-summary>${escapeHtml(stage.summary)}</p>
+      <div id="workflow-detail-expanded" class="workflow-detail-expanded" hidden>
+        <p data-workflow-what>${escapeHtml(stage.what)}</p>
+      </div>
       <button type="button" class="workflow-read-more" data-workflow-details-toggle aria-expanded="false" aria-controls="workflow-detail-expanded">${escapeHtml(ui.readMore)}</button>
     </div>
-    <div id="workflow-detail-expanded" class="workflow-detail-expanded" hidden>
-      <p><strong>${escapeHtml(ui.what)}</strong><span data-workflow-what>${escapeHtml(stage.what)}</span></p>
-      <p><strong>${escapeHtml(ui.guard)}</strong><span data-workflow-guard>${escapeHtml(stage.guard)}</span></p>
-    </div>
+    <p class="workflow-who"><strong>${escapeHtml(ui.who)}</strong> <span data-workflow-who>${escapeHtml(stage.who)}</span></p>
   </section>`;
 }
 
@@ -74,10 +59,9 @@ export function renderHomeWorkflow({ reading = false } = {}) {
         <button type="button" data-workflow-mode="rush" aria-pressed="false">${escapeHtml(ui.rush)}</button>
       </div>
       <div class="workflow-controls">
-        <button type="button" data-workflow-action="previous" disabled>${escapeHtml(ui.previous)}</button>
         <button type="button" data-workflow-action="play" class="workflow-play">${escapeHtml(ui.play)}</button>
-        <button type="button" data-workflow-action="next">${escapeHtml(ui.next)}</button>
       </div>
+      <span class="workflow-tracked">${escapeHtml(ui.tracked)}</span>
     </div>
     <progress class="workflow-progress" data-workflow-progress max="${stages.length}" value="1" aria-label="${escapeHtml(ui.progress)}"></progress>
     <div class="workflow-track" aria-hidden="true">
@@ -85,22 +69,13 @@ export function renderHomeWorkflow({ reading = false } = {}) {
     </div>
     <ol class="workflow-stages" aria-label="${escapeHtml(ui.stages)}">
       ${stages.map((stage, index) => `<li class="workflow-stage-item" style="--stage-column:${index + 1}">
-        <button type="button" class="workflow-stage-button" data-workflow-stage="${stage.id}" aria-controls="workflow-detail"${index === 0 ? ' aria-current="step"' : ''} data-completed="false">
+        <button type="button" class="workflow-stage-button" data-workflow-stage="${stage.id}" title="${escapeHtml(stage.name)}" aria-controls="workflow-detail"${index === 0 ? ' aria-current="step"' : ''} data-completed="false">
           <span class="workflow-stage-number">${index + 1}</span><span class="workflow-stage-name">${escapeHtml(stage.short)}</span>
         </button>
         ${index === 0 ? renderDetail(0, false) : ''}
       </li>`).join('')}
     </ol>
-    <div class="workflow-trello">
-      <ul class="workflow-label-list" aria-label="${escapeHtml(ui.labels)}" data-workflow-labels>${renderLabels(0, false)}</ul>
-      <details class="workflow-card-details" data-workflow-card-details>
-        <summary><span>${escapeHtml(ui.cardDetails)}</span><span class="workflow-filled-count" data-workflow-filled-count>${escapeHtml(filledCount(0))}</span>${chevron}</summary>
-        <div class="workflow-card-details-content">
-          <ul class="workflow-field-list" aria-label="${escapeHtml(ui.cardFields)}" data-workflow-fields>${renderFields(0)}</ul>
-          <p class="workflow-footnote">${escapeHtml(workflow.footnote)}</p>
-        </div>
-      </details>
-    </div>
+    <p class="workflow-footnote">${escapeHtml(workflow.footnote)}</p>
   </section>`;
 }
 
@@ -116,12 +91,7 @@ export function bindHomeWorkflow(container) {
   const detailsToggle = section.querySelector('[data-workflow-details-toggle]');
   const expandedDetail = section.querySelector('#workflow-detail-expanded');
   const play = section.querySelector('[data-workflow-action="play"]');
-  const previous = section.querySelector('[data-workflow-action="previous"]');
-  const next = section.querySelector('[data-workflow-action="next"]');
   const card = section.querySelector('[data-workflow-job-card]');
-  const fieldList = section.querySelector('[data-workflow-fields]');
-  const filledCountLabel = section.querySelector('[data-workflow-filled-count]');
-  const labelList = section.querySelector('[data-workflow-labels]');
   const progress = section.querySelector('[data-workflow-progress]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
@@ -151,6 +121,7 @@ export function bindHomeWorkflow(container) {
       select(index + 1);
       if (index === lastIndex) {
         playing = false;
+        if (interacted) detail.setAttribute('aria-live', 'polite');
         updatePlayButton();
       } else {
         schedule();
@@ -160,6 +131,9 @@ export function bindHomeWorkflow(container) {
 
   function setDetailExpanded(expanded) {
     expandedDetail.hidden = !expanded;
+    detail.querySelector('[data-workflow-guard]').hidden = !expanded;
+    detail.querySelector('[data-workflow-guard-summary]').hidden = expanded;
+    detail.querySelector('[data-workflow-what-summary]').hidden = expanded;
     detailsToggle.setAttribute('aria-expanded', String(expanded));
     detailsToggle.textContent = expanded ? ui.showLess : ui.readMore;
   }
@@ -170,6 +144,7 @@ export function bindHomeWorkflow(container) {
     // Set live-region text and move the detail card into its active list item.
     detail.querySelector('[data-workflow-count]').textContent = `${ui.stage} ${index + 1} ${ui.of} ${stages.length}`;
     detail.querySelector('[data-workflow-title]').textContent = stage.name;
+    detail.querySelector('[data-workflow-rush-tag]').hidden = !rush;
     detail.querySelector('[data-workflow-what-summary]').textContent = stage.summary;
     detail.querySelector('[data-workflow-guard-summary]').textContent = stage.riskSummary;
     detail.querySelector('[data-workflow-what]').textContent = stage.what;
@@ -183,12 +158,7 @@ export function bindHomeWorkflow(container) {
       tab.dataset.completed = String(i < index);
     });
     card.style.setProperty('--workflow-index', index);
-    fieldList.innerHTML = renderFields(index);
-    filledCountLabel.textContent = filledCount(index);
-    labelList.innerHTML = renderLabels(index, rush);
     progress.value = index + 1;
-    previous.disabled = index === 0;
-    next.disabled = index === lastIndex;
     updatePlayButton();
   }
 
@@ -212,11 +182,14 @@ export function bindHomeWorkflow(container) {
   }
 
   const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.4;
     handleViewport();
-  }, { threshold: [0, 0.15] });
+  }, { threshold: [0, 0.4] });
   observer.observe(section);
-  document.addEventListener('visibilitychange', handleViewport, options);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) manualInteraction();
+    else handleViewport();
+  }, options);
   reducedMotion.addEventListener('change', event => {
     if (event.matches) {
       automatic = false;
@@ -278,19 +251,14 @@ export function bindHomeWorkflow(container) {
     }
     const control = event.target.closest('[data-workflow-action]');
     if (!control) return;
-    const action = control.dataset.workflowAction;
-    if (action === 'play') {
-      const wasPlaying = playing;
-      manualInteraction();
-      if (wasPlaying) return;
-      if (index === lastIndex) select(0);
-      playing = true;
-      updatePlayButton();
-      schedule();
-    } else {
-      manualInteraction();
-      select(index + (action === 'next' ? 1 : -1));
-    }
+    const wasPlaying = playing;
+    manualInteraction();
+    if (wasPlaying) return;
+    if (index === lastIndex) select(0);
+    playing = true;
+    detail.setAttribute('aria-live', 'off');
+    updatePlayButton();
+    schedule();
   }, options);
 
   const cleanup = () => {

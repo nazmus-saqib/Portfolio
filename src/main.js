@@ -9,8 +9,8 @@ import { renderIdentifyWorkflow } from './projects/identify/webpages/workflow-vi
 import { renderProfessionalOverview } from './recruiter-view.js';
 import { renderManagementUpdates } from './career-context.js';
 import { jobSimulatorMarkup, bindJobSimulator } from './job-simulator.js';
-import { renderHomeWorkflow, bindHomeWorkflow } from './home-workflow.js';
-import './home-workflow.css';
+import { renderHomeWorkflow, bindHomeWorkflow } from './workflow-infographic.js';
+import './workflow-infographic.css';
 import './job-simulator.css';
 import './project-view.css';
 import './case-study-sections.css';

@@ -45,7 +45,7 @@ Playwright uses `/usr/bin/chromium`, or `CHROMIUM_PATH` when supplied. The previ
 ## Content and source files
 
 - `src/content.js`: career history, the project registry, qualifications, skills and the shared workflow data.
-- `src/home-workflow.js` and `src/home-workflow.css`: the interactive Home infographic, Reading View list, and work situations and template disclosures.
+- `src/workflow-infographic.js` and `src/workflow-infographic.css`: the interactive Home infographic, Reading View list, and work situations and template disclosures.
 - `scripts/static-workflow.mjs` and `vite.config.js`: generate the checked-in no-JavaScript workflow markup in `index.html` and keep the served/build version aligned. Run `node scripts/static-workflow.mjs` after changing workflow data, or append `--check` to verify the checked-in HTML.
 - `src/projects/<project-id>/webpages/`: editable case-study content and project-specific page source.
 - `src/projects/coordination/`: shared coordination case details and the registry for Identify BDA projects.

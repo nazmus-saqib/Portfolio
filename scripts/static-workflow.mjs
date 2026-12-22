@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { professionalSummary, workflow } from '../src/content.js';
-import { renderWorkflowReading } from '../src/home-workflow.js';
+import { renderWorkflowReading } from '../src/workflow-infographic.js';
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
@@ -18,7 +18,8 @@ function replaceGeneratedBlock(html, name, markup) {
 // Keep the checked-in no-JavaScript HTML and every Vite-served copy aligned
 // with the same workflow data and plain list used by the Profile view.
 export function syncStaticWorkflow(html) {
-  const overview = `          <p class="static-summary">${escapeHtml(workflow.intro)}</p>
+  const overview = `          <p class="professional-availability">${escapeHtml(professionalSummary.availability)}</p>
+          <p class="static-summary">${escapeHtml(workflow.intro)}</p>
           <section id="static-workflow" aria-labelledby="static-workflow-title">
             <h2 id="static-workflow-title">${escapeHtml(workflow.heading)}</h2>
             ${renderWorkflowReading()}

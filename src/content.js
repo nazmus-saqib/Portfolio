@@ -320,15 +320,20 @@ export const careerStops = [
 ];
 
 // The Home infographic, Reading View and static fallback share this workflow data.
+export const SHOW_MONTHLY_PROJECTS = false;
+
 export const workflow = {
   heading: 'How I run a job',
   intro: 'I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.',
   previousOverview: 'At Identify BDA, I coordinate marketing, promotional and print jobs, from client requests through delivery and invoicing follow-up. I clarify product specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and negotiate costs and production timelines with local and overseas vendors. I coordinate design work and client approvals, select suppliers, and arrange pickup, courier or local same-day delivery. I track every stage and risk in Trello, verify supplier invoices, and keep job details ready for the accounts team.',
   stats: [
     { id: 'clients', value: '25+', label: 'Clients supported', detail: 'Identify BDA' },
-    { id: 'suppliers', value: '20+', label: 'Suppliers coordinated', detail: 'Canada and abroad' },
-    { id: 'projects', value: '6–10', label: 'Projects delivered per month', detail: 'Identify BDA' },
-    { id: 'countries', value: '3', label: 'Countries in my journey', detail: 'Bangladesh, Malaysia and Canada' },
+    { id: 'suppliers', value: '20+', label: 'Suppliers coordinated', detail: 'Canada, the US and overseas' },
+    { id: 'value', value: '$200–$12,000', label: 'Typical project value', detail: 'Identify BDA' },
+    ...(SHOW_MONTHLY_PROJECTS ? [
+      { id: 'projects', value: '6–10', label: 'Projects delivered per month', detail: 'Identify BDA' },
+      { id: 'countries', value: '3', label: 'Countries in my journey', detail: 'Bangladesh, Malaysia and Canada' },
+    ] : []),
   ],
   stages: [
     {
@@ -405,33 +410,18 @@ export const workflow = {
       who: 'Accounts and I follow up',
     },
   ],
-  fields: [
-    { id: 'quantity', name: 'Quantity', filledAt: 0 },
-    { id: 'size', name: 'Size', filledAt: 0 },
-    { id: 'deadline', name: 'Deadline', filledAt: 0 },
-    { id: 'sell-price', name: 'Sell price', filledAt: 1 },
-    { id: 'vendor', name: 'Vendor', filledAt: 2 },
-    { id: 'cost', name: 'Cost', filledAt: 2 },
-    { id: 'delivery-by', name: 'Delivery by', filledAt: 4 },
-  ],
-  labels: [
-    { id: 'missing', name: 'Missing info', from: 0, until: 3 },
-    { id: 'rush', name: 'Rush / Urgent', from: 0, rushOnly: true },
-    { id: 'shipping', name: 'Shipping', from: 4 },
-    { id: 'invoiced', name: 'Invoiced', from: 5 },
-  ],
-  footnote: 'Illustrative job. Other labels I use: Design, Pick-up details sent. Accounts can invoice at any stage once the sell price, delivery charge (if any) and quantity are on the card, unless the Missing info label is on. Trello column for the last stage: Accounts Payable.',
+  footnote: 'Illustrative example. The last stage is the Accounts Payable column on my board.',
   currentlyBuilding: ['Advanced Excel', 'Process mapping', 'Power BI'],
   ui: {
     stage: 'Stage', of: 'of', what: 'What I do', guard: 'Risk guard', who: 'Who acts',
-    jobCard: 'Job card', cardFields: 'Trello card fields', cardDetails: 'Trello card details', labels: 'Trello labels',
+    jobCard: 'Job card', tracked: 'Tracked in Trello',
     readMore: 'Read more', showLess: 'Show less',
-    filled: 'filled', missing: 'not filled yet', stages: 'Workflow stages',
+    stages: 'Workflow stages',
     mode: 'Job type', regular: 'Regular job', rush: 'Rush job',
-    play: 'Play', pause: 'Pause', previous: 'Previous', next: 'Next', replay: 'Replay',
+    play: 'Play', pause: 'Pause', replay: 'Replay',
     progress: 'Workflow progress',
-    issuesHeading: 'When things go wrong (6 situations)',
-    templatesHeading: 'Templates and tools I use (illustrative previews)',
+    issuesHeading: 'When things go wrong',
+    templatesHeading: 'Templates and tools I use',
     templateIntro: 'Illustrative previews with fictional sample values, based on my coordination methods.',
   },
   reference: {
@@ -616,6 +606,7 @@ export const workflow = {
 
 export const professionalSummary = {
   headline: 'Project & Operations Coordinator',
+  availability: 'Open to project and operations coordinator roles',
   body: workflow.intro,
   background: 'My background includes UX design, on-site technical support and project management training.',
   qualifications: [
