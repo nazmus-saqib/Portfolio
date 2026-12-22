@@ -1,21 +1,19 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif/latin-400-italic.css';
-import { aboutMe, careerStops, formatTenure, projects, skills, education, professionalSummary, professionalTools } from './content.js';
+import { aboutMe, careerStops, formatTenure, projects, professionalSummary } from './content.js';
 import { renderProjectCard, renderProjectDetail } from './project-view.js';
 import { bindStudyInteractions, focusStudySection } from './case-study-sections.js';
-import { renderStoryJourney, activateStoryMilestone } from './story-view.js';
-import { renderProfile, renderCoordinationMetrics, activateProfileTab } from './profile-view.js';
+import { renderProfile, renderCoordinationMetrics } from './profile-view.js';
 import { renderRoleContributions, activateRoleContribution } from './contribution-view.js';
 import { renderIdentifyWorkflow } from './projects/identify/webpages/workflow-view.js';
 import { renderProfessionalOverview } from './recruiter-view.js';
 import { renderManagementUpdates } from './career-context.js';
 import { jobSimulatorMarkup, bindJobSimulator } from './job-simulator.js';
-import { renderHowIWork, bindHowIWork } from './how-i-work.js';
-import './how-i-work.css';
+import { renderHomeWorkflow, bindHomeWorkflow } from './home-workflow.js';
+import './home-workflow.css';
 import './job-simulator.css';
 import './project-view.css';
 import './case-study-sections.css';
-import './story-view.css';
 import './profile-view.css';
 import './contribution-view.css';
 import './projects/identify/webpages/workflow-view.css';
@@ -53,11 +51,10 @@ let activeProjectFilter = projectFilters[0];
 let world, active = latest, worldStation = -1, panel = 'profile', reading = false, exploring = false, paused = motionPreference.matches;
 let toastTimer, speaking = false, dialogTrigger, disposed = false;
 let emailDialogTrigger;
-let selectedStoryMilestone = 0;
-let selectedProfileTab = 0;
 const selectedContributions = new Map();
 let contributionKeyboardInput = false;
 let currentProjectId = null;
+let disposeHomeWorkflow = null;
 let worldInitialization = null, worldFailed = false;
 
 document.querySelector('#app').innerHTML = `
@@ -67,12 +64,11 @@ document.querySelector('#app').innerHTML = `
       <button type="button" class="wordmark" data-home aria-label="Nazmus Saqib, About Me">saqib<span></span></button>
       <nav class="panel-nav" id="panel-nav" aria-label="Portfolio sections">
         <button type="button" data-panel="profile" class="active" aria-pressed="true">Home</button>
-        <button type="button" data-panel="work" aria-pressed="false">Work Process</button>
         <button type="button" data-panel="journey" aria-pressed="false">Journey</button>
         <button type="button" data-panel="projects" aria-pressed="false">Projects</button>
         <button type="button" data-panel="contact" aria-pressed="false">Contact</button>
       </nav>
-      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60-second">Run a job:<span class="job-launch-duration"> 60-second</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
+      <div class="header-actions"><button type="button" class="job-simulator-launch" id="job-simulator-open" aria-haspopup="dialog" aria-controls="job-simulator-dialog" aria-label="Run a job: 60 seconds">Run a job<span class="job-launch-duration">: 60 seconds</span></button><a href="${assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf')}" class="resume-link" download>Résumé ${icons.download}</a><button type="button" class="view-toggle" id="reading-toggle" aria-pressed="false" title="Focus on content">${icons.cube}<span>Focus on content</span></button></div>
     </header>
 
     <div class="experience-layout" id="scene-layout">
@@ -142,33 +138,8 @@ function projectsById(ids) {
 
 function aboutMarkup() {
   return `<article class="about-story" id="about-card" aria-labelledby="about-title">
-    ${renderProfessionalOverview({aboutMe,professionalSummary})}
+    ${renderProfessionalOverview({aboutMe,professionalSummary,reading})}
   </article>`;
-}
-
-function storyMarkup() {
-  return `<div class="profile-story-content">
-    ${renderStoryJourney(aboutMe,{selectedIndex:selectedStoryMilestone})}
-    <section class="about-personal" id="about-personal" aria-labelledby="personal-story-title">
-    <header class="about-personal-header">
-      <h2 id="personal-story-title" class="profile-preview-title">My story &amp; beyond work</h2>
-      <p class="profile-preview-excerpt">${esc(aboutMe.introduction)}</p>
-    </header>
-    <div class="about-personal-body">
-      <div class="about-overview">
-        <header>
-          <h2 class="about-tagline">${esc(aboutMe.tagline)}</h2>
-          <div class="about-links">
-            <button type="button" data-about-jump="story" aria-label="Read my story: Bangladesh to Canada">My story ${icons.next}</button>
-            <button type="button" data-about-jump="learning" aria-label="Read about my auto repair learning">Beyond the screen ${icons.next}</button>
-          </div>
-        </header>
-        <section class="about-motivation"><h3>What keeps me curious</h3><p>${esc(aboutMe.motivation)}</p></section>
-        <section class="about-learning"><h3 id="about-learning-title" tabindex="-1">${esc(aboutMe.handsOnLearning.title)}</h3><p>${esc(aboutMe.handsOnLearning.introduction)} <a href="${esc(aboutMe.handsOnLearning.url)}" target="_blank" rel="noopener noreferrer">${esc(aboutMe.handsOnLearning.organization)}</a>.</p></section>
-      </div>
-    </div>
-    </section>
-  </div>`;
 }
 
 const journeyProjectTitles = {
@@ -211,8 +182,7 @@ function companyMarkup(stop, index, compact = false) {
 }
 
 function profileMarkup() {
-  const educationWithProjects = education.map(item => item.projectIds ? { ...item, projects: projectsById(item.projectIds) } : item);
-  return renderProfile({skills,education:educationWithProjects,professionalTools},{selectedIndex:selectedProfileTab,assetUrl,aboutHtml:aboutMarkup(),storyHtml:storyMarkup()});
+  return renderProfile({assetUrl,aboutHtml:aboutMarkup()});
 }
 
 function projectCardsMarkup() {
@@ -250,12 +220,14 @@ function contactMarkup() {
 
 function renderPanel() {
   const body=document.querySelector('#sidebar-body');
+  disposeHomeWorkflow?.();
+  disposeHomeWorkflow=null;
   if(panel==='journey') body.innerHTML='<h1 class="sr-only">Career experience</h1>'+(reading?`<div id="reading-view">${careerStops.map((s,i)=>companyMarkup(s,i,true)).reverse().join('')}</div>`:companyMarkup(careerStops[active],active));
   if(panel==='profile') body.innerHTML=profileMarkup();
-  if(panel==='work'){body.innerHTML=renderHowIWork();bindHowIWork(body);}
+  if(panel==='profile'&&!reading)disposeHomeWorkflow=bindHomeWorkflow(body);
   if(panel==='projects') body.innerHTML=projectsMarkup();
   if(panel==='contact') body.innerHTML=contactMarkup();
-  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me and my story':panel==='work'?'Work Process':panel==='contact'?'Contact':panel} details`);
+  body.setAttribute('aria-label',`${panel==='journey'?'Company story':panel==='profile'?'About me':panel==='contact'?'Contact':panel} details`);
   document.querySelectorAll('#panel-nav [data-panel]').forEach(button=>{const selected=button.dataset.panel===panel;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',selected);});
   document.querySelector('#company-navigation').hidden=panel!=='journey'||reading;
   document.querySelector('.portfolio-shell').dataset.panel=panel;
@@ -289,12 +261,11 @@ function updateTravelStatus(arrived = false) {
     ? settled?'About Me':'Returning to About Me'
     : `${settled?'At':'Visiting'} ${careerStops[worldStation].company}`;
 }
-function selectAbout(resetProfile = true) {
+function selectAbout() {
   stopSpeech();
   setExploring(false);
   worldStation=-1;
   panel='profile';
-  if(resetProfile)selectedProfileTab=0;
   renderPanel();
   updateMotion();
   updateTravelStatus();
@@ -317,21 +288,6 @@ function selectChapter(index) {
 
 function scrollCurrentReading() {if(!reading||panel!=='journey')return;const body=document.querySelector('#sidebar-body');const card=body.querySelector('#reading-view > .is-current');if(card)body.scrollTop+=card.getBoundingClientRect().top-body.getBoundingClientRect().top-8;}
 
-function showStoryMilestone(index, focus = false) {
-  if(!Number.isInteger(index)||index<0||index>=aboutMe.storyMilestones.length)return;
-  selectedStoryMilestone=index;
-  stopSpeech();
-  activateStoryMilestone(document.querySelector('#story-journey'),index,{focus});
-}
-
-function showProfileTab(index, focus = false) {
-  const explorer=document.querySelector('#profile-explorer');
-  if(!explorer||!Number.isInteger(index)||index<0||index>=explorer.querySelectorAll('[data-profile-tab]').length)return;
-  selectedProfileTab=index;
-  stopSpeech();
-  activateProfileTab(explorer,index,{focus});
-}
-
 function showRoleContribution(section, index, focus = false) {
   if(!section||!Number.isInteger(index)||index< -1||index>=section.querySelectorAll('[data-contribution-index]').length)return;
   selectedContributions.set(section.dataset.roleContributions,index);
@@ -342,14 +298,18 @@ function showRoleContribution(section, index, focus = false) {
 document.querySelector('#app').addEventListener('click',event=>{
   const emailLink=event.target.closest('[data-email-compose]');if(emailLink){event.preventDefault();openEmailOptions(emailLink);return;}
   const contribution=event.target.closest('[data-contribution-index]');if(contribution){showRoleContribution(contribution.closest('[data-role-contributions]'),contribution.getAttribute('aria-expanded')==='true'?-1:Number(contribution.dataset.contributionIndex));return;}
-  const profileTab=event.target.closest('[data-profile-tab]');if(profileTab){showProfileTab(Number(profileTab.dataset.profileTab));return;}
-  const milestone=event.target.closest('[data-story-milestone]');if(milestone){showStoryMilestone(Number(milestone.dataset.storyMilestone));return;}
-  const aboutJump=event.target.closest('[data-about-jump]');if(aboutJump){stopSpeech();const body=document.querySelector('#sidebar-body');const target=body.querySelector(aboutJump.dataset.aboutJump==='story'?'#about-story-title':'#about-learning-title');if(target){target.focus({preventScroll:true});body.scrollTo({top:body.scrollTop+target.getBoundingClientRect().top-body.getBoundingClientRect().top-12,behavior:motionPreference.matches?'instant':'smooth'});}return;}
   if(event.target.closest('[data-current-experience]')){selectChapter(latest);return;}
+  if(event.target.closest('[data-open-home-workflow]')){
+    selectAbout();
+    const target=document.querySelector('#home-workflow-slot');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:motionPreference.matches?'instant':'smooth'});
+    return;
+  }
   const project=event.target.closest('[data-project]');if(project){openProject(project.dataset.project,project);return;}
   const filter = event.target.closest('.project-filter button[data-filter]');
   if (filter) { selectProjectFilter(filter); return; }
-  const section=event.target.closest('button[data-panel]');if(section){if(section.dataset.panel==='profile'){selectAbout(false);}else if(section.dataset.panel==='journey'){selectChapter(active);}else{stopSpeech();panel=section.dataset.panel;renderPanel();}return;}
+  const section=event.target.closest('button[data-panel]');if(section){if(section.dataset.panel==='profile'){selectAbout();}else if(section.dataset.panel==='journey'){selectChapter(active);}else{stopSpeech();panel=section.dataset.panel;renderPanel();}return;}
   if(event.target.closest('[data-home]')){selectAbout();return;}
   if(event.target.closest('[data-copy-email]')) copyEmail(event.target.closest('#email-dialog')?.querySelector('#email-status'));
 });
@@ -387,28 +347,6 @@ document.querySelector('#app').addEventListener('keydown',event=>{
   if(next===undefined)return;
   event.preventDefault();showRoleContribution(section,next,true);
 });
-document.querySelector('#app').addEventListener('keydown',event=>{
-  const tab=event.target.closest('[role="tab"][data-story-milestone]');if(!tab)return;
-  const index=Number(tab.dataset.storyMilestone),count=aboutMe.storyMilestones.length;
-  let next;
-  if(event.key==='ArrowRight')next=(index+1)%count;
-  if(event.key==='ArrowLeft')next=(index-1+count)%count;
-  if(event.key==='Home')next=0;
-  if(event.key==='End')next=count-1;
-  if(next===undefined)return;
-  event.preventDefault();showStoryMilestone(next,true);
-});
-document.querySelector('#app').addEventListener('keydown',event=>{
-  const tab=event.target.closest('[role="tab"][data-profile-tab]');if(!tab)return;
-  const index=Number(tab.dataset.profileTab),count=document.querySelectorAll('#profile-explorer [data-profile-tab]').length;
-  let next;
-  if(event.key==='ArrowRight')next=(index+1)%count;
-  if(event.key==='ArrowLeft')next=(index-1+count)%count;
-  if(event.key==='Home')next=0;
-  if(event.key==='End')next=count-1;
-  if(next===undefined)return;
-  event.preventDefault();showProfileTab(next,true);
-});
 document.querySelector('#previous-stop').addEventListener('click',()=>selectChapter(active+1));
 document.querySelector('#next-stop').addEventListener('click',()=>selectChapter(active===0?latest:active-1));
 
@@ -434,7 +372,15 @@ function toggleReading(force) {
     if(reading){const card=body.querySelector('.reading-company.is-current');const first=body.querySelector('.reading-company');if(card&&first)body.scrollTop=card.offsetTop-first.offsetTop+chapterOffset;}
     else{body.scrollTop=Math.max(0,chapterOffset);worldStation=active;world?.goTo(worldStation);}
   }else{
-    // Preserve the existing DOM, selected tabs, expanded details, and reading position.
+    // Only the workflow changes its presentation. Preserve expanded disclosures
+    // and the reading position in the rest of the panel.
+    const slot=body.querySelector('#home-workflow-slot');
+    if(slot){
+      disposeHomeWorkflow?.();
+      disposeHomeWorkflow=null;
+      slot.innerHTML=renderHomeWorkflow({reading});
+      if(!reading)disposeHomeWorkflow=bindHomeWorkflow(slot);
+    }
     body.scrollTop=previousScroll;
   }
   ensureWorld();updateMotion();updateTravelStatus();
@@ -557,10 +503,34 @@ const legacyProjectIds = new Map([
   ['conference', 'human-appeal-ris25-promotion'],
 ]);
 
+// Older bookmarks for the standalone workflow now open the Home infographic.
+function legacyWorkflowKeys(url) {
+  const legacyNames=['work','work-process','how-i-work'];
+  const normalized=value=>String(value).trim().toLowerCase().replace(/[ _]+/g,'-');
+  return [...url.searchParams.keys()].filter(key=>
+    legacyNames.includes(normalized(key)) ||
+    (['panel','tab','view','section','project'].includes(key)&&legacyNames.includes(normalized(url.searchParams.get(key))))
+  );
+}
+
+function isLegacyWorkflowHash(hash) {
+  return /^#\/?(?:work|work-process|how-i-work)\/?$/i.test(hash);
+}
+
 function syncProjectFromUrl() {
   if (jobSimulator.isOpen()) jobSimulator.close();
   photoDialog.close();
   const url = new URL(window.location.href);
+  const legacyKeys=legacyWorkflowKeys(url);
+  if(legacyKeys.length||isLegacyWorkflowHash(url.hash)){
+    legacyKeys.forEach(key=>url.searchParams.delete(key));
+    url.searchParams.delete('project');
+    if(isLegacyWorkflowHash(url.hash)||isCaseSectionHash(url.hash))url.hash='';
+    history.replaceState({...history.state,portfolioProject:null},'',url);
+    closeProject({updateUrl:false});
+    selectAbout();
+    return;
+  }
   const requestedId = url.searchParams.get('project');
   const id = legacyProjectIds.get(requestedId) ?? requestedId;
   const requestedHash = url.hash;
@@ -632,7 +602,7 @@ document.querySelector('#project-dialog').addEventListener('close',event=>{
 });
 window.addEventListener('popstate',syncProjectFromUrl);
 window.addEventListener('hashchange', () => {
-  if (currentProjectId && isCaseSectionHash(window.location.hash)) syncProjectFromUrl();
+  if (isLegacyWorkflowHash(window.location.hash)||(currentProjectId&&isCaseSectionHash(window.location.hash))) syncProjectFromUrl();
 });
 
 function openEmailOptions(trigger) {
@@ -686,8 +656,8 @@ function ensureWorld() {
 
 async function initWorld() {
   try {const {createWorld}=await import('./world.js');if(disposed)return;world=createWorld({container:document.querySelector('#world'),stations:careerStops,onSelect:selectChapter,onArrival:index=>{if(index===worldStation)updateTravelStatus(true);},onReady:()=>document.querySelector('#world-loading').classList.add('loaded'),reducedMotion:motionPreference.matches});world.goTo(worldStation);world.setExploring(exploring);updateMotion();}
-  catch(error){worldFailed=true;console.warn('The 3D view is unavailable; all career details remain accessible.',error);document.querySelector('#world-loading').classList.add('loaded');document.querySelector('#world').innerHTML=`<div class="world-fallback"><span aria-hidden="true">✳</span><h2>There’s another<br>way into the story.</h2><p>Explore every employer, project, and qualification in reading view.</p><button type="button" class="button button-dark" id="fallback-reading">Read my journey ${icons.next}</button></div>`;document.querySelector('#fallback-reading').addEventListener('click',()=>{selectChapter(active);toggleReading(true);});document.querySelector('#explore-toggle').disabled=true;document.querySelector('#pause-world').disabled=true;}
+  catch(error){worldFailed=true;console.warn('The 3D view is unavailable; all career details remain accessible.',error);document.querySelector('#world-loading').classList.add('loaded');document.querySelector('#world').innerHTML=`<div class="world-fallback"><span aria-hidden="true">✳</span><h2>There’s another<br>way into the story.</h2><p>Explore every employer and project in reading view.</p><button type="button" class="button button-dark" id="fallback-reading">Read my journey ${icons.next}</button></div>`;document.querySelector('#fallback-reading').addEventListener('click',()=>{selectChapter(active);toggleReading(true);});document.querySelector('#explore-toggle').disabled=true;document.querySelector('#pause-world').disabled=true;}
 }
 ensureWorld();
 window.addEventListener('resize',()=>{ensureWorld();updateMotion();});
-window.addEventListener('pagehide',event=>{stopSpeech();if(!event.persisted){disposed=true;world?.dispose();}},{once:true});
+window.addEventListener('pagehide',event=>{stopSpeech();if(!event.persisted){disposed=true;disposeHomeWorkflow?.();world?.dispose();}},{once:true});

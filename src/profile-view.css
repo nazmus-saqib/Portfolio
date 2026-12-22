@@ -1,5 +1,3 @@
-.profile-target { margin-top: 16px; padding: 13px 15px; border-left: 2px solid #D2E6F2; background: #FFFFFF; color: #526E82; font-size: 1rem; line-height: 1.6; }
-.profile-target > span { display: block; margin-bottom: 5px; font-size: .875rem; line-height: 1.5; letter-spacing: .6px; color: #526E82; }
 .profile-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
 .profile-stat { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 19px 17px 17px; border: 1px solid #D2E6F2; border-radius: 10px; background: linear-gradient(135deg, #FFFFFF, #F2F9FE); }
 .profile-stat:nth-child(2) { border-color: #D2E6F2; background: linear-gradient(135deg, #FFFFFF, #FAFDFF); }
@@ -7,40 +5,7 @@
 .profile-stat > span:last-child { font-size: .875rem; line-height: 1.5; color: #526E82; }
 .profile-stat-icon { position: absolute; top: 16px; right: 15px; color: #1072AE; }
 .profile-stat-icon > svg { width: 20px; height: 20px; }
-.profile-explorer { min-width: 0; margin-top: 0; }
-.profile-tabs { display: grid; max-width: 360px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
-.profile-tab { display: flex; flex-direction:column; align-items:flex-start; gap:7px; min-width:0; min-height:72px; padding:10px 12px; border: 1px solid #D2E6F2; border-radius: 9px; background: #FFFFFF; text-align: left; transition: background .18s ease, border-color .18s ease; }
-.profile-tab:hover { border-color: #1072AE; background: #F2F9FE; }
-.profile-tab[aria-selected=true] { border-color: #1072AE; box-shadow: inset 0 0 0 1px #1072AE; background: #E3F3FD; }
-.profile-tab:focus-visible { outline: 2px solid #1072AE; outline-offset: 3px; }
-.profile-tab-icon { flex-shrink: 0; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #D2E6F2; border-radius: 8px; background: #FFFFFF; color: #1072AE; }
-.profile-tab-icon > svg { width: 18px; height: 18px; }
-.profile-tab > strong { font-size: 1rem; line-height: 1.3; font-weight: 550; color: #173A55; }
 .profile-view { min-width: 0; animation: profile-reveal .22s ease; }
-.profile-section { min-width: 0; margin-top: 28px; padding-top: 24px; border-top: 1px solid #D2E6F2; }
-.profile-section-title { font-size: 1.375rem; line-height: 1.3; font-weight: 550; letter-spacing: -.3px; margin: 0 0 16px; color: #173A55; }
-
-.profile-education { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.profile-education-card, .profile-learning-card { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #D2E6F2; border-radius: 10px; background: #FFFFFF; }
-.profile-education-card > div, .profile-learning-card > div { min-width: 0; overflow-wrap: anywhere; }
-.profile-education-icon, .profile-skill-symbol { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid #D2E6F2; border-radius: 9px; background: #EAF6FD; color: #1072AE; }
-.profile-education-icon > svg, .profile-skill-symbol > svg { width: 21px; height: 21px; }
-.profile-education-card h3, .profile-learning-card h3 { margin: 0 0 4px; font-size: 1rem; line-height: 1.35; font-weight: 600; color: #173A55; }
-.profile-education-card p, .profile-learning-card p { margin: 0; font-size: 1rem; line-height: 1.55; color: #526E82; }
-.profile-education-card .profile-qualification { margin-top: 4px; font-size: .875rem; line-height: 1.5; }
-.profile-education-card .button { margin-top: 9px; }
-
-.profile-skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.profile-skill-card { min-width: 0; padding: 14px; border: 1px solid #D2E6F2; border-radius: 10px; background: linear-gradient(135deg, #FFFFFF, #F2F9FE); }
-.profile-skill-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 11px; color: #173A55; font-size: 1rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.profile-skill-body > p { margin: 0; font-size: 1rem; line-height: 1.55; color: #526E82; }
-.profile-skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-.profile-skill-tags > li { min-width: 0; max-width: 100%; padding: 4px 8px; border: 1px solid #D2E6F2; border-radius: 6px; background: #FFFFFF; color: #173A55; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
-
-.profile-learning-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.profile-learning-card { background: #F2F9FE; }
-.profile-learning-card .profile-education-icon { background: #FFFFFF; }
-.profile-learning-card p { font-size: .875rem; }
 .profile-download { width: 100%; margin-top: 24px; font-size: 1rem; }
 @keyframes profile-reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 620px) {
@@ -48,15 +13,7 @@
   .profile-stat { padding: 16px 13px 14px; }
   .profile-stat-icon { top: 15px; right: 11px; }
   .profile-stat > strong { font-size: 1.875rem; }
-  .profile-tabs { gap: 6px; margin-bottom: 18px; }
-  .profile-tab { padding-inline: 10px; }
-  .profile-tab > strong { font-size: .875rem; }
-  .profile-section-title { font-size: 1.25rem; }
-  .profile-education-card, .profile-learning-card { padding: 12px; gap: 10px; }
-  .profile-education-icon, .profile-skill-symbol { width: 32px; height: 32px; }
-  .profile-education-icon > svg, .profile-skill-symbol > svg { width: 19px; height: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .profile-tab { transition: none; }
   .profile-view { animation: none; }
 }

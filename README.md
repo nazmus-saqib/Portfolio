@@ -1,6 +1,6 @@
 # Molla Nazmus Saqib — Project & Operations Coordinator
 
-A white and sky-blue portfolio built with Vite, JavaScript, and Three.js. The opening professional overview connects current coordination experience, the approved résumé, contact details, and a conference case study. Personal stories and the six-workplace journey remain available for deeper exploration.
+A white and sky-blue portfolio built with Vite, JavaScript, and Three.js. Home opens with an interactive seven-stage job workflow, followed by professional evidence. The six-workplace journey remains available for deeper exploration.
 
 ![Professional overview and interactive career journey](docs/preview.png)
 
@@ -31,29 +31,30 @@ Playwright uses `/usr/bin/chromium`, or `CHROMIUM_PATH` when supplied. The previ
 
 ## Navigation and accessibility
 
-- Home opens at the start of the chronological career road. Profile includes the professional overview, education, skills and tools. How I got here presents the personal journey.
-- Work Process presents quote routing, the seven Trello stages, risk controls, invoicing handoffs and illustrative working templates.
+- Home opens at the start of the chronological career road. Home presents the seven Trello stages, risk guards, a Regular/Rush job switch, professional highlights and collapsed situation and template disclosures. Older workflow bookmarks open Home.
 - Journey starts with Identify BDA and continues through Dynamic Infotech (05), Innovibiz Inc. (04), iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same six-employer sequence. Overlapping roles are labelled.
 - Workplace labels show numbered company names. In Journey and Reading View, each employer’s projects follow the dates, and Identify BDA’s workflow comes before the contribution cards.
 - The world footer shows “Choose a company. I’ll take you there.” between the email action and Explore controls, wrapping above them in compact scenes. Explore mode shows movement guidance instead.
 - Meet me today and Start a conversation open the same email chooser, with Gmail and Outlook compose links, an email-app link and a copy-address option. The webmail options work without a configured desktop mail handler. Closing the chooser restores the selected panel, Journey stop and keyboard focus. Current experience at Identify BDA remains available from the professional overview.
 - Projects opens with Operations. The other filters are Earlier digital work, Technical Support, and All. All lists the 12 selected cases in that category order. With JavaScript disabled, category links jump to the same groups. Journey and Reading View link each work project from its employer.
 - Each project has a shareable `?project=id` URL, such as `?project=human-appeal-ris25-promotion`, with browser history support.
-- Focus on Content uses the reading view to preserve the selected section and its content. Journey expands into all six employment chapters.
+- Focus on content uses Reading View to preserve the selected section and its content. Home substitutes a plain ordered workflow list for the infographic, and Journey expands into all six employment chapters.
 - On phones, the professional overview takes priority; visitors choose when to open the 3D journey. Desktop restores the earlier proportions: a wider interactive world alongside a details panel sized for each desktop breakpoint. Reduced motion, pause, keyboard navigation and a no-WebGL alternative remain available.
 - The résumé stays explicitly labelled on phones. Delivered HTML also provides professional and project summaries with working résumé and email links when JavaScript is disabled.
 
 ## Content and source files
 
-- `src/content.js`: career history, the project registry, qualifications and skills.
+- `src/content.js`: career history, the project registry, qualifications, skills and the shared workflow data.
+- `src/home-workflow.js` and `src/home-workflow.css`: the interactive Home infographic, Reading View list, and work situations and template disclosures.
+- `scripts/static-workflow.mjs` and `vite.config.js`: generate the checked-in no-JavaScript workflow markup in `index.html` and keep the served/build version aligned. Run `node scripts/static-workflow.mjs` after changing workflow data, or append `--check` to verify the checked-in HTML.
 - `src/projects/<project-id>/webpages/`: editable case-study content and project-specific page source.
 - `src/projects/coordination/`: shared coordination case details and the registry for Identify BDA projects.
 - `src/main.js`: navigation, dialog URLs, reading mode and scene startup.
 - `src/career-context.js` and `src/career-context.css`: the illustrative Identify BDA status update.
-- `src/recruiter-view.js`: concise professional overview and expandable personal previews. Résumé and Contact remain accessible through the main navigation.
+- `src/recruiter-view.js`: concise professional overview. Résumé and Contact remain accessible through the main navigation.
 - `src/project-view.js` and `src/coordination-case-view.js`: digital and coordination case presentation.
 - `src/case-study-sections.js`: original project pictures and interactive supporting studies.
-- `src/profile-view.js`, `src/story-view.js` and `src/contribution-view.js`: profile, personal journey and employer details.
+- `src/profile-view.js` and `src/contribution-view.js`: Home profile and employer details.
 - `src/world.js` and `src/character.js`: locally generated career world and the brown-jacket character.
 - `public/projects/<project-id>/images/`: project artwork, photos, prototypes and full-size gallery images.
 - `public/icons/`: shared site icons.
