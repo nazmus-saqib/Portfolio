@@ -248,8 +248,8 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     const period = document.createElement('span'); period.className = 'world-label-period';
     period.textContent = station.period;
     label.append(name);
-    if (station.period) label.append(period);
-    label.setAttribute('aria-label', `Visit company ${journeyNumber} ${station.company}`);
+    if (station.period) label.append(' ', period);
+    label.setAttribute('aria-label', `Visit company: ${label.textContent}`);
     label.style.position = 'absolute'; label.style.zIndex = '2';
     label.style.transform = 'translate(-50%, -50%)';
     label.addEventListener('click', () => onSelect(index));
@@ -633,7 +633,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       ? 'Explore Saqib’s career road. Move forward with Right, Up, D or W and back with Left, Down, A or S.'
       : 'A three-dimensional road through Saqib’s career in chronological order. Choose a company to visit its workplace, or About Me to return to the start.';
     const workplace = activeIndex === -1
-      ? ' Meet Saqib at the start of the road for About Me & My Story: his journey from Bangladesh to Canada and into project coordination.'
+      ? ' Meet Saqib at the start of the road for his professional overview and job workflow.'
       : stationData[activeIndex]?.id === 'istoreisend'
       ? ' The iStoreiSend illustration shows automated fulfillment with a robotic parcel handler, moving conveyor, illuminated scanner, and automated storage.'
       : stationData[activeIndex]?.id === 'dynamic'
@@ -646,7 +646,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   function select(index) {
     const requestedIndex = Number(index);
     activeIndex = requestedIndex === -1 ? -1 : Math.max(0, Math.min(stationData.length - 1, requestedIndex || 0));
-    container.dataset.activeCompany = activeIndex === -1 ? 'About Me & My Story' : stationData[activeIndex].company;
+    container.dataset.activeCompany = activeIndex === -1 ? 'About Me' : stationData[activeIndex].company;
     container.dataset.activeStation = String(activeIndex);
     updateCanvasDescription();
     labels.forEach((label, i) => label.classList.toggle('is-active', i === activeIndex));
