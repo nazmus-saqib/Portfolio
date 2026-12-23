@@ -82,7 +82,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
   const staticSummary = page.locator('p.static-summary');
-  await expect(staticSummary).toHaveText('At Identify BDA, a marketing agency, I coordinate marketing and promotional projects from the initial client brief through delivery and payment follow-up. I clarify requirements and deadlines, brief designers, coordinate creative revisions and client approvals, compare supplier quotes, and track each project in Trello. A card only moves forward when its risks are cleared.');
+  await expect(staticSummary).toHaveText('At Identify BDA, I coordinate marketing and promotional projects from the initial client brief through delivery and payment follow-up. I clarify requirements and deadlines, brief designers, coordinate creative revisions and client approvals, compare supplier quotes, and track each project in Trello. A card only moves forward when its risks are cleared.');
   const staticWorkflow = page.locator('#static-workflow ol[data-workflow-reading]');
   await expect(staticWorkflow).toBeVisible();
   await expect(page.locator('#static-workflow .workflow-footnote')).toHaveText(workflow.footnote);
