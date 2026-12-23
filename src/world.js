@@ -512,7 +512,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   // The reference-inspired character keeps the same walking rig and path controls.
   const { person, personBody, leftLeg, rightLeg, leftArm, rightArm } = createCharacter();
   world.add(person);
-  person.scale.setScalar(1.12);
+  person.scale.setScalar(1.30);
 
   // The sky-blue location halo stays under the person as he walks.
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.39, 48), new THREE.MeshBasicMaterial({ color: palette.amber, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }));
