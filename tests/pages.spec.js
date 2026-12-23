@@ -41,14 +41,14 @@ test('single-viewport company journey preserves public assets and résumé links
   await expect(page.locator('#world')).toHaveAttribute('data-traveling', 'false');
   await expect(page.locator('[data-world-home]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#panel-nav [data-panel="profile"]')).toHaveText('Home');
-  await expect(page.locator('.world-label')).toHaveCount(6);
+  await expect(page.locator('.world-label')).toHaveCount(7);
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.getByRole('heading', { name: 'Project Coordinator', exact: true })).toHaveAttribute('id', 'company-role');
   await expect(page.locator('#company-name')).toHaveJSProperty('tagName', 'P');
-  await expect(page.locator('#company-card .eyebrow')).toHaveText('06 / Canada');
+  await expect(page.locator('#company-card .eyebrow')).toHaveText('07 / Canada');
   await expect(page.locator('#about-card')).toHaveCount(0);
-  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
+  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '6');
 
   const icon = await page.locator('link[rel="icon"]').getAttribute('href');
   expect(new URL(icon, site).href).toBe(new URL('icons/favicon.svg', site).href);

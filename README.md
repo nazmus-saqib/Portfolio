@@ -1,6 +1,6 @@
 # Molla Nazmus Saqib — Project & Operations Coordinator
 
-A white and sky-blue portfolio built with Vite, JavaScript, and Three.js. Home opens with an interactive seven-stage job workflow, followed by professional evidence. The six-workplace journey remains available for deeper exploration.
+A white and sky-blue portfolio built with Vite, JavaScript, and Three.js. Home opens with an interactive seven-stage job workflow, followed by professional evidence. The seven-workplace journey remains available for deeper exploration.
 
 ![Professional overview and interactive career journey](docs/preview.png)
 
@@ -31,14 +31,14 @@ Playwright uses `/usr/bin/chromium`, or `CHROMIUM_PATH` when supplied. The previ
 
 ## Navigation and accessibility
 
-- Home opens at the start of the chronological career road. Home presents the seven Trello stages, risk guards, a Regular/Rush job switch, professional highlights and open situation and template groups with individually collapsed entries. Older workflow bookmarks open Home.
-- Journey starts with Identify BDA and continues through Dynamic Infotech (05), Innovibiz Inc. (04), iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same six-employer sequence. Overlapping roles are labelled.
+- Home opens at the start of the curved chronological career road. Home presents the seven Trello stages, risk guards, a Regular/Rush job switch, professional highlights and open situation and template groups with individually collapsed entries. Older workflow bookmarks open Home.
+- Journey starts with Identify BDA and continues through The UPS Store Canada (06), Dynamic Infotech (05), Innovibiz Inc. (04), iStoreiSend, iQuantile and Synesis IT. The map, keyboard order and Reading View follow the same seven-employer sequence. Overlapping roles are labelled.
 - Workplace labels show numbered company names. In Journey and Reading View, each employer’s projects follow the dates, and Identify BDA’s workflow comes before the contribution cards.
 - The world footer shows “Choose a company. I’ll take you there.” between the email action and Explore controls, wrapping above them in compact scenes. Explore mode shows movement guidance instead.
 - Meet me today and Start a conversation open the same email chooser, with Gmail and Outlook compose links, an email-app link and a copy-address option. The webmail options work without a configured desktop mail handler. Closing the chooser restores the selected panel, Journey stop and keyboard focus. Current experience at Identify BDA remains available from the professional overview.
 - Projects opens with Operations. The other filters are Earlier digital work, Technical Support, and All. All lists the 12 selected cases in that category order. With JavaScript disabled, category links jump to the same groups. Journey and Reading View link each work project from its employer.
 - Each project has a shareable `?project=id` URL, such as `?project=human-appeal-ris25-promotion`, with browser history support.
-- Focus on content uses Reading View to preserve the selected section and its content. Home substitutes a plain ordered workflow list for the infographic, and Journey expands into all six employment chapters.
+- Focus on content uses Reading View to preserve the selected section and its content. Home substitutes a plain ordered workflow list for the infographic, and Journey expands into all seven employment chapters.
 - On phones, the professional overview takes priority; visitors choose when to open the 3D journey. Desktop restores the earlier proportions: a wider interactive world alongside a details panel sized for each desktop breakpoint. Reduced motion, pause, keyboard navigation and a no-WebGL alternative remain available.
 - The résumé stays explicitly labelled on phones. Delivered HTML also provides professional and project summaries with working résumé and email links when JavaScript is disabled.
 

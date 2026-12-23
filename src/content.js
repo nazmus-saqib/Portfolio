@@ -133,12 +133,38 @@ export const innovibizExperience = {
   projectIds: [mideastFashionProject.id],
 };
 
+const upsExperience = {
+  id: 'ups',
+  company: 'The UPS Store Canada',
+  label: 'The UPS Store Canada',
+  role: 'Graphic Designer',
+  start: '2023-10',
+  end: '2024-09',
+  period: 'Oct 2023–Sep 2024',
+  location: 'Canada',
+  employment: 'Permanent part-time',
+  headline: 'Turn customer requests into design deliverables',
+  story: 'At The UPS Store Canada, I supported customer graphic design requests and prepared design deliverables in a retail service environment.',
+  highlights: [
+    'Supported customer graphic design requests in a retail service environment.',
+    'Prepared design deliverables based on customer requests.',
+  ],
+  projectIds: [],
+};
+
 export const experience = [
   {
     period: 'Oct 2024–present',
     title: 'Project Coordinator',
     company: 'Identify BDA · Canada',
     description: 'I coordinate marketing and promotional projects with clients, designers, colleagues and 20+ suppliers, from requirements and quotations through creative approvals, production, delivery and billing follow-up.',
+  },
+  {
+    period: upsExperience.period,
+    title: upsExperience.role,
+    company: `${upsExperience.company} · ${upsExperience.location}`,
+    employment: upsExperience.employment,
+    description: upsExperience.story,
   },
   {
     period: 'Mar 2023–Present',
@@ -297,6 +323,7 @@ export const careerStops = [
     ],
     projectIds: dynamicInfotechProjects.map(project => project.id),
   },
+  upsExperience,
   {
     id: 'identify',
     company: 'Identify BDA',

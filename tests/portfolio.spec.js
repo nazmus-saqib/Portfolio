@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { aboutMe, careerStops, education, formatTenure, ongoingLearning, professionalSummary, professionalTools, projects, skills, workflow } from '../src/content.js';
 
-const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Innovibiz Inc.', 'Dynamic Infotech', 'Identify BDA'];
+const companies = ['Synesis IT', 'iQuantile', 'iStoreiSend', 'Innovibiz Inc.', 'Dynamic Infotech', 'The UPS Store Canada', 'Identify BDA'];
 const journeyCompanies = [...companies].reverse();
 const errorsByPage = new WeakMap();
 
@@ -198,7 +198,7 @@ test('Meet me today offers email options without changing the selected panel or 
   await expect(meetMe).toBeFocused();
   await expect(page.locator('#panel-nav [data-panel="journey"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#company-name')).toHaveText('iQuantile');
-  await expect(page.locator('#stop-counter')).toHaveText('02 / 06');
+  await expect(page.locator('#stop-counter')).toHaveText('02 / 07');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '1');
   expect(page.url()).toBe(originalURL);
 });
@@ -271,12 +271,12 @@ test('About Me opens at the start of the road with the focused Home overview', a
 
   await page.locator('#panel-nav button[data-panel="journey"]').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-  await expect(page.locator('#company-card .eyebrow')).toHaveText('06 / Canada');
-  await expect(page.locator('#stop-counter')).toHaveText('06 / 06');
+  await expect(page.locator('#company-card .eyebrow')).toHaveText('07 / Canada');
+  await expect(page.locator('#stop-counter')).toHaveText('07 / 07');
   await expect(page.locator('#about-card')).toHaveCount(0);
   await expect(page.locator('#previous-stop')).toBeDisabled();
   await page.locator('#next-stop').click();
-  await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
+  await expect(page.locator('#company-name')).toHaveText('The UPS Store Canada');
   await expect(page.locator('#previous-stop')).toBeEnabled();
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
@@ -299,7 +299,7 @@ test('About Me opens at the start of the road with the focused Home overview', a
 
   await page.locator('#reading-toggle').click();
   await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
-  await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
+  await expect(page.locator('#reading-view > .reading-company').first()).toContainText('07 / Canada');
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   await expectFocusedHome(page);
@@ -392,7 +392,7 @@ test('animated travel follows the chronological road in both directions and retu
   await assertSingleViewport(page);
 });
 
-test('Journey and the map show six employers in reverse career order', async ({ page, baseURL }) => {
+test('Journey and the map show seven employers in reverse career order', async ({ page, baseURL }) => {
   expect(careerStops.map(stop => stop.company)).toEqual(companies);
   await loadWorld(page, baseURL);
   const labels = page.locator('.world-label');
@@ -417,7 +417,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#company-card .project-chips button')).toHaveText(identifyProjectTitles);
   const dynamicProjectTitles = ['Suzy Store Setup', 'Industrial Site Network Support', 'Retail technology health checks'];
   await expect(page.locator('#company-dates')).toHaveText('Oct 2024–Present');
-  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
+  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '6');
   await expect(page.locator('#previous-stop')).toHaveAttribute('aria-label', 'More recent role');
   await expect(page.locator('#previous-stop')).toBeDisabled();
 
@@ -435,7 +435,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     await expect(page.locator('#company-role')).toHaveJSProperty('tagName', 'H2');
     await expect(page.locator('#company-name')).toHaveJSProperty('tagName', 'P');
     expect(await page.locator('#company-role').evaluate(role => Boolean(role.compareDocumentPosition(document.querySelector('#company-name')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'The position title precedes the employer, as in an experience entry').toBe(true);
-    await expect(page.locator('#stop-counter')).toHaveText(`0${journeyCompanies.length - index} / 06`);
+    await expect(page.locator('#stop-counter')).toHaveText(`0${journeyCompanies.length - index} / 07`);
     const chapter = `0${station + 1}`;
     await expect(page.locator('#company-card .eyebrow')).toHaveText(`${chapter} / ${stop.location}`);
     const projectLinks = page.locator('#company-card > .job-dates + .company-projects .project-chips button.button-dark');
@@ -445,6 +445,12 @@ test('Journey and the map show six employers in reverse career order', async ({ 
     positions[station] = await readRoutePosition(page.locator('#world'));
     if (index > 0) expect(positions[station]).toBeLessThan(positions[station + 1]);
     if (company === 'iStoreiSend') await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /automated fulfillment.*robotic parcel handler/i);
+    if (company === 'The UPS Store Canada') {
+      await expect(page.locator('#company-role')).toHaveText('Graphic Designer');
+      await expect(page.locator('#company-dates')).toHaveText('Oct 2023–Sep 2024');
+      await expect(page.locator('#company-card .employment-type')).toHaveText('Permanent part-time');
+      await expect(projectLinks).toHaveCount(0);
+    }
     if (company === 'Dynamic Infotech') {
       await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time · Overlapping roles');
       await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
@@ -463,7 +469,7 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#next-stop')).toContainText('Back to current role');
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('iQuantile');
-  await expect(page.locator('#stop-counter')).toHaveText('02 / 06');
+  await expect(page.locator('#stop-counter')).toHaveText('02 / 07');
   expect(await readRoutePosition(page.locator('#world'))).toBeCloseTo(positions[1], 6);
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Synesis IT');
@@ -471,25 +477,25 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   expect(await readRoutePosition(page.locator('#world'))).toBe(1);
-  await expect(page.locator('#stop-counter')).toHaveText('06 / 06');
+  await expect(page.locator('#stop-counter')).toHaveText('07 / 07');
   await expect(page.locator('#previous-stop')).toBeDisabled();
 
   await page.locator('#reading-toggle').click();
   const readingCards = page.locator('#reading-view > .reading-company');
   await expect(readingCards).toHaveCount(companies.length);
-  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'dynamic', 'innovibiz', 'istoreisend', 'iquantile', 'synesis']);
+  expect(await readingCards.evaluateAll(cards => cards.map(card => card.dataset.stop))).toEqual(['identify', 'ups', 'dynamic', 'innovibiz', 'istoreisend', 'iquantile', 'synesis']);
   const journeyStops = [...careerStops].reverse();
   await expect(readingCards.locator('h2.company-position')).toHaveText(journeyCompanies.map(company => journeyStops.find(stop => stop.company === company).role));
   await expect(readingCards.locator('p.company-employer')).toHaveText(journeyCompanies);
   await expect(readingCards.locator('.job-dates > span:first-child')).toHaveText(journeyStops.map(stop => stop.period));
-  await expect(readingCards.locator(':scope > .job-dates + .company-projects')).toHaveCount(companies.length);
+  await expect(readingCards.locator(':scope > .job-dates + .company-projects')).toHaveCount(careerStops.filter(stop => stop.projectIds.length).length);
   await expect(readingCards.first().locator('.project-chips button')).toHaveText(identifyProjectTitles);
   await expect(page.locator('#reading-view [data-stop="dynamic"] .project-chips button')).toHaveText(dynamicProjectTitles);
   await expect(page.locator('#reading-view [data-stop="dynamic"] .employment-type')).toHaveText('Part-time · Overlapping roles');
   await expect(readingCards.locator(':scope > .job-dates + .company-projects [data-project="identify"]')).toBeVisible();
   await expect(page.locator('#reading-view [data-stop="innovibiz"] .employment-type')).toHaveText('Part-time');
-  await expect(page.locator('#reading-view')).not.toContainText(/\bUPS\b|Staples/i);
-  await expect(readingCards.first()).toContainText('06 / Canada');
+  await expect(page.locator('#reading-view')).not.toContainText(/Staples/i);
+  await expect(readingCards.first()).toContainText('07 / Canada');
   await expect(readingCards.last()).toContainText('01 / Dhaka, Bangladesh');
   await page.locator('#reading-toggle').click();
 
@@ -498,6 +504,9 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await expect(page.locator('#company-tenure')).toHaveText('1 yr 4 mos');
   await expect(page.locator('#company-role')).toHaveText('UX Intern → UX Designer');
   await expect(page.getByRole('button', { name: 'Read BIWTA project story' })).toBeVisible();
+  await selectCompany(page, 'The UPS Store Canada');
+  await expect(page.locator('#company-card')).toHaveAttribute('data-stop', 'ups');
+  await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
   await selectCompany(page, 'Dynamic Infotech');
   await expect(page.locator('#company-card')).toContainText('Overlapping roles');
 
@@ -513,7 +522,11 @@ test('Journey and the map show six employers in reverse career order', async ({ 
   await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
   await page.locator('#previous-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('The UPS Store Canada');
+  await page.locator('#previous-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
+  await page.locator('#next-stop').click();
+  await expect(page.locator('#company-name')).toHaveText('The UPS Store Canada');
   await page.locator('#next-stop').click();
   await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
   await page.locator('#next-stop').click();
@@ -579,7 +592,7 @@ test('contribution cards keep their takeaways inline and remain independent in r
   await expect(readingIdentify.locator('.identify-workflow-stages')).toHaveCount(1);
   await expect(readingIdentify.locator('.company-workflow + .role-contributions')).toHaveCount(1);
   await expect(readingIdentify.locator('[data-project="identify"]')).toHaveCount(1);
-  await expect(page.locator('#reading-view .role-contributions')).toHaveCount(6);
+  await expect(page.locator('#reading-view .role-contributions')).toHaveCount(companies.length);
   await expect(page.locator('#reading-view [data-contribution-takeaway-index]')).toHaveCount(careerStops.reduce((total, stop) => total + stop.highlights.length, 0));
   const first = await assertContributionDescriptionsVisible(page, careerStops[0]);
   const second = await assertContributionDescriptionsVisible(page, careerStops[1]);
@@ -989,7 +1002,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await assertSingleViewport(page);
     await expect(page.locator('#world-pane')).toBeVisible();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
-    await expect(page.locator('#company-card .eyebrow')).toHaveText('06 / Canada');
+    await expect(page.locator('#company-card .eyebrow')).toHaveText('07 / Canada');
     await page.locator('#panel-nav button[data-panel="profile"]').click();
     await expect(page.locator('#about-card')).toBeVisible();
     const workGraphic = page.locator('#about-card [data-home-workflow]');
@@ -1015,6 +1028,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await assertSingleViewport(page);
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#company-name')).toHaveText('Identify BDA');
+    await page.locator('#next-stop').click();
+    await expect(page.locator('#company-name')).toHaveText('The UPS Store Canada');
+    await expect(page.locator('#world')).toHaveAttribute('data-active-station', '5');
     await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('Dynamic Infotech');
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', '4');
@@ -1072,7 +1088,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#panel-nav button[data-panel="journey"]').click();
     await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
     await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
-    await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
+    await expect(page.locator('#reading-view > .reading-company').first()).toContainText('07 / Canada');
     await expect(page.locator('#world-pane')).toBeHidden();
     await page.locator('#reading-view [data-stop="identify"]').scrollIntoViewIfNeeded();
     await expect(page.getByRole('button', { name: 'Read Request to delivery project story', exact: true })).toBeVisible();
@@ -1097,7 +1113,7 @@ test('without WebGL the complete career and clickable projects remain available 
   await page.getByRole('button', { name: 'Read my journey' }).click();
   await expect(page.locator('#reading-view #about-card')).toHaveCount(0);
   await expect(page.locator('#reading-view .reading-company')).toHaveCount(companies.length);
-  await expect(page.locator('#reading-view > .reading-company').first()).toContainText('06 / Canada');
+  await expect(page.locator('#reading-view > .reading-company').first()).toContainText('07 / Canada');
   await expect(page.locator('#reading-view')).toContainText('Oct 2024–Present');
   await page.getByRole('button', { name: 'Read Request to delivery project story', exact: true }).click();
   await expect(page.locator('#dialog-title')).toHaveText('From request to delivery');
@@ -1149,6 +1165,6 @@ test('month-level tenure remains consistent for completed and current roles', ()
   expect(formatTenure('2021-12', '2022-05')).toBe('6 mos');
   expect(formatTenure('2022-06', '2023-02')).toBe('9 mos');
   expect(formatTenure('2023-03', '2023-09')).toBe('7 mos');
-  expect(formatTenure('2023-01', '2024-09')).toBe('1 yr 9 mos');
+  expect(formatTenure('2023-10', '2024-09')).toBe('1 yr');
   expect(formatTenure('2024-10', null, new Date('2026-10-30T12:00:00Z'))).toBe('2 yrs');
 });

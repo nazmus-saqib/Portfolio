@@ -31,6 +31,10 @@ const contributionThemes = {
     { title: 'Troubleshoot on site', icon: 'tools', takeaway: 'Check the equipment and connections to see where the problem starts.' },
     { title: 'Keep track of open issues', icon: 'plan', takeaway: 'Record what’s fixed and pass open issues to the support team.' },
   ],
+  ups: [
+    { title: 'Understand design requests', icon: 'message', takeaway: 'Clarify what the customer needs before preparing the design.' },
+    { title: 'Prepare design deliverables', icon: 'layers', takeaway: 'Keep the deliverable aligned with the customer’s request.' },
+  ],
   identify: [
     { title: 'Coordinate creative briefs and approvals', icon: 'people', takeaway: 'Align designers with the client’s brief, coordinate feedback, and obtain the client’s approval before production.' },
     { title: 'Compare supplier options', icon: 'plan', takeaway: 'Show management which suppliers can do the job, what they charge and when they can deliver.' },
@@ -73,7 +77,7 @@ export function renderRoleContributions(stop, { selectedIndex = 0 } = {}) {
   const selected = Number.isInteger(selectedIndex) && selectedIndex >= -1 && selectedIndex < cards.length ? selectedIndex : 0;
   const headingId = `contributions-title-${id}`;
 
-  return `<section class="role-contributions" data-role-contributions="${escapeHtml(stop.id || 'work')}" aria-labelledby="${headingId}">
+  return `<section class="role-contributions" data-role-contributions="${escapeHtml(stop.id || 'work')}" aria-label="What I brought to the work at ${escapeHtml(stop.company || 'this workplace')}">
     <header class="contribution-heading"><span class="contribution-heading-symbol" aria-hidden="true">${icon('layers')}</span><div><h3 id="${headingId}">What I brought to the work</h3></div></header>
     <div class="contribution-cards" role="group" aria-label="Contributions at ${escapeHtml(stop.company || 'this workplace')}">${cards.map((card, index) => {
       const takeawayId = `contribution-takeaway-${id}-${index}`;

@@ -153,11 +153,13 @@ test('the delivered HTML, social image and approved résumé remain useful witho
     await expect(featured.locator(`.static-case a[href$="?project=${id}"]`)).toBeVisible();
   }
   const employment = page.locator('#employment-history');
-  await expect(employment.locator('dt')).toHaveCount(6);
-  await expect(employment.locator('dt').nth(1)).toHaveText('Field Technician, Level 1 · Dynamic Infotech');
-  await expect(employment.locator('dt').nth(2)).toHaveText('UX Designer · Innovibiz Inc.');
+  await expect(employment.locator('dt')).toHaveCount(7);
+  await expect(employment.locator('dt').nth(1)).toHaveText('Graphic Designer · The UPS Store Canada');
+  await expect(employment.locator('dt').nth(2)).toHaveText('Field Technician, Level 1 · Dynamic Infotech')
+  await expect(employment.locator('dt').nth(3)).toHaveText('UX Designer · Innovibiz Inc.');
   for (const [role, dates] of [
     ['Project Coordinator · Identify BDA', 'Oct 2024–Present'],
+    ['Graphic Designer · The UPS Store Canada', 'Oct 2023–Sep 2024 · Canada · Permanent part-time'],
     ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present · Canada · Part-time'],
     ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto · Part-time'],
     ['UX Designer · iStoreiSend', 'Jun 2022–Feb 2023'],
@@ -166,7 +168,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   ]) {
     await expect(employment.locator('dt').filter({ hasText: role }).locator('xpath=following-sibling::dd[1]')).toContainText(dates);
   }
-  await expect(page.locator('.static-overview')).not.toContainText(/\bUPS\b|Staples/i);
+  await expect(page.locator('.static-overview')).not.toContainText(/Staples/i);
   const email = page.locator('a[href="mailto:saqibmollanazmus@gmail.com"]').first();
   await expect(email).toBeVisible();
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /Hamilton|Ontario/i);
