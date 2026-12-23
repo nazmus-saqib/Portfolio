@@ -145,6 +145,14 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await activate(stageButton(work, 0));
       await expectStage(work, 0);
 
+      const projectValues = profile.locator('[data-evidence=value], [data-evidence=conference]');
+      await expect(projectValues.locator('strong')).toHaveText(['$2,000–$12,000', '$55,000']);
+      const sideBySide = await projectValues.evaluateAll(([typical, conference]) => {
+        const a = typical.getBoundingClientRect();
+        const b = conference.getBoundingClientRect();
+        return Math.abs(a.top - b.top) < 1 && b.left >= a.right;
+      });
+      expect(sideBySide).toBe(true);
       const issuesOuter = profile.locator('[data-workflow-disclosure="issues"]');
       const toolsOuter = profile.locator('[data-workflow-disclosure="templates"]');
       const issues = issuesOuter.locator('details[data-work-issue]');
@@ -152,11 +160,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(issuesOuter.locator(':scope > summary')).toHaveText('When things go wrong');
       await expect(toolsOuter.locator(':scope > summary')).toHaveText('Templates and tools I use');
       for (const disclosure of [issuesOuter, toolsOuter]) {
-        await expect(disclosure).toHaveJSProperty('open', false);
+        await expect(disclosure).toHaveJSProperty('open', true);
       }
-      await expect(issues.first()).toBeHidden();
-      await expect(templates.first()).toBeHidden();
-      await activate(issuesOuter.locator(':scope > summary'));
+      await expect(issues.first()).toBeVisible();
+      await expect(templates.first()).toBeVisible();
+      await expect(toolsOuter.locator('details[data-work-template][open]')).toHaveCount(0);
       await expect(issues.locator('summary')).toHaveText(commonIssues);
       await expect(issuesOuter.locator('details[data-work-issue][open]')).toHaveCount(0);
       for (const issue of await issues.all()) {
@@ -170,8 +178,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(issues.last()).toHaveJSProperty('open', true);
       await activate(issuesOuter.locator(':scope > summary'));
       await expect(issues.first()).toBeHidden();
+      await activate(issuesOuter.locator(':scope > summary'));
+      for (const issue of await issuesOuter.locator('details[data-work-issue][open]').all()) {
+        await activate(issue.locator('summary'));
+      }
+      await expect(issuesOuter.locator('details[data-work-issue][open]')).toHaveCount(0);
 
-      await activate(toolsOuter.locator(':scope > summary'));
       expect(await templates.evaluateAll(cards => cards.map(card => card.dataset.workTemplate)))
         .toEqual(['trello', 'excel', 'wave', 'quote', 'artwork', 'email']);
       for (const title of ['Trello', 'Excel delivery log', 'Wave', 'Quote template', 'Artwork setup guide', 'Email templates']) {
@@ -184,6 +196,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         await expect(template.locator('.work-template-preview')).toBeHidden();
       }
       await activate(toolsOuter.locator(':scope > summary'));
+      await expect(templates.first()).toBeHidden();
+      await activate(toolsOuter.locator(':scope > summary'));
+      await expect(templates.first()).toBeVisible();
       await expectNoOverflow(page, work);
 
       // Home contains the workflow and disclosures directly, without a secondary profile or story view.
@@ -210,6 +225,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       }
       await expect(profile.locator('[data-workflow-stage]')).toHaveCount(0);
       await expect(profile.locator('[data-workflow-disclosure]')).toHaveCount(2);
+      await expect(profile.locator('[data-workflow-disclosure][open]')).toHaveCount(2);
+      await expect(profile.locator('[data-work-issue][open], [data-work-template][open]')).toHaveCount(0);
       await expect(page.locator('[data-profile-tab], #profile-view-1, #story-journey, #about-personal')).toHaveCount(0);
       await activate(page.locator('#reading-toggle'));
       await expect(work).toBeVisible();

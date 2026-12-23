@@ -211,11 +211,11 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(professionalCopy).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
   await expect(about.locator('.professional-availability')).toHaveText('Open to project and operations coordinator roles');
   const evidence = about.locator('.professional-evidence > li');
-  await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$200–$12,000']);
+  await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$2,000–$12,000', '$55,000']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
-    'Clients supported', 'Suppliers coordinated', 'Typical project value',
+    'Clients supported', 'Suppliers coordinated', 'Typical project value', 'RIS 2025 conference project',
   ]);
-  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada, the US and overseas', 'Identify BDA']);
+  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada, the US and overseas', 'Identify BDA', 'Approximate value']);
   await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
   await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
@@ -240,13 +240,13 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(workGraphic.locator('[data-workflow-stage]')).toHaveCount(7);
   await expect(workGraphic.getByText('Tracked in Trello', { exact: true })).toBeVisible();
   await expect(workGraphic.locator('[data-workflow-label], [data-workflow-field]')).toHaveCount(0);
-  await expect(about.getByText(/\$55,000/)).toHaveCount(0);
+  await expect(about.locator('[data-evidence=conference] strong')).toHaveText('$55,000');
   await expect(about.getByText(/15 repeat/i)).toHaveCount(0);
   expect(await about.locator('.professional-summary, [data-home-workflow], .professional-evidence, [data-workflow-disclosure]').evaluateAll(elements =>
     elements.map(element => element.matches('.professional-summary') ? 'intro' : element.matches('[data-home-workflow]') ? 'workflow' :
       element.matches('.professional-evidence') ? 'stats' : element.dataset.workflowDisclosure),
   )).toEqual(['intro', 'workflow', 'stats', 'issues', 'templates']);
-  await expect(about.locator('[data-workflow-disclosure][open]')).toHaveCount(0);
+  await expect(about.locator('[data-workflow-disclosure][open]')).toHaveCount(2);
   await expect(page.locator('header #panel-nav [data-panel="work"]')).toHaveCount(0);
   await expectFocusedHome(page);
   await expect(page.locator('.profile-stat-grid')).toHaveCount(0);
@@ -912,8 +912,8 @@ test('focused Home, Identify coordination, projects, and contact remain in one v
   await expectFocusedHome(page);
   await expect(profile.locator('[data-home-workflow]')).toBeVisible();
   await expect(profile.locator('[data-workflow-disclosure]')).toHaveCount(2);
-  await expect(profile.locator('[data-workflow-disclosure][open]')).toHaveCount(0);
-  await expect(profile.locator('.professional-evidence > li')).toHaveCount(3);
+  await expect(profile.locator('[data-workflow-disclosure][open]')).toHaveCount(2);
+  await expect(profile.locator('.professional-evidence > li')).toHaveCount(4);
   await expect(profile.getByRole('heading', { name: 'Teaching design skills', exact: true })).toHaveCount(0);
   await expect(profile.locator('.credentials')).toHaveCount(0);
   await expect(profile).not.toContainText(/UI \/ UX Design Specialization|CalArts · Coursera|Complete Web & Mobile Designer|User Experience Design Essentials/i);
@@ -1095,7 +1095,7 @@ test('without WebGL the complete career and clickable projects remain available 
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   const home = await expectFocusedHome(page);
   await expect(home.locator('[data-workflow-reading] > li')).toHaveCount(7);
-  await expect(home.locator('.professional-evidence')).toContainText('$200–$12,000');
+  await expect(home.locator('.professional-evidence')).toContainText('$2,000–$12,000');
   await assertSingleViewport(page);
 });
 

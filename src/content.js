@@ -329,7 +329,8 @@ export const workflow = {
   stats: [
     { id: 'clients', value: '25+', label: 'Clients supported', detail: 'Identify BDA' },
     { id: 'suppliers', value: '20+', label: 'Suppliers coordinated', detail: 'Canada, the US and overseas' },
-    { id: 'value', value: '$200–$12,000', label: 'Typical project value', detail: 'Identify BDA' },
+    { id: 'value', value: '$2,000–$12,000', label: 'Typical project value', detail: 'Identify BDA' },
+    { id: 'conference', value: '$55,000', label: 'RIS 2025 conference project', detail: 'Approximate value' },
     ...(SHOW_MONTHLY_PROJECTS ? [
       { id: 'projects', value: '6–10', label: 'Projects delivered per month', detail: 'Identify BDA' },
       { id: 'countries', value: '3', label: 'Countries in my journey', detail: 'Bangladesh, Malaysia and Canada' },

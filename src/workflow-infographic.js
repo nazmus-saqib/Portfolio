@@ -265,11 +265,11 @@ function renderTemplate(template) {
 
 export function renderWorkflowDisclosures() {
   return `<div class="workflow-disclosures">
-    <details class="workflow-disclosure" data-workflow-disclosure="issues">
+    <details class="workflow-disclosure" data-workflow-disclosure="issues" open>
       <summary><span>${escapeHtml(ui.issuesHeading)}</span>${chevron}</summary>
       <div class="how-work-issues">${workflow.issues.map(renderIssue).join('')}</div>
     </details>
-    <details class="workflow-disclosure" data-workflow-disclosure="templates">
+    <details class="workflow-disclosure" data-workflow-disclosure="templates" open>
       <summary><span>${escapeHtml(ui.templatesHeading)}</span>${chevron}</summary>
       <div class="workflow-template-content"><p>${escapeHtml(ui.templateIntro)}</p><div class="how-work-tools-grid">${workflow.templates.map(renderTemplate).join('')}</div></div>
     </details>
