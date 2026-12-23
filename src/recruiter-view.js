@@ -1,4 +1,5 @@
-import { workflow } from './content.js';
+import { education, workflow } from './content.js';
+import { renderEducation } from './profile-view.js';
 import { renderHomeWorkflow, renderWorkflowDisclosures } from './workflow-infographic.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -23,6 +24,7 @@ export function renderProfessionalOverview({ aboutMe, professionalSummary, readi
     <ul class="professional-evidence" aria-label="Professional highlights">
       ${workflow.stats.map(stat => `<li data-evidence="${esc(stat.id)}"><span class="professional-evidence-icon">${evidenceIcon(stat.id)}</span><strong>${esc(stat.value).replace("–", "–<wbr>")}</strong><span>${esc(stat.label)}</span><small>${esc(stat.detail)}</small></li>`).join('')}
     </ul>
+    ${renderEducation(education)}
     ${renderWorkflowDisclosures()}
     <button class="professional-current" type="button" data-current-experience>Current experience at Identify BDA ${arrow}</button>
   </section>`;

@@ -38,7 +38,17 @@ async function expectFocusedHome(page) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
     await expect(page.getByRole('tab', { name, exact: true })).toHaveCount(0);
   }
-  await expect(page.locator('#sidebar-body #profile-education, #sidebar-body #profile-skills, #sidebar-body #profile-tools, #sidebar-body #profile-learning, #sidebar-body #profile-currently-building, #sidebar-body .workflow-reference, #sidebar-body .professional-coordination-evidence')).toHaveCount(0);
+  await expect(page.locator('#sidebar-body #profile-skills, #sidebar-body #profile-tools, #sidebar-body #profile-learning, #sidebar-body #profile-currently-building, #sidebar-body .workflow-reference, #sidebar-body .professional-coordination-evidence')).toHaveCount(0);
+  const qualifications = home.locator('#profile-education');
+  await expect(qualifications.getByRole('heading', { name: 'Education', exact: true })).toBeVisible();
+  const cards = qualifications.locator('.profile-education-card');
+  await expect(cards).toHaveCount(education.length);
+  for (const [index, item] of education.entries()) {
+    await expect(cards.nth(index)).toContainText(item.title);
+    await expect(cards.nth(index)).toContainText(item.school);
+    await expect(cards.nth(index)).toContainText(item.qualification);
+    await expect(cards.nth(index)).toContainText(item.year);
+  }
   return home;
 }
 
@@ -242,10 +252,10 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(workGraphic.locator('[data-workflow-label], [data-workflow-field]')).toHaveCount(0);
   await expect(about.locator('[data-evidence=conference] strong')).toHaveText('$55,000');
   await expect(about.getByText(/15 repeat/i)).toHaveCount(0);
-  expect(await about.locator('.professional-summary, [data-home-workflow], .professional-evidence, [data-workflow-disclosure]').evaluateAll(elements =>
+  expect(await about.locator('.professional-summary, [data-home-workflow], .professional-evidence, #profile-education, [data-workflow-disclosure]').evaluateAll(elements =>
     elements.map(element => element.matches('.professional-summary') ? 'intro' : element.matches('[data-home-workflow]') ? 'workflow' :
-      element.matches('.professional-evidence') ? 'stats' : element.dataset.workflowDisclosure),
-  )).toEqual(['intro', 'workflow', 'stats', 'issues', 'templates']);
+      element.matches('.professional-evidence') ? 'stats' : element.id === 'profile-education' ? 'education' : element.dataset.workflowDisclosure),
+  )).toEqual(['intro', 'workflow', 'stats', 'education', 'issues', 'templates']);
   await expect(about.locator('[data-workflow-disclosure][open]')).toHaveCount(2);
   await expect(page.locator('header #panel-nav [data-panel="work"]')).toHaveCount(0);
   await expectFocusedHome(page);
@@ -1045,9 +1055,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#panel-nav button[data-panel="profile"]').click();
     const profile = page.locator('#about-card');
     await expect(profile).toBeVisible();
-    await expect(profile.locator('#profile-education, #profile-skills, #profile-tools, #profile-learning')).toHaveCount(0);
+    await expect(profile.locator('#profile-skills, #profile-tools, #profile-learning')).toHaveCount(0);
     await expectFocusedHome(page);
-    const overflowing = await profile.locator('[data-home-workflow], [data-workflow-detail], .professional-evidence, [data-workflow-disclosure]').evaluateAll(
+    const overflowing = await profile.locator('[data-home-workflow], [data-workflow-detail], .professional-evidence, #profile-education, [data-workflow-disclosure]').evaluateAll(
       elements => elements.filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.className),
     );
     expect(overflowing).toEqual([]);
