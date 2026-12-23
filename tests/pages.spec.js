@@ -34,7 +34,7 @@ test('single-viewport company journey preserves public assets and résumé links
   expect(positions.explore).toBeLessThan(positions.pause);
   await expect(page.locator('[data-profile-tab], #profile-view-1, #about-personal, #story-journey')).toHaveCount(0);
   await expect(page.locator('.professional-personal-links')).toHaveCount(0);
-  await expect(page.locator('[data-home-workflow]').getByRole('heading', { name: 'How I run a job', exact: true })).toBeVisible();
+  await expect(page.locator('[data-home-workflow]').getByRole('heading', { name: 'Work Process', exact: true })).toBeVisible();
   await expect(page.locator('#about-card [data-workflow-disclosure]')).toHaveCount(2);
   await expect(page.locator('#about-card [data-workflow-disclosure][open]')).toHaveCount(0);
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '-1');

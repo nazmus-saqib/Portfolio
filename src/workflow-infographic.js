@@ -21,16 +21,11 @@ function renderDetail(index, rush) {
     </div>
     <div class="workflow-risk-guard">
       <strong>${escapeHtml(ui.guard)}</strong>
-      <p data-workflow-guard-summary>${escapeHtml(stage.riskSummary)}</p>
-      <p data-workflow-guard hidden>${escapeHtml(stage.guard)}</p>
+      <p data-workflow-guard>${escapeHtml(stage.guard)}</p>
     </div>
     <div class="workflow-what">
       <strong>${escapeHtml(ui.what)}</strong>
-      <p data-workflow-what-summary>${escapeHtml(stage.summary)}</p>
-      <div id="workflow-detail-expanded" class="workflow-detail-expanded" hidden>
-        <p data-workflow-what>${escapeHtml(stage.what)}</p>
-      </div>
-      <button type="button" class="workflow-read-more" data-workflow-details-toggle aria-expanded="false" aria-controls="workflow-detail-expanded">${escapeHtml(ui.readMore)}</button>
+      <p data-workflow-what>${escapeHtml(stage.what)}</p>
     </div>
     <p class="workflow-who"><strong>${escapeHtml(ui.who)}</strong> <span data-workflow-who>${escapeHtml(stage.who)}</span></p>
   </section>`;
@@ -88,8 +83,6 @@ export function bindHomeWorkflow(container) {
   const tabs = [...section.querySelectorAll('[data-workflow-stage]')];
   const modeButtons = [...section.querySelectorAll('[data-workflow-mode]')];
   const detail = section.querySelector('[data-workflow-detail]');
-  const detailsToggle = section.querySelector('[data-workflow-details-toggle]');
-  const expandedDetail = section.querySelector('#workflow-detail-expanded');
   const play = section.querySelector('[data-workflow-action="play"]');
   const card = section.querySelector('[data-workflow-job-card]');
   const progress = section.querySelector('[data-workflow-progress]');
@@ -129,15 +122,6 @@ export function bindHomeWorkflow(container) {
     }, 4500);
   }
 
-  function setDetailExpanded(expanded) {
-    expandedDetail.hidden = !expanded;
-    detail.querySelector('[data-workflow-guard]').hidden = !expanded;
-    detail.querySelector('[data-workflow-guard-summary]').hidden = expanded;
-    detail.querySelector('[data-workflow-what-summary]').hidden = expanded;
-    detailsToggle.setAttribute('aria-expanded', String(expanded));
-    detailsToggle.textContent = expanded ? ui.showLess : ui.readMore;
-  }
-
   function select(nextIndex) {
     index = Math.min(lastIndex, Math.max(0, nextIndex));
     const stage = activeStage(index, rush);
@@ -145,12 +129,9 @@ export function bindHomeWorkflow(container) {
     detail.querySelector('[data-workflow-count]').textContent = `${ui.stage} ${index + 1} ${ui.of} ${stages.length}`;
     detail.querySelector('[data-workflow-title]').textContent = stage.name;
     detail.querySelector('[data-workflow-rush-tag]').hidden = !rush;
-    detail.querySelector('[data-workflow-what-summary]').textContent = stage.summary;
-    detail.querySelector('[data-workflow-guard-summary]').textContent = stage.riskSummary;
     detail.querySelector('[data-workflow-what]').textContent = stage.what;
     detail.querySelector('[data-workflow-guard]').textContent = stage.guard;
     detail.querySelector('[data-workflow-who]').textContent = stage.who;
-    setDetailExpanded(false);
     if (detail.parentElement !== tabs[index].parentElement) tabs[index].parentElement.append(detail);
     tabs.forEach((tab, i) => {
       if (i === index) tab.setAttribute('aria-current', 'step');
@@ -242,11 +223,6 @@ export function bindHomeWorkflow(container) {
       rush = modeButton.dataset.workflowMode === 'rush';
       modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button === modeButton)));
       select(index);
-      return;
-    }
-    if (event.target.closest('[data-workflow-details-toggle]')) {
-      manualInteraction();
-      setDetailExpanded(expandedDetail.hidden);
       return;
     }
     const control = event.target.closest('[data-workflow-action]');

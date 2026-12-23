@@ -49,23 +49,16 @@ async function expectStage(work, index, rush = false) {
   await expect(detail).toBeVisible();
   await expect(detail).toContainText(`Stage ${index + 1} of 7`);
   await expect(detail.locator('[data-workflow-title]')).toHaveText(stage.name);
-  await expect(detail.locator('[data-workflow-what]')).toContainText(copy.what);
-  await expect(detail.locator('[data-workflow-guard]')).toContainText(copy.guard);
-  const toggle = detail.locator('[data-workflow-details-toggle]');
-  await expect(toggle).toHaveText('Read more');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(detail.locator('[data-workflow-what]')).toBeHidden();
-  await expect(detail.locator('[data-workflow-guard]')).toBeHidden();
   for (const kind of ['what', 'guard']) {
-    const summary = detail.locator(`[data-workflow-${kind}-summary]`);
-    await expect(summary).toBeVisible();
-    const text = (await summary.textContent()).trim();
-    expect(text.length).toBeGreaterThan(0);
-    expect(text.length).toBeLessThan(copy[kind].length);
+    const description = detail.locator(`[data-workflow-${kind}]`);
+    await expect(description).toBeVisible();
+    await expect(description).toHaveText(copy[kind]);
   }
+  await expect(detail.locator('[data-workflow-details-toggle]')).toHaveCount(0);
+  await expect(detail.getByRole('button', { name: /Read more|Show less/i })).toHaveCount(0);
   const guardLeads = await detail.evaluate(element => {
-    const guard = element.querySelector('[data-workflow-guard-summary]').getBoundingClientRect();
-    const what = element.querySelector('[data-workflow-what-summary]').getBoundingClientRect();
+    const guard = element.querySelector('[data-workflow-guard]').getBoundingClientRect();
+    const what = element.querySelector('[data-workflow-what]').getBoundingClientRect();
     return guard.top < what.top || (guard.top === what.top && guard.left < what.left);
   });
   expect(guardLeads).toBe(true);
@@ -76,21 +69,6 @@ async function expectStage(work, index, rush = false) {
   const rushTag = detail.locator('[data-workflow-rush-tag]');
   if (rush) await expect(rushTag).toBeVisible();
   else await expect(rushTag).toBeHidden();
-}
-
-async function expandStage(work, index, rush, activate) {
-  const stage = stageCopy[index];
-  const copy = { ...stage, ...(rush ? rushCopy[stage.id] : {}) };
-  const detail = work.locator('[data-workflow-detail]');
-  const toggle = detail.locator('[data-workflow-details-toggle]');
-  await activate(toggle);
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(toggle).toHaveText('Show less');
-  for (const kind of ['what', 'guard']) {
-    const expanded = detail.locator(`[data-workflow-${kind}]`);
-    await expect(expanded).toBeVisible();
-    await expect(expanded).toHaveText(copy[kind]);
-  }
 }
 
 async function expectNoOverflow(page, work) {
@@ -113,7 +91,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(navigation.getByRole('button', { name: 'Work Process', exact: true })).toHaveCount(0);
       const profile = page.locator('#about-card');
       const work = profile.locator('[data-home-workflow]');
-      await expect(work.getByRole('heading', { name: 'How I run a job', exact: true })).toBeVisible();
+      await expect(work.getByRole('heading', { name: 'Work Process', exact: true })).toBeVisible();
       await expect(work.locator('[data-workflow-stage]')).toHaveCount(7);
       await expect(work.locator('[data-workflow-field], [data-workflow-label], [data-workflow-card-details]')).toHaveCount(0);
       await expect(work.getByText(footnote, { exact: true })).toBeVisible();
@@ -140,7 +118,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       for (let index = 0; index < stageCopy.length; index++) {
         await activate(stageButton(work, index));
         await expectStage(work, index);
-        await expandStage(work, index, false, activate);
       }
       await expect(work.locator('[data-workflow-detail]')).toHaveAttribute('aria-live', 'polite');
 
@@ -150,15 +127,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       for (let index = 0; index < stageCopy.length; index++) {
         await activate(stageButton(work, index));
         await expectStage(work, index, true);
-        await expandStage(work, index, true, activate);
       }
       await activate(stageButton(work, 4));
       await expectStage(work, 4, true);
-      await expandStage(work, 4, true, activate);
       await activate(mode('regular'));
       await expectStage(work, 4);
-      await expandStage(work, 4, false, activate);
-      await activate(work.locator('[data-workflow-details-toggle]'));
       await expectStage(work, 4);
       if (viewport.width !== 390) {
         await stageButton(work, 0).focus();
@@ -227,6 +200,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await activate(page.locator('#reading-toggle'));
       const reading = profile.locator('ol[data-workflow-reading]');
       await expect(reading).toBeVisible();
+      await expect(profile.locator('.home-workflow-reading').getByRole('heading', { name: 'Work Process', exact: true })).toBeVisible();
       await expect(profile.locator('.home-workflow-reading .workflow-footnote')).toHaveText(footnote);
       await expect(profile.locator('.home-workflow-reading .workflow-footnote')).toBeVisible();
       await expect(reading.locator(':scope > li')).toHaveCount(7);

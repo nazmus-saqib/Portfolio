@@ -236,7 +236,7 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(about.locator('.professional-personal-links')).toHaveCount(0);
   await expect(about.getByRole('button', { name: 'My story: Bangladesh to Canada', exact: true })).toHaveCount(0);
   await expect(workGraphic).toHaveJSProperty('tagName', 'SECTION');
-  await expect(workGraphic.getByRole('heading', { level: 2, name: 'How I run a job', exact: true })).toBeVisible();
+  await expect(workGraphic.getByRole('heading', { level: 2, name: 'Work Process', exact: true })).toBeVisible();
   await expect(workGraphic.locator('[data-workflow-stage]')).toHaveCount(7);
   await expect(workGraphic.getByText('Tracked in Trello', { exact: true })).toBeVisible();
   await expect(workGraphic.locator('[data-workflow-label], [data-workflow-field]')).toHaveCount(0);

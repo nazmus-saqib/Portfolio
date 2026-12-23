@@ -200,21 +200,6 @@
   font-size: .8rem;
 }
 .workflow-who strong { font-weight: 650; }
-.workflow-read-more {
-  justify-self: start;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 4px 8px;
-  margin-left: -8px;
-  border-radius: 6px;
-  color: #0D6296;
-  font-size: .8rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.workflow-read-more:hover { background: #E7F3FC; }
-.workflow-detail-expanded { color: var(--ink); font-size: .88rem; }
 .workflow-tracked {
   display: inline-flex;
   align-items: center;

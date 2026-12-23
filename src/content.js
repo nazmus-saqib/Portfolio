@@ -323,7 +323,7 @@ export const careerStops = [
 export const SHOW_MONTHLY_PROJECTS = false;
 
 export const workflow = {
-  heading: 'How I run a job',
+  heading: 'Work Process',
   intro: 'I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.',
   previousOverview: 'At Identify BDA, I coordinate marketing, promotional and print jobs, from client requests through delivery and invoicing follow-up. I clarify product specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and negotiate costs and production timelines with local and overseas vendors. I coordinate design work and client approvals, select suppliers, and arrange pickup, courier or local same-day delivery. I track every stage and risk in Trello, verify supplier invoices, and keep job details ready for the accounts team.',
   stats: [
@@ -338,73 +338,54 @@ export const workflow = {
   stages: [
     {
       id: 'hold', short: 'Quoted', name: 'Hold / Quoted',
-      summary: 'Clarify the request, compare vendor quotes and send pricing options.',
-      riskSummary: 'Confirm missing details and the real event date.',
       what: 'I clarify the quantity, size and deadline, compare vendor quotes and negotiate, then send the client options with pickup or delivery prices. Design estimates are included when needed.',
       guard: 'Details missing? I ask. Timeline too short? I call the client for the event date, so I know exactly how many days I have.',
       who: 'Client chooses an option',
       rush: {
-        summary: 'Confirm the event date and quote the rush charge separately.',
-        riskSummary: 'Verify the exact deadline before committing.',
         what: 'Same steps, plus a call to confirm the event date. The rush charge is shown separately in the quote.',
         guard: 'The exact date is known, so I know how many days the vendor has.',
       },
     },
     {
       id: 'processing', short: 'Order', name: 'Order processing',
-      summary: 'Reconfirm vendor timing and coordinate design approval.',
-      riskSummary: 'Secure a realistic timeline and artwork approval.',
       what: 'After approval I negotiate again so the vendor can meet the date. If design is needed, I brief the designer and take the client’s feedback back until they approve.',
       guard: 'A second negotiation on timing. Design is approved before production starts.',
       who: 'Client approves the quote and design',
       rush: {
-        summary: 'Reconfirm timing and arrange local same-day delivery.',
-        riskSummary: 'Match the delivery method to the remaining time.',
         what: 'After approval I negotiate again for timing. I avoid slow courier delivery and plan local same-day delivery instead.',
         guard: 'Delivery is chosen by the deadline: courier or local same-day.',
       },
     },
     {
       id: 'production', short: 'Production', name: 'Production',
-      summary: 'Choose the vendor and send the job for production.',
-      riskSummary: 'Verify the vendor’s price and deadline commitment.',
       what: 'I choose the vendor on price and on their commitment to the deadline, then send them the job.',
       guard: 'The vendor is chosen on their date commitment, not on price alone.',
       who: 'Vendor produces',
     },
     {
       id: 'finishing', short: 'Finishing', name: 'Finishing',
-      summary: 'Follow up on finishing and update Trello.',
-      riskSummary: 'Check progress and flag delays early.',
       what: 'I follow up by email, call or the vendor portal, and keep the Trello card current while the job is almost done.',
       guard: 'Status is checked until the job is complete, so there are no surprises.',
       who: 'Vendor finishes',
     },
     {
       id: 'delivery', short: 'Ready', name: 'Ready for delivery or pickup',
-      summary: 'Send pickup, delivery or tracking details once ready.',
-      riskSummary: 'Confirm completion before notifying the client.',
       what: 'Once the vendor confirms the job is complete, I email the client the pickup details, the delivery time or the tracking numbers.',
       guard: 'I only tell the client after the vendor confirms the job is complete.',
       who: 'Client picks up or receives',
       rush: {
-        summary: 'Send pickup details or the same-day delivery time.',
         what: 'Once the vendor confirms it is complete, I email the pickup details or the same-day delivery time.',
         guard: 'Same rule: I tell the client only when the job is complete.',
       },
     },
     {
       id: 'invoicing', short: 'Invoice', name: 'Invoicing',
-      summary: 'Complete the Trello card and verify supplier invoices.',
-      riskSummary: 'Clear missing details and resolve price discrepancies.',
       what: 'I complete the card (quantity, vendor, cost, sell price, delivery) and check the supplier’s invoice against the quote.',
       guard: 'The Missing info label blocks invoicing. Price differences go to the vendor, with accounts.',
       who: 'Accounts sends the invoice',
     },
     {
       id: 'payable', short: 'Payment', name: 'Payment follow-up',
-      summary: 'Follow up with clients on outstanding payments.',
-      riskSummary: 'Track open payments until cleared.',
       what: 'Accounts manages payments. I email clients to clear what is still owed.',
       guard: 'Open payments are followed up until they are cleared.',
       who: 'Accounts and I follow up',
@@ -415,7 +396,6 @@ export const workflow = {
   ui: {
     stage: 'Stage', of: 'of', what: 'What I do', guard: 'Risk guard', who: 'Who acts',
     jobCard: 'Job card', tracked: 'Tracked in Trello',
-    readMore: 'Read more', showLess: 'Show less',
     stages: 'Workflow stages',
     mode: 'Job type', regular: 'Regular job', rush: 'Rush job',
     play: 'Play', pause: 'Pause', replay: 'Replay',
