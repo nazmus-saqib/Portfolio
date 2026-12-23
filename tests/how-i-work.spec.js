@@ -179,8 +179,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await activate(issuesOuter.locator(':scope > summary'));
       await expect(issues.first()).toBeHidden();
       await activate(issuesOuter.locator(':scope > summary'));
-      for (const issue of await issuesOuter.locator('details[data-work-issue][open]').all()) {
-        await activate(issue.locator('summary'));
+      for (const issue of await issues.all()) {
+        if (await issue.evaluate(element => element.open)) await activate(issue.locator('summary'));
       }
       await expect(issuesOuter.locator('details[data-work-issue][open]')).toHaveCount(0);
 

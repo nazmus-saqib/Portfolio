@@ -101,7 +101,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(stages.last()).toContainText('Open payments are followed up until they are cleared.');
   const stats = page.locator('.static-evidence > li');
   await expect(stats).toHaveCount(4);
-  await expect(page.locator('.professional-availability')).toHaveText('Open to project and operations coordinator roles');
+  await expect(page.locator('.professional-availability')).toHaveCount(0);
   for (const [index, stat] of workflow.stats.entries()) {
     await expect(stats.nth(index)).toContainText(stat.detail);
   }

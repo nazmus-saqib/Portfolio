@@ -209,7 +209,7 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
   await expect(professionalCopy).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
-  await expect(about.locator('.professional-availability')).toHaveText('Open to project and operations coordinator roles');
+  await expect(about.locator('.professional-availability')).toHaveCount(0);
   const evidence = about.locator('.professional-evidence > li');
   await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$2,000–$12,000', '$55,000']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([

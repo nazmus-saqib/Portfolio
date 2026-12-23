@@ -587,7 +587,6 @@ export const workflow = {
 
 export const professionalSummary = {
   headline: 'Project & Operations Coordinator',
-  availability: 'Open to project and operations coordinator roles',
   body: workflow.intro,
   background: 'My background includes UX design, on-site technical support and project management training.',
   qualifications: [

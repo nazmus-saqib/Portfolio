@@ -18,7 +18,6 @@ export function renderProfessionalOverview({ aboutMe, professionalSummary, readi
   return `<section class="professional-overview" aria-label="Quick professional overview">
     <h1 id="about-title">${esc(aboutMe.name)}</h1>
     <p class="professional-position">${esc(professionalSummary.headline)}</p>
-    <p class="professional-availability">${esc(professionalSummary.availability)}</p>
     <p class="professional-summary">${esc(workflow.intro)}</p>
     <div id="home-workflow-slot" tabindex="-1">${renderHomeWorkflow({ reading })}</div>
     <ul class="professional-evidence" aria-label="Professional highlights">

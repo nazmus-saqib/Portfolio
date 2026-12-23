@@ -18,8 +18,7 @@ function replaceGeneratedBlock(html, name, markup) {
 // Keep the checked-in no-JavaScript HTML and every Vite-served copy aligned
 // with the same workflow data and plain list used by the Profile view.
 export function syncStaticWorkflow(html) {
-  const overview = `          <p class="professional-availability">${escapeHtml(professionalSummary.availability)}</p>
-          <p class="static-summary">${escapeHtml(workflow.intro)}</p>
+  const overview = `          <p class="static-summary">${escapeHtml(workflow.intro)}</p>
           <section id="static-workflow" aria-labelledby="static-workflow-title">
             <h2 id="static-workflow-title">${escapeHtml(workflow.heading)}</h2>
             ${renderWorkflowReading()}
