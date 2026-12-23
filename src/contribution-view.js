@@ -32,10 +32,10 @@ const contributionThemes = {
     { title: 'Keep track of open issues', icon: 'plan', takeaway: 'Record what’s fixed and pass open issues to the support team.' },
   ],
   identify: [
-    { title: 'Clarify requirements and approvals', icon: 'people', takeaway: 'Make sure the team has the client’s approval before production.' },
+    { title: 'Coordinate creative briefs and approvals', icon: 'people', takeaway: 'Align designers with the client’s brief, coordinate feedback, and obtain the client’s approval before production.' },
     { title: 'Compare supplier options', icon: 'plan', takeaway: 'Show management which suppliers can do the job, what they charge and when they can deliver.' },
-    { title: 'Catch problems early', icon: 'research', takeaway: 'Flag anything that could delay the order and agree on the next step.' },
-    { title: 'Keep people up to date', icon: 'clarity', takeaway: 'Share the order details management and the admin team need.' },
+    { title: 'Catch problems early', icon: 'research', takeaway: 'Flag anything that could delay the project and agree on the next step.' },
+    { title: 'Keep people up to date', icon: 'clarity', takeaway: 'Share the project details management and the admin team need.' },
   ],
 };
 

@@ -218,7 +218,7 @@ test('About Me opens at the start of the road with the focused Home overview', a
   await expect(about.locator('.professional-position')).toHaveText('Project & Operations Coordinator');
   await expect(page.locator('.header-actions .resume-link')).toBeVisible();
   const professionalCopy = about.locator('.professional-summary');
-  await expect(professionalCopy).toHaveText('I take client orders from the initial quote request to payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
+  await expect(professionalCopy).toHaveText('At Identify BDA, a marketing agency, I coordinate marketing and promotional projects from the initial client brief through delivery and payment follow-up. I clarify requirements and deadlines, brief designers, coordinate creative revisions and client approvals, compare supplier quotes, and track each project in Trello. A card only moves forward when its risks are cleared.');
   await expect(about.locator('.professional-availability')).toHaveCount(0);
   const evidence = about.locator('.professional-evidence > li');
   await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$2,000–$12,000', '$55,000']);

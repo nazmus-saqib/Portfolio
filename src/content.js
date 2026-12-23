@@ -138,7 +138,7 @@ export const experience = [
     period: 'Oct 2024–present',
     title: 'Project Coordinator',
     company: 'Identify BDA · Canada',
-    description: 'I work with clients, colleagues, and 20+ suppliers to take jobs from requirements and quotes through artwork approval, production, delivery, and billing follow-up.',
+    description: 'I coordinate marketing and promotional projects with clients, designers, colleagues and 20+ suppliers, from requirements and quotations through creative approvals, production, delivery and billing follow-up.',
   },
   {
     period: 'Mar 2023–Present',
@@ -308,9 +308,9 @@ export const careerStops = [
     location: 'Canada',
     employment: 'Full-time · Permanent',
     headline: 'Turn the plan into progress.',
-    story: 'As a Project Coordinator, I clarify specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and coordinate client design approvals. I compare vendor prices, capabilities, stock and lead times and select the vendor based on their commitment to the order. I discuss trade-offs with management and escalate commercial decisions when needed. I move each Trello card through seven lists as work progresses, record risks in card descriptions, and use Excel to track work and compare quotes. I follow up on production, arrange pickup or delivery, check supplier invoices and keep records ready for the accounts team, which owns invoicing and payment administration.',
+    story: 'As a Project Coordinator at Identify BDA, a marketing agency, I coordinate marketing and promotional projects, clarify client briefs, specifications and event deadlines, and prepare regular, rush and custom quotes. I brief designers, coordinate creative revisions from client feedback and obtain final design approvals. I compare vendor prices, capabilities, stock and lead times and select the vendor based on their commitment to the project. I discuss trade-offs with management and escalate commercial decisions when needed. I move each Trello card through seven lists as work progresses, record risks in card descriptions, and use Excel to track work and compare quotes. I follow up on production, arrange pickup or delivery, check supplier invoices and keep records ready for the accounts team, which owns invoicing and payment administration.',
     highlights: [
-      'Clarify client requirements, quantities, artwork, timing and acceptance needs; coordinate designer revisions and obtain final client approval before releasing work to suppliers.',
+      'Clarify client briefs, deliverables, quantities, timing and acceptance needs. Engage designers, coordinate creative revisions and obtain final client approval before releasing work to suppliers.',
       'Compare supplier quotations, capabilities, stock and lead times. Negotiate pricing, confirm delivery commitments, and select the vendor, bringing commercial trade-offs to management when needed.',
       'Track seven Trello workflow lists and use labels for missing information, rush orders and delivery status. Record risk concerns in card descriptions and coordinate mitigation or escalation with suppliers and management.',
       'Confirm pickup or delivery with clients, keep sell price, delivery charges and quantities ready for accounts, check supplier invoices for discrepancies, and follow up with clients on outstanding payments.',
@@ -324,7 +324,7 @@ export const SHOW_MONTHLY_PROJECTS = false;
 
 export const workflow = {
   heading: 'Work Process',
-  intro: 'I take client orders from the initial quote request to payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.',
+  intro: 'At Identify BDA, a marketing agency, I coordinate marketing and promotional projects from the initial client brief through delivery and payment follow-up. I clarify requirements and deadlines, brief designers, coordinate creative revisions and client approvals, compare supplier quotes, and track each project in Trello. A card only moves forward when its risks are cleared.',
   previousOverview: 'At Identify BDA, I coordinate marketing, promotional and print jobs, from client requests through delivery and invoicing follow-up. I clarify product specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and negotiate costs and production timelines with local and overseas vendors. I coordinate design work and client approvals, select suppliers, and arrange pickup, courier or local same-day delivery. I track every stage and risk in Trello, verify supplier invoices, and keep job details ready for the accounts team.',
   stats: [
     { id: 'clients', value: '25+', label: 'Clients supported', detail: 'Identify BDA' },
@@ -339,7 +339,7 @@ export const workflow = {
   stages: [
     {
       id: 'hold', short: 'Quoted', name: 'Hold / Quoted',
-      what: 'I clarify the quantity, size and deadline, compare vendor quotes and negotiate, then send the client options with pickup or delivery prices. Design estimates are included when needed.',
+      what: 'I clarify the client’s brief, deliverables, specifications, quantities and deadline, compare vendor quotes and negotiate pricing, then send options with design, pickup and delivery estimates when needed.',
       guard: 'Details missing? - I ask.\nTimeline too short? - I call the client for the event date, so I know exactly how many days I have.',
       who: 'Client chooses an option',
       rush: {
@@ -349,23 +349,23 @@ export const workflow = {
     },
     {
       id: 'processing', short: 'Order', name: 'Order processing',
-      what: 'After approval I negotiate again so the vendor can meet the date. If design is needed, I brief the designer and take the client’s feedback back until they approve.',
-      guard: 'A second negotiation on timing. Design is approved before production starts.',
+      what: 'After quote approval I negotiate again with suppliers to meet the deadline. When design is needed, I brief designers, coordinate client feedback and creative revisions, and obtain final design approval.',
+      guard: 'Confirm supplier timing and client design approval before production starts.',
       who: 'Client approves the quote and design',
       rush: {
-        what: 'After approval I negotiate again for timing. I avoid slow courier delivery and plan local same-day delivery instead.',
+        what: 'After approval I reconfirm supplier timing, coordinate design feedback and approvals when needed, and plan local same-day delivery if courier transit would miss the deadline.',
         guard: 'Delivery is chosen by the deadline: courier or local same-day.',
       },
     },
     {
       id: 'production', short: 'Production', name: 'Production',
-      what: 'I choose the vendor on price and on their commitment to the deadline, then send them the job.',
+      what: 'I select the supplier based on price, capability and commitment to the deadline, then send the approved project specifications and artwork for production.',
       guard: 'The vendor is chosen on their date commitment, not on price alone.',
       who: 'Vendor produces',
     },
     {
       id: 'finishing', short: 'Finishing', name: 'Finishing',
-      what: 'I follow up by email, call or the vendor portal, and keep the Trello card current while the job is almost done.',
+      what: 'I follow up with suppliers by email, phone or vendor portal and keep the Trello card current as work nears completion.',
       guard: 'Status is checked until the job is complete, so there are no surprises.',
       who: 'Vendor finishes',
     },

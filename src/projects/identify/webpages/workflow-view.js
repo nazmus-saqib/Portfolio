@@ -9,7 +9,7 @@ const workflowStages = [
 export function renderIdentifyWorkflow() {
   return `<figure class="identify-workflow-preview" aria-label="From request to delivery">
     <ol class="identify-workflow-stages" aria-label="Coordination workflow">${workflowStages.map(stage => `<li class="identify-workflow-stage${stage.label === 'Deliver' ? ' is-delivery' : ''}"><span class="identify-workflow-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${stage.symbol}</svg></span><span class="identify-workflow-label">${stage.label.replaceAll('&', '&amp;')}</span></li>`).join('')}</ol>
-    <figcaption>When a job needed artwork, I looked for suppliers while working with designers on the client’s feedback. Once the client approved the artwork and we confirmed the specs, I sent the job to production. I track these handoffs across seven Trello lists and move each card as its current stage is complete.</figcaption>
+    <figcaption>When a marketing project needed artwork, I looked for suppliers while working with designers on the client’s feedback. Once the client approved the artwork and we confirmed the specs, I sent the job to production. I track these handoffs across seven Trello lists and move each card as its current stage is complete.</figcaption>
     <button type="button" class="button button-secondary identify-workflow-link" data-open-home-workflow>Explore the seven Trello stages</button>
   </figure>`;
 }
