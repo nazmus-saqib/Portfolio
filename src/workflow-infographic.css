@@ -179,6 +179,7 @@
   background: #E8F5EC;
   color: var(--workflow-green);
 }
+.workflow-risk-guard p, .workflow-reading-list p > span { white-space: pre-line; }
 .workflow-risk-guard strong { font-size: .82rem; font-weight: 700; }
 .workflow-what {
   color: var(--ink);

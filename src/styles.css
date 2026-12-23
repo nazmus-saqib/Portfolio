@@ -182,9 +182,26 @@ summary::-webkit-details-marker { display: none; }
 .contact-panel .button { margin-top: 9px; width: 100%; }
 .contact-email { display: block; font-size: 1rem; margin-top: 26px; color: #1072AE; }
 .copy-email { font-size: .875rem; color: #526E82; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 25px; padding-top: 22px; margin-top: 18px; border-top: 1px solid #D2E6F2; }
-.contact-links a { display: flex; align-items: center; gap: 8px; font-size: .875rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 22px; margin-top: 18px; border-top: 1px solid var(--line); }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--contact-border);
+  border-radius: 9px;
+  color: var(--contact-color);
+  background: var(--contact-background);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.contact-link--resume { --contact-color: #A13D46; --contact-background: #FFF1F2; --contact-border: #EBC6CB; --contact-hover: #FBE3E6; }
+.contact-link--github { --contact-color: #453B65; --contact-background: #F3EFFA; --contact-border: #DCD2EF; --contact-hover: #E9E0F6; }
+.contact-link--linkedin { --contact-color: #0A5D9B; --contact-background: #EAF4FC; --contact-border: #B7D8EE; --contact-hover: #DCECF9; }
+.contact-links a:hover { background: var(--contact-hover); }
 .contact-links svg { width: 13px; height: 13px; }
+.contact-links .contact-link-icon { width: 19px; height: 19px; }
 .reading-mode .experience-layout { grid-template-columns: minmax(0, 1fr); }
 .reading-mode .world-pane { display: none; }
 .reading-mode .sidebar { border: 0; }

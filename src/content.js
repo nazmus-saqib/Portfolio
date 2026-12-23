@@ -324,7 +324,7 @@ export const SHOW_MONTHLY_PROJECTS = false;
 
 export const workflow = {
   heading: 'Work Process',
-  intro: 'I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.',
+  intro: 'I take client orders from the initial quote request to payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.',
   previousOverview: 'At Identify BDA, I coordinate marketing, promotional and print jobs, from client requests through delivery and invoicing follow-up. I clarify product specifications, quantities and event deadlines, prepare regular, rush and custom quotes, and negotiate costs and production timelines with local and overseas vendors. I coordinate design work and client approvals, select suppliers, and arrange pickup, courier or local same-day delivery. I track every stage and risk in Trello, verify supplier invoices, and keep job details ready for the accounts team.',
   stats: [
     { id: 'clients', value: '25+', label: 'Clients supported', detail: 'Identify BDA' },
@@ -340,7 +340,7 @@ export const workflow = {
     {
       id: 'hold', short: 'Quoted', name: 'Hold / Quoted',
       what: 'I clarify the quantity, size and deadline, compare vendor quotes and negotiate, then send the client options with pickup or delivery prices. Design estimates are included when needed.',
-      guard: 'Details missing? I ask. Timeline too short? I call the client for the event date, so I know exactly how many days I have.',
+      guard: 'Details missing? - I ask.\nTimeline too short? - I call the client for the event date, so I know exactly how many days I have.',
       who: 'Client chooses an option',
       rush: {
         what: 'Same steps, plus a call to confirm the event date. The rush charge is shown separately in the quote.',

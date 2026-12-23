@@ -30,6 +30,12 @@ test('contact links open visible email options, keep the background inert, and r
   await openContact(page, baseURL);
   const contactLinks = page.locator('.contact-links');
   await expect(contactLinks.locator('a')).toHaveText(['Résumé', 'GitHub', 'LinkedIn']);
+  await expect(contactLinks.locator('a > .contact-link-icon')).toHaveCount(3);
+  const colors = await contactLinks.locator('a').evaluateAll(links =>
+    links.map(link => getComputedStyle(link).backgroundColor));
+  expect(new Set(colors).size).toBe(3);
+  await expect(contactLinks.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/nazmus-saqib');
+  await expect(contactLinks.getByRole('link', { name: 'Résumé', exact: true })).toHaveAttribute('download', '');
   await expect(contactLinks.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/saqibpronet/');
   const trigger = contactTrigger(page);
   const dialog = dialogFor(page);

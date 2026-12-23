@@ -82,7 +82,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   await expect(page.getByRole('heading', { name: 'Molla Nazmus Saqib', exact: true })).toBeVisible();
   await expect(page.locator('.static-position')).toHaveText('Project & Operations Coordinator');
   const staticSummary = page.locator('p.static-summary');
-  await expect(staticSummary).toHaveText('I take client orders from the first quote request to final payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
+  await expect(staticSummary).toHaveText('I take client orders from the initial quote request to payment. I confirm what the client needs and the real deadline, compare vendor quotes, send options, manage production and delivery, and track every job on one Trello board. A card only moves forward when its risks are cleared.');
   const staticWorkflow = page.locator('#static-workflow ol[data-workflow-reading]');
   await expect(staticWorkflow).toBeVisible();
   await expect(page.locator('#static-workflow .workflow-footnote')).toHaveText(workflow.footnote);
@@ -96,7 +96,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
     await expect(item).toContainText(stage.what);
     await expect(item).toContainText(stage.guard);
   }
-  await expect(stages.first()).toContainText('Details missing? I ask.');
+  await expect(stages.first()).toContainText('Details missing? - I ask.');
   await expect(stages.nth(5)).toContainText('The Missing info label blocks invoicing.');
   await expect(stages.last()).toContainText('Open payments are followed up until they are cleared.');
   const stats = page.locator('.static-evidence > li');
