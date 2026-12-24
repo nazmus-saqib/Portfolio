@@ -17,17 +17,20 @@ export const retailHealthChecks = {
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
+    context: {
+      body: 'Over 11 on-site days at Old Navy Canada, I was the sole field technician checking checkout, network and back-office equipment. I coordinated incident triage and retesting with store staff, dispatch, Store Support and remote Level 2 and Network Support.',
+    },
+    challenge: 'Registers intermittently froze or dropped their connection, and payment terminals displayed “Lane Closed.” I had to isolate device faults from network issues while working around store activity.',
     workflowCover: {
-      title: 'Project overview',
+      title: 'Coordination & risk mitigation',
       steps: [
-        { action: 'Equipment checks', detail: 'Worked through a store-wide checklist, from checkout to the back office.' },
-        { action: 'Fault investigation', detail: 'Used staff reports and tested working parts to narrow down intermittent faults.' },
-        { action: 'Verification', detail: 'Asked staff to confirm fixes with live calls, test prints and checkout transactions.' },
+        { action: 'Incident triage', detail: 'I used staff reports and known-working parts to isolate faults. An offline register stayed down after a cable swap, so I replaced its Ethernet adapter and restarted it.' },
+        { action: 'Escalation and follow-up', detail: 'Store Support escalated a secondary connection outage to Network Support. I followed up on the outage and supplied photos for a replacement checkout stand.' },
+        { action: 'Service verification', detail: 'I tested the register through a full checkout, including the cash drawer. Store staff confirmed a test transaction after I installed the replacement stand.' },
       ],
     },
-    context: {
-      body: 'Over 11 on-site days, I checked store equipment and investigated checkout and payment faults. I was the sole field technician on site and worked around store activity.',
-    },
+    resultTitle: 'Checkout and payment functions verified',
+    result: 'The offline register came back online. Payments and receipt printing worked once the connection stabilized. I also tested eight handhelds and eight Zebra printers. Store Support helped resolve two printer faults, and the remaining two received replacement batteries.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Site', value: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario' },

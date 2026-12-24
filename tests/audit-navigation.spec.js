@@ -143,15 +143,14 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect(detail.locator('.case-cover-credit')).toHaveCount(0);
 
   const header = detail.locator('.case-header');
-  const brief = detail.locator(`#case-${id}-brief`);
   const heading = header.getByRole('heading', { level: 2, name: title, exact: true });
-  const graphic = brief.locator('.case-workflow-cover');
+  const graphic = detail.locator('.coordination-actions');
   await expect(heading).toBeVisible();
   await expect(graphic).toBeVisible();
-  await expect(graphic.getByRole('heading', { level: 4, name: 'Project overview', exact: true })).toBeVisible();
+  await expect(detail.getByRole('heading', { level: 3, name: 'Coordination & risk mitigation', exact: true })).toBeVisible();
   await expect(graphic.getByRole('listitem')).toHaveCount(3);
   expect(await graphic.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
-  const order = await detail.locator('.case-cover--photo, #dialog-title, .case-workflow-cover').evaluateAll(nodes =>
+  const order = await detail.locator('.case-cover--photo, #dialog-title, .coordination-actions').evaluateAll(nodes =>
     nodes.map(node => node.matches('.case-cover--photo') ? 'photo-banner' : node.id || 'overview-cards')
   );
   expect(order).toEqual(['photo-banner', 'dialog-title', 'overview-cards']);
@@ -163,10 +162,14 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect(facts).toContainText(/Level 2/i);
   await expect(detail).toContainText('Dynamic Infotech');
   const sectionLinks = header.locator('nav.case-section-links.case-study-navigation').getByRole('link');
-  await assertSectionLinkLabels(sectionLinks, ['The brief', 'Field work and results']);
+  await assertSectionLinkLabels(sectionLinks, ['The brief', 'Challenges', 'Coordination & risk', 'Outcomes', 'Field notes & photos']);
   await expect(sectionLinks.nth(0)).toHaveAttribute('href', `#case-${id}-brief`);
-  await expect(sectionLinks.nth(1)).toHaveAttribute('href', `#case-${id}-process`);
-  await assertCaseBlockOrder(detail, ['.case-header', `#case-${id}-brief`, `#case-${id}-process`]);
+  await expect(sectionLinks.nth(4)).toHaveAttribute('href', `#case-${id}-process`);
+  await expect(detail.locator('.coordination-section > h3')).toHaveText([
+    'The brief', 'The challenge & constraints', 'Coordination & risk mitigation', 'Outcome & deliverables',
+  ]);
+  await expect(detail.locator('.delivery-result-title')).toHaveText(/verified|three/i);
+  await assertCaseBlockOrder(detail, ['.case-header', `#case-${id}-brief`, `#case-${id}-constraints`, `#case-${id}-coordination`, `#case-${id}-deliverables`, `#case-${id}-process`]);
   const retiredSections = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => `#case-${id}-${suffix}`);
   await expect(detail.locator(retiredSections.join(', '))).toHaveCount(0);
   await expect(detail.locator('[data-study-step], [data-study-process], [data-study-process-select], [data-study-gallery], .study-process-note')).toHaveCount(0);
@@ -354,7 +357,7 @@ async function assertTaskPhotoSizing(detail) {
 
 async function assertFieldWidth(detail) {
   const overflowing = await detail.evaluate(dialog => {
-    const bounded = [document.documentElement, dialog, ...dialog.querySelectorAll('#dialog-content, .case-workflow-cover, .case-field-task, .case-field-task-work, .case-field-task-result, .case-work-photos-grid, .case-work-photos-grid figure')];
+    const bounded = [document.documentElement, dialog, ...dialog.querySelectorAll('#dialog-content, .coordination-actions, .case-field-task, .case-field-task-work, .case-field-task-result, .case-work-photos-grid, .case-work-photos-grid figure')];
     return bounded.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.id || node.className || node.tagName);
   });
   expect(overflowing).toEqual([]);
@@ -587,13 +590,12 @@ for (const width of [1440, 320]) {
   });
 }
 
-test('old field-service section bookmarks open and focus the first task', async ({ page, baseURL }) => {
+test('old field-service section bookmarks open and focus the field notes', async ({ page, baseURL }) => {
   test.setTimeout(75_000);
-  for (const { id, title, tasks } of fieldServiceCases) {
+  for (const { id, title } of fieldServiceCases) {
     const processHash = `#case-${id}-process`;
     const detail = page.getByRole('dialog', { name: title, exact: true });
-    const { id: firstTaskId, title: firstTitle } = tasks[0];
-    const firstTask = detail.locator(`#case-${id}-task-${firstTaskId}`).getByRole('heading', { level: 3, name: firstTitle, exact: true });
+    const notes = detail.locator(processHash).getByRole('heading', { level: 3, name: 'Field notes & photos', exact: true });
     const oldBookmarks = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => [id, suffix]);
     if (id === 'suzy-store-setup-lime-ridge-mall') {
       oldBookmarks.push(['retail-storage-installation', 'showcase'], ['suzy-store-setup', 'showcase']);
@@ -605,11 +607,11 @@ test('old field-service section bookmarks open and focus the first task', async 
       const url = new URL(page.url());
       expect(url.searchParams.get('ref')).toBe('bookmark');
       expect(url.searchParams.get('section')).toBe(suffix);
-      await expect(firstTask).toBeFocused();
+      await expect(notes).toBeFocused();
     }
     await page.reload();
     await expect(detail).toBeVisible();
-    await expect(firstTask).toBeFocused();
+    await expect(notes).toBeFocused();
   }
 });
 

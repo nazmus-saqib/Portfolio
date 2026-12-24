@@ -17,17 +17,20 @@ export const suzyStoreSetup = {
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
+    context: {
+      body: 'During a two-day visit to Suzy at Lime Ridge Mall, I installed checkout, network and back-office equipment. I worked with Store Tech Support to register three point-of-sale (POS) registers and with remote Level 2 support to restore the extender connection.',
+    },
+    challenge: 'The three registers needed network registration. The extender showed no signal during setup, so I needed remote support to isolate the connectivity issue within the two-day visit.',
     workflowCover: {
-      title: 'Project overview',
+      title: 'Coordination & risk mitigation',
       steps: [
-        { action: 'Checkout', detail: 'Prepared the registers for use on the store network.' },
-        { action: 'Connectivity', detail: 'Set up the network equipment that supported the store’s devices.' },
-        { action: 'Store equipment', detail: 'Worked across the sales floor and back office.' },
+        { action: 'Network setup', detail: 'I installed the switch, router and backup power in the rack, alongside the store’s communications and audio equipment.' },
+        { action: 'Incident resolution', detail: 'I coordinated register enrollment with Store Tech Support and investigated the extender’s missing signal with remote Level 2 support.' },
+        { action: 'Installation checks', detail: 'I confirmed that all three registers were connected and the extender was online. I also set up the manager’s workstation, printer and phones.' },
       ],
     },
-    context: {
-      body: 'During a two-day visit, I set up checkout, network, and back-office equipment. I worked with Store Tech Support to register three checkout registers and with remote Level 2 to resolve an extender connection issue.',
-    },
+    resultTitle: 'Three POS registers connected',
+    result: 'All three registers joined the store network and the extender came back online. I also installed the rack equipment, backup power, office devices, CCTV camera and counter during the visit.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },

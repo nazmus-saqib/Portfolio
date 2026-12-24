@@ -19,14 +19,14 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(identify.story).toMatch(/move each Trello card through seven lists.*record risks in card descriptions/i);
   expect(identify.story).toMatch(/check supplier invoices.*accounts team.*owns invoicing and payment administration/i);
   expect(project('identify').workingControls.items).toHaveLength(6);
-  expect(project('identify').workingControls.note).toMatch(/not a measured before\/after/i);
+  expect(project('identify').workingControls.note).toMatch(/approval.*production release.*delivery.*billing/i);
   expect(managementUpdate.fields).toHaveLength(5);
   expect(managementUpdate.note).toMatch(/reconstructed.*fictional/i);
 
   const supplier = caseData('supplier-coordination');
   const supplierActions = supplier.actions.map(action => action.body).join(' ');
   expect(supplierActions).toMatch(/stock.*CEO.*client approval.*pickup.*shipment/i);
-  expect(supplierActions).toMatch(/Management made the commercial decisions/i);
+  expect(supplier.ownership.map(item => item.body).join(' ')).toMatch(/Management made the commercial decisions/i);
   expect(supplier.examples).toHaveLength(2);
   expect(supplier.examples[0].body).toMatch(/final receipt.*unconfirmed/i);
   for (const example of supplier.examples) expect(example.body).not.toMatch(/[$£€]\s*\d|\b\d+\b|https?:\/\/|@/);
@@ -104,9 +104,9 @@ for (const width of [1440, 320]) {
 
     await page.goto(siteUrl(baseURL, 'identify'));
     const workingControls = page.locator('[data-working-controls]');
-    await expect(workingControls.getByRole('heading', { name: /prevent avoidable rework/i })).toBeVisible();
+    await expect(workingControls.getByRole('heading', { name: /Working controls/i })).toBeVisible();
     await expect(workingControls.locator('li')).toHaveCount(6);
-    await expect(workingControls).toContainText(/not a measured before\/after/i);
+    await expect(workingControls).toContainText(/approval.*production release.*delivery.*billing/i);
 
     await page.goto(siteUrl(baseURL, 'supplier-coordination'));
     await expect(page.locator('.coordination-examples article')).toHaveCount(2);
@@ -135,7 +135,7 @@ for (const width of [1440, 320]) {
       const data = caseData(id);
       await expect(page.locator('.coordination-result > p:not(.case-study-label)')).toHaveText(data.result);
       const evidence = page.locator('.coordination-evidence-note');
-      await expect(evidence.getByRole('heading', { name: 'Evidence boundary', exact: true })).toBeVisible();
+      await expect(evidence.getByRole('heading', { name: 'Open items', exact: true })).toBeVisible();
       await expect(evidence).toContainText(data.resultNote);
       await expect(page.locator('#project-dialog details, #project-dialog summary')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

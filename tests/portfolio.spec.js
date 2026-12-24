@@ -770,8 +770,8 @@ test('company project actions open details and return focus to the selected empl
   await exploreFlow.click();
   await expect(page.getByRole('dialog')).toContainText('Project Coordinator');
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('20+ external vendors');
-  await expect(dialog).toContainText(/briefed designers.*client feedback.*final client approval before production/i);
+  await expect(dialog).toContainText('20+ vendors');
+  await expect(dialog).toContainText(/brief designers.*client feedback.*approved artwork version.*production/i);
   await expect(dialog.locator('[data-working-controls]')).toContainText(/Confirmed specifications, dimensions and artwork version before production release/i);
   await page.locator('#dialog-close').click();
   await expect(exploreFlow).toBeFocused();
@@ -1155,7 +1155,7 @@ test('personal story, qualifications and tools remain in the portfolio data', ()
   const conference = projects.find(project => project.id === 'human-appeal-ris25-promotion');
   expect(JSON.stringify(conference)).toMatch(/Approximately \$55,000/i);
   expect(conference.approach.join(' ')).toMatch(/eight vendors over three weeks/i);
-  expect(conference.outcome).toMatch(/resolved.*backdrop-frame issue without delaying the conference/i);
+  expect(conference.outcome).toMatch(/resolve.*backdrop-frame issue without delaying the conference/i);
   expect(projects.find(project => project.id === 'identify').outcome).toMatch(/approximately 15 repeat clients/i);
 });
 

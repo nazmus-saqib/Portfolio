@@ -9,17 +9,14 @@ test('the Human Appeal case connects promotional materials to onsite support and
   await expect(dialog.locator('.case-summary')).toHaveCount(0);
   const brief = dialog.locator('#coordination-human-appeal-ris25-promotion-brief');
   await expect(brief.getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeVisible();
-  await expect(brief.getByRole('heading', { name: /^Understanding Client['’]s Requirements/ })).toHaveCount(0);
   const intro = brief.locator('p').first();
-  await expect(intro.locator('strong').first()).toHaveText(/^Understanding Client['’]s Requirements\.?$/);
-  await expect(intro).toHaveText(/Platinum Sponsor at RIS 2025.*marketing and promotional materials.*before the conference starts\.$/i);
+  await expect(intro).toHaveText(/Platinum Sponsor at RIS 2025.*Pixel 8.*55,000.*eight vendors in three weeks/i);
+  await expect(dialog.locator('.delivery-constraints')).toContainText(/fixed.*incorrect backdrop frame/i);
   const actions = dialog.locator('.coordination-actions');
-  await expect(actions.getByRole('listitem').first()).toContainText(/order requirements from Pixel 8.*event management agency/i);
-  await expect(actions).toContainText(/compared.*local and overseas vendors/i);
-  await expect(actions).toContainText(/sent the quote to Pixel 8/i);
-  await expect(actions).toContainText(/Pixel 8 on design requirements and artwork approval/i);
+  await expect(actions.getByRole('listitem').first()).toContainText(/order requirements with Pixel 8.*local and overseas quotes.*sent the quote to Pixel 8/i);
+  await expect(actions).toContainText(/design requirements and artwork approval through Pixel 8/i);
   await expect(actions).not.toContainText(/for Human Appeal Canada|for RIS 2025/i);
-  await expect(actions).toContainText(/internal accounts team.*billing/i);
+  await expect(actions).toContainText(/billing with our accounts team/i);
   const setup = actions.getByRole('listitem').filter({ hasText: /incorrect backdrop.frame/i });
   await expect(setup).toContainText(/supported booth setup/i);
   await expect(dialog.locator('.coordination-facts')).toContainText('8 vendors');
@@ -28,9 +25,8 @@ test('the Human Appeal case connects promotional materials to onsite support and
   await expect(dialog.getByRole('heading', { name: 'Who did what', exact: true })).toBeVisible();
   await expect(dialog.locator('.coordination-ownership dl')).toBeVisible();
   const ownership = dialog.locator('.coordination-ownership');
-  await expect(ownership).toContainText(/My contribution.*Pixel 8.*project closeout/i);
-  const approvals = ownership.locator('dl > div').filter({ hasText: 'Supplier decisions and artwork approval' });
-  await expect(approvals).toContainText(/management the supplier quotes.*decide.*artwork approval through Pixel 8/i);
+  await expect(ownership).toContainText(/Pixel 8.*initial request through project closeout/i);
+  await expect(ownership).toContainText(/Management selected suppliers.*Vendors produced.*onsite team installed/i);
   const tracker = dialog.locator('[data-coordination-template="task-tracker"]');
   await expect(tracker.getByRole('heading', { name: 'Task tracker template', exact: true })).toBeVisible();
   await expect(tracker.getByRole('region')).toBeVisible();
@@ -48,7 +44,7 @@ test('all coordination templates remain usable on a narrow phone without overflo
     await expect(caseStudy.locator('.case-summary, .case-study-label')).toHaveCount(0);
     const jumps = caseStudy.locator('.coordination-jumps a');
     const sections = caseStudy.locator('.coordination-section');
-    const labels = ['The brief', 'Actions and decisions', 'Result and reflection', 'Working templates'];
+    const labels = ['The brief', 'Challenges', 'Coordination & risk', 'Outcomes', 'Working templates'];
     await expect(jumps).toHaveCount(labels.length);
     for (const [index, label] of labels.entries()) {
       await expect(jumps.nth(index)).toHaveAccessibleName(label);
@@ -56,9 +52,13 @@ test('all coordination templates remain usable on a narrow phone without overflo
     expect(await jumps.evaluateAll(links => links.map(link => link.hash))).toEqual(
       await sections.evaluateAll(items => items.map(section => `#${section.id}`)),
     );
+    await expect(sections.locator(':scope > h3')).toHaveText([
+      'The brief', 'The challenge & constraints', 'Coordination & risk mitigation', 'Outcome & deliverables', 'Working templates',
+    ]);
+    await expect(caseStudy.locator('.coordination-actions > li')).toHaveCount(3);
     if (id === 'multi-city-event') {
       const brief = caseStudy.locator('#coordination-multi-city-event-brief > .case-study-prose > p').first();
-      await expect(brief).toHaveText(/two Canadian cities.*quotes by location.*approved artwork.*ready for collection/i);
+      await expect(brief).toHaveText(/two Canadian cities.*quotes.*artwork approvals.*production instructions/i);
     }
     for (const template of await page.locator('.coordination-template').all()) {
       const region = template.getByRole('region');

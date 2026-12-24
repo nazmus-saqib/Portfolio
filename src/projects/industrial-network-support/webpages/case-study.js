@@ -19,17 +19,20 @@ export const industrialNetworkSupport = {
   accent: '#EAF6FD',
   featured: false,
   richCaseStudy: {
+    context: {
+      body: 'During a two-day visit to Air Liquide Store, I was the sole on-site technician tracing Ethernet faults and installing new cabling. I coordinated the work with the client’s remote Level 2 team and site contact.',
+    },
+    challenge: 'Ports 1 and 6 showed no signal. A workstation and the dispatch desk also lost connectivity. The team needed to distinguish faults in the cable runs from a fault in the patch panel.',
     workflowCover: {
-      title: 'Project overview',
+      title: 'Coordination & risk mitigation',
       steps: [
-        { action: 'Existing cabling', detail: 'Checked the site’s Ethernet runs.' },
-        { action: 'Workstation and dispatch', detail: 'Investigated lost connections with Level 2 support.' },
-        { action: 'New TV', detail: 'Added a separate connection for the dining area.' },
+        { action: 'Incident diagnosis', detail: 'I traced both inactive ports with Level 2. We agreed to replace the affected wiring, and I installed a new Ethernet run and RJ45 wall jack.' },
+        { action: 'Cutover decision', detail: 'Level 2 and I traced the workstation fault to the patch panel. We agreed to bypass it for the workstation, Port 1 and the dispatch desk.' },
+        { action: 'Change documentation', detail: 'I moved all three connections directly to the switch, ran a separate cable for the dining-area TV and documented the changes for the site contact.' },
       ],
     },
-    context: {
-      body: 'I was the sole field technician on site during a two-day visit to trace connectivity faults and replace affected cabling. I worked with remote Level 2 support and the site contact.',
-    },
+    resultTitle: 'Three connections moved to the switch',
+    result: 'I completed the cutover, installed the new wall jack and added a dedicated Ethernet run for the TV. The site contact signed the service release after I documented the changes.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client site', value: 'Air Liquide Store, Hamilton' },

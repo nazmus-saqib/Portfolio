@@ -11,14 +11,13 @@ export function renderProjectHeader(project, { context = project.collaboration, 
   const isCoordination = Boolean(project.coordinationCaseStudy);
   const factClass = isCoordination ? 'coordination-facts' : project.richCaseStudy ? 'case-study-facts' : 'case-facts';
   const linkClass = isCoordination ? 'coordination-jumps' : 'case-study-navigation';
-  const managedLink = isCoordination ? '' : ' data-case-nav';
   return `<header class="case-header">
     <p class="case-eyebrow">${escapeHtml(eyebrow)}</p>
     <h2 id="dialog-title" tabindex="-1">${escapeHtml(project.title)}</h2>
     ${renderProjectTools(project)}
     <dl class="case-fact-cards ${factClass}">${facts.map(fact => `<div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`).join('')}</dl>
     <nav class="case-section-links ${linkClass}" aria-label="Case study sections">
-      ${sections.map(({ target, label }) => `<a${managedLink} href="#${escapeHtml(target)}">${escapeHtml(label)}</a>`).join('')}
+      ${sections.map(({ target, label }) => `<a data-case-nav href="#${escapeHtml(target)}">${escapeHtml(label)}</a>`).join('')}
     </nav>
   </header>`;
 }
