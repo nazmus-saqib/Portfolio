@@ -6,8 +6,8 @@ import { changeCoordination } from '../change-coordination/webpages/case-study.j
 
 export const coordinationProjects = [
   conference,
-  multiCityEvent,
   invoiceInvestigation,
-  supplierCoordination,
   changeCoordination,
+  supplierCoordination,
+  multiCityEvent,
 ];

@@ -1,5 +1,6 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource/instrument-serif/latin-400-italic.css';
+import { coordinationProjects } from './projects/coordination/index.js';
 import { aboutMe, careerStops, formatTenure, projects, professionalSummary } from './content.js';
 import { renderProjectCard, renderProjectDetail } from './project-view.js';
 import { bindStudyInteractions, focusStudySection } from './case-study-sections.js';
@@ -44,7 +45,7 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const contributionHoverPreference = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const latest = careerStops.length - 1;
 const projectCategories = [
-  { id: 'operations', label: 'Operations', items: projectsById(['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) },
+  { id: 'operations', label: 'Operations', items: coordinationProjects },
   { id: 'technical-support', label: 'Technical Support', items: projectsById(['suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks']) },
   { id: 'digital', label: 'Earlier digital work', items: projectsById(['ereturn', 'convay', 'signfy', 'biwta']) },
 ];

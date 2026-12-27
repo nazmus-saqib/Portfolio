@@ -4,10 +4,10 @@ import { careerStops, skills, workflow } from '../src/content.js';
 const siteUrl = (baseURL, project) => `${baseURL.replace(/\/?$/, '/')}?project=${project}`;
 const operationCases = [
   ['human-appeal-ris25-promotion', 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials'],
-  ['multi-city-event', 'Coordinating Multi-City Event Deliverables'],
   ['invoice-investigation', 'Investigating an Invoice Discrepancy'],
-  ['supplier-coordination', 'Coordinating Multiple Suppliers: From Requirements to Delivery'],
   ['change-coordination', 'Managing Project Risks, Changes & Delivery Dependencies'],
+  ['supplier-coordination', 'Coordinating Multiple Suppliers: From Requirements to Delivery'],
+  ['multi-city-event', 'Coordinating Multi-City Event Deliverables'],
 ];
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [

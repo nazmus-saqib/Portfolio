@@ -37,7 +37,7 @@ test('the Human Appeal case connects promotional materials to onsite support and
 test('all coordination templates remain usable on a narrow phone without overflowing the page', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const id of ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']) {
+  for (const id of ['human-appeal-ris25-promotion', 'invoice-investigation', 'change-coordination', 'supplier-coordination', 'multi-city-event']) {
     await page.goto(`${baseURL}?project=${id}`);
     const caseStudy = page.locator('[data-coordination-case]');
     await expect(caseStudy).toHaveAttribute('data-coordination-case', id);
@@ -130,7 +130,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   const categoryLinks = featured.getByRole('navigation', { name: 'Project categories' }).getByRole('link');
   await expect(categoryLinks).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
   const groups = [
-    ['operations', ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination']],
+    ['operations', ['human-appeal-ris25-promotion', 'invoice-investigation', 'change-coordination', 'supplier-coordination', 'multi-city-event']],
     ['technical-support', ['suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks']],
     ['digital', ['ereturn', 'convay', 'signfy', 'biwta']],
   ];

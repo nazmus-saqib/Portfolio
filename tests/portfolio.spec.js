@@ -408,10 +408,10 @@ test('Journey and the map show seven employers in reverse career order', async (
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
   const identifyProjectTitles = [
     'Promotional materials',
-    'Multi-city events',
     'Invoice discrepancy',
-    'Supplier coordination',
     'Project risks & changes',
+    'Supplier coordination',
+    'Multi-city events',
     'Request to delivery',
   ];
   await expect(page.locator('#company-card .project-chips button')).toHaveText(identifyProjectTitles);

@@ -2,14 +2,14 @@ import { test, expect } from '@playwright/test';
 import { careerStops, projects, professionalSummary, professionalTools } from '../src/content.js';
 import { managementUpdate } from '../src/career-context.js';
 
-const projectIds = ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks'];
+const projectIds = ['human-appeal-ris25-promotion', 'invoice-investigation', 'change-coordination', 'supplier-coordination', 'multi-city-event', 'identify', 'biwta', 'convay', 'signfy', 'ereturn', 'qare', 'odin', 'quantibly', 'mideast-fashion', 'suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks'];
 const project = id => projects.find(item => item.id === id);
 const caseData = id => project(id).coordinationCaseStudy;
 const siteUrl = (baseURL, id) => `${baseURL.replace(/\/?$/, '/')}?project=${id}`;
 
 test('the content audit preserves work classifications, decision ownership and evidence limits', () => {
   expect(projects.map(item => item.id)).toEqual(projectIds);
-  expect(projects.slice(0, 6).map(item => item.storyType)).toEqual(['case-study', 'case-study', 'case-study', 'workflow', 'workflow', 'overview']);
+  expect(projects.slice(0, 6).map(item => item.storyType)).toEqual(['case-study', 'case-study', 'workflow', 'workflow', 'case-study', 'overview']);
   expect(careerStops.find(stop => stop.id === 'identify').role).toBe('Project Coordinator');
   expect(professionalSummary.headline).toBe('Project & Operations Coordinator');
   const identify = careerStops.find(stop => stop.id === 'identify');

@@ -342,7 +342,7 @@ export const careerStops = [
       'Track seven Trello workflow lists and use labels for missing information, rush orders and delivery status. Record risk concerns in card descriptions and coordinate mitigation or escalation with suppliers and management.',
       'Confirm pickup or delivery with clients, keep sell price, delivery charges and quantities ready for accounts, check supplier invoices for discrepancies, and follow up with clients on outstanding payments.',
     ],
-    projectIds: ['human-appeal-ris25-promotion', 'multi-city-event', 'invoice-investigation', 'supplier-coordination', 'change-coordination', 'identify'],
+    projectIds: [...coordinationProjects.map(project => project.id), identifyProject.id],
   },
 ];
 
