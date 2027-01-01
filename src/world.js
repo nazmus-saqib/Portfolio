@@ -1,20 +1,19 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { createCharacter } from './character.js';
+import { createBeaver } from './beaver.js';
 
 // The entire little world is built from geometry. It loads without model services,
 // remote textures, or a second network request.
-export function createWorld({ container, onSelect = () => {}, onReady = () => {}, reducedMotion = false, stations, onArrival = () => {} }) {
+export function createWorld({ container, canvas = document.createElement('canvas'), homeMap = false, onSelect = () => {}, onReady = () => {}, reducedMotion = false, stations, onArrival = () => {} }) {
   const scene = new THREE.Scene();
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(THREE.MathUtils.clamp(window.devicePixelRatio || 1, 1.5, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const canvas = renderer.domElement;
   canvas.className = 'world-canvas';
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
@@ -268,13 +267,13 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   });
   const stationGroupsById = new Map(), hits = [], labels = [], markers = [];
   const targetMarkers = [];
-  const padOutline = new THREE.MeshBasicMaterial({color: 0x1072ae, transparent: true, opacity: 0.55, side: THREE.DoubleSide});
+  const padOutline = new THREE.MeshBasicMaterial({color: 0x1072ae, toneMapped:false, transparent: true, opacity: 0.55, side: THREE.DoubleSide});
   const homeMarker = cylinder(world, 0.41, 0.41, 0.025, routeStartPoint.x, 0.202, routeStartPoint.z, 'amber', 48);
   homeMarker.userData.station = -1;
   hits.push(homeMarker);
 
   stationData.forEach((station, index) => {
-    const group = new THREE.Group(); group.position.set(...station.position); group.scale.setScalar(0.78);
+    const group = new THREE.Group(); group.position.set(...station.position); group.scale.setScalar(.78);
     group.name = `workplace-${station.id}`;
     world.add(group); stationGroupsById.set(station.id, group);
     const platform = cylinder(group, 1.72, 1.72, 0.15, 0, 0.225, 0, 'pad', 64);
@@ -588,12 +587,12 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   tree(world, routeEndPoint.x + 0.55, routeEndPoint.z + 3.2, 0.68);
   if (stationData.length >= 4) tree(world, stationData[2].stop[0] + 1.1, -slabDepth / 2 + 0.75, 0.52);
 
-  // The reference-inspired character keeps the same walking rig and path controls.
-  const { person, personBody, leftLeg, rightLeg, leftArm, rightArm } = createCharacter();
+  // The beaver uses the same walking rig and path as the original guide.
+  const { person, personBody, leftLeg, rightLeg, greet, pose } = createBeaver();
   world.add(person);
-  person.scale.setScalar(1.30);
+  person.scale.setScalar(1.52);
 
-  // The sky-blue location halo stays under the person as he walks.
+  // The sky-blue location halo follows the beaver along the road.
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.39, 48), new THREE.MeshBasicMaterial({ color: palette.amber, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = 0.194; world.add(halo);
   // The character starts at the About Me end of the road.
@@ -602,7 +601,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
 
   const clock = new THREE.Clock();
   let frame, disposed = false, paused = false, exploring = false, activeIndex = -1;
-  let desiredYaw = idleYaw, walkPhase = 0, routeDistance = 0, walkTarget = null;
+  let desiredYaw = idleYaw, travelSpeed = 0, walkPhase = 0, routeDistance = 0, walkTarget = null;
   const pointer = new THREE.Vector2();
   const heldKeys = new Set();
   const projected = new THREE.Vector3();
@@ -647,32 +646,77 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     return size.width >= 480 && size.height > 300 ? 71 : 9;
   }
   function updateLabels() {
-    const topInset = labelTopInset(), bottomInset = footerInset();
+    // Use the space above the model for labels so they clear the character.
+    const topInset = 10, bottomInset = footerInset();
     const placements = [];
-    const narrow = size.width < 480 || size.height - bottomInset < 180;
-    const compact = size.width < 480 && size.height >= 205;
-    const positionLabel = (label, anchor, visible, verticalOffset = 0) => {
-      label.style.visibility = visible ? 'visible' : 'hidden';
+    const narrow = homeMap ? size.width < 390 || size.height < 350 : size.width < 670 || size.height < 420;
+    const compact = narrow && size.height >= 205;
+    const boardWidth = frameSize.x * size.width / (camera.right - camera.left);
+    if (homeMap) {
+      container.classList.toggle('small-board',boardWidth < 690);
+      container.classList.toggle('labels-only',!narrow && boardWidth < 528);
+    }
+    const positionLabel = (label, anchor, visible, verticalOffset = 0, horizontalOffset = 0) => {
+      label.hidden = !visible;
       if (!visible) return;
       projected.copy(anchor); world.localToWorld(projected); projected.project(camera);
       const halfWidth = label.offsetWidth / 2;
       const halfHeight = label.offsetHeight / 2;
       const x = compact
         ? (label === homeTarget ? halfWidth + 10 : size.width - halfWidth - 10)
-        : THREE.MathUtils.clamp((projected.x * 0.5 + 0.5) * size.width, halfWidth + 8, Math.max(halfWidth + 8, size.width - halfWidth - 8));
+        : THREE.MathUtils.clamp((projected.x * 0.5 + 0.5) * size.width + horizontalOffset, halfWidth + 8, Math.max(halfWidth + 8, size.width - halfWidth - 8));
       const lowest = Math.max(topInset + halfHeight, size.height - bottomInset - halfHeight);
       const y = compact ? 10 + halfHeight : THREE.MathUtils.clamp((-projected.y * 0.5 + 0.5) * size.height + verticalOffset, topInset + halfHeight, lowest);
       placements.push({ label, left: x, top: y, width: label.offsetWidth, height: label.offsetHeight });
     };
     homeTarget.hidden = size.width < 44 || size.height < 44;
     homeTarget.setAttribute('aria-pressed', String(activeIndex === -1));
-    positionLabel(homeTarget, homeAnchor, !homeTarget.hidden, 45);
+    positionLabel(homeTarget, homeAnchor, !homeTarget.hidden, 45, -36);
     stationData.forEach((station, index) => {
       const label = labels[index];
+      if (station.id === 'ups' && homeMap) {
+        const number = String(station.journeyNumber).padStart(2,'0');
+        const name = boardWidth < 528 && !narrow ? 'UPS Store' : station.name;
+        label.querySelector('.world-label-name').textContent = `${number} ${name}`;
+      }
       label.classList.toggle('is-active', index === activeIndex);
       label.setAttribute('aria-pressed', String(index === activeIndex));
-      positionLabel(label, station.labelAnchor, !narrow || (activeIndex === index && size.height >= 155), station.side > 0 ? 29 : -18);
+      // Offset labels away from the two bends in the road and the end platform.
+      const lower = station.side > 0;
+      const dx = {identify:20, dynamic:-46, synesis:-8, iquantile:-26, innovibiz:8}[station.id] ?? (lower ? -10 : -34);
+      const dy = station.id === 'iquantile' ? 28 : lower ? 37 : -42;
+      positionLabel(label, station.labelAnchor, !narrow || (activeIndex === index && size.height >= 155), dy, dx);
     });
+
+    // Place each name in the empty space just beyond its station, scaled
+    // to the board rather than the viewport. Keep sightlines down the road.
+    if (homeMap && !narrow && boardWidth < 720) {
+      const scale = size.width / (camera.right - camera.left);
+      const width = boardWidth;
+      const centre = size.height / 2 + (camera.top + camera.bottom - frameCenter.y * 2) * scale / 2;
+      const rise = Math.max(.078 * width, labels[0].offsetHeight + 6);
+      const first = Math.max(centre - .103 * width, 9 + labels[0].offsetHeight / 2 + rise * 3);
+      // Give the four lower labels more room on narrow desktop maps.
+      const tight = width < 455;
+      const anchors = [
+        [tight ? -.36 : -.314, centre + .251 * width],
+        [-.38, first],
+        [tight ? -.095 : -.073, centre + .178 * width],
+        [-.198, first - rise],
+        [tight ? .19 : .169, centre + (tight ? .145 : .128) * width],
+        [-.016, first - rise * 2],
+        [.393, centre + (tight ? 0 : .023 * width)],
+        [.19, first - rise * 3],
+      ];
+      placements.forEach((item, i) => {
+        const [x, y] = anchors[i];
+        item.left = THREE.MathUtils.clamp(size.width / 2 + width * x, item.width/2+6, size.width-item.width/2-6);
+        item.top = THREE.MathUtils.clamp(y, item.height/2+8, size.height-item.height/2-8);
+        item.label.style.left = `${item.left}px`;
+        item.label.style.top = `${item.top}px`;
+      });
+      return;
+    }
 
     const placed = [];
     placements.sort((a, b) => Number(b.label === homeTarget) - Number(a.label === homeTarget) || a.top - b.top);
@@ -706,16 +750,18 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     camera.left = frameCenter.x - halfWidth; camera.right = frameCenter.x + halfWidth;
     camera.top = centerY + halfHeight; camera.bottom = centerY - halfHeight;
     camera.updateProjectionMatrix();
+    updateLabels();
     renderOnce();
   }
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
+  document.fonts.ready.then(() => { if (!disposed) updateLabels(); });
 
   function updateCanvasDescription() {
     const controls = exploring
       ? 'Explore Saqib’s career road. Move forward with Right, Up, D or W and back with Left, Down, A or S.'
       : 'A three-dimensional road through Saqib’s career in chronological order. Choose a company to visit its workplace, or About Me to return to the start.';
     const workplace = activeIndex === -1
-      ? ' Meet Saqib at the start of the road for his professional overview and job workflow.'
+      ? ' Meet Saqib at the start of the road for his professional overview.'
       : stationData[activeIndex]?.id === 'istoreisend'
       ? ' The iStoreiSend illustration shows automated fulfillment with a robotic parcel handler, moving conveyor, illuminated scanner, and automated storage.'
       : stationData[activeIndex]?.id === 'dynamic'
@@ -727,6 +773,23 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
             : '';
     canvas.setAttribute('aria-label', controls + workplace);
   }
+  function setGesture(gesture) {
+    if (container.dataset.gesture !== gesture) container.dataset.gesture = gesture;
+  }
+  function arrive() {
+    desiredYaw = idleYaw;
+    const still = reducedMotion || paused;
+    if (still) person.rotation.y = idleYaw;
+    const side = (stationData[activeIndex] ?? stationData[0]).side;
+    // At a bend the next workplace may be across the road but still on the
+    // same side of the screen. Aim at its position in the camera's view.
+    const next = stationData[activeIndex + 1];
+    const direction = next && new THREE.Vector3().fromArray(next.position)
+      .sub(person.position).applyQuaternion(camera.quaternion.clone().invert());
+    container.dataset.greetingPaw = side < 0 ? 'right' : 'left';
+    setGesture(greet(side, direction, still));
+    onArrival(activeIndex);
+  }
   function select(index) {
     const requestedIndex = Number(index);
     activeIndex = requestedIndex === -1 ? -1 : Math.max(0, Math.min(stationData.length - 1, requestedIndex || 0));
@@ -735,26 +798,22 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     updateCanvasDescription();
     labels.forEach((label, i) => label.classList.toggle('is-active', i === activeIndex));
     markers.forEach((marker, i) => marker.material = i === activeIndex ? materials.amber : materials.chalk);
-    if (selectingFromMovement) {
-      onArrival(activeIndex);
-      renderOnce();
-      return;
-    }
+    updateLabels();
+    if (selectingFromMovement) return;
 
+    travelSpeed = 0;
     const destination = activeIndex === -1 ? 0 : stationData[activeIndex].distance;
     userMoved = false;
     clearKeys();
     if (reducedMotion || paused) {
       setRouteDistance(destination);
       walkTarget = null;
-      person.rotation.y = desiredYaw = idleYaw;
-      onArrival(activeIndex);
+      arrive();
     } else {
       walkTarget = Math.abs(routeDistance - destination) > 0.035 ? destination : null;
       if (walkTarget === null) {
         setRouteDistance(destination);
-        desiredYaw = idleYaw;
-        onArrival(activeIndex);
+        arrive();
       }
     }
     container.dataset.traveling = String(walkTarget !== null);
@@ -784,6 +843,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
         person.rotation.y = desiredYaw;
       }
       walkTarget = null;
+      setGesture(pose(true,0,0,true));
       checkStation();
     } else {
       walkTarget = Math.abs(destination - routeDistance) > 0.001 ? destination : null;
@@ -794,12 +854,20 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
   function checkStation() {
     if (!userMoved) return;
     const now = performance.now();
-    const index = stationData.findIndex(station => Math.abs(routeDistance - station.distance) < 0.45);
-    if (index >= 0 && index !== activeIndex && now - lastAutoSelect > 450) {
+    const atStart = routeDistance < .15;
+    const index = atStart ? -1 : stationData.findIndex(station => Math.abs(routeDistance - station.distance) < .45);
+    if (!atStart && index < 0) return;
+    const stopped = walkTarget === null && (!heldKeys.size || paused || reducedMotion);
+    if (index !== activeIndex && (stopped || now - lastAutoSelect > 450)) {
       lastAutoSelect = now;
       selectingFromMovement = true;
       try { onSelect(index); }
       finally { selectingFromMovement = false; }
+    }
+    // When using the arrow keys, acknowledge a stop on release, not in passing.
+    if (stopped && index === activeIndex) {
+      userMoved = false;
+      arrive();
     }
   }
   const keyDirections = { ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
@@ -840,7 +908,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     container.dataset.routeStart = '0';
     container.dataset.routeEnd = '1';
     container.dataset.routePosition = String(routeDistance / routeLength);
-    updateLabels(); renderer.render(scene, camera);
+    renderer.render(scene, camera);
   }
   function animate() {
     if (disposed) return;
@@ -850,6 +918,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     if (paused || reducedMotion) return;
     frame = requestAnimationFrame(animate);
     const delta = Math.min(clock.getDelta(), 0.05);
+    const startDistance = routeDistance;
     let walking = false;
     if (!reducedMotion && exploring && heldKeys.size) {
       let direction = 0;
@@ -863,13 +932,16 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       }
     } else if (!reducedMotion && walkTarget !== null) {
       const remaining = walkTarget - routeDistance;
-      if (Math.abs(remaining) < 0.04) {
+      if (Math.abs(remaining) < 0.005) {
+        travelSpeed = 0;
         setRouteDistance(walkTarget);
         walkTarget = null;
-        if (!userMoved) { desiredYaw = idleYaw; onArrival(activeIndex); }
+        if (!userMoved) arrive();
       } else {
         const direction = Math.sign(remaining);
-        setRouteDistance(routeDistance + direction * Math.min(Math.abs(remaining), delta * 4.25));
+        // Ease into a walk and brake over the remaining distance to the stop.
+        travelSpeed = Math.min(4.25, travelSpeed + delta * 13, Math.sqrt(20 * Math.abs(remaining)));
+        setRouteDistance(routeDistance + direction * Math.min(Math.abs(remaining), delta * travelSpeed));
         faceRoute(direction);
         walking = true;
       }
@@ -877,14 +949,15 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
     container.dataset.traveling = String(walking || walkTarget !== null);
     if (!reducedMotion) {
       const angleDelta = Math.atan2(Math.sin(desiredYaw - person.rotation.y), Math.cos(desiredYaw - person.rotation.y));
-      person.rotation.y += angleDelta * Math.min(1, delta * 10);
-      if (walking) walkPhase += delta * 10;
+      person.rotation.y += angleDelta * (1 - Math.exp(-12 * delta));
+      const limbBlend = 1 - Math.exp(-22 * delta);
+      walkPhase += Math.abs(routeDistance - startDistance) * 3.1;
       const stride = walking ? Math.sin(walkPhase) * 0.4 : 0;
-      leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, stride, 0.3);
-      rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, -stride, 0.3);
-      leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -stride * 0.8, 0.3);
-      rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, stride * 0.8, 0.3);
-      personBody.position.y = walking ? Math.abs(Math.sin(walkPhase)) * 0.035 : Math.sin(clock.elapsedTime * 1.7) * 0.006;
+      leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, stride, limbBlend);
+      rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, -stride, limbBlend);
+      setGesture(pose(walking, stride, delta));
+      const lift = walking ? Math.sin(walkPhase) ** 2 * .032 : Math.sin(clock.elapsedTime * 1.7) * .006;
+      personBody.position.y = THREE.MathUtils.lerp(personBody.position.y, lift, limbBlend);
       targetMarkers.forEach((marker, index) => {
         const scale = index === activeIndex ? 1 + Math.sin(clock.elapsedTime * 2.5) * 0.07 : 1;
         marker.scale.set(scale, 1, scale);
@@ -910,11 +983,10 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
       }
       renderOnce();
     },
-    setExploring(value) {
+    setExploring(value, focus = true) {
       exploring = !!value; clearKeys();
-      if (exploring) { walkTarget = null; container.dataset.traveling = 'false'; }
       updateCanvasDescription();
-      if (exploring) canvas.focus({ preventScroll: true });
+      if (exploring && focus) canvas.focus({ preventScroll: true });
       resize();
     },
     move,
@@ -932,7 +1004,7 @@ export function createWorld({ container, onSelect = () => {}, onReady = () => {}
         }
       });
       geometrySet.forEach(item => item.dispose()); textureSet.forEach(item => item.dispose()); materialSet.forEach(item => item.dispose());
-      renderer.dispose(); labels.forEach(label => label.remove()); homeTarget.remove(); canvas.remove();
+      renderer.dispose(); renderer.forceContextLoss(); labels.forEach(label => label.remove()); homeTarget.remove(); canvas.remove();
     },
   };
 }

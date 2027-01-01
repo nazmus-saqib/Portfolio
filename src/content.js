@@ -1,16 +1,8 @@
 // Public portfolio copy grounded in the owner's career record and uploaded work.
 // Private source material and unresolved source questions stay outside this site.
-import { identifyProject } from './projects/identify/webpages/project.js';
-import { biwtaProject } from './projects/biwta/webpages/project.js';
-import { convayProject } from './projects/convay/webpages/project.js';
-import { signfyProject } from './projects/signfy/webpages/project.js';
-import { ereturnProject } from './projects/ereturn/webpages/project.js';
-import { qareProject } from './projects/qare/webpages/project.js';
-import { odinProject } from './projects/odin/webpages/project.js';
-import { quantiblyProject } from './projects/quantibly/webpages/project.js';
-import { mideastFashionProject } from './projects/mideast-fashion/webpages/project.js';
-import { dynamicInfotechProjects } from './projects/dynamic-infotech/index.js';
-import { coordinationProjects } from './projects/coordination/index.js';
+import { projects } from './library.js';
+export { projects };
+const caseIds = group => projects.filter(item => item.category === group).map(item => item.id);
 
 const storyMilestones = [
   {
@@ -99,38 +91,24 @@ export const chapters = [
   },
 ];
 
-export const projects = [
-  ...coordinationProjects,
-  identifyProject,
-  biwtaProject,
-  convayProject,
-  signfyProject,
-  ereturnProject,
-  qareProject,
-  odinProject,
-  quantiblyProject,
-  mideastFashionProject,
-  ...dynamicInfotechProjects,
-];
-
 export const innovibizExperience = {
   id: 'innovibiz',
   company: 'Innovibiz Inc.',
   label: 'Innovibiz Inc.',
-  role: 'UX Designer',
+  role: 'User Experience Designer',
   start: '2023-03',
   end: '2023-09',
   period: 'Mar 2023–Sep 2023',
   location: 'Toronto',
-  employment: 'Part-time',
+  employment: 'Part-time · Hybrid',
   headline: 'Design the storefront and admin tools',
-  story: 'At Innovibiz Inc., a Toronto technology company, I helped redesign the Mid East Fashion storefront and admin panel. I worked with developers and QA to check the build against the approved designs.',
+  story: 'I redesigned the storefront and admin screens and checked the build with developers and QA.',
   highlights: [
     'Redesigned screens and workflows for the storefront and admin panel.',
     'Worked with developers as they built the approved designs.',
     'Reviewed the build with developers and QA and helped resolve differences from the designs.',
   ],
-  projectIds: [mideastFashionProject.id],
+  projectIds: ['mideast-fashion'],
 };
 
 const upsExperience = {
@@ -144,7 +122,7 @@ const upsExperience = {
   location: 'Canada',
   employment: 'Permanent part-time',
   headline: 'Turn customer requests into design deliverables',
-  story: 'At The UPS Store Canada, I supported customer graphic design requests and prepared design deliverables in a retail service environment.',
+  story: 'I helped retail customers turn their requests into finished graphic designs.',
   highlights: [
     'Supported customer graphic design requests in a retail service environment.',
     'Prepared design deliverables based on customer requests.',
@@ -194,7 +172,7 @@ export const experience = [
   },
   {
     period: 'Aug 2020–Nov 2021',
-    title: 'UX Intern → UX Designer',
+    title: 'Trainee User Experience Designer → UX Designer',
     company: 'Synesis IT · Bangladesh',
     description: 'I started as an intern and moved into UX design. I worked on public-service and business products, from research and requirements to wireframes, prototypes, and client reviews.',
   },
@@ -237,7 +215,7 @@ export const education = [
 ];
 
 export const ongoingLearning = {
-  title: 'ITIL Version 5',
+  title: 'ITIL Foundation (Version 5)',
   provider: 'Global Skills Development Agency',
   status: 'In progress',
 };
@@ -250,16 +228,16 @@ export const careerStops = [
     id: 'synesis',
     company: 'Synesis IT',
     label: 'Synesis IT',
-    role: 'UX Intern → UX Designer',
+    role: 'Trainee User Experience Designer → UX Designer',
     start: '2020-08',
     end: '2021-11',
     period: 'Aug 2020–Nov 2021',
     location: 'Dhaka, Bangladesh',
     employment: 'Internship → Full-time',
     headline: 'Start with what people need',
-    story: 'At Synesis IT, I worked with government representatives, business analysts, designers, and developers. I wrote down what the products needed to do, presented prototypes, and helped technical teams act on feedback from usability reviews.',
+    story: 'I turned requirements for public services and business software into prototypes for client review.',
     highlights: [
-      'I interned from Aug–Oct 2020 and worked as a UX Designer from Nov 2020–Nov 2021.',
+      'I was a trainee from Aug–Oct 2020 and worked as a UX Designer from Nov 2020–Nov 2021.',
       'Turned client and software requirements into user flows, wireframes, and prototypes.',
       'Helped demo work to clients and revise designs after reviews.',
     ],
@@ -269,14 +247,14 @@ export const careerStops = [
     id: 'iquantile',
     company: 'iQuantile',
     label: 'iQuantile',
-    role: 'UX Designer',
+    role: 'User Experience & User Interface Designer',
     start: '2021-12',
     end: '2022-05',
     period: 'Dec 2021–May 2022',
     location: 'Dhaka, Bangladesh',
     employment: 'Full-time',
     headline: 'Use feedback to improve the design',
-    story: 'At iQuantile, I designed for an organization-management tool and a healthcare initiative. I clarified what users and the business needed, brought people together to review the designs, and made revisions from their feedback.',
+    story: 'I translated requirements into workflows and prototypes for a non-profit platform and designed components for a healthcare pilot.',
     highlights: [
       'Gathered and reviewed requirements from users and the business.',
       'Shared requirements and gathered feedback from internal teams.',
@@ -288,14 +266,14 @@ export const careerStops = [
     id: 'istoreisend',
     company: 'iStoreiSend',
     label: 'iStoreiSend',
-    role: 'UX Designer',
+    role: 'UX/UI Designer',
     start: '2022-06',
     end: '2023-02',
     period: 'Jun 2022–Feb 2023',
     location: 'Malaysia',
-    employment: 'Full-time',
+    employment: 'Contract · Full-time · Remote',
     headline: 'Design around the warehouse workflow',
-    story: 'At iStoreiSend, I designed prototypes for ODIN, an internal warehouse and fulfillment system. I gathered requirements and refined the designs with business and technical teams.',
+    story: 'I mapped warehouse requirements and reviewed ODIN prototypes with business and development teams.',
     highlights: [
       'Asked teams what the work needed to do and why.',
       'Designed and reviewed the interface with business and technical colleagues.',
@@ -313,15 +291,15 @@ export const careerStops = [
     end: null,
     period: 'Mar 2023–Present',
     location: 'Canada',
-    employment: 'Part-time · Overlapping roles',
+    employment: 'Part-time',
     headline: 'Install, troubleshoot, and hand off',
-    story: 'I confirm what the site needs and how to get access, then install or troubleshoot equipment. I document completed work, troubleshooting steps, and exceptions. I escalate unresolved issues to Level 2 support.',
+    story: 'I coordinate site access with dispatch and local teams, then install and maintain servers, switches, routers, controllers, wireless access points and POS equipment. I isolate faults, share test results with Level 2 support and verify service with staff before I document the handoff.',
     highlights: [
       'Help install computers, peripherals, network devices, point-of-sale systems, and connected equipment.',
       'Check requirements and site access with the customer’s contact.',
       'Record work and exceptions, then pass unresolved issues to Level 2 support.',
     ],
-    projectIds: dynamicInfotechProjects.map(project => project.id),
+    projectIds: caseIds('it'),
   },
   upsExperience,
   {
@@ -335,14 +313,14 @@ export const careerStops = [
     location: 'Canada',
     employment: 'Full-time · Permanent',
     headline: 'Turn the plan into progress.',
-    story: 'As a Project Coordinator at Identify BDA, a marketing agency, I coordinate marketing and promotional projects, clarify client briefs, specifications and event deadlines, and prepare regular, rush and custom quotes. I brief designers, coordinate creative revisions from client feedback and obtain final design approvals. I compare vendor prices, capabilities, stock and lead times and select the vendor based on their commitment to the project. I discuss trade-offs with management and escalate commercial decisions when needed. I move each Trello card through seven lists as work progresses, record risks in card descriptions, and use Excel to track work and compare quotes. I follow up on production, arrange pickup or delivery, check supplier invoices and keep records ready for the accounts team, which owns invoicing and payment administration.',
+    story: 'I coordinate marketing projects for 25+ clients with 20+ suppliers. I brief designers, manage revisions and get client approval. I compare quotes in Excel, recommend suppliers to management and track production and delivery in Trello.',
     highlights: [
       'Clarify client briefs, deliverables, quantities, timing and acceptance needs. Engage designers, coordinate creative revisions and obtain final client approval before releasing work to suppliers.',
-      'Compare supplier quotations, capabilities, stock and lead times. Negotiate pricing, confirm delivery commitments, and select the vendor, bringing commercial trade-offs to management when needed.',
+      'Compare supplier quotations, capabilities, stock and lead times. Negotiate pricing, confirm delivery commitments, and recommend options to management for approval.',
       'Track seven Trello workflow lists and use labels for missing information, rush orders and delivery status. Record risk concerns in card descriptions and coordinate mitigation or escalation with suppliers and management.',
       'Confirm pickup or delivery with clients, keep sell price, delivery charges and quantities ready for accounts, check supplier invoices for discrepancies, and follow up with clients on outstanding payments.',
     ],
-    projectIds: [...coordinationProjects.map(project => project.id), identifyProject.id],
+    projectIds: caseIds('delivery'),
   },
 ];
 

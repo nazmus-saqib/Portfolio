@@ -1,0 +1,93 @@
+@import './contribution-view.css';
+@import './profile-view.css';
+@import './career-context.css';
+
+.company-card {
+  container-type:inline-size;
+  min-width:0;
+  line-height:1.6;
+  --role-muted: #526e82;
+}
+.company-card .card-topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  color:var(--role-muted);
+  font-size:.875rem;
+}
+.company-card .eyebrow { color:inherit; font-weight:550; letter-spacing:1.1px; }
+.company-card .employment-type { flex-shrink:0; max-width: min(50%,180px); text-align:right; line-height:1.7; }
+:is(#career-role, .tour-description) .company-position {
+  color:var(--ink);
+  margin:11px 0 0;
+  font-size:clamp(1.8125rem,7.5cqi,2.5625rem);
+  line-height:1.1;
+  letter-spacing:-.035em;
+  font-weight:450;
+  text-wrap:initial;
+}
+.company-employer { color:var(--role-muted); font-size:1rem; font-weight:500; margin-top:9px; }
+.company-card .job-dates {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:11px;
+  color:var(--role-muted);
+  font-size:.875rem;
+}
+.company-card .tenure {
+  border:1px solid var(--line);
+  background:#f2f9fe;
+  padding:4px 7px;
+  border-radius:4px;
+}
+.company-projects { margin-top:20px; }
+:is(#career-role, .tour-description) .company-projects h3 {
+  margin:0;
+  font-size:.875rem;
+  font-weight:500;
+  line-height:1.6;
+  letter-spacing:normal;
+  color:var(--role-muted);
+}
+.company-projects .project-chips { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; }
+.company-projects .button {
+  max-width:100%;
+  gap:16px;
+  padding:10px 14px;
+  background:var(--blue);
+  color:#fff;
+  border:1px solid var(--blue);
+  border-radius:5px;
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.4;
+  text-align:left;
+  transition:background .2s,border-color .2s;
+}
+.company-projects .button:hover { background:var(--blue-hover); border-color:var(--blue-hover); }
+.company-projects .button > span { min-width:0; overflow-wrap:anywhere; }
+.company-projects .button svg { width:14px; height:14px; flex-shrink:0; }
+.company-story { padding-top:20px; }
+:is(#career-role, .tour-description) .company-story h3 { margin:0; font-size:1.125rem; font-weight:500; letter-spacing:-.35px; line-height:1.4; }
+.company-story p { font-size:1rem; line-height:1.65; color:var(--role-muted); margin-top:9px; }
+:is(#career-role, .tour-description) .contribution-heading h3 { margin:0; font-size:1.125rem; font-weight:550; line-height:1.4; letter-spacing:-.25px; }
+:is(#career-role, .tour-description) .career-context h3 { margin:0 0 10px; font-size:1.25rem; font-weight:500; line-height:1.35; letter-spacing:-.3px; }
+
+@container (max-width: 400px) {
+  .company-card .card-topline { flex-wrap:wrap; gap:4px 10px; }
+  .company-card .employment-type { max-width:100%; text-align:left; }
+  .company-employer { margin-top:7px; }
+  .company-card .job-dates { gap:9px; margin-top:8px; }
+  .company-card .tenure { padding:3px 6px; }
+  .company-projects { margin-top:16px; }
+  .company-story { padding-top:16px; }
+  .management-example dl>div { grid-template-columns:minmax(0,1fr); gap:3px; }
+  :is(#career-role, .tour-description) .contribution-heading h3 { font-size:1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-card { animation:role-in .3s ease both; }
+}
+@keyframes role-in { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none} }

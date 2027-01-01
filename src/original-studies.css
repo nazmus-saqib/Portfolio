@@ -1,0 +1,74 @@
+.original-study .case-photo-dialog { margin: auto; }
+.original-study #case-photo-close {
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--blue);
+}
+.original-study #case-photo-close:hover { background: var(--wash); }
+.original-study .coordination-section .button > svg { flex: none; width: 1.1rem; height: 1.1rem; }
+
+/* Retain the original cover above the title, including the mobile layout. */
+.original-study .case-cover { grid-template-rows:minmax(0, 1fr); }
+.original-study .case-cover-mideast-fashion { grid-template-rows:minmax(0, 1fr) auto; }
+.original-study .case-cover-image { max-width:100%; }
+.original-study .case-header > h2 { text-wrap:initial; }
+.original-study .case-detail { color:var(--ink); }
+.original-study .case-contact { font-size:1rem; }
+.original-study .case-back-to-top { display:grid; }
+#detail .case-header :is(.case-section-links,.case-fact-cards) { min-width:0; }
+
+/* Only the study scrolls, keeping its close control and the page behind it in place. */
+.project-dialog {
+  --case-height: calc(100dvh - 48px);
+  --case-radius: 14px;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--case-radius);
+  width: min(840px, calc(100% - 36px));
+  max-width: none;
+  max-height: var(--case-height);
+  overflow: visible;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.6;
+  box-shadow: 0 24px 70px #173a5524;
+}
+.project-dialog::backdrop { background: #173a5514; backdrop-filter: blur(7px); }
+#dialog-content {
+  max-height: var(--case-height);
+  border-radius: var(--case-radius);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#dialog-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #173a5514;
+}
+#dialog-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+#dialog-close:hover { background: var(--wash); border-color: var(--blue); }
+#dialog-content > #supplier-decision { margin: 0 clamp(16px, 4vw, 38px) 36px; }
+@media (max-width: 860px) {
+  .project-dialog {
+    --case-height: calc(100dvh - 24px);
+    --case-radius: 10px;
+    width: calc(100% - 20px);
+  }
+  #dialog-close { top: 11px; right: 11px; }
+}

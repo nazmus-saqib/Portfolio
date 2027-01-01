@@ -1,0 +1,89 @@
+.fd-study {
+  color: #334f65;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.fd-study section {
+  margin: 1.75rem 0;
+}
+
+.fd-study h2 {
+  margin: 0 0 .45rem;
+  color: #112f4c;
+  font-size: clamp(1.25rem, 2.5vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.fd-study p {
+  margin: .5rem 0 0;
+  max-width: 70ch;
+}
+
+.fd-study details {
+  margin: 1.75rem 0;
+  padding: 0 clamp(.85rem, 3vw, 1.4rem);
+  border: 1px solid #c4dae7;
+  border-radius: .85rem;
+  background: #f6fafc;
+}
+
+.fd-study summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 700;
+  color: #0964a6;
+  line-height: 1.4;
+}
+
+.fd-study summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.fd-study .fd-notes,
+.fd-study .fd-template {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.fd-study .fd-notes li,
+.fd-study .fd-template > div {
+  border-top: 1px solid #cfdeea;
+  padding: 1rem 0;
+}
+
+.fd-study .fd-notes h3,
+.fd-study .fd-template dt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #112f4c;
+  font-weight: 700;
+}
+
+.fd-study .fd-template > div {
+  display: grid;
+  gap: .35rem 1rem;
+  align-items: baseline;
+  grid-template-columns: minmax(8rem, 23%) 1fr;
+}
+
+.fd-study .fd-template dd {
+  margin: 0;
+}
+
+.fd-study .fd-source {
+  color: #08746b;
+  margin: 0 0 1rem;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+@media (max-width: 36rem) {
+  .fd-study .fd-template > div { grid-template-columns: 1fr; }
+}
