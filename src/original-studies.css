@@ -63,7 +63,6 @@
 }
 #dialog-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 #dialog-close:hover { background: var(--wash); border-color: var(--blue); }
-#dialog-content > #supplier-decision { margin: 0 clamp(16px, 4vw, 38px) 36px; }
 @media (max-width: 860px) {
   .project-dialog {
     --case-height: calc(100dvh - 24px);

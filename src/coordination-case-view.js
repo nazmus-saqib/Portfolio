@@ -9,21 +9,21 @@ function renderActions(actions) {
 
 function renderExamples(examples) {
   if (!examples?.length) return '';
-  return `<div class="coordination-examples"><h4>Examples from recurring work</h4>
+  return `<div class="coordination-examples"><h4>Examples From Recurring Work</h4>
     ${examples.map(({ title, body }) => `<article><h5>${esc(title)}</h5><p>${esc(body)}</p></article>`).join('')}
   </div>`;
 }
 
 function renderOwnership(owners) {
   if (!owners?.length) return '';
-  return `<div class="coordination-ownership"><h4>Who did what</h4><dl>
+  return `<div class="coordination-ownership"><h4>Who Did What</h4><dl>
     ${owners.map(({ role, body }) => `<div><dt>${esc(role)}</dt><dd>${esc(body)}</dd></div>`).join('')}
   </dl></div>`;
 }
 
 function renderTemplates(artifacts, id) {
   return `<section class="coordination-section" id="${id}">
-    <h3>Working templates</h3>
+    <h3>Working Templates</h3>
     <p>These examples illustrate the method using fictional placeholders.</p>
     <div class="coordination-templates">${artifacts.map(artifact => `
       <article class="coordination-template" data-coordination-template="${esc(artifact.id)}">
@@ -45,7 +45,7 @@ function renderTemplates(artifacts, id) {
 
 function renderControls(controls, id) {
   return `<section class="coordination-section" id="${id}" data-working-controls>
-    <h3>Working controls</h3><p>${esc(controls.note)}</p>
+    <h3>Working Controls</h3><p>${esc(controls.note)}</p>
     <ul>${controls.items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
   </section>`;
 }
@@ -59,29 +59,29 @@ export function renderDeliveryCase(project, { coverHtml, fieldNotes = '' }) {
   const actionId = id(field ? 'coordination' : coordination ? 'actions' : 'process');
   const outcomeId = id(field ? 'deliverables' : coordination ? 'result' : 'outcome');
   const sections = [
-    { target: id('brief'), label: 'The brief' },
+    { target: id('brief'), label: 'The Brief' },
     { target: id('constraints'), label: 'Challenges' },
-    { target: actionId, label: 'Coordination & risk' },
+    { target: actionId, label: 'Coordination & Risk' },
     { target: outcomeId, label: 'Outcomes' },
   ];
   let supportingContent;
   if (field) {
-    sections.push({ target: id('process'), label: 'Field notes & photos' });
+    sections.push({ target: id('process'), label: 'Field Notes & Photos' });
     supportingContent = fieldNotes;
   } else if (coordination) {
-    sections.push({ target: id('templates'), label: 'Working templates' });
+    sections.push({ target: id('templates'), label: 'Working Templates' });
     supportingContent = renderTemplates(data.artifacts, id('templates'));
   } else {
-    sections.push({ target: id('controls'), label: 'Working controls' });
+    sections.push({ target: id('controls'), label: 'Working Controls' });
     supportingContent = renderControls(project.workingControls, id('controls'));
   }
   const facts = data.facts || [
     { label: 'Role', value: project.role },
     { label: 'Period', value: project.year },
-    { label: 'Typical project value', value: '$2,000–$12,000' },
-    { label: 'Supplier network', value: '20+ vendors' },
+    { label: 'Typical Project Value', value: '$2,000–$12,000' },
+    { label: 'Supplier Network', value: '20+ Vendors' },
   ];
-  const context = field ? 'Field service' : data.kind || project.collaboration;
+  const context = field ? 'Field Service' : data.kind || project.collaboration;
   const actions = field ? data.workflowCover.steps.map(step => ({ title: step.action, body: step.detail })) : data.actions;
   const caseClass = field ? 'case-study-detail case-study-detail--field-service' : 'coordination-case';
   return `<article class="case-detail delivery-case ${caseClass}" ${coordination ? `data-coordination-case="${esc(project.id)}"` : ''}>
@@ -89,23 +89,23 @@ export function renderDeliveryCase(project, { coverHtml, fieldNotes = '' }) {
       ${renderProjectHeader(project, { context, facts, sections })}
       ${renderCaseBrief(id('brief'), { className: 'coordination-section', body: field ? data.context.body : data.brief })}
       <section class="coordination-section delivery-constraints" id="${id('constraints')}">
-        <h3>The challenge &amp; constraints</h3>
+        <h3>The Challenge &amp; Constraints</h3>
         <p>${esc(field ? data.challenge : project.challenge)}</p>
       </section>
       <section class="coordination-section" id="${actionId}">
-        <h3>Coordination &amp; risk mitigation</h3>
+        <h3>Coordination &amp; Risk Mitigation</h3>
         ${renderActions(actions)}
         ${renderExamples(data.examples)}
         ${renderOwnership(data.ownership)}
       </section>
       <section class="coordination-section coordination-result" id="${outcomeId}">
-        <h3>Outcome &amp; deliverables</h3>
+        <h3>Outcome &amp; Deliverables</h3>
         <strong class="delivery-result-title">${esc(data.resultTitle || project.outcomeTitle)}</strong>
         <p>${esc(data.result || project.outcome)}</p>
-        ${data.resultNote ? `<div class="coordination-evidence-note"><h4>Open items</h4><p>${esc(data.resultNote)}</p></div>` : ''}
+        ${data.resultNote ? `<div class="coordination-evidence-note"><h4>Open Items</h4><p>${esc(data.resultNote)}</p></div>` : ''}
       </section>
       ${supportingContent}
-      ${project.id === 'change-coordination' ? `<button type="button" class="button button-secondary" data-project="human-appeal-ris25-promotion">See the promotional materials project ${diagonalArrow}</button>` : ''}
+      ${project.id === 'change-coordination' ? `<button type="button" class="button button-secondary" data-project="human-appeal-ris25-promotion">See the Promotional Materials Project ${diagonalArrow}</button>` : ''}
       ${renderCaseFooter()}
     </div>
   </article>`;

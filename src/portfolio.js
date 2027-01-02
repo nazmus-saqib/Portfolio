@@ -8,6 +8,7 @@ export const pdf = 'Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf';
 export const email = 'saqibmollanazmus@gmail.com';
 export const title = 'Molla Nazmus Saqib | Project Coordination & IT Field Support';
 const icons = {
+  briefcase: 'M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM2 12q10 4 20 0M12 13v3',
   cap: 'M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v8',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   back: 'M20 12H4m6-6-6 6 6 6',
@@ -27,7 +28,7 @@ const icons = {
 };
 export const icon = key => `<svg class="glyph" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
 
-const wordmark = '<a class="wordmark" href="./" aria-label="Saqib, home">saqib<span>.</span></a>';
+const wordmark = '<a class="wordmark" href="./" aria-label="Saqib, Home">saqib<span>.</span></a>';
 const resumeAttrs = `href="${pdf}" target="_blank" rel="noopener"`;
 const link = (id, label, append = '') => `<a href="${projectURL(id)}${append}">${label || labelFor(byId.get(id))} ${icon('arrow')}</a>`;
 function projectVisual(id) {
@@ -39,13 +40,14 @@ function projectVisual(id) {
 function projectCard(item) {
   const {id,summary} = item;
   const title = labelFor(item);
+  const action = 'Read Case Study';
   return `<article class="feature" data-case="${id}">
     ${projectVisual(id)}
     <div class="card-body">
       <h2>${title}</h2>
       <p>${summary}</p>
       <div class="card-actions">
-        <a class="read" href="${projectURL(id)}" aria-label="Read case — ${title}">Read case ${icon('arrow')}</a>
+        <a class="read" href="${projectURL(id)}" aria-label="${action} — ${title}">${action} ${icon('arrow')}</a>
       </div>
     </div>
   </article>`;
@@ -54,7 +56,7 @@ function projectCard(item) {
 export function projectsHTML(filter) {
   const [current,,items]=filters.find(([key])=>key===filter) || filters[0];
   return `<h1 tabindex="-1" id="project-heading">Projects</h1>
-    <nav class="filters" aria-label="Project filters">${filters.map(([key,name,list])=>
+    <nav class="filters" aria-label="Project Filters">${filters.map(([key,name,list])=>
       `<a href="${filterURL(key)}" data-filter="${key}" ${current===key?'aria-current="page"':''}>${name} <span>${list.length}</span></a>`).join('')}</nav>
     <div class="project-cards">${items.map(projectCard).join('')}</div>`;
 }
@@ -65,16 +67,16 @@ function currentExperience(stop) {
   return `<article class="employer" id="${stop.id}" tabindex="-1">
     <p class="kicker">${stop.company}</p>
     <h3>${stop.role}</h3>
-    <p class="period">${stop.period.replace('Present','present')} · ${agency?'Full-time':'Part-time'}</p>
+    <p class="period">${stop.period} · ${agency?'Full-Time':'Part-Time'}</p>
     <p>${stop.story}</p>
     <div class="row-links"><a href="${filterURL(agency?'delivery':'it')}">${action} ${icon('arrow')}</a>
-    ${agency?link(supplier,'Try a supplier decision','#supplier-decision'):link(network,'Network repair')}</div>
+    ${agency?link(supplier,'Try a Supplier Decision','#supplier-decision'):link(network,'Network Repair')}</div>
   </article>`;
 }
 
 function timeline() {
   const history = careerStops.filter(role=>role.end).reverse();
-  return `<div class="timeline" id="employment-history"><h3>Earlier experience</h3>
+  return `<div class="timeline" id="employment-history"><h3>Earlier Experience</h3>
     ${history.map(stop=>`<article id="${stop.id}-work">
       <div><h4>${stop.company}</h4><p class="period">${stop.location} · ${stop.period}</p>
       ${stop.id==='synesis'?'':`<p class="period">${stop.employment}</p>`}</div>
@@ -103,8 +105,8 @@ function credentials() {
 function experience() {
   return `<section id="experience" class="standalone" aria-labelledby="experience-heading">
     <div class="section-line">
-      <h1 id="experience-heading" tabindex="-1">Current experience</h1>
-      <button id="journey" class="button" aria-haspopup="dialog">${icon('cube')} 3D career tour</button>
+      <h1 id="experience-heading" tabindex="-1">Current Experience</h1>
+      <button id="journey" class="button" aria-haspopup="dialog">${icon('cube')} 3D Career Tour</button>
     </div>
     <div class="roles">
       <div>${currentExperience(careerStops.find(s=>s.id==='identify'))}
@@ -119,17 +121,17 @@ function experience() {
 }
 
 export function header() {
-  const jobLabel = 'Run a job: 60 seconds';
-  return `<a href="#main" class="skip">Skip to content</a>
+  const jobLabel = 'Run a Job: 60 Seconds';
+  return `<a href="#main" class="skip">Skip to Content</a>
   <header class="site-header">
     <div class="wrap">${wordmark}
     <nav id="nav" aria-label="Main"><a href="./">Home</a><a href="${filterURL('featured')}">Projects</a><a href="./#contact">Contact</a><a class="mobile-job button primary" href="${projectURL(supplier)}#supplier-decision">${jobLabel}</a></nav>
     <a class="button primary job-link" href="${projectURL(supplier)}#supplier-decision">${jobLabel}</a>
     <div class="resume-actions">
-      <a class="header-resume" ${resumeAttrs} title="View résumé">Résumé</a>
-      <a href="${pdf}" download aria-label="Download résumé" title="Download résumé">${contactIcons.download}</a>
+      <a class="header-resume" ${resumeAttrs} title="View Résumé">Résumé</a>
+      <a href="${pdf}" download aria-label="Download Résumé" title="Download Résumé">${contactIcons.download}</a>
     </div>
-    <button id="focus-mode" class="button" type="button" aria-pressed="false" title="Focus on content" hidden>${icon('cube')}<span>Focus on content</span></button>
+    <button id="focus-mode" class="button" type="button" aria-pressed="false" title="Focus on Content" hidden>${icon('cube')}<span>Focus on Content</span></button>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu ${icon('menu')}</button></div>
   </header>`;
 }
@@ -152,30 +154,30 @@ function contactButtons() {
 
 export function home() {
   return `<div id="home"><div class="landing">
-  <aside id="career-stage" aria-label="Interactive career journey" hidden>
+  <aside id="career-stage" aria-label="Interactive Career Journey" hidden>
     <div class="map-heading">
       <span aria-hidden="true">S.</span>
-      <p>Different workplaces.<br>One connected journey.</p>
+      <p>Different Workplaces.<br>One Connected Journey.</p>
     </div>
     <div id="career-map"></div>
     <div class="map-controls">
-      <button data-latest>Meet me today ${icon('external')}</button>
+      <button data-latest>Meet Me Today ${icon('external')}</button>
       <p>Choose a company. I’ll take you there.</p>
       <div class="travel-controls" id="travel-controls">
-        <button data-speak-map title="Listen to this role" aria-label="Listen to this role" hidden>${icon('audio')}</button>
-        <button data-walk="-1" aria-label="Previous workplace">${icon('back')}</button>
-        <select id="workplace" aria-label="Choose workplace">
+        <button data-speak-map title="Listen to This Role" aria-label="Listen to This Role" hidden>${icon('audio')}</button>
+        <button data-walk="-1" aria-label="Previous Workplace">${icon('back')}</button>
+        <select id="workplace" aria-label="Choose Workplace">
           <option value="-1">Start</option>
           ${careerStops.map((s,i)=>`<option value="${i}">${s.company}</option>`).join('')}
         </select>
-        <button data-walk="1" aria-label="Next workplace">${icon('arrow')}</button>
+        <button data-walk="1" aria-label="Next Workplace">${icon('arrow')}</button>
       </div>
       <button data-explore-map aria-pressed="false" aria-controls="travel-controls">Explore <span aria-hidden="true"></span></button>
-      <button data-pause-map aria-label="Pause motion" title="Pause motion">${icon('pause')}</button>
+      <button data-pause-map aria-label="Pause Motion" title="Pause Motion">${icon('pause')}</button>
     </div>
   </aside>
   <div class="landing-copy">
-  <button class="map-invite" hidden>${icon('cube')} Explore the 3D journey ${icon('arrow')}</button>
+  <button class="map-invite" hidden>${icon('cube')} Explore the 3D Journey ${icon('arrow')}</button>
   <div id="career-role" aria-live="polite" hidden></div>
   <section class="intro" aria-labelledby="identity">
     <picture class="portrait" aria-hidden="true">
@@ -191,11 +193,12 @@ export function home() {
   <div id="workflow-slot"><h2>Work Process</h2>${fieldWorkflowHTML()}</div>
   ${credentials()}
   </div>
-  <nav class="company-navigation" aria-label="Career stops" hidden>
-    <button id="previous-stop" aria-label="More recent role">${icon('back')}</button>
+  <nav class="company-navigation" aria-label="Career Stops" hidden>
+    <span class="career-start">${icon('briefcase')} Work Experience</span>
+    <button id="previous-stop" hidden>${icon('back')}<span></span></button>
     <span id="stop-counter" aria-live="polite"></span>
-    <button id="next-stop">Previous role ${icon('arrow')}</button>
-    <button id="listen" aria-label="Listen to this role">${icon('audio')}</button>
+    <button id="next-stop"><span>Job Role</span>${icon('arrow')}</button>
+    <button id="listen" aria-label="Listen to This Role">${icon('audio')}</button>
   </nav>
   </div></div>
   <section id="projects" class="standalone" aria-labelledby="project-heading">
@@ -205,26 +208,26 @@ export function home() {
   ${experience()}
   <section id="contact" class="standalone" aria-labelledby="contact-heading">
     <div class="contact-panel">
-      <h1 id="contact-heading" tabindex="-1">Let’s <em>talk.</em></h1>
+      <h1 id="contact-heading" tabindex="-1">Let’s <em>Talk.</em></h1>
       <p>Have a question about my work or a project you’d like to discuss? I’d be glad to hear from you.</p>
-      <a class="button primary" href="mailto:${email}" data-email-compose>Start a conversation ${contactIcons.arrow}</a>
+      <a class="button primary" href="mailto:${email}" data-email-compose>Start a Conversation ${contactIcons.arrow}</a>
       <a class="contact-email" href="mailto:${email}" data-email-compose>${email}</a>
-      <button type="button" class="copy-email" data-copy>Copy email address</button>
+      <button type="button" class="copy-email" data-copy>Copy Email Address</button>
       <span role="status" id="copy-status"></span>
       ${contactButtons()}
       <dialog class="email-dialog" id="email-dialog" aria-labelledby="email-title" aria-describedby="email-description">
-        <button type="button" id="email-close" aria-label="Close email options" autofocus>${icon('close')}</button>
-        <p class="eyebrow">LET’S CONNECT</p>
-        <h2 id="email-title">Send an email</h2>
+        <button type="button" id="email-close" aria-label="Close Email Options" autofocus>${icon('close')}</button>
+        <p class="eyebrow">Let’s Connect</p>
+        <h2 id="email-title">Send an Email</h2>
         <p id="email-description">Choose your email service, or copy my address.</p>
         <div class="email-providers">
           <a class="button primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(email)}" target="_blank" rel="noopener noreferrer">Open Gmail ${contactIcons.arrow}</a>
           <a class="button" href="https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}" target="_blank" rel="noopener noreferrer">Open Outlook ${contactIcons.arrow}</a>
         </div>
-        <a class="email-app-link" href="mailto:${email}">Use email app ${contactIcons.arrow}</a>
+        <a class="email-app-link" href="mailto:${email}">Use Email App ${contactIcons.arrow}</a>
         <div class="email-copy">
           <p id="email-address" tabindex="-1">${email}</p>
-          <button type="button" class="copy-email">Copy email address</button>
+          <button type="button" class="copy-email">Copy Email Address</button>
         </div>
         <p id="email-status" role="status"></p>
       </dialog>

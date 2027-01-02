@@ -31,11 +31,11 @@ const stages = [
       guard: 'I check the event time and supplier cutoff before promising a rush delivery.',
       next: 'Get a decision before the supplier’s cutoff.',
     },
-    issue: ['unavailable', 'An item is unavailable', 'I compare alternatives on price, specifications and lead time. I ask the client to approve any substitution.'],
-    template: ['quote', 'Quote template', '100 promotional items × $4.50 = $450. Pickup included. Local delivery adds $35. Estimated completion in five business days after artwork approval.'],
+    issue: ['unavailable', 'An Item Is Unavailable', 'I compare alternatives on price, specifications and lead time. I ask the client to approve any substitution.'],
+    template: ['quote', 'Quote Template', '100 promotional items × $4.50 = $450. Pickup included. Local delivery adds $35. Estimated completion in five business days after artwork approval.'],
   },
   {
-    id: 'processing', short: 'Order', name: 'Order processing',
+    id: 'processing', short: 'Order', name: 'Order Processing',
     action: 'After quote approval, I reconfirm timing with the supplier. I brief the designer and take revisions back to the client for approval.',
     guard: 'I hold the order until the client approves the artwork and delivery plan.',
     owner: 'The client signs off on the final design.',
@@ -44,8 +44,8 @@ const stages = [
       action: 'I confirm the design deadline with the client and designer. If courier transit is too slow, I check local same-day delivery.',
       next: 'Confirm the handoff time before releasing the files.',
     },
-    issue: ['order-change', 'The client changes the order', 'I confirm the new scope, revise the price and timing, and get approval before changing the supplier’s instructions.'],
-    template: ['artwork', 'Artwork setup guide', 'Version 2 · Dimensions, bleed and quantity checked. Client approval pending. Keep this version on hold.'],
+    issue: ['order-change', 'The Client Changes the Order', 'I confirm the new scope, revise the price and timing, and get approval before changing the supplier’s instructions.'],
+    template: ['artwork', 'Artwork Setup Guide', 'Version 2 · Dimensions, bleed and quantity checked. Client approval pending. Keep this version on hold.'],
   },
   {
     id: 'production', short: 'Production', name: 'Production',
@@ -57,7 +57,7 @@ const stages = [
       action: 'I flag the Trello card as urgent and check that the supplier has the final artwork and can meet the rush cutoff.',
       next: 'Check progress before the pickup window closes.',
     },
-    issue: ['price-change', 'A supplier raises the price', 'I compare the new price with the approved quote and negotiate alternatives. I flag the difference to management before committing.'],
+    issue: ['price-change', 'A Supplier Raises the Price', 'I compare the new price with the approved quote and negotiate alternatives. I flag the difference to management before committing.'],
     template: ['trello', 'Trello', 'Job A01 · 100 items · Design approved. Supplier confirmation pending. I’ll call by noon and record the agreed finish time.'],
   },
   {
@@ -69,11 +69,11 @@ const stages = [
     rush: {
       action: 'I call the supplier to check remaining work against the pickup time and flag delays to the client and delivery partner.',
     },
-    issue: ['vendor-error', 'A supplier makes an error', 'I compare the item with the approved order, document the difference, agree on corrective work with the supplier and update the client.'],
-    template: ['email', 'Email templates', 'Could you confirm when all 100 items will be ready for collection and flag any corrections that might delay pickup?'],
+    issue: ['vendor-error', 'A Supplier Makes an Error', 'I compare the item with the approved order, document the difference, agree on corrective work with the supplier and update the client.'],
+    template: ['email', 'Email Templates', 'Could you confirm when all 100 items will be ready for collection and flag any corrections that might delay pickup?'],
   },
   {
-    id: 'delivery', short: 'Ready', name: 'Ready for delivery or pickup',
+    id: 'delivery', short: 'Ready', name: 'Ready for Delivery or Pickup',
     action: 'Once the supplier confirms completion, I send the client pickup instructions, a delivery window or tracking numbers.',
     guard: 'I confirm that the client received the order, even when tracking shows delivery.',
     owner: 'The client or delivery partner collects the order.',
@@ -82,8 +82,8 @@ const stages = [
       action: 'I confirm the supplier’s release time, arrange local pickup and give the client the expected arrival time.',
       guard: 'I check the pickup time against the event start so I can arrange a faster delivery if needed.',
     },
-    issue: ['deadline', 'The deadline is at risk', 'I check rush production and local delivery options. I escalate added costs to management and seek approval on any revised client quote.'],
-    template: ['excel', 'Excel delivery log', 'Order A01 · Ready at 1 pm · Collected at 2 pm · Receipt pending. Confirm delivery with the client.'],
+    issue: ['deadline', 'The Deadline Is at Risk', 'I check rush production and local delivery options. I escalate added costs to management and seek approval on any revised client quote.'],
+    template: ['excel', 'Excel Delivery Log', 'Order A01 · Ready at 1 pm · Collected at 2 pm · Receipt pending. Confirm delivery with the client.'],
   },
   {
     id: 'invoicing', short: 'Invoice', name: 'Invoicing',
@@ -91,11 +91,11 @@ const stages = [
     guard: 'I use the “Missing info” label to prevent invoicing until the order details are complete.',
     owner: 'Accounts issues the client invoice.',
     next: 'Record the invoice status in Trello.',
-    issue: ['invoice', 'A supplier invoice differs', 'I match the bill to the supplier quote and order, then ask the supplier to clarify any discrepancy with Accounts involved.'],
+    issue: ['invoice', 'A Supplier Invoice Differs', 'I match the bill to the supplier quote and order, then ask the supplier to clarify any discrepancy with Accounts involved.'],
     template: ['wave', 'Wave', 'Agreed cost $800 · Supplier bill $850 · Difference $50. Ask the supplier to confirm the extra charge.'],
   },
   {
-    id: 'payable', short: 'Payment', name: 'Payment follow-up',
+    id: 'payable', short: 'Payment', name: 'Payment Follow-Up',
     action: 'I email clients about outstanding balances. Accounts records incoming payments and handles supplier bills separately.',
     guard: 'I check for disputes or unconfirmed payments with Accounts before contacting the client.',
     owner: 'Accounts reconciles payments.',
@@ -110,7 +110,7 @@ function examples([id, title, description], [tool, name]) {
       <p>${description}</p>
     </details>
     <a class="ws-tool-link" data-tool="${tool}" href="./?project=identify#template-${tool}">
-      <span><small>View sample</small>${name}</span>${icon('down')}
+      <span><small>View Sample</small>${name}</span>${icon('down')}
     </a>
   </div>`;
 }
@@ -122,7 +122,7 @@ function toolsHTML() {
       <summary>${title}${icon('down')}</summary><p>${text}</p>
     </details>`]));
   return `<details class="work-sample" id="identify-templates" open>
-    <summary>${icon('tools')}<span>Templates and tools I use</span>${icon('down')}</summary>
+    <summary>${icon('tools')}<span>Templates and Tools I Use</span>${icon('down')}</summary>
     <div class="ws-body">
       <p>These examples use fictional project details.</p>
       ${['trello','excel','wave','quote','artwork','email'].map(id => previews.get(id)).join('')}
@@ -133,13 +133,13 @@ function toolsHTML() {
 // The service path follows the register incident documented in the retail health check.
 const fieldStages = [
   {
-    id:'scope', short:'Scope', name:'Review the work order',
+    id:'scope', short:'Scope', name:'Review the Work Order',
     action:'I confirm what needs to go live, which devices are involved and how site staff will check that everything works.',
     guard:'If the equipment list and site request differ, I check with dispatch before the visit.',
     owner:'I clarify the scope with dispatch and the site contact.',
     next:'Confirm the visit and the equipment list.',
     service:{
-      name:'Define the fault',
+      name:'Define the Fault',
       action:'I ask staff what stopped working, when it last worked and whether other devices have the same problem.',
       guard:'I confirm which device is affected so I can focus the visit on the right equipment.',
       owner:'I confirm the symptoms with the person who reported them.',
@@ -147,7 +147,7 @@ const fieldStages = [
     },
   },
   {
-    id:'access', short:'Access', name:'Coordinate site access',
+    id:'access', short:'Access', name:'Coordinate Site Access',
     action:'I confirm the arrival time, who can let me into the equipment area and when remote support can join the installation.',
     guard:'I check that someone can let me in and that the support team is available during the visit.',
     owner:'I coordinate the visit with dispatch and site staff.',
@@ -158,13 +158,13 @@ const fieldStages = [
     },
   },
   {
-    id:'inspect', short:'Inspect', name:'Check the equipment',
+    id:'inspect', short:'Inspect', name:'Check the Equipment',
     action:'I match the equipment to the work order, check power and cabling, and confirm which network connections the installation needs.',
     guard:'I flag any missing part or unavailable connection before I disconnect existing equipment.',
     owner:'I report gaps to dispatch and the support team.',
     next:'Confirm the installation can proceed.',
     service:{
-      name:'Reproduce the issue',
+      name:'Reproduce the Issue',
       action:'I check power, cabling and device status, then compare the affected unit with one that works. I also check for wear and loose connections during routine maintenance.',
       guard:'If the issue only occurs after a period of inactivity, I repeat the check after the device sits idle.',
       owner:'I repeat the test under the conditions staff described.',
@@ -172,13 +172,13 @@ const fieldStages = [
     },
   },
   {
-    id:'install', short:'Install', name:'Install the hardware',
+    id:'install', short:'Install', name:'Install the Hardware',
     action:'I fit and connect the hardware, from a switch in a network rack to a checkout terminal on the sales floor. I keep track of which cable serves each device.',
     guard:'If a cable or port differs from the plan, I verify the connection with remote support first.',
     owner:'I confirm the correct connection with remote support.',
     next:'Check power and network connectivity.',
     service:{
-      id:'isolate', short:'Isolate', name:'Test one component at a time',
+      id:'isolate', short:'Isolate', name:'Test One Component at a Time',
       action:'I change one variable and repeat the test. When a register stayed offline with a working Ethernet cable, I checked its adapter next.',
       guard:'When several components could cause a fault, I test them individually before replacing anything.',
       owner:'I record what each test rules out.',
@@ -186,13 +186,13 @@ const fieldStages = [
     },
   },
   {
-    id:'connect', short:'Connect', name:'Bring the equipment online',
+    id:'connect', short:'Connect', name:'Bring the Equipment Online',
     action:'I work with remote support to register devices and confirm each one is reachable. If a link fails, I trace the physical connection and share my findings with Level 2.',
     guard:'If the device has power but stays offline, I verify the link before handing it over.',
     owner:'I check the hardware while Level 2 checks the network.',
     next:'Confirm connectivity before functional testing.',
     service:{
-      id:'resolve', short:'Resolve', name:'Repair or escalate',
+      id:'resolve', short:'Resolve', name:'Repair or Escalate',
       action:'I handle fixes within the work order. For the offline register, I replaced the Ethernet adapter and restarted the unit. If a fault needs remote changes, I bring in Level 2.',
       guard:'I check whether a repair needs a spare part or remote access before committing to a fix.',
       owner:'I coordinate the next step with Level 2 and the site lead.',
@@ -200,20 +200,20 @@ const fieldStages = [
     },
   },
   {
-    id:'verify', short:'Verify', name:'Verify service with staff',
+    id:'verify', short:'Verify', name:'Verify Service With Staff',
     action:'I test the installed equipment with the people who use it. For a wireless access point, that means checking coverage where staff actually work.',
     guard:'I verify that staff can complete their usual tasks after the equipment comes online.',
     owner:'I repeat the check with site staff and remote support.',
     next:'Record the result and any remaining work.',
     service:{
-      name:'Test the full transaction',
+      name:'Test the Full Transaction',
       action:'After the register came back online, I ran a checkout test and checked that the cash drawer opened. I needed to see the full transaction work.',
       guard:'I check the connected equipment as well as the register before I close the incident.',
       next:'Confirm the original problem is resolved.',
     },
   },
   {
-    id:'handoff', short:'Handoff', name:'Document the handoff',
+    id:'handoff', short:'Handoff', name:'Document the Handoff',
     action:'I record the equipment, changes and test results in the service report. I review the outcome with the site contact and confirm who will handle any open issue.',
     guard:'I confirm who will follow up on each outstanding issue before leaving the site.',
     owner:'I coordinate sign-off with site staff and update dispatch.',
@@ -225,12 +225,12 @@ const tracks = {
   field: {
     id:'field-workflow', detail:'field-workflow-detail', title:'Field Services', employer:'Dynamic Infotech',
     stages:fieldStages, modes:[['deployment','Install'],['service','Service']],
-    controls:'Visit type', steps:'Field service stages', marker:'Work order', status:'On-site support',
+    controls:'Visit Type', steps:'Field Service Stages', marker:'Work Order', status:'On-Site Support',
   },
   agency: {
     id:'identify-workflow', detail:'workflow-detail', title:'Project Coordination', employer:'Identify BDA',
-    stages, modes:[['regular','Regular job'],['rush','Rush job']],
-    controls:'Order type', steps:'Trello stages', marker:'Job card', status:'Tracked in Trello',
+    stages, modes:[['regular','Regular Job'],['rush','Rush Job']],
+    controls:'Order Type', steps:'Trello Stages', marker:'Job Card', status:'Tracked in Trello',
   },
 };
 
@@ -244,13 +244,13 @@ function stageHTML(track, index, mode) {
       <p class="ws-kicker">Stage ${index + 1} of ${track.stages.length}</p>
       <div class="ws-stage-heading">
         <h4 data-workflow-title>${name}</h4>
-        ${mode === 'rush' ? '<span class="ws-rush-tag" data-workflow-rush-tag>Rush job</span>' : ''}
+        ${mode === 'rush' ? '<span class="ws-rush-tag" data-workflow-rush-tag>Rush Job</span>' : ''}
       </div>
       <dl>
-        <div class="ws-guard"><dt>Risk guard</dt><dd>${guard}</dd></div>
-        <div class="ws-action-copy"><dt>What I do</dt><dd>${action}</dd></div>
-        <div class="ws-owner"><dt>Who acts</dt><dd>${owner}</dd></div>
-        <div class="ws-next"><dt>Next action</dt><dd>${next}</dd></div>
+        <div class="ws-guard"><dt>Risk Guard</dt><dd>${guard}</dd></div>
+        <div class="ws-action-copy"><dt>What I Do</dt><dd>${action}</dd></div>
+        <div class="ws-owner"><dt>Who Acts</dt><dd>${owner}</dd></div>
+        <div class="ws-next"><dt>Next Action</dt><dd>${next}</dd></div>
       </dl>
     </div>
     ${issue ? examples(issue,template) : ''}`;
@@ -293,20 +293,20 @@ export function fieldWorkflowHTML() {
 export function workflowHTML() {
   return processHTML('agency', `<p class="ws-caption">I move the Trello card as each stage clears. The final column is Accounts Payable.</p>
     <div class="ws-update" id="management-updates">
-      <p class="ws-kicker">Fictional management update</p>
+      <p class="ws-kicker">Fictional Management Update</p>
       <p>Artwork approval is pending. Management needs to decide by noon whether to reserve a rush slot. I’ll confirm the client’s decision and report back at 1 pm.</p>
     </div>`) + toolsHTML();
 }
 
 export function simulatorHTML() {
-  return disclosure('supplier-decision', 'supplier', 'Try a supplier decision',
+  return disclosure('supplier-decision', 'supplier', 'Try a Supplier Decision',
     `<div data-job-content>${supplierOptions()}</div>`);
 }
 
 export function readinessHTML() {
-  return disclosure('deployment-readiness', 'site', 'Fictional work sample — Store deployment readiness', `
-    <p class="ws-kicker">Fictional scenario · Two stores</p>
-    <h3>Which visit can go ahead?</h3>
+  return disclosure('deployment-readiness', 'site', 'Fictional Work Sample — Store Deployment Readiness', `
+    <p class="ws-kicker">Fictional Scenario · Two Stores</p>
+    <h3>Which Visit Can Go Ahead?</h3>
     <div class="ws-sites">
       <div>
         <h4>Site A <span>${icon('ready')} Ready</span></h4>
@@ -318,9 +318,9 @@ export function readinessHTML() {
       </div>
     </div>
     <dl class="ws-facts">
-      <div><dt>Escalation owner</dt><dd>The deployment coordinator asks the store manager for a named contact and access window.</dd></div>
-      <div><dt>Next update</dt><dd>At 2 pm today, confirm a new slot with dispatch or keep Site B on hold.</dd></div>
-      <div><dt>Acceptance check</dt><dd>After installation, test checkout with store staff and record sign-off or outstanding faults.</dd></div>
+      <div><dt>Escalation Owner</dt><dd>The deployment coordinator asks the store manager for a named contact and access window.</dd></div>
+      <div><dt>Next Update</dt><dd>At 2 pm today, confirm a new slot with dispatch or keep Site B on hold.</dd></div>
+      <div><dt>Acceptance Check</dt><dd>After installation, test checkout with store staff and record sign-off or outstanding faults.</dd></div>
     </dl>`);
 }
 

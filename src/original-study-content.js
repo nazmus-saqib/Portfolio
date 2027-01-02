@@ -15,16 +15,16 @@ function bindPhotoViewer(panel) {
   dialog.innerHTML = `
     <header class="case-photo-header">
       <h2 id="case-photo-title" aria-live="polite" aria-atomic="true"></h2>
-      <button type="button" id="case-photo-close" aria-label="Close photo" autofocus>×</button>
+      <button type="button" id="case-photo-close" aria-label="Close Photo" autofocus>×</button>
     </header>
     <div class="case-photo-stage"><img alt=""></div>
-    <nav class="case-photo-nav" aria-label="Photo navigation">
+    <nav class="case-photo-nav" aria-label="Photo Navigation">
       <button type="button" data-photo-step="-1">
         <span aria-hidden="true">←</span>
-        <span><span class="case-photo-direction">Previous photo</span><span class="case-photo-nav-title"></span></span>
+        <span><span class="case-photo-direction">Previous Photo</span><span class="case-photo-nav-title"></span></span>
       </button>
       <button type="button" data-photo-step="1">
-        <span><span class="case-photo-direction">Next photo</span><span class="case-photo-nav-title"></span></span>
+        <span><span class="case-photo-direction">Next Photo</span><span class="case-photo-nav-title"></span></span>
         <span aria-hidden="true">→</span>
       </button>
     </nav>`;

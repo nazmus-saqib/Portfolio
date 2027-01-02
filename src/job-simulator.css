@@ -15,7 +15,7 @@
 .job-simulator::backdrop { background: #173a5540; backdrop-filter: blur(5px); }
 .job-sim-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; border-bottom: 1px solid #d2e6f2; background: #fff; }
 .job-sim-header h2 { font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: -.04em; line-height: 1.1; }
-.job-sim-label { margin-bottom: 3px; color: #526e82; font-size: .78rem; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; }
+.job-sim-label { margin-bottom: 3px; color: #526e82; font-size: .78rem; font-weight: 650; letter-spacing: .05em; }
 .job-sim-close { display: grid; flex: 0 0 44px; height: 44px; place-items: center; border: 1px solid #d2e6f2; border-radius: 50%; }
 .job-sim-close:hover { background: #f2f9fe; }
 .job-sim-close svg { width: 20px; height: 20px; }

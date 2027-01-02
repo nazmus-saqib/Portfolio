@@ -12,8 +12,8 @@ const operationCases = [
 const digitalCases = [['ereturn', 'eReturns'], ['convay', 'Convay'], ['signfy', 'Signfy'], ['biwta', 'BIWTA']];
 const technicalCases = [
   ['suzy-store-setup-lime-ridge-mall', 'Suzy Store Setup at Lime Ridge Mall, Hamilton'],
-  ['industrial-network-support', 'Industrial site network support at Air Liquide Store, Hamilton'],
-  ['retail-health-checks', 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton'],
+  ['industrial-network-support', 'Industrial Site Network Support at Air Liquide Store, Hamilton'],
+  ['retail-health-checks', 'Retail Technology Health Checks at Old Navy Canada, Lime Ridge Mall, Hamilton'],
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -27,7 +27,7 @@ test('Projects filters the selected cases and Journey retains the employer proje
   await expect(panel.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible();
   await expect(page.locator('#panel-nav [data-panel="projects"]')).toHaveText('Projects');
   await expect(panel.locator('[data-show-tools]')).toHaveCount(0);
-  await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
+  await expect(panel.locator('button[data-filter]')).toHaveText(['Operations', 'Technical Support', 'Earlier Digital Work', 'All']);
   const cards = panel.locator('#project-list .case-open');
   for (const [filter, cases] of [
     ['operations', operationCases],
@@ -85,7 +85,7 @@ for (const width of [1440, 320]) {
     await page.reload();
     await expect(page.locator('[data-coordination-case]')).toHaveAttribute('data-coordination-case', 'multi-city-event');
     const ownership = page.locator('.coordination-ownership');
-    await expect(ownership.getByRole('heading', { name: 'Who did what', exact: true })).toBeVisible();
+    await expect(ownership.getByRole('heading', { name: 'Who Did What', exact: true })).toBeVisible();
     await expect(ownership.locator('dl')).toBeVisible();
     await expect(ownership).toContainText(/vendor|supplier/i);
     await page.keyboard.press('Escape');
@@ -119,7 +119,7 @@ test('risk notes describe the real Trello practice and clearly identify the prop
   await expect(dialog).toContainText(/risk.*(future|could|potential)/i);
   await expect(dialog).toContainText(/issue.*(occurred|happened|already)/i);
   const reconstructed = dialog.locator('[data-coordination-template="trello-description"]');
-  await expect(reconstructed.getByRole('heading', { name: 'Illustrative risk note based on Trello descriptions', exact: true })).toBeVisible();
+  await expect(reconstructed.getByRole('heading', { name: 'Illustrative Risk Note Based on Trello Descriptions', exact: true })).toBeVisible();
   await expect(reconstructed.getByRole('region')).toBeVisible();
   await expect(reconstructed).toContainText(/proposed|suggested/i);
   await expect(reconstructed).toContainText(/not.*(standard|previous|original)/i);
@@ -137,7 +137,7 @@ test('personal AI fluency and practical risk awareness remain distinct from work
   await page.goto(baseURL);
   const workSummary = page.locator('[data-home-workflow]');
   await expect(workSummary).toBeVisible();
-  await expect(workSummary.locator('.workflow-risk-guard').getByText('Risk guard', { exact: true })).toBeVisible();
+  await expect(workSummary.locator('.workflow-risk-guard').getByText('Risk Guard', { exact: true })).toBeVisible();
   await expect(page.locator('[data-profile-tab], #profile-view-1, #profile-skills, #profile-learning, #profile-tools')).toHaveCount(0);
   expect(workflow.reference.riskNote).toMatch(/Trello card descriptions/i);
   expect(skills.flatMap(group => group.items)).toContain('Risk & dependency checks');

@@ -7,14 +7,14 @@ const industrialPatchPanelImage = `${imageDirectory}/industrial-patch-panel-bypa
 
 export const industrialNetworkSupport = {
   id: 'industrial-network-support',
-  title: 'Industrial site network support at Air Liquide Store, Hamilton',
-  category: 'Field service · Industrial IT',
+  title: 'Industrial Site Network Support at Air Liquide Store, Hamilton',
+  category: 'Field Service · Industrial IT',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'On-site cabling and troubleshooting with remote Level 2 support',
+  collaboration: 'On-Site Cabling and Troubleshooting With Remote Level 2 Support',
   summary: 'During a two-day visit to Air Liquide Store, Hamilton, I worked with remote Level 2 support to trace network faults, replace cabling and move affected connections directly to the switch.',
   role: fieldRole,
-  tools: ['Ethernet tracing', 'RJ45 termination', 'Patch-panel bypass', 'Service reporting'],
+  tools: ['Ethernet Tracing', 'RJ45 Termination', 'Patch-Panel Bypass', 'Service Reporting'],
   image: industrialDiningImage,
   accent: '#EAF6FD',
   featured: false,
@@ -24,30 +24,30 @@ export const industrialNetworkSupport = {
     },
     challenge: 'Ports 1 and 6 showed no signal. A workstation and the dispatch desk also lost connectivity. The team needed to distinguish faults in the cable runs from a fault in the patch panel.',
     workflowCover: {
-      title: 'Coordination & risk mitigation',
+      title: 'Coordination & Risk Mitigation',
       steps: [
-        { action: 'Incident diagnosis', detail: 'I traced both inactive ports with Level 2. We agreed to replace the affected wiring, and I installed a new Ethernet run and RJ45 wall jack.' },
-        { action: 'Cutover decision', detail: 'Level 2 and I traced the workstation fault to the patch panel. We agreed to bypass it for the workstation, Port 1 and the dispatch desk.' },
-        { action: 'Change documentation', detail: 'I moved all three connections directly to the switch, ran a separate cable for the dining-area TV and documented the changes for the site contact.' },
+        { action: 'Incident Diagnosis', detail: 'I traced both inactive ports with Level 2. We agreed to replace the affected wiring, and I installed a new Ethernet run and RJ45 wall jack.' },
+        { action: 'Cutover Decision', detail: 'Level 2 and I traced the workstation fault to the patch panel. We agreed to bypass it for the workstation, Port 1 and the dispatch desk.' },
+        { action: 'Change Documentation', detail: 'I moved all three connections directly to the switch, ran a separate cable for the dining-area TV and documented the changes for the site contact.' },
       ],
     },
-    resultTitle: 'Three connections moved to the switch',
+    resultTitle: 'Three Connections Moved to the Switch',
     result: 'I completed the cutover, installed the new wall jack and added a dedicated Ethernet run for the TV. The site contact signed the service release after I documented the changes.',
     facts: [
       { label: 'Role', value: fieldRole },
-      { label: 'Client site', value: 'Air Liquide Store, Hamilton' },
-      { label: 'Visit', value: 'Two-day visit' },
-      { label: 'Worked with', value: 'Client’s remote Level 2 support and site contact' },
+      { label: 'Client Site', value: 'Air Liquide Store, Hamilton' },
+      { label: 'Visit', value: 'Two-Day Visit' },
+      { label: 'Worked With', value: 'Client’s Remote Level 2 Support and Site Contact' },
     ],
     fieldTasks: [
       {
         id: 'inactive-ports',
-        title: 'Traced two inactive ports',
+        title: 'Traced Two Inactive Ports',
         work: 'I traced Port 1 and Port 6 with remote Level 2 support and found no signal on either line. We agreed to replace the affected wiring.',
         pictures: [
           {
             image: industrialJackToolsImage,
-            title: 'Replacement RJ45 jack',
+            title: 'Replacement RJ45 Jack',
             alt: 'An Ethernet cable and cable termination tools on the floor',
           },
         ],
@@ -55,12 +55,12 @@ export const industrialNetworkSupport = {
       },
       {
         id: 'patch-panel-bypass',
-        title: 'Bypassed the patch panel',
+        title: 'Bypassed the Patch Panel',
         work: 'A workstation lost internet access, and Level 2 support and I traced the fault to the patch panel. When Port 1 and the dispatch desk also lost their connections, we agreed to bypass the patch panel for those lines as well.',
         pictures: [
           {
             image: industrialPatchPanelImage,
-            title: 'Bypassed the patch panel',
+            title: 'Bypassed the Patch Panel',
             alt: 'Technician working at the network rack from a stepladder',
           },
         ],
@@ -68,12 +68,12 @@ export const industrialNetworkSupport = {
       },
       {
         id: 'new-tv',
-        title: 'Cabled for a new TV',
+        title: 'Cabled for a New TV',
         work: 'I ran a separate Ethernet cable for the new TV in the dining area.',
         pictures: [
           {
             image: industrialDiningImage,
-            title: 'Dining-area TV cable run',
+            title: 'Dining-Area TV Cable Run',
             alt: 'A technician on a stepladder holding a cable near a wall',
             caption: 'Illustration of the new TV cable run.',
           },

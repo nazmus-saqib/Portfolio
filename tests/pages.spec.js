@@ -20,7 +20,7 @@ test('single-viewport company journey preserves public assets and résumé links
   await expect(page.locator('#scene-hint')).toBeVisible();
   await expect(page.locator('#scene-hint')).toHaveText('Choose a company. I’ll take you there.');
   const controls = page.locator('.stage-tools');
-  const today = controls.getByRole('link', { name: 'Meet me today', exact: false });
+  const today = controls.getByRole('link', { name: 'Meet Me Today', exact: false });
   await expect(today).toBeVisible();
   await expect(today).toHaveAttribute('href', 'mailto:saqibmollanazmus@gmail.com');
   await expect(controls.locator('#explore-toggle')).toBeVisible();
@@ -62,7 +62,7 @@ test('single-viewport company journey preserves public assets and résumé links
 
   await page.getByRole('button', { name: 'Visit company: 01 Synesis IT 2020–2021 · Bangladesh', exact: true }).click();
   await page.getByRole('button', { name: 'Read BIWTA project story' }).click();
-  await page.getByText('Explore the prototype screens', { exact: true }).click();
+  await page.getByText('Explore the Prototype Screens', { exact: true }).click();
   const previews = await page.locator('.project-gallery figure img').evaluateAll(images => images.map(image => image.getAttribute('src')));
   expect(previews).toHaveLength(17);
   for (const path of previews) {

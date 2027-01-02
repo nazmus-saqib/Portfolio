@@ -1,7 +1,7 @@
 import { pauseWorkflows } from './work-samples.js';
 import { careerStops } from './content.js';
 import { icon } from './portfolio.js';
-import { renderRoleDetail, bindRoleDetail, roleDetailCopy } from './role-detail.js';
+import { renderRoleDetail, bindRoleDetail, roleDetailCopy, updateRoleNavigation } from './role-detail.js';
 
 const get = s => document.querySelector(s);
 const layout = get('.landing');
@@ -25,15 +25,16 @@ const explore = get('[data-explore-map]');
 const speak = get('[data-speak-map]');
 const listen = get('#listen');
 const nav = get('.company-navigation');
-const moreRecent = get('#previous-stop');
-const previous = get('#next-stop');
+const previous = get('#previous-stop');
+const next = get('#next-stop');
+const counter = get('#stop-counter');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const fullControls = matchMedia('(min-width: 861px)');
+const fullControls = matchMedia('(min-width: 861px) and (min-height: 500px), (min-width: 960px)');
 // Use the compact layout on landscape phones, too.
 const splitScreen = matchMedia('(min-width: 720px) and (min-height: 500px), (min-width: 960px)');
 let sidePage;
 let landing = false, reading = false, mobileMap = false, paused = false, inView = true;
-let current = -1, scene, generation = 0, voice;
+let current, scene, generation = 0, voice;
 
 function action(button, label, symbol) {
   button.setAttribute('aria-label',label);
@@ -43,7 +44,17 @@ function action(button, label, symbol) {
 function silence() {
   if (voice) speechSynthesis.cancel();
   voice = null;
-  for (const b of [speak,listen]) action(b, 'Listen to this role', 'audio');
+  for (const b of [speak,listen]) action(b, 'Listen to This Role', 'audio');
+}
+
+// Only visitor actions create navigation entries. Replaying history just
+// updates the shared map and the corresponding Home panel.
+function visit(index) {
+  stage.dispatchEvent(new CustomEvent('visit-workplace', {detail: index}));
+}
+
+export function selectedWorkplace() {
+  return current;
 }
 
 function choose(index) {
@@ -55,15 +66,17 @@ function choose(index) {
   profile.hidden = !!stop;
   education.hidden = !!stop;
   panel.hidden = !stop;
-  nav.hidden = !stop;
+  nav.hidden = false;
+  nav.querySelector('.career-start').hidden = !!stop;
+  counter.hidden = !stop;
+  listen.hidden = !stop || speak.hidden;
+  updateRoleNavigation(previous, next, index);
   if (stop) {
     panel.innerHTML = renderRoleDetail(stop);
     bindRoleDetail(panel);
-    get('#stop-counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(careerStops.length).padStart(2, '0');
-    moreRecent.disabled = index === careerStops.length - 1;
-    previous.innerHTML = (index ? 'Previous role ' : 'Back to current role ') + icon('arrow');
+    counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(careerStops.length).padStart(2, '0');
   } else panel.replaceChildren();
-  if (copy.hasAttribute('role')) copy.setAttribute('aria-label',stop ? 'Company story' : 'Profile, work process and education');
+  if (copy.hasAttribute('role')) copy.setAttribute('aria-label',stop ? 'Company Story' : 'Profile, Work Process and Education');
   slot.hidden = !!stop && !['identify','dynamic'].includes(stop.id);
   if (landing) {
     field.hidden = !!stop && stop.id !== 'dynamic';
@@ -82,7 +95,7 @@ function updateMotion() {
   if (hidden) silence();
   scene?.setPaused(hidden || paused || reduced.matches);
   pauseButton.hidden = reduced.matches || !scene;
-  action(pauseButton, paused ? 'Resume motion' : 'Pause motion', paused ? 'play' : 'pause');
+  action(pauseButton, paused ? 'Resume Motion' : 'Pause Motion', paused ? 'play' : 'pause');
 }
 
 async function start() {
@@ -95,7 +108,7 @@ async function start() {
     if (token !== generation) return;
     const canvas = document.createElement('canvas');
     if (!canvas.getContext('webgl2', {antialias:true, alpha:true, powerPreference:'low-power'})) throw Error('No WebGL');
-    scene = createWorld({container:map, canvas, stations:careerStops, homeMap:true, onSelect:choose});
+    scene = createWorld({container:map, canvas, stations:careerStops, homeMap:true, onSelect:visit});
     scene.setExploring(!fullControls.matches || explore.getAttribute('aria-pressed') === 'true', false);
     updateMotion();
     scene.goTo(current);
@@ -114,8 +127,7 @@ async function start() {
 function display() {
   // All three sections share one canvas, its controls and the selected stop.
   const host = sidePage && splitScreen.matches && !reading ? sidePage : layout;
-  const moved = stage.parentElement !== host;
-  if (moved) host.prepend(stage);
+  if (stage.parentElement !== host) host.prepend(stage);
   for (const page of sidePages) page.classList.toggle('with-map', page === host);
   const homeMap = landing && !reading && splitScreen.matches;
   const active = host !== layout || homeMap || (landing && mobileMap);
@@ -128,7 +140,7 @@ function display() {
   if (homeMap) {
     copy.tabIndex = 0;
     copy.setAttribute('role','region');
-    copy.setAttribute('aria-label','Profile, work process and education');
+    copy.setAttribute('aria-label',current >= 0 ? 'Company Story' : 'Profile, Work Process and Education');
   } else {
     copy.removeAttribute('tabindex');
     copy.removeAttribute('role');
@@ -137,10 +149,10 @@ function display() {
   focus.hidden = !(landing || sidePage) || !splitScreen.matches;
   invite.hidden = !landing || splitScreen.matches;
   focus.setAttribute('aria-pressed', String(reading));
-  focus.title = reading ? 'Return to 3D' : 'Focus on content';
+  focus.title = reading ? 'Return to 3D' : 'Focus on Content';
   focus.querySelector('span').textContent = focus.title;
-  invite.innerHTML = active ? icon('cube')+' Close 3D journey '+icon('close') :
-    '<span>'+icon('cube')+'<strong>Open my<br>3D career map</strong></span>'+icon('arrow');
+  invite.innerHTML = active ? icon('cube')+' Close 3D Journey '+icon('close') :
+    '<span>'+icon('cube')+'<strong>Open My<br>3D Career Map</strong></span>'+icon('arrow');
   invite.setAttribute('aria-expanded', String(active && !splitScreen.matches));
   invite.setAttribute('aria-controls','career-stage');
   // Reuse the same process, selection and examples in the Identify BDA overview.
@@ -151,13 +163,9 @@ function display() {
     identifyControls.append(agency,templates);
     agency.hidden = false;
   }
-  if (active === !stage.hidden) {
-    if (active && moved) choose(current);
-    return;
-  }
+  if (active === !stage.hidden) return;
   stage.hidden = !active;
   if (active) {
-    choose(current);
     start();
   } else {
     ++generation;
@@ -165,11 +173,10 @@ function display() {
     scene = null;
     map.replaceChildren();
     map.removeAttribute('aria-busy');
-    choose(-1);
   }
 }
 
-export function renderLanding(view, restore) {
+export function renderLanding(view, workplace = current ?? -1) {
   pauseWorkflows();
   const intro = view === 'home';
   const section = ['home','projects','contact'].indexOf(view === 'detail' ? 'projects' : view);
@@ -178,16 +185,12 @@ export function renderLanding(view, restore) {
     else a.removeAttribute('aria-current');
   });
   sidePage = sidePages.find(page => page.id === view);
-  if ((intro || sidePage) && restore && history.state?.workplace != null) {
-    current = history.state.workplace;
-    if (intro && !landing) mobileMap = !splitScreen.matches && current >= 0;
-  } else if (intro && !restore) {
-    if (landing) choose(-1);
-    else current = -1;
-  }
+  const entering = intro && !landing;
+  if (landing && !intro) silence();
   if (!intro) mobileMap = false;
   landing = intro;
   display();
+  if (entering || workplace !== current) choose(workplace);
 }
 
 focus.onclick = () => {
@@ -197,10 +200,15 @@ focus.onclick = () => {
     el.getBoundingClientRect().bottom > Math.max(0, list.getBoundingClientRect().top));
   const scrolled = reading ? scrollY : list.scrollTop;
   reading = !reading;
+  if (reading && landing && current >= 0) return visit(-1);
   display();
   if (anchor && scrolled > 0) anchor.scrollIntoView({block:'start'});
 };
-invite.onclick = () => { mobileMap = !mobileMap; display(); };
+invite.onclick = () => {
+  mobileMap = !mobileMap;
+  if (!mobileMap && current >= 0) return visit(-1);
+  display();
+};
 splitScreen.addEventListener('change',()=>{
   reading=false;
   mobileMap=false;
@@ -209,25 +217,31 @@ splitScreen.addEventListener('change',()=>{
 fullControls.addEventListener('change',()=>{
   scene?.setExploring(!fullControls.matches || explore.getAttribute('aria-pressed') === 'true',false);
 });
-get('[data-latest]').onclick = () => choose(careerStops.length-1);
+get('[data-latest]').onclick = () => visit(careerStops.length-1);
 explore.onclick = () => {
   const enabled = explore.getAttribute('aria-pressed') !== 'true';
   explore.setAttribute('aria-pressed',String(enabled));
   scene?.setExploring(enabled);
   if (!enabled) silence();
 };
-select.onchange = () => choose(Number(select.value));
+select.onchange = () => visit(Number(select.value));
 for (const button of stage.querySelectorAll('[data-walk]')) {
-  button.onclick = () => choose(current + Number(button.dataset.walk));
+  button.onclick = () => visit(current + Number(button.dataset.walk));
 }
 pauseButton.onclick = () => { paused=!paused; updateMotion(); };
 function moveRole(index) {
-  choose(index);
-  if (!splitScreen.matches) panel.scrollIntoView({block:'start'});
-  if (moreRecent.disabled && document.activeElement === document.body) previous.focus({preventScroll:true});
+  visit(index);
+  if (!layout.classList.contains('with-map')) {
+    if (index >= 0) return panel.scrollIntoView({block:'start'});
+    window.scrollTo(0, 0);
+    // On a short phone or with the map expanded, the intro can start below the fold.
+    if (get('#identity').getBoundingClientRect().bottom > nav.getBoundingClientRect().top) {
+      profile.scrollIntoView({block:'start'});
+    }
+  }
 }
-moreRecent.onclick = () => moveRole(current+1);
-previous.onclick = () => moveRole(current===0 ? careerStops.length-1 : current-1);
+previous.onclick = () => moveRole(current-1);
+next.onclick = () => moveRole(current+1);
 speak.hidden = listen.hidden = !('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
 speak.onclick = listen.onclick = () => {
   if (voice) return silence();
@@ -237,7 +251,7 @@ speak.onclick = listen.onclick = () => {
   voice = utterance;
   utterance.lang = 'en-CA';
   utterance.onend = utterance.onerror = () => { if (voice === utterance) silence(); };
-  for (const b of [speak,listen]) action(b,'Stop narration','close');
+  for (const b of [speak,listen]) action(b,'Stop Narration','close');
   speechSynthesis.speak(utterance);
 };
 document.addEventListener('visibilitychange', () => {

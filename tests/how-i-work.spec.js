@@ -3,12 +3,12 @@ import { workflow } from '../src/content.js';
 
 const stageCopy = [
   { id: 'hold', short: 'Quoted', name: 'Hold / Quoted', what: 'I clarify the client’s brief, deliverables, specifications, quantities and deadline, compare vendor quotes and negotiate pricing, then send options with design, pickup and delivery estimates when needed.', guard: 'Details missing? - I ask.\nTimeline too short? - I call the client for the event date, so I know exactly how many days I have.', who: 'Client chooses an option' },
-  { id: 'processing', short: 'Order', name: 'Order processing', what: 'After quote approval I negotiate again with suppliers to meet the deadline. When design is needed, I brief designers, coordinate client feedback and creative revisions, and obtain final design approval.', guard: 'Confirm supplier timing and client design approval before production starts.', who: 'Client approves the quote and design' },
+  { id: 'processing', short: 'Order', name: 'Order Processing', what: 'After quote approval I negotiate again with suppliers to meet the deadline. When design is needed, I brief designers, coordinate client feedback and creative revisions, and obtain final design approval.', guard: 'Confirm supplier timing and client design approval before production starts.', who: 'Client approves the quote and design' },
   { id: 'production', short: 'Production', name: 'Production', what: 'I select the supplier based on price, capability and commitment to the deadline, then send the approved project specifications and artwork for production.', guard: 'The vendor is chosen on their date commitment, not on price alone.', who: 'Vendor produces' },
-  { id: 'finishing', short: 'Finishing', name: 'Finishing', what: 'I follow up with suppliers by email, phone or vendor portal and keep the Trello card current as work nears completion.', guard: 'Status is checked until the job is complete, so there are no surprises.', who: 'Vendor finishes' },
-  { id: 'delivery', short: 'Ready', name: 'Ready for delivery or pickup', what: 'Once the vendor confirms the job is complete, I email the client the pickup details, the delivery time or the tracking numbers.', guard: 'I only tell the client after the vendor confirms the job is complete.', who: 'Client picks up or receives' },
-  { id: 'invoicing', short: 'Invoice', name: 'Invoicing', what: 'I complete the card (quantity, vendor, cost, sell price, delivery) and check the supplier’s invoice against the quote.', guard: 'The Missing info label blocks invoicing. Price differences go to the vendor, with accounts.', who: 'Accounts sends the invoice' },
-  { id: 'payable', short: 'Payment', name: 'Payment follow-up', what: 'Accounts manages payments. I email clients to clear what is still owed.', guard: 'Open payments are followed up until they are cleared.', who: 'Accounts and I follow up' },
+  { id: 'finishing', short: 'Finishing', name: 'Finishing', what: 'I follow up with suppliers by email, phone or vendor portal and keep the Trello card current as work nears completion.', guard: 'Status is checked until the job is complete, so there are no surprises.', who: 'Vendor Finishes' },
+  { id: 'delivery', short: 'Ready', name: 'Ready for Delivery or Pickup', what: 'Once the vendor confirms the job is complete, I email the client the pickup details, the delivery time or the tracking numbers.', guard: 'I only tell the client after the vendor confirms the job is complete.', who: 'Client Picks Up or Receives' },
+  { id: 'invoicing', short: 'Invoice', name: 'Invoicing', what: 'I complete the card (quantity, vendor, cost, sell price, delivery) and check the supplier’s invoice against the quote.', guard: 'The Missing Info label blocks invoicing. Price differences go to the vendor, with accounts.', who: 'Accounts Sends the Invoice' },
+  { id: 'payable', short: 'Payment', name: 'Payment Follow-Up', what: 'Accounts manages payments. I email clients to clear what is still owed.', guard: 'Open payments are followed up until they are cleared.', who: 'Accounts and I Follow Up' },
 ];
 
 const rushCopy = {
@@ -20,15 +20,15 @@ const rushCopy = {
 
 
 const commonIssues = [
-  'Client changes the order', 'A vendor makes an error', 'Deadline at risk',
-  'A vendor raises the price', 'An item is unavailable', 'An invoice does not match',
+  'Client Changes the Order', 'A Vendor Makes an Error', 'Deadline at Risk',
+  'A Vendor Raises the Price', 'An Item Is Unavailable', 'An Invoice Does Not Match',
 ];
 
 const cardLabels = [
-  ['missing', 'Missing info', /hold invoicing/i],
-  ['rush', 'Rush/Urgent', /prioritize a tight deadline/i],
+  ['missing', 'Missing Info', /hold invoicing/i],
+  ['rush', 'Rush/urgent', /prioritize a tight deadline/i],
   ['shipping', 'Shipping', /delivery to the customer/i],
-  ['pickup', 'Pick Up details sent', /pickup instructions have reached the client/i],
+  ['pickup', 'Pick Up Details Sent', /pickup instructions have reached the client/i],
   ['design', 'Design', /coordinating design work/i],
   ['invoiced', 'Invoiced', /client invoice has been sent/i],
 ];
@@ -157,8 +157,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const toolsOuter = profile.locator('[data-workflow-disclosure="templates"]');
       const issues = issuesOuter.locator('details[data-work-issue]');
       const templates = toolsOuter.locator('[data-work-template]');
-      await expect(issuesOuter.locator(':scope > summary')).toHaveText('When things go wrong');
-      await expect(toolsOuter.locator(':scope > summary')).toHaveText('Templates and tools I use');
+      await expect(issuesOuter.locator(':scope > summary')).toHaveText('When Things Go Wrong');
+      await expect(toolsOuter.locator(':scope > summary')).toHaveText('Templates and Tools I Use');
       for (const disclosure of [issuesOuter, toolsOuter]) {
         await expect(disclosure).toHaveJSProperty('open', true);
       }
@@ -186,7 +186,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
       expect(await templates.evaluateAll(cards => cards.map(card => card.dataset.workTemplate)))
         .toEqual(['trello', 'excel', 'wave', 'quote', 'artwork', 'email']);
-      for (const title of ['Trello', 'Excel delivery log', 'Wave', 'Quote template', 'Artwork setup guide', 'Email templates']) {
+      for (const title of ['Trello', 'Excel Delivery Log', 'Wave', 'Quote Template', 'Artwork Setup Guide', 'Email Templates']) {
         await expect(toolsOuter.getByText(title, { exact: true })).toBeVisible();
       }
       for (const template of await templates.all()) {
@@ -237,11 +237,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 }
 
 test('the detailed coordination reference stays in source data when the story panel is removed', () => {
-  expect(workflow.currentlyBuilding).toEqual(['Advanced Excel', 'Process mapping', 'Power BI']);
+  expect(workflow.currentlyBuilding).toEqual(['Advanced Excel', 'Process Mapping', 'Power BI']);
   const reference = workflow.reference;
-  expect(reference.heading).toBe('Coordination reference');
+  expect(reference.heading).toBe('Coordination Reference');
   expect(reference.quoteDetails).toMatch(/quantity, size, item specifications, deadline and actual event date/i);
-  expect(reference.routes.map(route => route.label)).toEqual(['Regular order', 'Rush order', 'Custom order']);
+  expect(reference.routes.map(route => route.label)).toEqual(['Regular Order', 'Rush Order', 'Custom Order']);
   const route = id => reference.routes.find(item => item.id === id).steps.join(' ');
   expect(route('regular')).toMatch(/pickup and delivery options with prices/i);
   expect(route('rush')).toMatch(/local same-day delivery.*courier transit/i);
@@ -258,7 +258,7 @@ test('the detailed coordination reference stays in source data when the story pa
     expect(labelData.name).toBe(label);
     expect(labelData.description).toMatch(meaning);
   }
-  expect(reference.invoiceHeading).toBe('Invoicing can happen at any stage');
+  expect(reference.invoiceHeading).toBe('Invoicing Can Happen at Any Stage');
   expect(reference.invoiceRule).toMatch(/Accounts can invoice when quantity, sell price and applicable delivery charges are complete.*Missing info label is cleared/i);
   expect(reference.checks).toEqual(['Confirm the event deadline', 'Verify vendor commitment', 'Choose a delivery method that meets the deadline']);
   expect(reference.stages).toHaveLength(7);
@@ -278,7 +278,7 @@ test('the detailed coordination reference stays in source data when the story pa
   }
 });
 
-test('old Work Process links open Home with the infographic', async ({ page, baseURL }) => {
+test('old Work process links open Home with the infographic', async ({ page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const suffix of ['?panel=work', '?panel=work-process', '?tab=work', '#work', '#work-process', '#how-i-work']) {
     await page.goto('about:blank');

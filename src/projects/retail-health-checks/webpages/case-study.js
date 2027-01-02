@@ -5,14 +5,14 @@ const rackPhoto = `${imageDirectory}/retail-day11-network-rack.webp`;
 
 export const retailHealthChecks = {
   id: 'retail-health-checks',
-  title: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
-  category: 'Field service · Retail technology',
+  title: 'Retail Technology Health Checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
+  category: 'Field Service · Retail Technology',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'On-site troubleshooting with remote Level 2 support',
+  collaboration: 'On-Site Troubleshooting With Remote Level 2 Support',
   summary: 'Over 11 on-site days, I checked Old Navy’s store technology, troubleshot register and payment faults, and coordinated repairs and retests with store staff and remote support.',
   role: fieldRole,
-  tools: ['Technology health-check checklist', 'Ethernet cable and adapter swaps', 'Comparative device testing', 'Store-led transaction tests', 'Support handoff'],
+  tools: ['Technology Health-Check Checklist', 'Ethernet Cable and Adapter Swaps', 'Comparative Device Testing', 'Store-Led Transaction Tests', 'Support Handoff'],
   image: rackPhoto,
   accent: '#EAF6FD',
   featured: false,
@@ -22,35 +22,35 @@ export const retailHealthChecks = {
     },
     challenge: 'Registers intermittently froze or dropped their connection, and payment terminals displayed “Lane Closed.” I had to isolate device faults from network issues while working around store activity.',
     workflowCover: {
-      title: 'Coordination & risk mitigation',
+      title: 'Coordination & Risk Mitigation',
       steps: [
-        { action: 'Incident triage', detail: 'I used staff reports and known-working parts to isolate faults. An offline register stayed down after a cable swap, so I replaced its Ethernet adapter and restarted it.' },
-        { action: 'Escalation and follow-up', detail: 'Store Support escalated a secondary connection outage to Network Support. I followed up on the outage and supplied photos for a replacement checkout stand.' },
-        { action: 'Service verification', detail: 'I tested the register through a full checkout, including the cash drawer. Store staff confirmed a test transaction after I installed the replacement stand.' },
+        { action: 'Incident Triage', detail: 'I used staff reports and known-working parts to isolate faults. An offline register stayed down after a cable swap, so I replaced its Ethernet adapter and restarted it.' },
+        { action: 'Escalation and Follow-Up', detail: 'Store Support escalated a secondary connection outage to Network Support. I followed up on the outage and supplied photos for a replacement checkout stand.' },
+        { action: 'Service Verification', detail: 'I tested the register through a full checkout, including the cash drawer. Store staff confirmed a test transaction after I installed the replacement stand.' },
       ],
     },
-    resultTitle: 'Checkout and payment functions verified',
+    resultTitle: 'Checkout and Payment Functions Verified',
     result: 'The offline register came back online. Payments and receipt printing worked once the connection stabilized. I also tested eight handhelds and eight Zebra printers. Store Support helped resolve two printer faults, and the remaining two received replacement batteries.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Site', value: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario' },
-      { label: 'Duration', value: '11 on-site days' },
-      { label: 'Worked with', value: 'Store staff, dispatch, and remote Level 2 and Network Support' },
+      { label: 'Duration', value: '11 On-Site Days' },
+      { label: 'Worked With', value: 'Store Staff, Dispatch, and Remote Level 2 and Network Support' },
     ],
     fieldTasks: [
       {
         id: 'day-1',
-        title: 'Day 1 · Headsets and walkie-talkies',
+        title: 'Day 1 · Headsets and Walkie-Talkies',
         work: 'I tested each headset for charge, speaker and microphone function, and checked every walkie-talkie. Several headsets and one walkie-talkie failed. I checked the charging dock, set faulty units aside and asked Store Support how replacements could be requested.',
         pictures: [
           {
             image: `${imageDirectory}/retail-day1-radio-docks.webp`,
-            title: 'Walkie-talkie charging docks',
+            title: 'Walkie-Talkie Charging Docks',
             alt: 'Rows of walkie-talkies in charging docks with red and green indicator lights',
           },
           {
             image: `${imageDirectory}/retail-day1-headsets.webp`,
-            title: 'Headsets and microphones',
+            title: 'Headsets and Microphones',
             alt: 'Wired headsets and microphones in their storage box',
           },
         ],
@@ -58,7 +58,7 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-2',
-        title: 'Day 2 · Charging dock and printer checks',
+        title: 'Day 2 · Charging Dock and Printer Checks',
         work: [
           'I traced a dead mobile charging dock to a disconnected power cable, reconnected it and tested both docks. Four of the eight Zebra printers I checked had battery or print faults. A colour test print confirmed that the office printer’s cartridge warnings were early alerts.',
           'I worked through the four printer faults with Store Support. I also checked the manager’s computers and the Surface Pro 11 workstation, including its login and accessories.',
@@ -66,17 +66,17 @@ export const retailHealthChecks = {
         pictures: [
           {
             image: `${imageDirectory}/retail-day2-printer-inspection.webp`,
-            title: 'Zebra printer inspection',
+            title: 'Zebra Printer Inspection',
             alt: 'Zebra label printers in charging cradles on a back-office shelf',
           },
           {
             image: `${imageDirectory}/retail-day2-test-print.webp`,
-            title: 'Zebra test print',
+            title: 'Zebra Test Print',
             alt: 'A Zebra mobile printer feeds two Old Navy test labels',
           },
           {
             image: `${imageDirectory}/retail-day2-workstation.webp`,
-            title: 'Back-office workstation checks',
+            title: 'Back-Office Workstation Checks',
             alt: 'Two workstations with detachable keyboards beside a back-office monitor',
           },
         ],
@@ -84,17 +84,17 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-3',
-        title: 'Day 3 · Desk and handheld phone tests',
+        title: 'Day 3 · Desk and Handheld Phone Tests',
         work: 'I tested calling, hold, park and transfer on the desk phone and tested Zoom Phone on all eight handhelds. One handheld needed activation. I confirmed that with staff and worked with Store Support to get the activation code.',
         pictures: [
           {
             image: `${imageDirectory}/retail-day3-desk-phone.webp`,
-            title: 'Yealink desk phone',
+            title: 'Yealink Desk Phone',
             alt: 'Yealink desk phone with its main menu open',
           },
           {
             image: `${imageDirectory}/retail-day3-zoom-phone.webp`,
-            title: 'Zoom Phone checks on Zebra handhelds',
+            title: 'Zoom Phone Checks on Zebra Handhelds',
             alt: 'Zebra handhelds lined up beside a laptop for phone testing',
           },
         ],
@@ -102,7 +102,7 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-4',
-        title: 'Day 4 · Wi-Fi coverage and printer batteries',
+        title: 'Day 4 · Wi-Fi Coverage and Printer Batteries',
         work: [
           'Staff reported weak Wi-Fi near the back office, loading dock and checkout. I used ping to check connectivity across the store and escalated the coverage issue to Network Support after Store Support’s checks.',
           'I also confirmed which two printers needed new batteries with Store Support and replaced them.',
@@ -110,12 +110,12 @@ export const retailHealthChecks = {
         pictures: [
           {
             image: `${imageDirectory}/retail-day4-checkout-area.webp`,
-            title: 'Checkout area',
+            title: 'Checkout Area',
             alt: 'Old Navy checkout counter with a row of registers, scanners and cash drawers',
           },
           {
             image: `${imageDirectory}/retail-day4-loopback-ping.webp`,
-            title: 'Windows loopback ping example',
+            title: 'Windows Loopback Ping Example',
             alt: 'Windows Command Prompt showing four successful replies from a local loopback ping',
             caption: 'A local loopback check verifies that Windows responds to its own ping.',
           },
@@ -124,12 +124,12 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-5',
-        title: 'Day 5 · Handheld inventory and spare batteries',
+        title: 'Day 5 · Handheld Inventory and Spare Batteries',
         work: 'I checked the handhelds’ power, buttons and apps, tested battery swaps and verified the spare batteries. Store Support guided me through the Device Locator inventory check.',
         pictures: [
           {
             image: `${imageDirectory}/retail-day5-handheld-inventory.webp`,
-            title: 'Zebra handheld inventory',
+            title: 'Zebra Handheld Inventory',
             alt: 'Zebra handhelds arranged around a laptop on the work surface',
           },
         ],
@@ -137,12 +137,12 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-6',
-        title: 'Day 6 · Payment terminals and receipt printing',
+        title: 'Day 6 · Payment Terminals and Receipt Printing',
         work: 'The Verifone payment terminals showed “lane closed”. I confirmed the terminal model and got the instructions for pairing it with the Zebra handhelds. Store Support identified a secondary connection outage and escalated it to Network Support. I followed up by phone and email.',
         pictures: [
           {
             image: `${imageDirectory}/retail-day6-payment-terminals.webp`,
-            title: 'Payment terminal checks',
+            title: 'Payment Terminal Checks',
             alt: 'Four Verifone payment terminals displaying “Lane Closed”',
           },
         ],
@@ -150,7 +150,7 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-7',
-        title: 'Day 7 · Register, charging and scanner faults',
+        title: 'Day 7 · Register, Charging and Scanner Faults',
         work: [
           'Staff reported intermittent register drops and freezing. I checked the connections, restarted the affected tablets and ran full checkout tests, including a payment-terminal test after idle time.',
           'Charger swaps isolated a charging fault to the adapter and stand. A scanner that worked at another register also failed at the affected checkout, pointing to the connection path. I sent Store Support photos of the adapter.',
@@ -158,22 +158,22 @@ export const retailHealthChecks = {
         pictures: [
           {
             image: `${imageDirectory}/retail-pos-station.webp`,
-            title: 'Register and peripheral checks',
+            title: 'Register and Peripheral Checks',
             alt: 'Checkout tablet with a dark screen, barcode scanner, and part of the receipt printer',
           },
           {
             image: `${imageDirectory}/retail-charging-adapter.webp`,
-            title: 'Charging adapter test',
+            title: 'Charging Adapter Test',
             alt: 'A blue-gloved hand holds the connector end of a charging adapter',
           },
           {
             image: `${imageDirectory}/retail-day7-invue-stand.webp`,
-            title: 'Checkout tablet stand',
+            title: 'Checkout Tablet Stand',
             alt: 'Checkout tablet connected by a white adapter beside an opened tablet stand',
           },
           {
             image: `${imageDirectory}/retail-day7-checkout-wiring.webp`,
-            title: 'Checkout wiring',
+            title: 'Checkout Wiring',
             alt: 'Checkout station above a network box, power strip and bundled cables',
           },
         ],
@@ -181,7 +181,7 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-8',
-        title: 'Day 8 · Offline register and printer batteries',
+        title: 'Day 8 · Offline Register and Printer Batteries',
         work: [
           'I checked the connections on an offline register and tried a replacement Ethernet cable. When it stayed offline, I replaced the Ethernet adapter and restarted the register.',
           'I checked the discharge rate on three printer batteries, ran test prints and worked with Store Support on the battery replacement request. I also followed up on delivery of the replacement stand.',
@@ -189,22 +189,22 @@ export const retailHealthChecks = {
         pictures: [
           {
             image: `${imageDirectory}/retail-checkout-ethernet.webp`,
-            title: 'Ethernet link check',
+            title: 'Ethernet Link Check',
             alt: 'Blue Ethernet cable connected to checkout equipment beside two link lights',
           },
           {
             image: `${imageDirectory}/retail-day8-checkout-cables.webp`,
-            title: 'Offline register cabling',
+            title: 'Offline Register Cabling',
             alt: 'Blue and orange cables beneath the checkout counter',
           },
           {
             image: `${imageDirectory}/retail-day8-printer-battery-check.webp`,
-            title: 'Printer battery check',
+            title: 'Printer Battery Check',
             alt: 'Three Zebra label printers on the test bench',
           },
           {
             image: `${imageDirectory}/retail-day8-ethernet-warning.webp`,
-            title: 'Ethernet connection warning',
+            title: 'Ethernet Connection Warning',
             alt: 'Register screen displaying an Ethernet connection warning',
           },
         ],
@@ -212,12 +212,12 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-9',
-        title: 'Day 9 · Replacement stand and checkout unit',
+        title: 'Day 9 · Replacement Stand and Checkout Unit',
         work: 'I installed and set up the replacement stand and checkout unit after the Day 7 charging diagnosis. I handed the old equipment to store management.',
         pictures: [
           {
             image: `${imageDirectory}/retail-day9-checkout-test.webp`,
-            title: 'Checkout transaction test',
+            title: 'Checkout Transaction Test',
             alt: 'Checkout tablet on its replacement stand with the transaction screen open',
           },
         ],
@@ -225,7 +225,7 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-10',
-        title: 'Day 10 · Register audit and scanner fix',
+        title: 'Day 10 · Register Audit and Scanner Fix',
         work: [
           'I audited the registers, restarted affected tablets and flagged recurring issues. I sent Store Support the tablet health report and reported a missing secondary connection.',
           'I restarted the affected checkout equipment, moved the scanner cable from the stand to the printer and reset the scanner. Store Support also traced an unrecognized printer to another store and reinstalled the RFID app on an affected device.',
@@ -235,12 +235,12 @@ export const retailHealthChecks = {
       },
       {
         id: 'day-11',
-        title: 'Day 11 · Network switch and rack cabling',
+        title: 'Day 11 · Network Switch and Rack Cabling',
         work: 'I installed a network switch and organized the cabling in the server rack.',
         pictures: [
           {
             image: rackPhoto,
-            title: 'Network switch and rack cabling',
+            title: 'Network Switch and Rack Cabling',
             alt: 'Technician on a ladder working with blue cables in a wall-mounted network rack',
           },
         ],

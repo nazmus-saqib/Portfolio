@@ -2,44 +2,44 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
 
 const contributionThemes = {
   webnsoftech: [
-    { title: 'Visual communication', icon: 'message', takeaway: 'Turn ideas into deliverables that people can understand.' },
-    { title: 'Creative range', icon: 'layers', takeaway: 'Choose the format that fits the message and the task.' },
-    { title: 'Clear information', icon: 'clarity', takeaway: 'Organize information so the next person can follow it.' },
+    { title: 'Visual Communication', icon: 'message', takeaway: 'Turn ideas into deliverables that people can understand.' },
+    { title: 'Creative Range', icon: 'layers', takeaway: 'Choose the format that fits the message and the task.' },
+    { title: 'Clear Information', icon: 'clarity', takeaway: 'Organize information so the next person can follow it.' },
   ],
   synesis: [
-    { title: 'Learning in practice', icon: 'growth', takeaway: 'Ask questions early when taking on new work.' },
-    { title: 'Turn requirements into a plan', icon: 'plan', takeaway: 'Clarify what is needed before shaping the next step.' },
-    { title: 'Feedback into revisions', icon: 'conversation', takeaway: 'Use client feedback to decide what needs to change.' },
+    { title: 'Learning in Practice', icon: 'growth', takeaway: 'Ask questions early when taking on new work.' },
+    { title: 'Turn Requirements Into a Plan', icon: 'plan', takeaway: 'Clarify what is needed before shaping the next step.' },
+    { title: 'Feedback Into Revisions', icon: 'conversation', takeaway: 'Use client feedback to decide what needs to change.' },
   ],
   iquantile: [
-    { title: 'Understand requirements', icon: 'research', takeaway: 'Keep business needs and user needs in view together.' },
-    { title: 'Connect the team', icon: 'people', takeaway: 'Make sure everyone is working from the same requirements.' },
-    { title: 'Show people a prototype', icon: 'prototype', takeaway: 'Give people something concrete to review and discuss.' },
+    { title: 'Understand Requirements', icon: 'research', takeaway: 'Keep business needs and user needs in view together.' },
+    { title: 'Connect the Team', icon: 'people', takeaway: 'Make sure everyone is working from the same requirements.' },
+    { title: 'Show People a Prototype', icon: 'prototype', takeaway: 'Give people something concrete to review and discuss.' },
   ],
   istoreisend: [
-    { title: 'Understand the operation', icon: 'research', takeaway: 'Find out how people do the work before changing the tools they use.' },
-    { title: 'Bring teams together', icon: 'people', takeaway: 'Review designs with both the people requesting the work and the team building it.' },
-    { title: 'Keep revisions moving', icon: 'cycle', takeaway: 'Make it clear what changed and what developers need next.' },
+    { title: 'Understand the Operation', icon: 'research', takeaway: 'Find out how people do the work before changing the tools they use.' },
+    { title: 'Bring Teams Together', icon: 'people', takeaway: 'Review designs with both the people requesting the work and the team building it.' },
+    { title: 'Keep Revisions Moving', icon: 'cycle', takeaway: 'Make it clear what changed and what developers need next.' },
   ],
   innovibiz: [
-    { title: 'Design both sides of the store', icon: 'prototype', takeaway: 'Make the next step clear for shoppers and for staff.' },
-    { title: 'Hand off approved designs', icon: 'people', takeaway: 'Give developers a design they can refer back to as they build.' },
-    { title: 'Review the build', icon: 'clarity', takeaway: 'Work with QA to check how the screens look and behave.' },
+    { title: 'Design Both Sides of the Store', icon: 'prototype', takeaway: 'Make the next step clear for shoppers and for staff.' },
+    { title: 'Hand Off Approved Designs', icon: 'people', takeaway: 'Give developers a design they can refer back to as they build.' },
+    { title: 'Review the Build', icon: 'clarity', takeaway: 'Work with QA to check how the screens look and behave.' },
   ],
   dynamic: [
-    { title: 'Hands-on setup', icon: 'devices', takeaway: 'Check what the site needs before installing equipment.' },
-    { title: 'Troubleshoot on site', icon: 'tools', takeaway: 'Check the equipment and connections to see where the problem starts.' },
-    { title: 'Keep track of open issues', icon: 'plan', takeaway: 'Record what’s fixed and pass open issues to the support team.' },
+    { title: 'Hands-On Setup', icon: 'devices', takeaway: 'Check what the site needs before installing equipment.' },
+    { title: 'Troubleshoot on Site', icon: 'tools', takeaway: 'Check the equipment and connections to see where the problem starts.' },
+    { title: 'Keep Track of Open Issues', icon: 'plan', takeaway: 'Record what’s fixed and pass open issues to the support team.' },
   ],
   ups: [
-    { title: 'Understand design requests', icon: 'message', takeaway: 'Clarify what the customer needs before preparing the design.' },
-    { title: 'Prepare design deliverables', icon: 'layers', takeaway: 'Keep the deliverable aligned with the customer’s request.' },
+    { title: 'Understand Design Requests', icon: 'message', takeaway: 'Clarify what the customer needs before preparing the design.' },
+    { title: 'Prepare Design Deliverables', icon: 'layers', takeaway: 'Keep the deliverable aligned with the customer’s request.' },
   ],
   identify: [
-    { title: 'Coordinate creative briefs and approvals', icon: 'people', takeaway: 'Align designers with the client’s brief, coordinate feedback, and obtain the client’s approval before production.' },
-    { title: 'Compare supplier options', icon: 'plan', takeaway: 'Show management which suppliers can do the job, what they charge and when they can deliver.' },
-    { title: 'Catch problems early', icon: 'research', takeaway: 'Flag anything that could delay the project and agree on the next step.' },
-    { title: 'Keep people up to date', icon: 'clarity', takeaway: 'Share the project details management and the admin team need.' },
+    { title: 'Coordinate Creative Briefs and Approvals', icon: 'people', takeaway: 'Align designers with the client’s brief, coordinate feedback, and obtain the client’s approval before production.' },
+    { title: 'Compare Supplier Options', icon: 'plan', takeaway: 'Show management which suppliers can do the job, what they charge and when they can deliver.' },
+    { title: 'Catch Problems Early', icon: 'research', takeaway: 'Flag anything that could delay the project and agree on the next step.' },
+    { title: 'Keep People Up to Date', icon: 'clarity', takeaway: 'Share the project details management and the admin team need.' },
   ],
 };
 
@@ -77,14 +77,14 @@ export function renderRoleContributions(stop, { selectedIndex = 0 } = {}) {
   const selected = Number.isInteger(selectedIndex) && selectedIndex >= -1 && selectedIndex < cards.length ? selectedIndex : 0;
   const headingId = `contributions-title-${id}`;
 
-  return `<section class="role-contributions" data-role-contributions="${escapeHtml(stop.id || 'work')}" aria-label="What I brought to the work at ${escapeHtml(stop.company || 'this workplace')}">
-    <header class="contribution-heading"><span class="contribution-heading-symbol" aria-hidden="true">${icon('layers')}</span><div><h3 id="${headingId}">What I brought to the work</h3></div></header>
+  return `<section class="role-contributions" data-role-contributions="${escapeHtml(stop.id || 'work')}" aria-label="What I Brought to the Work at ${escapeHtml(stop.company || 'this workplace')}">
+    <header class="contribution-heading"><span class="contribution-heading-symbol" aria-hidden="true">${icon('layers')}</span><div><h3 id="${headingId}">What I Brought to the Work</h3></div></header>
     <div class="contribution-cards" role="group" aria-label="Contributions at ${escapeHtml(stop.company || 'this workplace')}">${cards.map((card, index) => {
       const takeawayId = `contribution-takeaway-${id}-${index}`;
       const expanded = index === selected;
       return `<div class="contribution-item ${expanded ? 'is-active' : ''}">
-        <button type="button" class="contribution-card ${expanded ? 'is-active' : ''}" data-contribution-index="${index}" data-contribution-title="${escapeHtml(card.title)}" data-contribution-takeaway="${escapeHtml(card.takeaway)}" aria-expanded="${expanded}" aria-controls="${takeawayId}"><span class="contribution-node" aria-hidden="true">${icon(card.icon)}</span><span class="contribution-card-body"><span class="contribution-card-topline"><strong>${escapeHtml(card.title)}</strong><span class="contribution-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span></span><span class="contribution-description">${escapeHtml(card.description)}</span><span class="contribution-disclosure" aria-hidden="true"><span class="contribution-expand-label">View takeaway</span><span class="contribution-collapse-label">Hide takeaway</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span></button>
-        <div class="contribution-takeaway contribution-takeaway-item ${expanded ? 'is-active' : ''}" id="${takeawayId}" data-contribution-takeaway-index="${index}" ${expanded ? '' : 'hidden'}><header class="contribution-takeaway-heading"><span class="contribution-takeaway-mark" aria-hidden="true">${icon('growth')}</span><h4 class="contribution-takeaway-label">What I carry forward</h4></header><p class="contribution-takeaway-copy">${escapeHtml(card.takeaway)}</p></div>
+        <button type="button" class="contribution-card ${expanded ? 'is-active' : ''}" data-contribution-index="${index}" data-contribution-title="${escapeHtml(card.title)}" data-contribution-takeaway="${escapeHtml(card.takeaway)}" aria-expanded="${expanded}" aria-controls="${takeawayId}"><span class="contribution-node" aria-hidden="true">${icon(card.icon)}</span><span class="contribution-card-body"><span class="contribution-card-topline"><strong>${escapeHtml(card.title)}</strong><span class="contribution-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span></span><span class="contribution-description">${escapeHtml(card.description)}</span><span class="contribution-disclosure" aria-hidden="true"><span class="contribution-expand-label">View Takeaway</span><span class="contribution-collapse-label">Hide Takeaway</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span></button>
+        <div class="contribution-takeaway contribution-takeaway-item ${expanded ? 'is-active' : ''}" id="${takeawayId}" data-contribution-takeaway-index="${index}" ${expanded ? '' : 'hidden'}><header class="contribution-takeaway-heading"><span class="contribution-takeaway-mark" aria-hidden="true">${icon('growth')}</span><h4 class="contribution-takeaway-label">What I Carry Forward</h4></header><p class="contribution-takeaway-copy">${escapeHtml(card.takeaway)}</p></div>
       </div>`;
     }).join('')}</div>
   </section>`;

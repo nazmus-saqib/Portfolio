@@ -38,7 +38,7 @@ test('the content audit preserves work classifications, decision ownership and e
   expect(risk.brief).toMatch(/Trello card descriptions/i);
   expect(JSON.stringify(risk.actions)).toMatch(/dimensions.*bleed/i);
   const trello = risk.artifacts.find(artifact => artifact.id === 'trello-description');
-  expect(trello.rows.map(row => row[0])).toEqual(['Concern', 'Potential impact', 'Next action', 'Decision required', 'Follow-up']);
+  expect(trello.rows.map(row => row[0])).toEqual(['Concern', 'Potential Impact', 'Next Action', 'Decision Required', 'Follow-up']);
   expect(trello.description).toMatch(/suggested.*proposed.*not an original/i);
   const distinctions = risk.artifacts.find(artifact => artifact.id === 'risk-issue-check');
   expect(distinctions.rows.map(row => row[1])).toEqual(expect.arrayContaining(['Scope / commercial change', 'Issue: a problem has occurred', 'Open delivery status']));
@@ -46,7 +46,7 @@ test('the content audit preserves work classifications, decision ownership and e
   const conference = caseData('human-appeal-ris25-promotion');
   const controls = conference.artifacts.find(artifact => artifact.id === 'timeline');
   expect(controls.rows).toHaveLength(5);
-  expect(controls.columns).toEqual(['Work stage', 'Main dependency', 'Decision / approval', 'Coordinator follow-up']);
+  expect(controls.columns).toEqual(['Work Stage', 'Main Dependency', 'Decision / Approval', 'Coordinator Follow-Up']);
   expect(controls.description).toMatch(/fictional reconstruction.*not the original/i);
   expect(conference.result).toMatch(/received the marketing and promotional items/i);
   expect(conference.result).toMatch(/helped.*resolve the backdrop.frame issue without delaying the conference/i);
@@ -111,7 +111,7 @@ for (const width of [1440, 320]) {
     await page.goto(siteUrl(baseURL, 'supplier-coordination'));
     await expect(page.locator('.coordination-examples article')).toHaveCount(2);
     const handoff = page.locator('[data-coordination-template="supplier-handoff"]');
-    await expect(handoff.getByRole('heading', { name: 'Production-release handoff checklist', exact: true })).toBeVisible();
+    await expect(handoff.getByRole('heading', { name: 'Production-Release Handoff Checklist', exact: true })).toBeVisible();
     await expect(handoff).toContainText(/illustrative.*fictional.*not an original/i);
     const tableRegion = handoff.getByRole('region');
     await tableRegion.focus();
@@ -126,8 +126,8 @@ for (const width of [1440, 320]) {
 
     await page.goto(siteUrl(baseURL, 'human-appeal-ris25-promotion'));
     const projectControl = page.locator('[data-coordination-template="timeline"]');
-    await expect(projectControl.getByRole('heading', { name: 'Reconstructed project-control snapshot', exact: true })).toBeVisible();
-    await expect(projectControl.getByRole('columnheader', { name: 'Decision / approval', exact: true })).toBeVisible();
+    await expect(projectControl.getByRole('heading', { name: 'Reconstructed Project-Control Snapshot', exact: true })).toBeVisible();
+    await expect(projectControl.getByRole('columnheader', { name: 'Decision / Approval', exact: true })).toBeVisible();
     await expect(projectControl).toContainText(/fictional reconstruction.*not the original/i);
 
     for (const id of ['multi-city-event', 'invoice-investigation']) {
@@ -135,7 +135,7 @@ for (const width of [1440, 320]) {
       const data = caseData(id);
       await expect(page.locator('.coordination-result > p:not(.case-study-label)')).toHaveText(data.result);
       const evidence = page.locator('.coordination-evidence-note');
-      await expect(evidence.getByRole('heading', { name: 'Open items', exact: true })).toBeVisible();
+      await expect(evidence.getByRole('heading', { name: 'Open Items', exact: true })).toBeVisible();
       await expect(evidence).toContainText(data.resultNote);
       await expect(page.locator('#project-dialog details, #project-dialog summary')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

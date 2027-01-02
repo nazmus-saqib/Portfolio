@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const address = 'saqibmollanazmus@gmail.com';
-const dialogFor = page => page.getByRole('dialog', { name: 'Send an email', exact: true });
+const dialogFor = page => page.getByRole('dialog', { name: 'Send an Email', exact: true });
 const contactTrigger = page => page.getByRole('link', { name: 'Start a conversation', exact: false });
 const errorsByPage = new WeakMap();
 
@@ -121,7 +121,7 @@ for (const width of [390, 320]) {
     expect(dimensions.left).toBeGreaterThanOrEqual(0);
     expect(dimensions.right).toBeLessThanOrEqual(dimensions.width);
     expect(dimensions.overflow).toBe(false);
-    await dialog.getByRole('button', { name: 'Close email options', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Close Email Options', exact: true }).click();
     await expect(contactTrigger(page)).toBeFocused();
 
     await page.locator('#reading-toggle').click();
@@ -133,7 +133,7 @@ for (const width of [390, 320]) {
     await page.locator('#reading-toggle').click();
 
     await page.locator('#mobile-world-toggle').click();
-    const meetMe = page.getByRole('link', { name: 'Meet me today', exact: false });
+    const meetMe = page.getByRole('link', { name: 'Meet Me Today', exact: false });
     await expect(meetMe).toBeVisible();
     await meetMe.click();
     await expect(dialog).toBeVisible();
@@ -157,7 +157,7 @@ for (const clipboardAvailable of [true, false]) {
     await openContact(page, baseURL);
     await contactTrigger(page).click();
     const dialog = dialogFor(page);
-    await dialog.getByRole('button', { name: 'Copy email address', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Copy Email Address', exact: true }).click();
     const status = dialog.locator('#email-status');
     await expect(status).not.toBeEmpty();
     await expect(dialog.getByText(address, { exact: true })).toBeVisible();

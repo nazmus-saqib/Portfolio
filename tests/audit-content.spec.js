@@ -8,7 +8,7 @@ test('the Human Appeal case connects promotional materials to onsite support and
   await expect(dialog.getByRole('heading', { name: 'Coordinating Human Appeal Canada’s Marketing and Promotional Materials', exact: true })).toBeVisible();
   await expect(dialog.locator('.case-summary')).toHaveCount(0);
   const brief = dialog.locator('#coordination-human-appeal-ris25-promotion-brief');
-  await expect(brief.getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeVisible();
+  await expect(brief.getByRole('heading', { level: 3, name: 'The Brief', exact: true })).toBeVisible();
   const intro = brief.locator('p').first();
   await expect(intro).toHaveText(/Platinum Sponsor at RIS 2025.*Pixel 8.*55,000.*eight vendors in three weeks/i);
   await expect(dialog.locator('.delivery-constraints')).toContainText(/fixed.*incorrect backdrop frame/i);
@@ -19,19 +19,19 @@ test('the Human Appeal case connects promotional materials to onsite support and
   await expect(actions).toContainText(/billing with our accounts team/i);
   const setup = actions.getByRole('listitem').filter({ hasText: /incorrect backdrop.frame/i });
   await expect(setup).toContainText(/supported booth setup/i);
-  await expect(dialog.locator('.coordination-facts')).toContainText('8 vendors');
-  await expect(dialog.locator('.coordination-facts')).toContainText('3 weeks');
+  await expect(dialog.locator('.coordination-facts')).toContainText('8 Vendors');
+  await expect(dialog.locator('.coordination-facts')).toContainText('3 Weeks');
   await expect(dialog.locator('.coordination-result')).toContainText('without delaying the conference');
-  await expect(dialog.getByRole('heading', { name: 'Who did what', exact: true })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Who Did What', exact: true })).toBeVisible();
   await expect(dialog.locator('.coordination-ownership dl')).toBeVisible();
   const ownership = dialog.locator('.coordination-ownership');
   await expect(ownership).toContainText(/Pixel 8.*initial request through project closeout/i);
   await expect(ownership).toContainText(/Management selected suppliers.*Vendors produced.*onsite team installed/i);
   const tracker = dialog.locator('[data-coordination-template="task-tracker"]');
-  await expect(tracker.getByRole('heading', { name: 'Task tracker template', exact: true })).toBeVisible();
+  await expect(tracker.getByRole('heading', { name: 'Task Tracker Template', exact: true })).toBeVisible();
   await expect(tracker.getByRole('region')).toBeVisible();
-  await expect(tracker.getByRole('columnheader', { name: 'Next action', exact: true })).toBeVisible();
-  await expect(tracker).toContainText('[Responsible person]');
+  await expect(tracker.getByRole('columnheader', { name: 'Next Action', exact: true })).toBeVisible();
+  await expect(tracker).toContainText('[Responsible Person]');
 });
 
 test('all coordination templates remain usable on a narrow phone without overflowing the page', async ({ page, baseURL }) => {
@@ -44,7 +44,7 @@ test('all coordination templates remain usable on a narrow phone without overflo
     await expect(caseStudy.locator('.case-summary, .case-study-label')).toHaveCount(0);
     const jumps = caseStudy.locator('.coordination-jumps a');
     const sections = caseStudy.locator('.coordination-section');
-    const labels = ['The brief', 'Challenges', 'Coordination & risk', 'Outcomes', 'Working templates'];
+    const labels = ['The Brief', 'Challenges', 'Coordination & Risk', 'Outcomes', 'Working Templates'];
     await expect(jumps).toHaveCount(labels.length);
     for (const [index, label] of labels.entries()) {
       await expect(jumps.nth(index)).toHaveAccessibleName(label);
@@ -53,7 +53,7 @@ test('all coordination templates remain usable on a narrow phone without overflo
       await sections.evaluateAll(items => items.map(section => `#${section.id}`)),
     );
     await expect(sections.locator(':scope > h3')).toHaveText([
-      'The brief', 'The challenge & constraints', 'Coordination & risk mitigation', 'Outcome & deliverables', 'Working templates',
+      'The Brief', 'The Challenge & Constraints', 'Coordination & Risk Mitigation', 'Outcome & Deliverables', 'Working Templates',
     ]);
     await expect(caseStudy.locator('.coordination-actions > li')).toHaveCount(3);
     if (id === 'multi-city-event') {
@@ -105,7 +105,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   for (const [index, stat] of workflow.stats.entries()) {
     await expect(stats.nth(index)).toContainText(stat.detail);
   }
-  for (const [index, value, label] of [[0, '25+', 'Clients supported'], [1, '20+', 'Suppliers coordinated'], [2, '$2,000–$12,000', 'Typical project value'], [3, '$55,000', 'RIS 2025 conference project']]) {
+  for (const [index, value, label] of [[0, '25+', 'Clients Supported'], [1, '20+', 'Suppliers Coordinated'], [2, '$2,000–$12,000', 'Typical Project Value'], [3, '$55,000', 'RIS 2025 Conference Project']]) {
     await expect(stats.nth(index)).toContainText(value);
     await expect(stats.nth(index)).toContainText(label);
   }
@@ -128,7 +128,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   const featured = page.locator('#featured-projects');
   await expect(featured.locator('.static-case')).toHaveCount(12);
   const categoryLinks = featured.getByRole('navigation', { name: 'Project categories' }).getByRole('link');
-  await expect(categoryLinks).toHaveText(['Operations', 'Technical Support', 'Earlier digital work', 'All']);
+  await expect(categoryLinks).toHaveText(['Operations', 'Technical Support', 'Earlier Digital Work', 'All']);
   const groups = [
     ['operations', ['human-appeal-ris25-promotion', 'invoice-investigation', 'change-coordination', 'supplier-coordination', 'multi-city-event']],
     ['technical-support', ['suzy-store-setup-lime-ridge-mall', 'industrial-network-support', 'retail-health-checks']],
@@ -142,7 +142,7 @@ test('the delivered HTML, social image and approved résumé remain useful witho
     expect(await cards.locator('a').evaluateAll(links => links.map(link => new URL(link.href).searchParams.get('project')))).toEqual(ids);
   }
   await expect(featured.getByRole('heading', { name: 'eReturns', exact: true })).toBeVisible();
-  await expect(featured.getByRole('heading', { name: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
+  await expect(featured.getByRole('heading', { name: 'Retail Technology Health Checks at Old Navy Canada, Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
   await expect(featured.getByRole('heading', { name: 'Suzy Store Setup at Lime Ridge Mall, Hamilton', exact: true })).toBeVisible();
   const digitalCase = page.locator('.static-case').filter({ hasText: 'Mid East Fashion' });
   await expect(digitalCase).toBeVisible();
@@ -154,16 +154,16 @@ test('the delivered HTML, social image and approved résumé remain useful witho
   }
   const employment = page.locator('#employment-history');
   await expect(employment.locator('dt')).toHaveCount(7);
-  await expect(employment.locator('dt').nth(1)).toHaveText('Graphic Designer · The UPS Store Canada');
-  await expect(employment.locator('dt').nth(2)).toHaveText('Field Technician, Level 1 · Dynamic Infotech')
-  await expect(employment.locator('dt').nth(3)).toHaveText('UX Designer · Innovibiz Inc.');
+  await expect(employment.locator('dt').nth(1)).toHaveText('Graphic designer · The UPS Store Canada');
+  await expect(employment.locator('dt').nth(2)).toHaveText('Field technician, Level 1 · Dynamic Infotech')
+  await expect(employment.locator('dt').nth(3)).toHaveText('UX designer · Innovibiz Inc.');
   for (const [role, dates] of [
     ['Project Coordinator · Identify BDA', 'Oct 2024–Present'],
-    ['Graphic Designer · The UPS Store Canada', 'Oct 2023–Sep 2024 · Canada · Permanent part-time'],
+    ['Graphic designer · The UPS Store Canada', 'Oct 2023–Sep 2024 · Canada · Permanent part-time'],
     ['Field Technician, Level 1 · Dynamic Infotech', 'Mar 2023–Present · Canada · Part-time'],
-    ['UX Designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto · Part-time'],
-    ['UX Designer · iStoreiSend', 'Jun 2022–Feb 2023'],
-    ['UX Designer · iQuantile', 'Dec 2021–May 2022'],
+    ['UX designer · Innovibiz Inc.', 'Mar 2023–Sep 2023 · Toronto · Part-time'],
+    ['UX designer · iStoreiSend', 'Jun 2022–Feb 2023'],
+    ['UX designer · iQuantile', 'Dec 2021–May 2022'],
     ['Synesis IT', 'Aug 2020–Nov 2021'],
   ]) {
     await expect(employment.locator('dt').filter({ hasText: role }).locator('xpath=following-sibling::dd[1]')).toContainText(dates);

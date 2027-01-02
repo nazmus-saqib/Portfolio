@@ -7,7 +7,8 @@ import { openJourney } from './journey.js';
 import './work-samples.css';
 import './journey.css';
 import { bindContact } from './contact.js';
-import { renderLanding } from './landing.js';
+import { renderLanding, selectedWorkplace } from './landing.js';
+import { careerStops } from './content.js';
 import './landing.css';
 
 const $ = selector => document.querySelector(selector);
@@ -86,7 +87,8 @@ function readRoute() {
     : requested || target === 'projects' ? 'projects'
     : 'home';
   const filter = view === 'projects' ? requested || 'featured' : undefined;
-  return {id,filter,target,view};
+  const workplace = view === 'home' ? careerStops.findIndex(stop=>stop.id === query.get('role')) : undefined;
+  return {id,filter,target,view,workplace};
 }
 
 function toggleMenu(open) {
@@ -100,8 +102,24 @@ function focusAt(node) {
   node.focus({preventScroll:true});
 }
 
-async function render({restore=false,initial=false}={}) {
-  const {id,filter,target,view}=readRoute();
+// After rotation the document and the right pane can swap scrolling duties.
+// Keep the saved position unless it leaves the original link out of view.
+function restoreFocus(trigger, fallback) {
+  if (!trigger?.getClientRects().length) return focusAt(fallback);
+  focusAt(trigger);
+  const pane = trigger.closest('.project-list, .landing-copy, #dialog-content');
+  if (!pane) return;
+  const bounds = pane.getBoundingClientRect();
+  const link = trigger.getBoundingClientRect();
+  const footer = pane.nextElementSibling?.matches('.company-navigation:not([hidden])')
+    ? pane.nextElementSibling.getBoundingClientRect().top : innerHeight;
+  if (link.top < Math.max(0, bounds.top) || link.bottom > Math.min(innerHeight, bounds.bottom, footer)) {
+    trigger.scrollIntoView({block:'center', inline:'nearest'});
+  }
+}
+
+async function render({restore=false,initial=false,mapTrigger=null}={}) {
+  const {id,filter,target,view,workplace}=readRoute();
   routeKey=location.href;
   const route = routeKey;
   const item=view === 'detail' && id === 'identify' ? identifyOverview : byId.get(id);
@@ -115,7 +133,8 @@ async function render({restore=false,initial=false}={}) {
   for (const section of views) section.hidden=section.id!==page;
   const active=document.getElementById(view);
   // A direct case link needs only its dialog. Mount the map when the list opens.
-  renderLanding(item && !saved.returnSource ? 'detail' : page,restore || !!item);
+  renderLanding(item && !saved.returnSource ? 'detail' : page,
+    workplace ?? (restore || item ? saved.workplace : undefined));
   if (initial) $('#main').removeAttribute('data-initial');
   toggleMenu(false);
   if (list && currentFilter!==list) {
@@ -123,7 +142,7 @@ async function render({restore=false,initial=false}={}) {
     projectList.innerHTML=projectsHTML(list);
   }
   currentCase=item;
-  const pageTitle = item?.title || ({projects:'Projects',experience:'Experience',contact:'Contact'})[view];
+  const pageTitle = item?.title || careerStops[workplace]?.company || ({projects:'Projects',experience:'Experience',contact:'Contact'})[view];
   document.title = pageTitle ? `${pageTitle} | Molla Nazmus Saqib` : title;
   if (item) {
     if (item!==previous) {
@@ -133,7 +152,7 @@ async function render({restore=false,initial=false}={}) {
       content.scrollTop=0;
       focusAt(closeButton);
       const panel = content.querySelector('[data-original-study]');
-      await initOriginalStudy(panel,id);
+      await initOriginalStudy(panel,id,saved.returnFilter);
       if (route !== location.href || !panel.isConnected) return;
     }
     initSamples(content);
@@ -149,16 +168,21 @@ async function render({restore=false,initial=false}={}) {
   }
   const position=()=>{
     if (routeKey!==location.href || item!==currentCase) return;
-    if (item && restore && saved.caseScroll!=null) {
+    if (mapTrigger) {
+      // Moving the canvas between sections can drop focus during keyboard travel.
+      $('.landing-copy').scrollTop = 0;
+      if (mapTrigger.matches('[data-walk]:disabled')) focusAt($('#workplace'));
+      else if (mapTrigger.isConnected && mapTrigger.matches(mapControls)) focusAt(mapTrigger);
+    } else if (item && restore && saved.caseScroll!=null) {
       content.scrollTop=saved.caseScroll;
-      focusAt(content.querySelectorAll('a[href]')[saved.origin?.index] || closeButton);
+      restoreFocus(content.querySelectorAll('a[href]')[saved.origin?.index], closeButton);
     } else if (!item && restore && saved.scroll!=null) {
       scrollTo(0,saved.scroll);
       $('.landing-copy').scrollTop = saved.paneScroll ?? 0;
       projectList.scrollTop = saved.projectScroll ?? 0;
       const scope=document.getElementById(saved.origin?.view) || document;
-      const trigger=scope.querySelectorAll('a[href]')[saved.origin?.index];
-      focusAt(trigger?.getClientRects().length?trigger:menu);
+      const trigger=scope.querySelectorAll(saved.origin?.map ? mapControls : 'a[href]')[saved.origin?.index];
+      restoreFocus(trigger, menu);
     } else if (destination && destination!==active && destination.id!=='case-top') {
       destination.scrollIntoView({block:'start'});
       focusAt(destination.querySelector(':scope > h2, :scope > summary, :scope > div > h2')||destination);
@@ -168,21 +192,24 @@ async function render({restore=false,initial=false}={}) {
     } else {
       scrollTo(0,0);
       if (view === 'projects') projectList.scrollTop = 0;
-      if(!initial) focusAt(active.querySelector('h1') || $('#main'));
+      if (view === 'home') $('.landing-copy').scrollTop = 0;
+      if(!initial) focusAt(workplace >= 0 ? $('#career-role') : active.querySelector('h1') || $('#main'));
     }
   };
   position();
   if(initial && destination) document.fonts.ready.then(position);
 }
 
-function navigate(url,trigger) {
+const mapControls = '#career-stage button, #career-stage canvas, #workplace, .company-navigation button, .map-invite, #focus-mode';
+function navigate(url,trigger,fromMap=false) {
   const filterChange = trigger?.matches('[data-filter]');
   if (url.href!==location.href) {
     // Other views can add or remove links while this one is hidden.
     const scope=trigger.closest('#main > [id], #dialog-content') || document;
-    const origin={view:scope.id, index:Array.from(scope.querySelectorAll('a[href]')).indexOf(trigger)};
+    const controls=scope.querySelectorAll(fromMap ? mapControls : 'a[href]');
+    const origin={view:scope.id, map:fromMap, index:Array.from(controls).indexOf(trigger)};
     const snapshot=currentCase ? {caseScroll:content.scrollTop} :
-      {scroll:scrollY,paneScroll:$('.landing-copy').scrollTop,projectScroll:projectList.scrollTop,workplace:Number($('#workplace').value)};
+      {scroll:scrollY,paneScroll:$('.landing-copy').scrollTop,projectScroll:projectList.scrollTop,workplace:selectedWorkplace()};
     history.replaceState({...history.state,...snapshot,origin},'');
     const opensCase=byId.has(url.searchParams.get('project')) ||
       (url.searchParams.get('project') === 'identify' && url.hash.startsWith('#case-'));
@@ -194,18 +221,27 @@ function navigate(url,trigger) {
     } else {
       const source=views.find(section=>!section.hidden)?.id;
       const depth=currentCase ? history.state.caseDepth : 0;
+      // A direct case link has a category backdrop but no user-selected filter.
+      const returnFilter=currentCase ? history.state?.returnFilter : projects.hidden ? undefined : currentFilter;
       const state=opensCase ? {
-        returnSource:source,returnFilter:projects.hidden?undefined:currentFilter,
-        workplace:Number($('#workplace').value),
+        returnSource:source,returnFilter,
+        workplace:selectedWorkplace(),
         // Back can visit related cases. Close returns directly to the opener.
         caseDepth:depth==null ? undefined : depth + 1,
       } : {};
       history.pushState(state,'',url);
     }
   }
-  render();
+  render({mapTrigger:fromMap ? trigger : null});
   if (filterChange) focusAt($('.filters [aria-current]'));
 }
+
+$('#career-stage').addEventListener('visit-workplace',event=>{
+  const url=new URL('./',location.href);
+  const stop=careerStops[event.detail];
+  if (stop) url.searchParams.set('role',stop.id);
+  navigate(url,document.activeElement,true);
+});
 
 function closeStudy() {
   if (history.state?.caseDepth) {

@@ -67,7 +67,7 @@ async function completeJob(dialog, { supplier, next, kind, outcome }, touch = fa
   await expect(dialog.locator('.job-sim-step')).toContainText(/client’s quote and artwork approvals/i);
   await expectTrackerCosts(dialog, supplier);
   if (supplier === 'b') {
-    await activate(dialog.getByRole('button', { name: 'Compare again', exact: true }));
+    await activate(dialog.getByRole('button', { name: 'Compare Again', exact: true }));
     await expectStep(dialog, 2);
     await expect(selected).toBeChecked();
     await activate(recommendation);
@@ -101,12 +101,12 @@ for (const width of [1440, 320]) {
       await page.locator('#panel-nav [data-panel="projects"]').click();
       await page.locator('button[data-filter="technical-support"]').click();
       const launcher = page.locator('.header-actions #job-simulator-open');
-      await expect(launcher).toHaveAccessibleName('Run a job: 60 seconds');
+      await expect(launcher).toHaveAccessibleName('Run a Job: 60 Seconds');
       if (width === 320) {
         await expect(launcher).toHaveText('Run a job', { useInnerText: true });
         await expect(launcher.locator('.job-launch-duration')).toBeHidden();
       } else {
-        await expect(launcher).toHaveText('Run a job: 60 seconds', { useInnerText: true });
+        await expect(launcher).toHaveText('Run a Job: 60 Seconds', { useInnerText: true });
         await expect(launcher.locator('.job-launch-duration')).toBeVisible();
       }
       await expect(launcher).toBeInViewport();

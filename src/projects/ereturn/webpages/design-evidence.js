@@ -4,26 +4,26 @@ export const ereturnExpansion = {
     "intro": "Taxpayers needed to verify their phone number, find the right forms, save their work, and prepare a full return. They could submit online or use another route.",
     "stories": [
       {
-        "role": "NID-based self-registration",
-        "need": "Use a phone number registered under my own NID",
+        "role": "NID-Based Self-Registration",
+        "need": "Use a Phone Number Registered Under My Own NID",
         "soThat": "I can pass the ownership check before OTP.",
         "basis": "Project requirement confirmed by the designer; original registration flows"
       },
       {
-        "role": "Required forms only",
-        "need": "Use income-source checkboxes to include required forms and exclude extras",
+        "role": "Required Forms Only",
+        "need": "Use Income-Source Checkboxes to Include Required Forms and Exclude Extras",
       "soThat": "I can skip forms I don’t need.",
         "basis": "Designer-confirmed requirement; context questions and category-specific forms"
       },
       {
-        "role": "Preparing without online submission",
-        "need": "Save my inputs manually and obtain a completed copy through Print",
+        "role": "Preparing Without Online Submission",
+        "need": "Save My Inputs Manually and Obtain a Completed Copy Through Print",
         "soThat": "Return preparation remains useful when I choose another submission route.",
         "basis": "Project requirement confirmed by the designer"
       },
       {
-        "role": "One digital return",
-        "need": "Find forms within five filing sections",
+        "role": "One Digital Return",
+        "need": "Find Forms Within Five Filing Sections",
         "soThat": "Different paper forms share a clear structure.",
         "basis": "Designer-confirmed rationale and navigation screenshot"
       }
@@ -31,37 +31,37 @@ export const ereturnExpansion = {
   },
   "requirements": [
     {
-      "need": "Verify phone ownership under the same NID",
+      "need": "Verify Phone Ownership Under the Same NID",
       "evidence": "The designer confirmed that NID-based self-registration required a phone registered under the taxpayer’s NID. The original flows showed the matching check.",
       "response": "The design used NID-linked mobile verification and showed a mismatch message when users could not continue."
     },
     {
-      "need": "Show required forms only",
+      "need": "Show Required Forms Only",
       "evidence": "The designer confirmed that users should fill required forms and skip additional or non-applicable forms.",
       "response": "The design used income-source checkboxes to show applicable forms and hide unnecessary ones."
     },
     {
-      "need": "Prepare without online submission",
+      "need": "Prepare Without Online Submission",
       "evidence": "The designer confirmed that users needed to prepare a full return file even when they chose to submit another way.",
       "response": "Taxpayers had a Save Draft button because there was no autosave. Print let them get a copy of the completed return without submitting online."
     },
     {
-      "need": "Organize paper forms into five navigation sections",
+      "need": "Organize Paper Forms Into Five Navigation Sections",
       "evidence": "The prototype organized forms under Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment.",
       "response": "The design put related forms under five filing sections and kept Home and Return View separate."
     },
     {
-      "need": "Connect the office handoff",
+      "need": "Connect the Office Handoff",
       "evidence": "Journeys 3 and 3.1 connected a token with Tax Circle review.",
       "response": "The design showed what the taxpayer needed to bring, who reviewed it, and how to access the account afterward."
     },
     {
-      "need": "Clarify amount types",
+      "need": "Clarify Amount Types",
       "evidence": "Schedules distinguished entered, exempted, and taxable amounts.",
       "response": "The design labelled each amount and showed where it appeared in the summary."
     },
     {
-      "need": "Make manual saving explicit",
+      "need": "Make Manual Saving Explicit",
       "evidence": "The designer confirmed there was no autosave. The form screens included a Save Draft button.",
       "response": "The design gave users separate actions to save inputs and continue."
     }
@@ -70,64 +70,64 @@ export const ereturnExpansion = {
     "intro": "We started with the client’s requirements and worked through them as a team. The designer’s notes and prototype screens documented how we handled each problem.",
     "methods": [
       {
-        "title": "Client requirements",
+        "title": "Client Requirements",
         "body": "Gathered requirements and clarified scope, challenges, and possible solutions.",
-        "status": "Documented team activity"
+        "status": "Documented Team Activity"
       },
       {
-        "title": "Design decisions and prototype evidence",
+        "title": "Design Decisions and Prototype Evidence",
         "body": "The designer explained NID-linked verification, income-source filtering, manual Save Draft without autosave, Print, and five navigation sections.",
-        "status": "Designer-confirmed rationale and supplied screenshots"
+        "status": "Designer-Confirmed Rationale and Supplied Screenshots"
       },
       {
-        "title": "Working documents",
+        "title": "Working Documents",
         "body": "Reviewed Workflow.xlsx and NBR notes covering categories, schedules, dependencies, and summaries.",
-        "status": "Historical requirements"
+        "status": "Historical Requirements"
       },
       {
-        "title": "Research and testing",
+        "title": "Research and Testing",
         "body": "I helped with research, wireframes, prototypes, and usability testing. The record did not include detailed test findings.",
-        "status": "Recorded activity"
+        "status": "Recorded Activity"
       },
       {
-        "title": "Process artifacts",
+        "title": "Process Artifacts",
         "body": "Connected registration flows, sketches, reference material, and the shared prototype.",
-        "status": "Artifact review"
+        "status": "Artifact Review"
       }
     ],
     "findings": [
       {
-        "title": "Explain the phone-ownership rule",
+        "title": "Explain the Phone-Ownership Rule",
         "body": "The registration screen warned users when their phone was registered under a different NID.",
         "evidence": "Designer explanation and prototype image 1"
       },
       {
-        "title": "Select income sources before showing forms",
+        "title": "Select Income Sources Before Showing Forms",
         "body": "Checkboxes filtered the filing journey so users could skip unnecessary forms.",
         "evidence": "Designer explanation and prototype image 2"
       },
       {
-        "title": "Saving and submission were separate decisions",
+        "title": "Saving and Submission Were Separate Decisions",
         "body": "There was no autosave, so taxpayers used Save Draft to keep their work. Print gave them a copy of the completed return without submitting online.",
         "evidence": "Designer explanation; Print in image 3 and Save Draft in images 2, 4, and 6"
       },
       {
-        "title": "Five sections organized the digital forms",
+        "title": "Five Sections Organized the Digital Forms",
         "body": "The forms sat under Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment. Home and Return View had their own screens.",
         "evidence": "Designer explanation and prototype image 4"
       },
       {
-        "title": "The office handoff needed a way to resume online",
+        "title": "The Office Handoff Needed a Way to Resume Online",
         "body": "The token tied the online submission to the officer’s review. Account access continued after that review.",
         "evidence": "Journeys 3 and 3.1"
       },
       {
-        "title": "Some requirements stayed open",
+        "title": "Some Requirements Stayed Open",
         "body": "Scope priorities, blanks, and TODOs marked decisions that needed clarification.",
         "evidence": "Working requirements notes"
       },
       {
-        "title": "Progress actions served different tasks",
+        "title": "Progress Actions Served Different Tasks",
         "body": "Adding an item, saving work, and continuing served distinct tasks.",
         "evidence": "Notebook studies and prototype"
       }
@@ -135,62 +135,62 @@ export const ereturnExpansion = {
   },
   "challenges": [
     {
-      "title": "Verify phone ownership",
+      "title": "Verify Phone Ownership",
       "detail": "NID-based self-registration needed a phone number registered under the taxpayer’s own NID.",
       "response": "I limited NID-based self-registration to a phone registered under the taxpayer’s own NID, with a clear mismatch message to guide correction.",
       "pictures": [
         {
           "image": "/projects/ereturn/images/prototype-solution-1.webp",
           "fullSize": "/projects/ereturn/images/prototype-solution-1.png",
-          "title": "Verify phone ownership",
+          "title": "Verify Phone Ownership",
           "alt": "Original registration screen showing the NID-linked phone mismatch message",
           "caption": "The registration screen explained why a phone registered under a different NID could not be used.",
-          "basis": "Original prototype"
+          "basis": "Original Prototype"
         }
       ]
     },
     {
-      "title": "Filter forms by income source",
+      "title": "Filter Forms by Income Source",
       "detail": "Taxpayers should complete only the forms relevant to their income.",
       "response": "I used income-source checkboxes to show taxpayers only the forms they needed.",
       "pictures": [
         {
           "image": "/projects/ereturn/images/prototype-solution-2.webp",
           "fullSize": "/projects/ereturn/images/prototype-solution-2.png",
-          "title": "Filter forms by income source",
+          "title": "Filter Forms by Income Source",
           "alt": "Assessment screen with income-source checkboxes that determine relevant forms",
           "caption": "Income-source checkboxes identified the forms relevant to the taxpayer.",
-          "basis": "Privacy-edited prototype screenshot"
+          "basis": "Privacy-Edited Prototype Screenshot"
         }
       ]
     },
     {
-      "title": "Save progress and prepare without online submission",
+      "title": "Save Progress and Prepare Without Online Submission",
       "detail": "Users needed a full return file without mandatory online submission, and the system had no autosave.",
       "response": "Because there was no autosave, I added Save Draft so taxpayers could save their work whenever they needed. They could use Print to download or print the completed return without submitting online.",
       "pictures": [
         {
           "image": "/projects/ereturn/images/prototype-solution-3.webp",
           "fullSize": "/projects/ereturn/images/prototype-solution-3.png",
-          "title": "Prepare a return without submitting online",
+          "title": "Prepare a Return Without Submitting Online",
           "alt": "Return View with a Print button and personal taxpayer details hidden",
           "caption": "Return View included Print, while the form-entry screens included Save Draft.",
-          "basis": "Privacy-edited prototype screenshot"
+          "basis": "Privacy-Edited Prototype Screenshot"
         }
       ]
     },
     {
-      "title": "Organize forms into five sections",
+      "title": "Organize Forms Into Five Sections",
       "detail": "Different paper forms needed a consistent digital structure.",
       "response": "I grouped forms into Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment, giving users a consistent way to find forms and review their information.",
       "pictures": [
         {
           "image": "/projects/ereturn/images/prototype-solution-4.webp",
           "fullSize": "/projects/ereturn/images/prototype-solution-4.png",
-          "title": "Find forms within five sections",
+          "title": "Find Forms Within Five Sections",
           "alt": "Income Details screen with five filing-section links and grouped income forms",
           "caption": "Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment organized the forms.",
-          "basis": "Privacy-edited prototype screenshot"
+          "basis": "Privacy-Edited Prototype Screenshot"
         }
       ]
     }
@@ -198,7 +198,7 @@ export const ereturnExpansion = {
   "personasIntro": "These reconstructed personas captured what taxpayers might have needed at different points. The same person could face more than one of these situations.",
   "personas": [
     {
-      "role": "The taxpayer preparing a full return file",
+      "role": "The Taxpayer Preparing a Full Return File",
       "goal": "Save inputs and prepare a complete return without mandatory online submission.",
       "context": "Relevant forms, manual saving, and a completed return copy.",
       "story": "A taxpayer wanted a completed return without submitting it online. They needed relevant forms, Save Draft to preserve inputs manually, and Print to obtain the completed copy.",
@@ -215,7 +215,7 @@ export const ereturnExpansion = {
       "basis": "Scenario reconstructed from the designer’s rationale and original prototype screens."
     },
     {
-      "role": "The taxpayer facing a mobile-record mismatch",
+      "role": "The Taxpayer Facing a Mobile-Record Mismatch",
       "goal": "Register with a phone number registered under the same NID.",
       "context": "The phone’s registered NID did not match the taxpayer’s NID.",
       "story": "A taxpayer’s phone ownership did not match their NID during self-registration. They needed to understand the rule and provide a phone number registered under the same NID.",
@@ -232,7 +232,7 @@ export const ereturnExpansion = {
       "basis": "Scenario reconstructed from designer-confirmed registration requirements and Journey 2."
     },
     {
-      "role": "The taxpayer needing Tax Circle verification",
+      "role": "The Taxpayer Needing Tax Circle Verification",
       "goal": "Complete verification and reach account access.",
       "context": "The online information carried through to the Tax Circle review.",
       "story": "A taxpayer followed the separately mapped non-NID Tax Circle route. They needed to know how to prepare for officer review and how to resume account access afterward.",
@@ -254,27 +254,27 @@ export const ereturnExpansion = {
     "note": "The team mapped these routes during the project. Current integrations, eligibility, and security are outside this case study.",
     "routes": [
       {
-        "label": "Information matches",
-        "title": "Continue with OTP",
+        "label": "Information Matches",
+        "title": "Continue With OTP",
         "summary": "NID-based self-registration required a phone registered under the taxpayer’s own NID.",
         "steps": [
           {
-            "title": "Enter registration details",
+            "title": "Enter Registration Details",
             "actor": "Taxpayer",
             "body": "Mobile number, eTIN, and CAPTCHA."
           },
           {
-            "title": "Match NID and phone ownership",
-            "actor": "Planned service check",
+            "title": "Match NID and Phone Ownership",
+            "actor": "Planned Service Check",
             "body": "The planned service check verified that the phone was registered under the taxpayer’s NID before continuing."
           },
           {
             "title": "Verify OTP",
-            "actor": "Service and taxpayer",
+            "actor": "Service and Taxpayer",
             "body": "The service sent a verification code for the taxpayer to enter."
           },
           {
-            "title": "Set a password",
+            "title": "Set a Password",
             "actor": "Taxpayer",
             "body": "The taxpayer created and confirmed a password before reaching the dashboard."
           }
@@ -284,31 +284,31 @@ export const ereturnExpansion = {
         "pictures": [
           {
             "image": "/projects/ereturn/images/registration-matched-original.webp",
-            "title": "Original registration flow: information matches",
+            "title": "Original Registration Flow: Information Matches",
             "alt": "Original Miro registration flow mapping mobile and eTIN input, verification, OTP, password setup, and dashboard",
             "caption": "Journey 1: matched information, OTP, password setup, and dashboard.",
-            "basis": "Original historical artifact"
+            "basis": "Original Historical Artifact"
           }
         ]
       },
       {
-        "label": "Mobile mismatch",
-        "title": "Correct a mobile mismatch",
+        "label": "Mobile Mismatch",
+        "title": "Correct a Mobile Mismatch",
         "summary": "A phone registered under a different NID could not continue on this self-registration route.",
         "steps": [
           {
-            "title": "Identify the mismatch",
-            "actor": "Planned service check",
+            "title": "Identify the Mismatch",
+            "actor": "Planned Service Check",
             "body": "The phone’s registered NID did not match the taxpayer’s NID."
           },
           {
-            "title": "Correct the information",
+            "title": "Correct the Information",
             "actor": "Taxpayer",
             "body": "The taxpayer supplied a phone number registered under their own NID."
           },
           {
-            "title": "Check the matching outcome",
-            "actor": "Planned service check",
+            "title": "Check the Matching Outcome",
+            "actor": "Planned Service Check",
             "body": "The planned flow continued to OTP after a match and kept the correction instructions on screen after a mismatch."
           }
         ],
@@ -317,41 +317,41 @@ export const ereturnExpansion = {
         "pictures": [
           {
             "image": "/projects/ereturn/images/registration-mismatch-original.webp",
-            "title": "Original registration flow: mobile mismatch",
+            "title": "Original Registration Flow: Mobile Mismatch",
             "alt": "Original Miro registration flow with another-mobile-number correction and matching continuation",
             "caption": "Journey 2: correction and matching continuation.",
-            "basis": "Original historical artifact"
+            "basis": "Original Historical Artifact"
           }
         ]
       },
       {
-        "label": "Tax Circle handoff",
-        "title": "Continue through officer review",
+        "label": "Tax Circle Handoff",
+        "title": "Continue Through Officer Review",
         "summary": "The original plans mapped non-NID cases through a separate Tax Circle verification route.",
         "steps": [
           {
-            "title": "Complete the form",
+            "title": "Complete the Form",
             "actor": "Taxpayer",
             "body": "The taxpayer provided additional information and an active mobile number."
           },
           {
-            "title": "Receive the token",
-            "actor": "Digital service",
+            "title": "Receive the Token",
+            "actor": "Digital Service",
             "body": "The service explained how to prepare for the office stage."
           },
           {
-            "title": "Show the token",
+            "title": "Show the Token",
             "actor": "Taxpayer",
             "body": "The taxpayer continued the handoff at the Tax Circle."
           },
           {
-            "title": "Review the information",
-            "actor": "DCT / reviewing officer",
+            "title": "Review the Information",
+            "actor": "DCT / Reviewing Officer",
             "body": "The reviewing officer checked the submitted information."
           },
           {
-            "title": "Resume account access",
-            "actor": "Service and taxpayer",
+            "title": "Resume Account Access",
+            "actor": "Service and Taxpayer",
             "body": "The flow included temporary login and password setup."
           }
         ],
@@ -360,17 +360,17 @@ export const ereturnExpansion = {
         "pictures": [
           {
             "image": "/projects/ereturn/images/registration-non-nid-original.webp",
-            "title": "Original registration flow: non-NID route",
+            "title": "Original Registration Flow: Non-NID Route",
             "alt": "Original Miro non-NID registration flow with additional form, token, and office-verification handoff",
             "caption": "Journey 3: additional form, token, and Tax Circle handoff.",
-            "basis": "Original historical artifact"
+            "basis": "Original Historical Artifact"
           },
           {
             "image": "/projects/ereturn/images/registration-circle-original.webp",
-            "title": "Original continuation: Tax Circle verification",
+            "title": "Original Continuation: Tax Circle Verification",
             "alt": "Original Miro continuation showing token presentation, officer review, and account-access steps",
             "caption": "Journey 3.1: officer verification and account-access continuation.",
-            "basis": "Original historical artifact"
+            "basis": "Original Historical Artifact"
           }
         ]
       }
@@ -381,25 +381,25 @@ export const ereturnExpansion = {
       "stage": "Understand",
       "activity": "We confirmed access rules, income-source filtering, manual saving, and return-preparation needs with the client.",
       "output": "Clear project requirements and scope.",
-      "basis": "Recorded activity and requirements"
+      "basis": "Recorded Activity and Requirements"
     },
     {
       "stage": "Define",
       "activity": "We mapped verification, income-source filtering, manual saving, and return preparation as separate steps from submission.",
       "output": "Five sections that guided taxpayers to the forms they needed.",
-      "basis": "Retrospective structure from artifacts"
+      "basis": "Retrospective Structure From Artifacts"
     },
     {
       "stage": "Explore",
       "activity": "We developed checkbox filtering and separate Save Draft and Print actions.",
       "output": "Sketches, access flows, and a five-section structure.",
-      "basis": "Original supplied material"
+      "basis": "Original Supplied Material"
     },
     {
       "stage": "Prototype",
       "activity": "We turned those decisions into screens for registration, assessment, form entry, and Return View.",
       "output": "Prototype screens linking the four challenges to their responses.",
-      "basis": "Original team design artifact"
+      "basis": "Original Team Design Artifact"
     },
     {
       "stage": "Review",
@@ -411,7 +411,7 @@ export const ereturnExpansion = {
       "stage": "Deliver",
       "activity": "We demonstrated and delivered the design.",
       "output": "Client demonstration before the deadline.",
-      "basis": "Recorded outcome"
+      "basis": "Recorded Outcome"
     }
   ],
   "sketches": {
@@ -422,39 +422,39 @@ export const ereturnExpansion = {
       {
         "image": "/projects/ereturn/images/sketch-return-review.webp",
         "fullSize": "/projects/ereturn/images/sketch-return-review.png",
-        "title": "Supporting sections and review",
+        "title": "Supporting Sections and Review",
         "alt": "Blue-ballpoint notebook study of supporting financial sections, return summaries, tax and payment information",
         "caption": "The layout connected supporting sections to the return and payment overview.",
-        "basis": "Generated reconstruction"
+        "basis": "Generated Reconstruction"
       },
       {
         "image": "/projects/ereturn/images/sketch-access-income.webp",
         "fullSize": "/projects/ereturn/images/sketch-access-income.png",
-        "title": "Access and income",
+        "title": "Access and Income",
         "alt": "Blue-ballpoint notebook study of registration, recovery, assessment context and repeatable income entry",
         "caption": "Registration, recovery, assessment context, and repeatable income entries.",
-        "basis": "Generated reconstruction"
+        "basis": "Generated Reconstruction"
       },
       {
         "image": "/projects/ereturn/images/sketch-access-context.webp",
         "fullSize": "/projects/ereturn/images/sketch-access-context.png",
-        "title": "Access, context, and review",
+        "title": "Access, Context, and Review",
         "alt": "Blue-ballpoint notebook layout study of access, financial entry, progress controls and return review",
         "caption": "Layout exploration; see the original registration diagrams for verification routes.",
-        "basis": "Generated reconstruction"
+        "basis": "Generated Reconstruction"
       }
     ],
     "annotations": [
       {
-        "title": "Group the work",
+        "title": "Group the Work",
         "body": "Each form had a place in the section structure."
       },
       {
-        "title": "Focus the entry area",
+        "title": "Focus the Entry Area",
         "body": "The layout grouped fields and separated adding from continuing."
       },
       {
-        "title": "Connect entry with review",
+        "title": "Connect Entry With Review",
         "body": "The layout linked detailed input to the overall return."
       }
     ]
@@ -465,15 +465,15 @@ export const ereturnExpansion = {
     "variant": "filing",
     "annotations": [
       {
-        "title": "Section context",
+        "title": "Section Context",
         "body": "Each form gave taxpayers a clear task."
       },
       {
-        "title": "A consistent working area",
+        "title": "A Consistent Working Area",
         "body": "The layout kept relevant fields and actions together."
       },
       {
-        "title": "A connected review",
+        "title": "A Connected Review",
         "body": "The summary brought the details together."
       }
     ]
@@ -492,16 +492,16 @@ export const ereturnExpansion = {
                 "label": "Access",
                 "children": [
                   {
-                    "label": "Registration inputs"
+                    "label": "Registration Inputs"
                   },
                   {
-                    "label": "Verification routes"
+                    "label": "Verification Routes"
                   },
                   {
-                    "label": "OTP and password setup"
+                    "label": "OTP and Password Setup"
                   },
                   {
-                    "label": "Login and recovery"
+                    "label": "Login and Recovery"
                   }
                 ],
                 "description": "Registration and continuation before financial entry."
@@ -511,26 +511,26 @@ export const ereturnExpansion = {
                 "description": "A separate starting destination outside the five filing sections."
               },
               {
-                "label": "Filing context",
+                "label": "Filing Context",
                 "children": [
                   {
-                    "label": "Assessment context"
+                    "label": "Assessment Context"
                   },
                   {
-                    "label": "Income context"
+                    "label": "Income Context"
                   },
                   {
-                    "label": "Additional questions"
+                    "label": "Additional Questions"
                   },
                   {
-                    "label": "Income-source checkboxes",
+                    "label": "Income-Source Checkboxes",
                     "description": "Select applicable income sources to filter forms and exclude unnecessary ones."
                   }
                 ],
                 "description": "Income-source selection identified the relevant forms."
               },
               {
-                "label": "Financial information",
+                "label": "Financial Information",
                 "children": [
                   {
                     "label": "Income",
@@ -563,7 +563,7 @@ export const ereturnExpansion = {
                     "description": "Review the completed return."
                   },
                   {
-                    "label": "Print completed return",
+                    "label": "Print Completed Return",
                     "description": "Obtain a completed copy for download or printing without mandatory online submission."
                   }
                 ],
@@ -574,7 +574,7 @@ export const ereturnExpansion = {
         ]
       },
       {
-        "label": "Tax Circle / DCT verification",
+        "label": "Tax Circle / DCT Verification",
         "external": true,
         "description": "Officer-led verification connected to the non-NID route."
       }
@@ -586,12 +586,12 @@ export const ereturnExpansion = {
     "note": "These principles are retrospective interpretations of the supplied board.",
     "cards": [
       {
-        "title": "Excel: organize information",
+        "title": "Excel: Organize Information",
         "principle": "Use predictable labels and groups.",
         "application": "Apply recognizable sections and consistent entry patterns."
       },
       {
-        "title": "Google: focus the next action",
+        "title": "Google: Focus the Next Action",
         "principle": "Make the starting point clear.",
         "application": "Give the immediate action a clear visual hierarchy."
       }
@@ -602,17 +602,17 @@ export const ereturnExpansion = {
     "pictures": [
       {
         "image": "/projects/ereturn/images/requirements-income-notes-original.webp",
-        "title": "Income requirements notes",
+        "title": "Income Requirements Notes",
         "alt": "First page of historical NBR requirements notes listing income categories and variations",
         "caption": "Historical working requirements; not current tax guidance.",
-        "basis": "Original historical artifact"
+        "basis": "Original Historical Artifact"
       },
       {
         "image": "/projects/ereturn/images/registration-overview-original.webp",
-        "title": "Combined registration overview",
+        "title": "Combined Registration Overview",
         "alt": "Original Miro overview combining matched information, mobile correction, and non-NID office verification",
         "caption": "The design mapped alternative routes into the service.",
-        "basis": "Original historical artifact"
+        "basis": "Original Historical Artifact"
       }
     ]
   },
@@ -620,23 +620,23 @@ export const ereturnExpansion = {
     "intro": "The persona stories informed these suggested checks for future testing.",
     "tasks": [
       {
-        "title": "Check NID–phone ownership",
+        "title": "Check NID–Phone Ownership",
         "body": "Explain why a phone registered under a different NID cannot continue to OTP, then identify the correction action."
       },
       {
-        "title": "Complete only required forms",
+        "title": "Complete Only Required Forms",
         "body": "Select income-source checkboxes and explain which forms are included or excluded."
       },
       {
-        "title": "Save and obtain a return without submitting online",
+        "title": "Save and Obtain a Return Without Submitting Online",
         "body": "Identify Save Draft as the manual saving action, explain the lack of autosave, and locate Print without choosing Submit Return."
       },
       {
-        "title": "Navigate the five sections",
+        "title": "Navigate the Five Sections",
         "body": "Find forms within Income, Rebate, Expenditure, Assets & Liabilities, and Tax & Payment, then locate Return View."
       },
       {
-        "title": "Explain the Tax Circle handoff",
+        "title": "Explain the Tax Circle Handoff",
         "body": "Explain the separate online steps, token, officer review, and account continuation."
       }
     ]

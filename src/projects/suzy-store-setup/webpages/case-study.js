@@ -6,13 +6,13 @@ const suzyPosImage = `${imageDirectory}/suzy-pos-and-extender.webp`;
 export const suzyStoreSetup = {
   id: 'suzy-store-setup-lime-ridge-mall',
   title: 'Suzy Store Setup at Lime Ridge Mall, Hamilton',
-  category: 'Field service · Retail technology',
+  category: 'Field Service · Retail Technology',
   storyType: 'field-service',
   company: 'Dynamic Infotech · Canada',
-  collaboration: 'On-site setup with Store Tech Support and Level 2',
+  collaboration: 'On-Site Setup With Store Tech Support and Level 2',
   summary: 'During a two-day visit, I set up three checkout registers, resolved an extender connection issue with Level 2 and installed network equipment, a digital CCTV camera and the counter.',
   role: fieldRole,
-  tools: ['POS setup', 'Network registration', 'Extender troubleshooting', 'Rack installation'],
+  tools: ['POS Setup', 'Network Registration', 'Extender Troubleshooting', 'Rack Installation'],
   image: suzyPosImage,
   accent: '#EAF6FD',
   featured: false,
@@ -22,21 +22,21 @@ export const suzyStoreSetup = {
     },
     challenge: 'The three registers needed network registration. The extender showed no signal during setup, so I needed remote support to isolate the connectivity issue within the two-day visit.',
     workflowCover: {
-      title: 'Coordination & risk mitigation',
+      title: 'Coordination & Risk Mitigation',
       steps: [
-        { action: 'Network setup', detail: 'I installed the switch, router and backup power in the rack, alongside the store’s communications and audio equipment.' },
-        { action: 'Incident resolution', detail: 'I coordinated register enrollment with Store Tech Support and investigated the extender’s missing signal with remote Level 2 support.' },
-        { action: 'Installation checks', detail: 'I confirmed that all three registers were connected and the extender was online. I also set up the manager’s workstation, printer and phones.' },
+        { action: 'Network Setup', detail: 'I installed the switch, router and backup power in the rack, alongside the store’s communications and audio equipment.' },
+        { action: 'Incident Resolution', detail: 'I coordinated register enrollment with Store Tech Support and investigated the extender’s missing signal with remote Level 2 support.' },
+        { action: 'Installation Checks', detail: 'I confirmed that all three registers were connected and the extender was online. I also set up the manager’s workstation, printer and phones.' },
       ],
     },
-    resultTitle: 'Three POS registers connected',
+    resultTitle: 'Three POS Registers Connected',
     result: 'All three registers joined the store network and the extender came back online. I also installed the rack equipment, backup power, office devices, CCTV camera and counter during the visit.',
     facts: [
       { label: 'Role', value: fieldRole },
       { label: 'Client', value: 'Suzy' },
       { label: 'Site', value: 'Lime Ridge Mall, Hamilton' },
-      { label: 'Visit', value: 'Two-day visit' },
-      { label: 'Worked with', value: 'Store Tech Support and Level 2 support' },
+      { label: 'Visit', value: 'Two-Day Visit' },
+      { label: 'Worked With', value: 'Store Tech Support and Level 2 Support' },
     ],
     fieldTasks: [
       {
@@ -46,7 +46,7 @@ export const suzyStoreSetup = {
         pictures: [
           {
             image: suzyPosImage,
-            title: 'POS registers and network extender',
+            title: 'POS Registers and Network Extender',
             alt: 'Suzy checkout registers and a technician checking the network extender',
           },
         ],
@@ -59,13 +59,13 @@ export const suzyStoreSetup = {
         pictures: [
           {
             image: `${imageDirectory}/suzy-rack-setup.jpg`,
-            title: 'Server rack and music amplifier',
+            title: 'Server Rack and Music Amplifier',
             alt: 'Technician working at a wall-mounted network rack beside a shelf with a music amplifier',
             caption: 'Illustration of the rack and music amplifier installation.',
           },
           {
             image: `${imageDirectory}/suzy-router-installation.webp`,
-            title: 'Router installation',
+            title: 'Router Installation',
             alt: 'Technician working near a ceiling-mounted unit',
           },
         ],
@@ -73,17 +73,17 @@ export const suzyStoreSetup = {
       },
       {
         id: 'workstation-and-phones',
-        title: 'Workstation and telephones',
+        title: 'Workstation and Telephones',
         work: 'I set up the manager’s computer and printer and installed the store telephones.',
         pictures: [
           {
             image: `${imageDirectory}/suzy-manager-workstation.jpg`,
-            title: 'Manager’s workstation',
+            title: 'Manager’s Workstation',
             alt: 'Laptop and office printer on a table',
           },
           {
             image: `${imageDirectory}/suzy-telephones.jpg`,
-            title: 'Store telephones',
+            title: 'Store Telephones',
             alt: 'Cordless desk phones in charging bases next to a power adapter',
           },
         ],
@@ -96,12 +96,12 @@ export const suzyStoreSetup = {
         pictures: [
           {
             image: `${imageDirectory}/suzy-cctv-camera-installation.jpg`,
-            title: 'Digital CCTV camera installation',
+            title: 'Digital CCTV Camera Installation',
             alt: 'A technician on a stepladder installing a dome CCTV camera in the ceiling',
           },
           {
             image: `${imageDirectory}/suzy-counter-installation.webp`,
-            title: 'Installed counter',
+            title: 'Installed Counter',
             alt: 'Installed counter unit beside a wall outlet',
           },
         ],

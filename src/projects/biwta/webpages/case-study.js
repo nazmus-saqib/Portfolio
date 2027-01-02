@@ -4,11 +4,11 @@ import { sectionTitles } from '../../synesis-section-titles.js';
 
 export const biwtaCaseStudy = {
   ...biwtaExpansion,
-  sectionTitles: { ...sectionTitles, needs: 'Client needs and user stories' },
+  sectionTitles: { ...sectionTitles, needs: 'Client Needs and User Stories' },
   facts: [
     {
-      "label": "My role",
-      "value": "Individual UX / UI design assignment"
+      "label": "My Role",
+      "value": "Individual UX / UI Design Assignment"
     },
     {
       "label": "Client",
@@ -22,41 +22,41 @@ export const biwtaCaseStudy = {
   storyboardIntro: "Follow a passenger from search to booking, then see how the other portals supported the journey.",
   storyboard: [
     {
-      "title": "Find a journey",
+      "title": "Find a Journey",
       "description": "Compare vessels, times, and fares by route and date."
     },
     {
-      "title": "Choose a place",
+      "title": "Choose a Place",
       "description": "Choose deck admission or pick a chair, sofa, bed, or cabin."
     },
     {
-      "title": "Review and pay",
+      "title": "Review and Pay",
       "description": "Check passenger details and fare, then choose payment."
     },
     {
-      "title": "Receive the ticket",
+      "title": "Receive the Ticket",
       "description": "Check that payment went through, then review the transaction details and ticket."
     },
     {
-      "title": "Manage a change",
+      "title": "Manage a Change",
       "description": "Separate flows covered failed payment, changes, cancellation, and verification."
     }
   ],
   decisions: [
     {
-      "title": "Direct and assisted bookings needed different payment steps.",
+      "title": "Direct and Assisted Bookings Needed Different Payment Steps.",
       "situation": "Both workflows ended with a ticket, with different responsibilities at checkout.",
       "decision": "The passenger prototype offered payment-method and gateway choices.",
       "reason": "The comparison clarified which steps passengers handled themselves."
     },
     {
-      "title": "Make a timetable request traceable across the handoff.",
+      "title": "Make a Timetable Request Traceable Across the Handoff.",
       "situation": "A timetable request needed to pass from the person supplying expected journey details to the authority reviewing them.",
       "decision": "The request views included identifiers, dates, and status.",
       "reason": "That gave both sides a record of the request, its status, and what BIWTA returned after review."
     },
     {
-      "title": "Include the work after the main booking path.",
+      "title": "Include the Work After the Main Booking Path.",
       "situation": "The design also needed to account for what happened after purchase.",
       "decision": "The design set covered failed payment, change and cancellation confirmations, and verification-code states alongside the successful booking sequence.",
       "reason": "Passengers and agents could see what to do if a payment failed or a booking needed to change."
@@ -72,7 +72,7 @@ export const biwtaCaseStudy = {
     ]
   },
   outcome: {
-    "heading": "Delivered for client review",
+    "heading": "Delivered for Client Review",
     "body": "I delivered role-specific Adobe XD prototypes and demonstrated the service to the client."
   },
   reflection: "I learned to make it clear who owned each step and what they needed from the person before them.",

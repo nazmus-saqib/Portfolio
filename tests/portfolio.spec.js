@@ -140,7 +140,7 @@ async function assertContributionDescriptionsVisible(page, stop) {
     await expect(contribution).toHaveCount(0);
     return contribution;
   }
-  await expect(contribution.getByRole('heading', { name: 'What I brought to the work', exact: true })).toBeVisible();
+  await expect(contribution.getByRole('heading', { name: 'What I Brought to the Work', exact: true })).toBeVisible();
   const cards = contribution.locator('.contribution-cards [data-contribution-index]');
   const items = contribution.locator('[data-contribution-takeaway-index]');
   await expect(cards).toHaveCount(stop.highlights.length);
@@ -151,7 +151,7 @@ async function assertContributionDescriptionsVisible(page, stop) {
     const card = cards.nth(index);
     const item = items.nth(index);
     await expect(card.getByText(stop.highlights[index], { exact: true })).toBeVisible();
-    await expect(item.getByText('What I carry forward', { exact: true })).toHaveCount(1);
+    await expect(item.getByText('What I Carry Forward', { exact: true })).toHaveCount(1);
     await expect(item.locator('.contribution-takeaway-copy')).not.toBeEmpty();
     const takeawayId = await item.getAttribute('id');
     expect(takeawayId, 'Each takeaway panel has an addressable ID').toMatch(/\S+/);
@@ -169,16 +169,16 @@ async function assertContributionDescriptionsVisible(page, stop) {
   return contribution;
 }
 
-test('Meet me today offers email options without changing the selected panel or Journey stop', async ({ page, baseURL }) => {
+test('Meet Me Today offers email options without changing the selected panel or Journey stop', async ({ page, baseURL }) => {
   await loadHome(page, baseURL);
-  const meetMe = page.getByRole('link', { name: 'Meet me today', exact: false });
+  const meetMe = page.getByRole('link', { name: 'Meet Me Today', exact: false });
   await expect(meetMe).toHaveAttribute('id', 'go-today');
   await expect(meetMe).toHaveAttribute('href', 'mailto:saqibmollanazmus@gmail.com');
   await expect(meetMe).toHaveJSProperty('tagName', 'A');
   const originalURL = page.url();
 
   await meetMe.click();
-  const emailDialog = page.getByRole('dialog', { name: 'Send an email', exact: true });
+  const emailDialog = page.getByRole('dialog', { name: 'Send an Email', exact: true });
   await expect(emailDialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(emailDialog).not.toBeVisible();
@@ -193,7 +193,7 @@ test('Meet me today offers email options without changing the selected panel or 
   await meetMe.focus();
   await page.keyboard.press('Enter');
   await expect(emailDialog).toBeVisible();
-  await emailDialog.getByRole('button', { name: 'Close email options', exact: true }).click();
+  await emailDialog.getByRole('button', { name: 'Close Email Options', exact: true }).click();
   await expect(emailDialog).not.toBeVisible();
   await expect(meetMe).toBeFocused();
   await expect(page.locator('#panel-nav [data-panel="journey"]')).toHaveAttribute('aria-pressed', 'true');
@@ -223,11 +223,11 @@ test('About Me opens at the start of the road with the focused Home overview', a
   const evidence = about.locator('.professional-evidence > li');
   await expect(evidence.locator('strong')).toHaveText(['25+', '20+', '$2,000–$12,000', '$55,000']);
   await expect(evidence.locator('span:not(.professional-evidence-icon)')).toHaveText([
-    'Clients supported', 'Suppliers coordinated', 'Typical project value', 'RIS 2025 conference project',
+    'Clients Supported', 'Suppliers Coordinated', 'Typical Project Value', 'RIS 2025 Conference Project',
   ]);
-  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada, the US and overseas', 'Identify BDA', 'Approximate value']);
+  await expect(evidence.locator('small')).toHaveText(['Identify BDA', 'Canada, the US and Overseas', 'Identify BDA', 'Approximate Value']);
   await expect(about.locator('button[data-project="human-appeal-ris25-promotion"]')).toHaveCount(0);
-  await expect(page.locator('#reading-toggle')).toContainText('Focus on content');
+  await expect(page.locator('#reading-toggle')).toContainText('Focus on Content');
   const desktopPanels = await page.locator('.experience-layout').evaluate(node => {
     const world = node.querySelector('.world-pane').getBoundingClientRect();
     const content = node.querySelector('.sidebar').getBoundingClientRect();
@@ -407,15 +407,15 @@ test('Journey and the map show seven employers in reverse career order', async (
   await expect(page.locator('#company-name')).toHaveText('Identify BDA');
   await expect(page.locator('#company-role')).toHaveText('Project Coordinator');
   const identifyProjectTitles = [
-    'Promotional materials',
-    'Invoice discrepancy',
-    'Project risks & changes',
-    'Supplier coordination',
-    'Multi-city events',
-    'Request to delivery',
+    'Promotional Materials',
+    'Invoice Discrepancy',
+    'Project Risks & Changes',
+    'Supplier Coordination',
+    'Multi-City Events',
+    'Request to Delivery',
   ];
   await expect(page.locator('#company-card .project-chips button')).toHaveText(identifyProjectTitles);
-  const dynamicProjectTitles = ['Suzy Store Setup', 'Industrial Site Network Support', 'Retail technology health checks'];
+  const dynamicProjectTitles = ['Suzy Store Setup', 'Industrial Site Network Support', 'Retail Technology Health Checks'];
   await expect(page.locator('#company-dates')).toHaveText('Oct 2024–Present');
   await expect(page.locator('#world')).toHaveAttribute('data-active-station', '6');
   await expect(page.locator('#previous-stop')).toHaveAttribute('aria-label', 'More recent role');
@@ -424,7 +424,7 @@ test('Journey and the map show seven employers in reverse career order', async (
   const positions = [];
   for (const [index, company] of journeyCompanies.entries()) {
     if (index > 0) {
-      await expect(page.locator('#next-stop')).toContainText('Previous role');
+      await expect(page.locator('#next-stop')).toContainText('Previous Role');
       await page.locator('#next-stop').click();
     }
     const station = companies.indexOf(company);
@@ -448,11 +448,11 @@ test('Journey and the map show seven employers in reverse career order', async (
     if (company === 'The UPS Store Canada') {
       await expect(page.locator('#company-role')).toHaveText('Graphic Designer');
       await expect(page.locator('#company-dates')).toHaveText('Oct 2023–Sep 2024');
-      await expect(page.locator('#company-card .employment-type')).toHaveText('Permanent part-time');
+      await expect(page.locator('#company-card .employment-type')).toHaveText('Permanent Part-Time');
       await expect(projectLinks).toHaveCount(0);
     }
     if (company === 'Dynamic Infotech') {
-      await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time · Overlapping roles');
+      await expect(page.locator('#company-card .employment-type')).toHaveText('Part-Time · Overlapping Roles');
       await expect(page.locator('canvas.world-canvas')).toHaveAttribute('aria-label', /desktop computer setup.*server rack/i);
       await expect(projectLinks).toHaveText(dynamicProjectTitles);
     }
@@ -513,7 +513,7 @@ test('Journey and the map show seven employers in reverse career order', async (
   await selectCompany(page, 'Innovibiz Inc.');
   await expect(page.locator('#company-card')).toHaveAttribute('data-stop', 'innovibiz');
   await expect(page.locator('#company-card .eyebrow')).toHaveText('04 / Toronto');
-  await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time');
+  await expect(page.locator('#company-card .employment-type')).toHaveText('Part-Time');
   await expect(page.locator('#company-tenure')).toHaveText('7 mos');
   await expect(page.locator('#company-card [data-project]')).toHaveCount(1);
   await expect(page.locator('#company-card [data-project="mideast-fashion"]')).toBeVisible();
@@ -738,8 +738,8 @@ test('company project actions open details and return focus to the selected empl
   await biwta.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('#dialog-title')).toHaveText('BIWTA');
-  await expect(page.getByRole('dialog')).toContainText('Individual project');
-  await page.getByText('Explore the prototype screens', { exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Individual Project');
+  await page.getByText('Explore the Prototype Screens', { exact: true }).click();
   await expect(page.locator('.project-gallery figure')).toHaveCount(17);
   for (const src of await page.locator('.project-gallery img').evaluateAll(images => images.map(image => image.src))) {
     const result = await request.get(src);
@@ -756,7 +756,7 @@ test('company project actions open details and return focus to the selected empl
   await page.locator('#dialog-close').click();
   await selectCompany(page, 'Identify BDA');
   const workflow = page.locator('.identify-workflow-stages');
-  for (const stage of ['Understand', 'Design & source', 'Coordinate', 'Deliver']) {
+  for (const stage of ['Understand', 'Design & Source', 'Coordinate', 'Deliver']) {
     await expect(workflow.getByText(stage, { exact: true })).toBeVisible();
   }
   const workflowNote = page.locator('.identify-workflow-preview figcaption');
@@ -770,7 +770,7 @@ test('company project actions open details and return focus to the selected empl
   await exploreFlow.click();
   await expect(page.getByRole('dialog')).toContainText('Project Coordinator');
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('20+ vendors');
+  await expect(dialog).toContainText('20+ Vendors');
   await expect(dialog).toContainText(/brief designers.*client feedback.*approved artwork version.*production/i);
   await expect(dialog.locator('[data-working-controls]')).toContainText(/Confirmed specifications, dimensions and artwork version before production release/i);
   await page.locator('#dialog-close').click();
@@ -786,10 +786,10 @@ test('BIWTA and eReturn connect needs, persona stories, and design evidence with
     const trigger = page.locator(`.case-open[data-project="${id}"]`);
     await trigger.click();
     const dialog = page.getByRole('dialog');
-    for (const heading of ['Requirements analysis', 'Research, learnings, and findings', 'User personas', 'Design thinking process', 'Initial sketch study', 'From challenges to design solutions', 'Site map and information architecture', 'Inspiration board']) {
+    for (const heading of ['Requirements Analysis', 'Research, Learnings, and Findings', 'User Personas', 'Design Thinking Process', 'Initial Sketch Study', 'From Challenges to Design Solutions', 'Site Map and Information Architecture', 'Inspiration Board']) {
       await expect(dialog.getByRole('heading', { name: heading, exact: true, includeHidden: true })).toHaveCount(1);
     }
-    await expect(dialog.locator(`#case-${id}-personas .study-reconstruction-tag`)).toContainText('Reconstructed role profiles');
+    await expect(dialog.locator(`#case-${id}-personas .study-reconstruction-tag`)).toContainText('Reconstructed Role Profiles');
     const stage = dialog.locator('[data-study-process-select]').nth(1);
     await stage.focus();
     await page.keyboard.press('Enter');
@@ -807,7 +807,7 @@ test('BIWTA and eReturn connect needs, persona stories, and design evidence with
       await expect(profile.locator('.study-persona-story')).toBeVisible();
       await expect(profile.locator('.study-persona-evidence')).toBeVisible();
       await expect(profile.locator('.study-persona-user-story')).toBeVisible();
-      await expect(profile.getByRole('heading', { name: 'Design response', exact: true })).toHaveCount(1);
+      await expect(profile.getByRole('heading', { name: 'Design Response', exact: true })).toHaveCount(1);
     }
 
     const sketch = dialog.locator(`#case-${id}-sketches`);
@@ -817,7 +817,7 @@ test('BIWTA and eReturn connect needs, persona stories, and design evidence with
     await page.keyboard.press('Space');
     await expect(annotation).toHaveAttribute('aria-pressed', 'true');
     await expect(sketch.locator('[data-sketch-region].is-selected')).toHaveCount(1);
-    await expect(dialog.locator(`#case-${id}-sitemap`).getByRole('heading', { name: 'Site map and information architecture', exact: true })).toBeVisible();
+    await expect(dialog.locator(`#case-${id}-sitemap`).getByRole('heading', { name: 'Site Map and Information Architecture', exact: true })).toBeVisible();
     const leaf = dialog.locator('[data-study-map-select]').last();
     await leaf.click();
     await expect(leaf).toHaveAttribute('aria-pressed', 'true');
@@ -827,7 +827,7 @@ test('BIWTA and eReturn connect needs, persona stories, and design evidence with
     await expect(direction).toHaveAttribute('aria-pressed', 'true');
     await dialog.locator(`a[href="#case-${id}-requirements"]`).click();
     const requirements = dialog.locator(`#case-${id}-requirements`);
-    await expect(requirements.getByRole('heading', { name: 'Requirements analysis', exact: true })).toBeFocused();
+    await expect(requirements.getByRole('heading', { name: 'Requirements Analysis', exact: true })).toBeFocused();
     const requirement = requirements.locator('.study-requirement').first();
     await expect(requirement.locator('dd').first()).toBeVisible();
     if (id === 'biwta') {
@@ -954,7 +954,7 @@ test('focused Home, Identify coordination, projects, and contact remain in one v
   await expect(coordination.locator('.profile-stat-grid')).toBeVisible();
   await expect(coordination.locator('.profile-stat-grid > .profile-stat')).toHaveCount(2);
   await expect(coordination.getByText('25+', { exact: true })).toBeVisible();
-  await expect(coordination.getByText('Clients supported', { exact: true })).toBeVisible();
+  await expect(coordination.getByText('Clients Supported', { exact: true })).toBeVisible();
   await expect(coordination).not.toContainText('6–10');
   await expect(coordination.getByText('20+', { exact: true })).toBeVisible();
   await expect(coordination.getByText('Project Coordinator', { exact: true })).toHaveCount(1);
@@ -962,13 +962,13 @@ test('focused Home, Identify coordination, projects, and contact remain in one v
   await expect(coordination.locator('.company-workflow + .role-contributions')).toHaveCount(1);
   const workflow = coordination.locator('.identify-workflow-stages');
   await expect(workflow).toHaveCount(1);
-  for (const stage of ['Understand', 'Design & source', 'Coordinate', 'Deliver']) {
+  for (const stage of ['Understand', 'Design & Source', 'Coordinate', 'Deliver']) {
     await expect(workflow.getByText(stage, { exact: true })).toBeVisible();
   }
   await expect(coordination.locator('[data-project="identify"]')).toHaveCount(1);
   const coordinationStory = coordination.getByRole('button', { name: 'Read Request to delivery project story', exact: true });
   await coordinationStory.click();
-  await expect(page.locator('#dialog-title')).toHaveText('From request to delivery');
+  await expect(page.locator('#dialog-title')).toHaveText('From Request to Delivery');
   await page.locator('#dialog-close').click();
   await expect(coordinationStory).toBeFocused();
   await assertSingleViewport(page);
@@ -982,7 +982,7 @@ test('focused Home, Identify coordination, projects, and contact remain in one v
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page.locator('#panel-nav [data-panel="contact"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#sidebar-body')).toHaveAttribute('aria-label', 'Contact details');
-  await expect(page.locator('.contact-panel').getByRole('heading', { name: 'Let’s talk.', exact: true })).toBeVisible();
+  await expect(page.locator('.contact-panel').getByRole('heading', { name: 'Let’s Talk.', exact: true })).toBeVisible();
   await expect(page.locator('.contact-panel')).toContainText('a project you’d like to discuss');
   await expect(page.locator('.contact-panel')).not.toContainText(/Hamilton|Based in|Ontario/i);
   await expect(page.getByRole('link', { name: 'Start a conversation' })).toHaveAttribute('href', 'mailto:saqibmollanazmus@gmail.com');
@@ -1038,7 +1038,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 360, height: 640 }
     await page.locator('#next-stop').click();
     await expect(page.locator('#company-name')).toHaveText('Innovibiz Inc.');
     await expect(page.locator('#company-dates')).toHaveText('Mar 2023–Sep 2023');
-    await expect(page.locator('#company-card .employment-type')).toHaveText('Part-time');
+    await expect(page.locator('#company-card .employment-type')).toHaveText('Part-Time');
     await expect(page.locator('#world')).toHaveAttribute('data-active-station', '3');
     const innovibizMarker = page.getByRole('button', { name: worldLabelName('Innovibiz Inc.'), exact: true });
     await expect(innovibizMarker).toHaveAttribute('aria-pressed', 'true');
@@ -1116,7 +1116,7 @@ test('without WebGL the complete career and clickable projects remain available 
   await expect(page.locator('#reading-view > .reading-company').first()).toContainText('07 / Canada');
   await expect(page.locator('#reading-view')).toContainText('Oct 2024–Present');
   await page.getByRole('button', { name: 'Read Request to delivery project story', exact: true }).click();
-  await expect(page.locator('#dialog-title')).toHaveText('From request to delivery');
+  await expect(page.locator('#dialog-title')).toHaveText('From Request to Delivery');
   await page.locator('#dialog-close').click();
   await page.locator('#panel-nav button[data-panel="profile"]').click();
   const home = await expectFocusedHome(page);
@@ -1129,7 +1129,7 @@ test('personal story, qualifications and tools remain in the portfolio data', ()
   expect(aboutMe.storyMilestones.map(milestone => milestone.id)).toEqual(['roots', 'canada', 'coordination']);
   expect(aboutMe.story[0]).toMatch(/North South University.*solve problems systematically.*understand the problems.*propose solutions/i);
   expect(aboutMe.story[1]).toMatch(/Canada in 2022.*Centennial College.*Sir Sandford Fleming College/i);
-  expect(aboutMe.story[2]).toMatch(/October 2024.*Identify BDA.*Project Coordinator/i);
+  expect(aboutMe.story[2]).toMatch(/October 2024.*Identify BDA.*Project coordinator/i);
   expect(aboutMe.handsOnLearning).toMatchObject({
     introduction: 'I spent two months learning auto repair at',
     organization: 'Fine Tuned Autos',
@@ -1148,9 +1148,9 @@ test('personal story, qualifications and tools remain in the portfolio data', ()
     'Trello', 'Microsoft Project', 'Microsoft Excel', 'Wave', 'SharePoint', 'Adobe XD', 'Claude', 'Manus',
   ]));
   expect(ongoingLearning).toEqual({
-    title: 'ITIL Version 5', provider: 'Global Skills Development Agency', status: 'In progress',
+    title: 'ITIL Version 5', provider: 'Global Skills Development Agency', status: 'In Progress',
   });
-  expect(workflow.currentlyBuilding).toEqual(['Advanced Excel', 'Process mapping', 'Power BI']);
+  expect(workflow.currentlyBuilding).toEqual(['Advanced Excel', 'Process Mapping', 'Power BI']);
   expect(workflow.previousOverview).toMatch(/marketing, promotional and print jobs.*local same-day delivery.*Trello/i);
   const conference = projects.find(project => project.id === 'human-appeal-ris25-promotion');
   expect(JSON.stringify(conference)).toMatch(/Approximately \$55,000/i);

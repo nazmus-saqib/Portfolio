@@ -8,16 +8,16 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character =>
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
 
-const projectKind = project => project.coordinationCaseStudy?.kind || (project.id === 'identify' ? 'Role overview' : '');
+const projectKind = project => project.coordinationCaseStudy?.kind || (project.id === 'identify' ? 'Role Overview' : '');
 const isAcademic = project => /academic|centennial/i.test(`${project.category} ${project.company}`);
 const resolveAsset = (path, options) => (options.assetUrl || (value => value))(path);
 
-function renderProjectLink(link, sectionLabel = 'Interactive prototype', defaultLabel = 'Open Figma prototype') {
+function renderProjectLink(link, sectionLabel = 'Interactive Prototype', defaultLabel = 'Open Figma Prototype') {
   if (!link?.url) return '';
   let url;
   try { url = new URL(link.url); } catch { return ''; }
   if (url.protocol !== 'https:' || url.username || url.password) return '';
-  return `<aside class="case-prototype-entry" aria-label="${escapeHtml(sectionLabel)}"><a class="case-prototype-launch" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(link.label || defaultLabel)}</span>${diagonalArrow}<span class="case-prototype-new-tab">Opens in a new tab</span></a>${link.description ? `<div class="case-prototype-description">${paragraphs(link.description)}</div>` : ''}</aside>`;
+  return `<aside class="case-prototype-entry" aria-label="${escapeHtml(sectionLabel)}"><a class="case-prototype-launch" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(link.label || defaultLabel)}</span>${diagonalArrow}<span class="case-prototype-new-tab">Opens in a New Tab</span></a>${link.description ? `<div class="case-prototype-description">${paragraphs(link.description)}</div>` : ''}</aside>`;
 }
 
 function illustration(project) {
@@ -25,32 +25,32 @@ function illustration(project) {
   if (project.id === 'multi-city-event') {
     const accessibleOpen = open.replace('aria-hidden="true"', 'role="img" aria-label="The two locations shared an approval and production process. I checked supplier readiness separately from final receipt."');
     return `${accessibleOpen}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/>
-      <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Two locations. Clear handoffs.</text>
-      <rect x="230" y="64" width="180" height="44" rx="9" fill="#1072AE"/><text x="320" y="91" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Approved instructions</text>
+      <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Two Locations. Clear Handoffs.</text>
+      <rect x="230" y="64" width="180" height="44" rx="9" fill="#1072AE"/><text x="320" y="91" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Approved Instructions</text>
       <path d="M320 108v19H166v18m154-18h154v18" fill="none" stroke="#1072AE" stroke-width="2"/>
-      ${[['Location A',64],['Location B',372]].map(([label,x])=>`<rect x="${x}" y="145" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+20}" y="174" fill="#173A55" font-family="sans-serif" font-size="18">${label}</text><text x="${x+20}" y="200" fill="#526E82" font-family="sans-serif" font-size="14">Check supplier readiness</text>`).join('')}
+      ${[['Location A',64],['Location B',372]].map(([label,x])=>`<rect x="${x}" y="145" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+20}" y="174" fill="#173A55" font-family="sans-serif" font-size="18">${label}</text><text x="${x+20}" y="200" fill="#526E82" font-family="sans-serif" font-size="14">Check Supplier Readiness</text>`).join('')}
       <text x="32" y="254" fill="#526E82" font-family="sans-serif" font-size="13">I tracked readiness separately from final receipt.</text></svg>`;
   }
   if (project.id === 'invoice-investigation') {
     const accessibleOpen = open.replace('aria-hidden="true"', 'role="img" aria-label="I matched dates, scope and quantities against invoice details and clarified the findings with the administrator."');
     return `${accessibleOpen}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/>
-      <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Match each invoice to its order.</text>
-      ${[['Order details',42],['Invoice details',364]].map(([label,x])=>`<rect x="${x}" y="70" width="234" height="130" rx="10" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+18}" y="100" fill="#173A55" font-family="sans-serif" font-size="18">${label}</text>${['Date','Scope','Quantity'].map((field,i)=>`<text x="${x+18}" y="${127+i*25}" fill="#526E82" font-family="sans-serif" font-size="14">${field}</text><path d="M${x+100} ${122+i*25}h112" stroke="#D2E6F2" stroke-width="3"/>`).join('')}`).join('')}
+      <text x="32" y="43" fill="#173A55" font-family="sans-serif" font-size="21">Match Each Invoice to Its Order.</text>
+      ${[['Order Details',42],['Invoice Details',364]].map(([label,x])=>`<rect x="${x}" y="70" width="234" height="130" rx="10" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+18}" y="100" fill="#173A55" font-family="sans-serif" font-size="18">${label}</text>${['Date','Scope','Quantity'].map((field,i)=>`<text x="${x+18}" y="${127+i*25}" fill="#526E82" font-family="sans-serif" font-size="14">${field}</text><path d="M${x+100} ${122+i*25}h112" stroke="#D2E6F2" stroke-width="3"/>`).join('')}`).join('')}
       <path d="M285 135h70m-9-7 9 7-9 7m-52-14-9 7 9 7" fill="none" stroke="#1072AE" stroke-width="2"/>
-      <rect x="164" y="220" width="312" height="38" rx="9" fill="#1072AE"/><text x="320" y="245" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Clarify findings with the administrator</text></svg>`;
+      <rect x="164" y="220" width="312" height="38" rx="9" fill="#1072AE"/><text x="320" y="245" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="16">Clarify Findings With the Administrator</text></svg>`;
   }
   if (project.coordinationCaseStudy) {
-    const labels = project.id === 'human-appeal-ris25-promotion' ? ['8 vendors', '3 weeks', 'Delivery'] : project.id === 'supplier-coordination' ? ['Compare', 'Approve', 'Coordinate'] : ['Assess', 'Agree', 'Follow up'];
-    const title = project.id === 'human-appeal-ris25-promotion' ? 'Sourcing branded materials' : project.id === 'supplier-coordination' ? 'Turn options into an agreed plan.' : 'Keep the next step clear.';
-    return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/><text x="32" y="48" fill="#173A55" font-family="sans-serif" font-size="21">${title}</text><path d="M95 150H545" stroke="#1072AE" stroke-width="2" stroke-dasharray="5 6"/>${labels.map((label,index)=>`<g transform="translate(${32+index*196} 96)"><rect width="176" height="108" rx="12" fill="${index===2?'#1072AE':'#FFFFFF'}" stroke="#D2E6F2"/><text x="18" y="34" fill="${index===2?'#FFFFFF':'#1072AE'}" font-family="sans-serif" font-size="13">0${index+1}</text><text x="18" y="76" fill="${index===2?'#FFFFFF':'#173A55'}" font-family="sans-serif" font-size="18">${label}</text></g>`).join('')}<text x="32" y="250" fill="#526E82" font-family="sans-serif" font-size="12">Identify BDA · Project coordination</text></svg>`;
+    const labels = project.id === 'human-appeal-ris25-promotion' ? ['8 Vendors', '3 Weeks', 'Delivery'] : project.id === 'supplier-coordination' ? ['Compare', 'Approve', 'Coordinate'] : ['Assess', 'Agree', 'Follow Up'];
+    const title = project.id === 'human-appeal-ris25-promotion' ? 'Sourcing Branded Materials' : project.id === 'supplier-coordination' ? 'Turn Options Into an Agreed Plan.' : 'Keep the Next Step Clear.';
+    return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#EAF6FD"/><text x="32" y="48" fill="#173A55" font-family="sans-serif" font-size="21">${title}</text><path d="M95 150H545" stroke="#1072AE" stroke-width="2" stroke-dasharray="5 6"/>${labels.map((label,index)=>`<g transform="translate(${32+index*196} 96)"><rect width="176" height="108" rx="12" fill="${index===2?'#1072AE':'#FFFFFF'}" stroke="#D2E6F2"/><text x="18" y="34" fill="${index===2?'#FFFFFF':'#1072AE'}" font-family="sans-serif" font-size="13">0${index+1}</text><text x="18" y="76" fill="${index===2?'#FFFFFF':'#173A55'}" font-family="sans-serif" font-size="18">${label}</text></g>`).join('')}<text x="32" y="250" fill="#526E82" font-family="sans-serif" font-size="12">Identify BDA · Project Coordination</text></svg>`;
   }
   if (project.id === 'identify') {
     return `${open}
       <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#173A55" font-family="sans-serif" font-size="21" font-weight="500">Identify BDA</text>
-      <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.3">FROM REQUEST TO DELIVERY</text>
+      <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.3">From Request to Delivery</text>
       <path d="M100 144H540" fill="none" stroke="#E5C79E" stroke-width="1.5" stroke-dasharray="4 6"/>
-      ${[['Understand', '◎', 55, 93], ['Design &amp; source', '⌕', 190, 117], ['Coordinate', '↔', 325, 93], ['Deliver', '✓', 460, 117]].map(([label, symbol, x, y], index) => `
+      ${[['Understand', '◎', 55, 93], ['Design &amp; Source', '⌕', 190, 117], ['Coordinate', '↔', 325, 93], ['Deliver', '✓', 460, 117]].map(([label, symbol, x, y], index) => `
         <rect x="${x + 5}" y="${y + 6}" width="112" height="102" rx="10" fill="#E5C79E" opacity=".3"/>
         <rect x="${x}" y="${y}" width="112" height="102" rx="10" fill="${index === 3 ? '#173A55' : '#FFFFFF'}" stroke="#D2E6F2"/>
         <text x="${x + 56}" y="${y + 42}" text-anchor="middle" fill="${index === 3 ? '#D2E6F2' : '#1072AE'}" font-family="Arial,sans-serif" font-size="28">${symbol}</text>
@@ -63,26 +63,26 @@ function illustration(project) {
     return `${open}
       <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#173A55" font-family="sans-serif" font-size="25" font-weight="600" letter-spacing="1">ODIN</text>
-      <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.2">WAREHOUSE &amp; FULFILLMENT</text>
+      <text x="610" y="36" text-anchor="end" fill="#0D6296" font-family="sans-serif" font-size="7" letter-spacing="1.2">Warehouse &amp; Fulfillment</text>
       ${[100, 370].map(offset => `<g><rect x="${offset}" y="75" width="179" height="140" rx="5" fill="#D2E6F2"/><path d="M${offset} 75v145m179-145v145M${offset} 117h179M${offset} 162h179M${offset} 207h179" fill="none" stroke="#173A55" stroke-width="8"/>${[83,128,173].map(row => boxes(offset+10,row)).join('')}</g>`).join('')}
       <path d="M210 236h210" fill="none" stroke="#E5C79E" stroke-width="2" stroke-dasharray="5 6"/>
       <g transform="translate(300 190) rotate(-8 20 20)"><rect width="44" height="44" rx="3" fill="#E5C79E"/><path d="M19 0v18h7V0" fill="#F2F9FE"/><path d="m12 30 19-13m-13 0h13v13" fill="none" stroke="#F2F9FE" stroke-width="2"/></g>
-      <text x="30" y="260" fill="#0D6296" font-family="sans-serif" font-size="10">Where digital systems meet operational work.</text>
+      <text x="30" y="260" fill="#0D6296" font-family="sans-serif" font-size="10">Where Digital Systems Meet Operational Work.</text>
     </svg>`;
   }
   if (project.id === 'quantibly') {
     return `${open}
       <rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/>
       <text x="30" y="39" fill="#0D6296" font-family="sans-serif" font-size="24">quantibly</text>
-      <text x="610" y="36" text-anchor="end" fill="#526E82" font-family="sans-serif" font-size="7" letter-spacing="1.2">ORGANIZATION MANAGEMENT</text>
+      <text x="610" y="36" text-anchor="end" fill="#526E82" font-family="sans-serif" font-size="7" letter-spacing="1.2">Organization Management</text>
       <path d="M320 115v39M165 183v-29h310v29M320 154v29" fill="none" stroke="#E5C79E" stroke-width="1.5"/>
       <rect x="288" y="66" width="64" height="64" rx="15" fill="#1072AE"/>
       <text x="320" y="111" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-size="38">Q</text>
       ${[['People',105],['Projects',260],['Purpose',415]].map(([label,x])=>`<rect x="${x+4}" y="187" width="120" height="44" rx="9" fill="#F2F9FE"/><rect x="${x}" y="183" width="120" height="44" rx="9" fill="#FFFFFF" stroke="#D2E6F2"/><text x="${x+60}" y="210" text-anchor="middle" fill="#526E82" font-family="sans-serif" font-size="11">${label}</text>`).join('')}
-      <text x="30" y="260" fill="#526E82" font-family="sans-serif" font-size="10">A clearer structure for the bigger picture.</text>
+      <text x="30" y="260" fill="#526E82" font-family="sans-serif" font-size="10">A Clearer Structure for the Bigger Picture.</text>
     </svg>`;
   }
-  return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/><circle cx="320" cy="141" r="76" fill="none" stroke="#D2E6F2"/><circle cx="320" cy="141" r="105" fill="none" stroke="#D2E6F2"/><text x="320" y="140" text-anchor="middle" fill="#0D6296" font-family="Georgia,serif" font-style="italic" font-size="40">${escapeHtml(project.title)}</text><text x="320" y="167" text-anchor="middle" fill="#526E82" font-family="sans-serif" font-size="10">${escapeHtml(project.richCaseStudy?.coverCaption || 'An idea worth exploring.')}</text></svg>`;
+  return `${open}<rect class="case-illustration-backdrop" width="640" height="280" rx="12" fill="#F2F9FE"/><circle cx="320" cy="141" r="76" fill="none" stroke="#D2E6F2"/><circle cx="320" cy="141" r="105" fill="none" stroke="#D2E6F2"/><text x="320" y="140" text-anchor="middle" fill="#0D6296" font-family="Georgia,serif" font-style="italic" font-size="40">${escapeHtml(project.title)}</text><text x="320" y="167" text-anchor="middle" fill="#526E82" font-family="sans-serif" font-size="10">${escapeHtml(project.richCaseStudy?.coverCaption || 'An Idea Worth Exploring.')}</text></svg>`;
 }
 
 function cover(project, options = {}) {
@@ -123,14 +123,14 @@ function renderFieldWork(tasks, sectionId, assetUrl) {
   }).join('');
   const photoCount = tasks.reduce((total, task) => total + task.pictures.length, 0);
   const dayLinks = tasks.every(task => task.id.startsWith('day-')) ? `
-    <nav class="case-field-days" aria-label="Jump to a day">
+    <nav class="case-field-days" aria-label="Jump to a Day">
       ${tasks.map((task, index) => `<a data-case-nav href="#${escapeHtml(sectionId(`task-${task.id}`))}"
         aria-label="${escapeHtml(task.title)}">Day ${index + 1}</a>`).join('')}
     </nav>` : '';
   return `<div class="case-field-tasks" id="${escapeHtml(sectionId('process'))}">
     <div class="case-field-heading">
-      <h3>Field notes &amp; photos</h3>
-      <span>${photoCount} photos</span>
+      <h3>Field Notes &amp; Photos</h3>
+      <span>${photoCount} Photos</span>
     </div>
     ${dayLinks}
     ${sections}
@@ -142,8 +142,8 @@ function renderCaseStudy(project, options, websiteLink) {
   const studyOptions = { projectId: project.id, assetUrl: path => resolveAsset(path, options) };
   const sectionId = suffix => `case-${project.id}-${suffix}`;
   const facts = [...(study.facts?.length ? study.facts : [
-    { label: 'Context', value: isAcademic(project) ? 'Academic project' : 'Earlier digital work' },
-    { label: 'My contribution', value: project.role },
+    { label: 'Context', value: isAcademic(project) ? 'Academic Project' : 'Earlier Digital Work' },
+    { label: 'My Contribution', value: project.role },
   ])];
   if (project.year && !facts.some(({ label }) => /period|year/i.test(label))) {
     facts.push({ label: 'Period', value: project.year });
@@ -154,22 +154,22 @@ function renderCaseStudy(project, options, websiteLink) {
   const showcasePortals = study.showcasePortals?.filter(portal => portal?.pictures?.some(picture => picture?.image)) || [];
   const prototypeLink = renderProjectLink(study.prototypeLink);
   const hasShowcase = showcasePortals.length || showcase.length || Boolean(prototypeLink);
-  const showcaseTitle = study.sectionTitles?.showcase || 'Prototype screens';
-  const showcaseLink = hasShowcase && { id: 'showcase', label: study.navigationLabels?.showcase || 'Explore the prototype screens' };
-  const processLink = study.process?.length && { id: 'process', label: study.navigationLabels?.process || 'Design thinking' };
+  const showcaseTitle = study.sectionTitles?.showcase || 'Prototype Screens';
+  const showcaseLink = hasShowcase && { id: 'showcase', label: study.navigationLabels?.showcase || 'Explore the Prototype Screens' };
+  const processLink = study.process?.length && { id: 'process', label: study.navigationLabels?.process || 'Design Thinking' };
   const navigation = [
     study.personas?.length && { id: 'personas', label: 'Personas' },
     processLink,
-    study.challenges?.length && (study.navigationLabels?.challenges || study.challenges.some(item => item.pictures?.length)) && { id: 'challenges', label: study.navigationLabels?.challenges || 'Design solutions' },
-    study.registrationJourneys && { id: 'registrationJourneys', label: 'Registration journeys' },
+    study.challenges?.length && (study.navigationLabels?.challenges || study.challenges.some(item => item.pictures?.length)) && { id: 'challenges', label: study.navigationLabels?.challenges || 'Design Solutions' },
+    study.registrationJourneys && { id: 'registrationJourneys', label: 'Registration Journeys' },
     study.sketches && { id: 'sketches', label: 'Sketches' },
     showcaseLink,
-    study.requirements?.length && { id: 'requirements', label: study.navigationLabels?.requirements || 'Requirements and evidence' },
-    study.evaluation?.type === 'documented' && { id: 'evaluation', label: 'User testing' },
+    study.requirements?.length && { id: 'requirements', label: study.navigationLabels?.requirements || 'Requirements and Evidence' },
+    study.evaluation?.type === 'documented' && { id: 'evaluation', label: 'User Testing' },
     study.productDetails && study.navigationLabels?.productDetails && { id: 'productDetails', label: study.navigationLabels.productDetails },
-    study.outcome && { id: 'outcome', label: 'The result' },
+    study.outcome && { id: 'outcome', label: 'The Result' },
   ].filter(Boolean);
-  const sections = [{ id: 'brief', label: 'The brief' }, ...navigation]
+  const sections = [{ id: 'brief', label: 'The Brief' }, ...navigation]
     .map(({ id, label }) => ({ target: sectionId(id), label }));
   const contribution = typeof study.contribution === 'string'
     ? { paragraphs: [study.contribution] } : study.contribution;
@@ -179,11 +179,11 @@ function renderCaseStudy(project, options, websiteLink) {
   const showcaseMarkup = hasShowcase ? `<section class="case-study-section case-study-showcase" id="${escapeHtml(sectionId('showcase'))}" aria-labelledby="${escapeHtml(sectionId('showcase-heading'))}">
       <h3 id="${escapeHtml(sectionId('showcase-heading'))}">${escapeHtml(showcaseTitle)}</h3>
       ${study.showcaseNote ? `<div class="case-study-prose case-showcase-note">${paragraphs(study.showcaseNote)}</div>` : ''}
-      ${prototypeLink}<div class="project-gallery">${showcasePortals.length ? renderStudyPortals(showcasePortals, studyOptions.assetUrl, project.id) : renderStudyPictures(showcase, studyOptions.assetUrl, 'Prototype screens')}</div>
+      ${prototypeLink}<div class="project-gallery">${showcasePortals.length ? renderStudyPortals(showcasePortals, studyOptions.assetUrl, project.id) : renderStudyPictures(showcase, studyOptions.assetUrl, 'Prototype Screens')}</div>
     </section>` : '';
 
   const briefContribution = contribution?.items?.length ? `<div class="case-brief-contribution">
-    <h4>My contribution</h4><ul class="case-contribution-list">${contribution.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+    <h4>My Contribution</h4><ul class="case-contribution-list">${contribution.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
   </div>` : '';
   const brief = renderCaseBrief(sectionId('brief'), {
     description: study.context?.heading,
@@ -201,11 +201,11 @@ function renderCaseStudy(project, options, websiteLink) {
       ${renderStudySection(study, 'registrationJourneys', studyOptions)}
       ${renderStudySection(study, 'sketches', studyOptions)}
       ${renderStudySection(study, 'inspiration', studyOptions)}
-      ${study.storyboard?.length ? `<section class="case-study-section" id="${escapeHtml(sectionId('storyboard'))}" aria-labelledby="${escapeHtml(sectionId('storyboard-heading'))}"><h3 id="${escapeHtml(sectionId('storyboard-heading'))}">How the prototype connected the tasks</h3><div class="case-study-prose case-storyboard-note">${paragraphs(study.storyboardIntro || 'Follow the tasks through the prototype.')}</div><ol class="case-storyboard">${study.storyboard.map((step, index) => `<li><span class="case-story-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${step.actor ? `<p class="case-story-actor">${escapeHtml(step.actor)}</p>` : ''}<h4>${escapeHtml(step.title)}</h4><p class="case-story-description">${escapeHtml(step.description)}</p></li>`).join('')}</ol></section>` : ''}
+      ${study.storyboard?.length ? `<section class="case-study-section" id="${escapeHtml(sectionId('storyboard'))}" aria-labelledby="${escapeHtml(sectionId('storyboard-heading'))}"><h3 id="${escapeHtml(sectionId('storyboard-heading'))}">How the Prototype Connected the Tasks</h3><div class="case-study-prose case-storyboard-note">${paragraphs(study.storyboardIntro || 'Follow the tasks through the prototype.')}</div><ol class="case-storyboard">${study.storyboard.map((step, index) => `<li><span class="case-story-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${step.actor ? `<p class="case-story-actor">${escapeHtml(step.actor)}</p>` : ''}<h4>${escapeHtml(step.title)}</h4><p class="case-story-description">${escapeHtml(step.description)}</p></li>`).join('')}</ol></section>` : ''}
       ${showcaseMarkup}
       ${evidence ? `<div class="case-study-evidence">${study.evidenceIntro ? `<p class="case-evidence-intro">${escapeHtml(study.evidenceIntro)}</p>` : ''}${evidence}</div>` : ''}
-      ${study.outcome ? `<section class="case-study-section case-study-outcome" id="${escapeHtml(sectionId('outcome'))}" aria-labelledby="${escapeHtml(sectionId('outcome-heading'))}"><h3 id="${escapeHtml(sectionId('outcome-heading'))}">${escapeHtml(study.outcome.heading || 'What came out of the work')}</h3><div class="case-study-prose">${paragraphs(study.outcome.body)}</div></section>` : ''}
-      ${study.reflection ? `<section class="case-study-section case-study-reflection" id="${escapeHtml(sectionId('reflection'))}" aria-labelledby="${escapeHtml(sectionId('reflection-heading'))}"><span class="case-reflection-symbol" aria-hidden="true">↗</span><div><h3 id="${escapeHtml(sectionId('reflection-heading'))}">What I learned</h3><div class="case-study-prose">${paragraphs(study.reflection)}</div></div></section>` : ''}
+      ${study.outcome ? `<section class="case-study-section case-study-outcome" id="${escapeHtml(sectionId('outcome'))}" aria-labelledby="${escapeHtml(sectionId('outcome-heading'))}"><h3 id="${escapeHtml(sectionId('outcome-heading'))}">${escapeHtml(study.outcome.heading || 'What Came Out of the Work')}</h3><div class="case-study-prose">${paragraphs(study.outcome.body)}</div></section>` : ''}
+      ${study.reflection ? `<section class="case-study-section case-study-reflection" id="${escapeHtml(sectionId('reflection'))}" aria-labelledby="${escapeHtml(sectionId('reflection-heading'))}"><span class="case-reflection-symbol" aria-hidden="true">↗</span><div><h3 id="${escapeHtml(sectionId('reflection-heading'))}">What I Learned</h3><div class="case-study-prose">${paragraphs(study.reflection)}</div></div></section>` : ''}
       ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
       ${renderCaseFooter()}
     </div>
@@ -222,21 +222,21 @@ export function renderProjectDetail(project, options = {}) {
   if (project.coordinationCaseStudy || project.workingControls) {
     return renderDeliveryCase(project, { coverHtml: cover(project, options) });
   }
-  const websiteLink = renderProjectLink(project.websiteLink, 'Live website', 'Visit the live website');
+  const websiteLink = renderProjectLink(project.websiteLink, 'Live Website', 'Visit the Live Website');
   if (project.richCaseStudy) return renderCaseStudy(project, options, websiteLink);
   const sectionId = suffix => `case-${project.id}-${suffix}`;
-  const context = isAcademic(project) ? 'Academic project' : 'Earlier digital work';
+  const context = isAcademic(project) ? 'Academic Project' : 'Earlier Digital Work';
   const facts = [
     { label: 'Context', value: context },
-    { label: 'My contribution', value: project.role },
+    { label: 'My Contribution', value: project.role },
   ];
   if (project.year) facts.push({ label: 'Period', value: project.year });
   const gallery = project.gallery?.map(image => `<figure><img src="${escapeHtml(resolveAsset(image.src, options))}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(image.alt)}</figcaption></figure>`).join('');
   const sections = [
-    { target: sectionId('brief'), label: 'The brief' },
-    { target: sectionId('process'), label: 'What I did' },
-    { target: sectionId('outcome'), label: 'The result' },
-    gallery && { target: sectionId('showcase'), label: 'Prototype screens' },
+    { target: sectionId('brief'), label: 'The Brief' },
+    { target: sectionId('process'), label: 'What I Did' },
+    { target: sectionId('outcome'), label: 'The Result' },
+    gallery && { target: sectionId('showcase'), label: 'Prototype Screens' },
   ].filter(Boolean);
 
   return `<article class="case-detail">${cover(project, options)}
@@ -244,10 +244,10 @@ export function renderProjectDetail(project, options = {}) {
       ${renderProjectHeader(project, { facts, sections })}
       ${renderCaseBrief(sectionId('brief'), { body: project.challenge, supportingContent: websiteLink })}
       <section class="case-section" id="${escapeHtml(sectionId('process'))}">
-        <h3>${escapeHtml(project.approachTitle || 'What I did')}</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        <h3>${escapeHtml(project.approachTitle || 'What I Did')}</h3><ul>${project.approach.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
       </section>
-      <section class="case-section" id="${escapeHtml(sectionId('outcome'))}"><h3>${escapeHtml(project.outcomeTitle || 'The result')}</h3><p>${escapeHtml(project.outcome)}</p></section>
-      ${gallery ? `<section class="case-prototype" id="${escapeHtml(sectionId('showcase'))}"><h3>Prototype screens</h3><div class="case-gallery project-gallery">${gallery}</div></section>` : ''}
+      <section class="case-section" id="${escapeHtml(sectionId('outcome'))}"><h3>${escapeHtml(project.outcomeTitle || 'The Result')}</h3><p>${escapeHtml(project.outcome)}</p></section>
+      ${gallery ? `<section class="case-prototype" id="${escapeHtml(sectionId('showcase'))}"><h3>Prototype Screens</h3><div class="case-gallery project-gallery">${gallery}</div></section>` : ''}
       ${project.confidential ? '<p class="case-confidential">Internal product details stay confidential.</p>' : ''}
       ${renderCaseFooter()}
     </div>

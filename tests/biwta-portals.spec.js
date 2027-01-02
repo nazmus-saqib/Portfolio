@@ -29,7 +29,7 @@ for (const width of [1440, 360]) {
       const profile = personas.locator('[data-study-persona-detail]:visible');
       await expect(profile).toHaveCount(1);
       await expect(profile.locator('.study-persona-story')).toContainText(needs[index]);
-      await expect(profile).toContainText('Design response');
+      await expect(profile).toContainText('Design Response');
     }
     await dialog.locator('a[href="#case-biwta-showcase"]').click();
     const portals = dialog.locator('[data-study-portals]');
@@ -76,7 +76,7 @@ for (const width of [1440, 360]) {
       const figure = sketches.locator('[data-study-picture-detail]:visible');
       await figure.locator('img').scrollIntoViewIfNeeded();
       await expect.poll(() => figure.locator('img').evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
-      await expect(figure.locator('.study-picture-basis')).toContainText(index < 2 ? 'Style-matched reconstruction from original sketch' : 'Supplied generated reconstruction');
+      await expect(figure.locator('.study-picture-basis')).toContainText(index < 2 ? 'Style-Matched Reconstruction From Original Sketch' : 'Supplied generated reconstruction');
     }
     const overflow = await dialog.locator('#dialog-content, .study-portals, .study-portal-panel:visible, .study-persona:visible').evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.className));
     expect(overflow).toEqual([]);

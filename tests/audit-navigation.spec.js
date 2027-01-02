@@ -13,7 +13,7 @@ const oldNavyDays = [
   ['Offline register and printer batteries', /Ethernet cable.*adapter.*restarted/i, /back online.*full checkout test.*cash drawer/i],
   ['Replacement stand and checkout unit', /installed and set up the replacement stand and checkout unit/i, /confirmed a test transaction/i],
   ['Register audit and scanner fix', /moved the scanner cable from the stand to the printer/i, /scanner worked.*printer batteries were replaced/i],
-  ['Network switch and rack cabling', /installed a network switch.*cabling/i, /organized cable runs/i],
+  ['Network Switch and Rack Cabling', /installed a network switch.*cabling/i, /organized cable runs/i],
 ];
 const oldNavyPhotos = {
   1: ['retail-day1-radio-docks.webp', 'retail-day1-headsets.webp'],
@@ -41,10 +41,10 @@ const oldNavyPhotos = {
 const fieldServiceCases = [
   {
     id: 'retail-health-checks',
-    title: 'Retail technology health checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
-    journeyLabel: 'Retail technology health checks',
+    title: 'Retail Technology Health Checks at Old Navy Canada, Lime Ridge Mall, Hamilton',
+    journeyLabel: 'Retail Technology Health Checks',
     site: 'Old Navy Canada, Lime Ridge Mall, Hamilton, Ontario',
-    duration: '11 on-site days',
+    duration: '11 On-Site Days',
     tasks: oldNavyDays.map(([title, work, result], index) => {
       const day = index + 1;
       return {
@@ -61,7 +61,7 @@ const fieldServiceCases = [
     title: 'Suzy Store Setup at Lime Ridge Mall, Hamilton',
     journeyLabel: 'Suzy Store Setup',
     site: 'Lime Ridge Mall, Hamilton',
-    duration: 'Two-day visit',
+    duration: 'Two-Day Visit',
     tasks: [
       {
         id: 'pos-and-extender',
@@ -79,7 +79,7 @@ const fieldServiceCases = [
       },
       {
         id: 'workstation-and-phones',
-        title: 'Workstation and telephones',
+        title: 'Workstation and Telephones',
         photos: ['suzy-manager-workstation.jpg', 'suzy-telephones.jpg'],
         work: [/computer and printer/i, /telephones/i],
         results: [/office and phone equipment/i],
@@ -95,28 +95,28 @@ const fieldServiceCases = [
   },
   {
     id: 'industrial-network-support',
-    title: 'Industrial site network support at Air Liquide Store, Hamilton',
+    title: 'Industrial Site Network Support at Air Liquide Store, Hamilton',
     journeyLabel: 'Industrial Site Network Support',
     site: 'Air Liquide Store, Hamilton',
-    duration: 'Two-day visit',
+    duration: 'Two-Day Visit',
     tasks: [
       {
         id: 'inactive-ports',
-        title: 'Traced two inactive ports',
+        title: 'Traced Two Inactive Ports',
         photos: ['industrial-rj45-tools.jpg'],
         work: [/Port 1.*Port 6.*no signal/i, /replace.*wiring/i],
         results: [/installed an RJ45 wall jack/i],
       },
       {
         id: 'patch-panel-bypass',
-        title: 'Bypassed the patch panel',
+        title: 'Bypassed the Patch Panel',
         photos: ['industrial-patch-panel-bypass.webp'],
         work: [/workstation lost internet access.*patch panel/i, /Port 1.*dispatch desk.*lost.*connections/i],
         results: [/workstation.*Port 1.*dispatch desk.*directly to the switch/i],
       },
       {
         id: 'new-tv',
-        title: 'Cabled for a new TV',
+        title: 'Cabled for a New TV',
         photos: ['industrial-dining-cable.jpg'],
         work: ['I ran a separate Ethernet cable for the new TV in the dining area.'],
         results: [/documented the cabling and connection changes/i, /site contact signed the service release/i],
@@ -129,7 +129,7 @@ async function expectFieldOverview(page, { id, title }) {
   await expect(page).toHaveURL(url => url.searchParams.get('project') === id && url.hash === '');
   const detail = page.getByRole('dialog', { name: title, exact: true });
   await expect(detail.locator('.case-header').getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible();
-  await expect(detail.locator(`#case-${id}-brief`).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeVisible();
+  await expect(detail.locator(`#case-${id}-brief`).getByRole('heading', { level: 3, name: 'The Brief', exact: true })).toBeVisible();
   await expect.poll(() => detail.locator('#dialog-content').evaluate(node => node.scrollTop)).toBe(0);
   return detail;
 }
@@ -147,7 +147,7 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   const graphic = detail.locator('.coordination-actions');
   await expect(heading).toBeVisible();
   await expect(graphic).toBeVisible();
-  await expect(detail.getByRole('heading', { level: 3, name: 'Coordination & risk mitigation', exact: true })).toBeVisible();
+  await expect(detail.getByRole('heading', { level: 3, name: 'Coordination & Risk Mitigation', exact: true })).toBeVisible();
   await expect(graphic.getByRole('listitem')).toHaveCount(3);
   expect(await graphic.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   const order = await detail.locator('.case-cover--photo, #dialog-title, .coordination-actions').evaluateAll(nodes =>
@@ -162,11 +162,11 @@ async function assertFieldLayout(detail, { id, title, site, duration }) {
   await expect(facts).toContainText(/Level 2/i);
   await expect(detail).toContainText('Dynamic Infotech');
   const sectionLinks = header.locator('nav.case-section-links.case-study-navigation').getByRole('link');
-  await assertSectionLinkLabels(sectionLinks, ['The brief', 'Challenges', 'Coordination & risk', 'Outcomes', 'Field notes & photos']);
+  await assertSectionLinkLabels(sectionLinks, ['The Brief', 'Challenges', 'Coordination & Risk', 'Outcomes', 'Field Notes & Photos']);
   await expect(sectionLinks.nth(0)).toHaveAttribute('href', `#case-${id}-brief`);
   await expect(sectionLinks.nth(4)).toHaveAttribute('href', `#case-${id}-process`);
   await expect(detail.locator('.coordination-section > h3')).toHaveText([
-    'The brief', 'The challenge & constraints', 'Coordination & risk mitigation', 'Outcome & deliverables',
+    'The Brief', 'The Challenge & Constraints', 'Coordination & Risk Mitigation', 'Outcome & Deliverables',
   ]);
   await expect(detail.locator('.delivery-result-title')).toHaveText(/verified|three/i);
   await assertCaseBlockOrder(detail, ['.case-header', `#case-${id}-brief`, `#case-${id}-constraints`, `#case-${id}-coordination`, `#case-${id}-deliverables`, `#case-${id}-process`]);
@@ -251,8 +251,8 @@ async function assertInPagePhotoViewer(detail, useTouch = false) {
       return bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0 && bounds.bottom <= innerHeight;
     })).toBe(true);
     for (const [button, label, neighbor] of [
-      [previous, 'Previous photo', photos[index - 1]],
-      [next, 'Next photo', photos[index + 1]],
+      [previous, 'Previous Photo', photos[index - 1]],
+      [next, 'Next Photo', photos[index + 1]],
     ]) {
       await expect(button).toBeVisible();
       if (neighbor) {
@@ -286,7 +286,7 @@ async function assertInPagePhotoViewer(detail, useTouch = false) {
   await expect(viewer).toHaveAccessibleName(photos.at(-1).title);
   expect(page.context().pages()).toEqual([page]);
 
-  const close = viewer.getByRole('button', { name: 'Close photo', exact: true });
+  const close = viewer.getByRole('button', { name: 'Close Photo', exact: true });
   await expect(close).toHaveAttribute('id', 'case-photo-close');
   if (useTouch) await close.tap();
   else await page.keyboard.press('Escape');
@@ -366,8 +366,8 @@ async function assertFieldWidth(detail) {
 
 async function assertLiveWebsite(detail, { label, url }) {
   const entries = detail.locator('.case-prototype-entry');
-  await expect(entries.first()).toHaveAttribute('aria-label', 'Live website');
-  const website = entries.and(detail.locator('[aria-label="Live website"]'));
+  await expect(entries.first()).toHaveAttribute('aria-label', 'Live Website');
+  const website = entries.and(detail.locator('[aria-label="Live Website"]'));
   await expect(website).toHaveCount(1);
   const link = website.getByRole('link', { name: label });
   await expect(link).toBeVisible();
@@ -383,7 +383,7 @@ async function assertLiveWebsite(detail, { label, url }) {
 }
 
 const midEastWebsite = {
-  label: 'Visit the current Mid East Fashion storefront',
+  label: 'Visit the Current Mid East Fashion Storefront',
   url: 'https://mideastfashion.ca/',
 };
 
@@ -398,7 +398,7 @@ async function assertMidEastCover(detail) {
   await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   const credit = cover.locator('.case-cover-credit');
   await expect(credit).toBeVisible();
-  await expect(credit).toHaveText('Current public storefront');
+  await expect(credit).toHaveText('Current Public Storefront');
 }
 
 function caseBriefSelector(project) {
@@ -429,7 +429,7 @@ async function assertCaseHeader(detail, project) {
   await expect(detail.getByText(/^0[1-4]\s*\/\s*(?:The Context|Actions & Decisions|Result & Reflection|Make the Method Visible)$/i)).toHaveCount(0);
 
   const tools = header.locator('.case-project-tools');
-  await expect(tools.getByRole('heading', { name: 'Tools & methods', exact: true })).toBeVisible();
+  await expect(tools.getByRole('heading', { name: 'Tools & Methods', exact: true })).toBeVisible();
   await expect(tools.getByRole('listitem')).toHaveText(project.tools);
   const facts = header.locator('dl.case-fact-cards');
   await expect(facts).toBeVisible();
@@ -442,7 +442,7 @@ async function assertCaseHeader(detail, project) {
 
   const brief = caseBriefSelector(project);
   await assertCaseBlockOrder(detail, ['#dialog-title', '.case-project-tools', 'dl.case-fact-cards', 'nav.case-section-links', brief]);
-  await expect(detail.locator(brief).getByRole('heading', { level: 3 })).toHaveText('The brief');
+  await expect(detail.locator(brief).getByRole('heading', { level: 3 })).toHaveText('The Brief');
   const navigation = header.locator('nav.case-section-links');
   await expect(navigation).toBeVisible();
   const destinations = await navigation.getByRole('link').evaluateAll(links => links.map(link => {
@@ -456,8 +456,8 @@ async function assertCaseHeader(detail, project) {
 
   if (project.id === 'ereturn') {
     await assertSectionLinkLabels(navigation.getByRole('link'), [
-      'The brief', 'Personas', 'Design thinking', 'Design solutions', 'Registration journeys',
-      'Sketches', 'Explore the prototype screens', 'Requirements and evidence', 'The result',
+      'The Brief', 'Personas', 'Design Thinking', 'Design Solutions', 'Registration Journeys',
+      'Sketches', 'Explore the Prototype Screens', 'Requirements and Evidence', 'The Result',
     ]);
     const formerHeading = 'Make paper forms easier to navigate digitally.';
     const intro = detail.locator(brief).locator('p').first();
@@ -480,7 +480,7 @@ test('every project has a refreshable direct link, while invalid project IDs rec
     await assertCaseHeader(detail, project);
     const footer = detail.locator('.case-footer');
     await expect(footer.getByRole('button', { name: 'Let’s talk about the work', exact: true })).toHaveCount(1);
-    await expect(footer.getByRole('button', { name: 'Back to top of case study', exact: true })).toHaveCount(1);
+    await expect(footer.getByRole('button', { name: 'Back to Top of Case Study', exact: true })).toHaveCount(1);
     const fieldCase = fieldServiceCases.find(item => item.id === project.id);
     if (fieldCase) await expectFieldOverview(page, fieldCase);
     const cover = page.locator('#project-dialog .case-cover');
@@ -514,7 +514,7 @@ test('the shared case header fits a narrow phone and the brief links focus their
     expect(overflowing).toEqual([]);
     const brief = caseBriefSelector(project);
     await detail.locator(`.case-section-links a[href="${brief}"]`).press('Enter');
-    await expect(detail.locator(brief).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeFocused();
+    await expect(detail.locator(brief).getByRole('heading', { level: 3, name: 'The Brief', exact: true })).toBeFocused();
   }
 });
 
@@ -533,7 +533,7 @@ for (const { width, touch, id } of [
       const content = dialog.locator('#dialog-content');
       const footer = content.locator('.case-footer');
       const contact = footer.getByRole('button', { name: 'Let’s talk about the work', exact: true });
-      const backToTop = footer.getByRole('button', { name: 'Back to top of case study', exact: true });
+      const backToTop = footer.getByRole('button', { name: 'Back to Top of Case Study', exact: true });
       const readPosition = () => content.evaluate(element => element.scrollTop);
       await expect(content.locator(`${brief} h3`)).toBeFocused();
       await content.evaluate(element => { element.scrollTop = element.scrollHeight; });
@@ -568,10 +568,10 @@ for (const width of [1440, 320]) {
   test(`public website links stay separate from portfolio prototypes at ${width}px`, async ({ page, baseURL }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const website of [
-      { id: 'ereturn', title: 'eReturn', label: 'Visit the live eReturn portal', url: 'https://etaxnbr.gov.bd/#/landing-page', hasPrototypeScreens: true },
-      { id: 'convay', title: 'Convay', label: 'Visit the Convay website', url: 'https://convay.com/' },
-      { id: 'quantibly', title: 'Quantibly', label: 'Visit the Quantibly website', url: 'https://quantibly.com/' },
-      { id: 'odin', title: 'ODIN', label: 'Visit the ODIN product page', url: 'https://www.istoreisend.com/odin/' },
+      { id: 'ereturn', title: 'eReturn', label: 'Visit the Live eReturn Portal', url: 'https://etaxnbr.gov.bd/#/landing-page', hasPrototypeScreens: true },
+      { id: 'convay', title: 'Convay', label: 'Visit the Convay Website', url: 'https://convay.com/' },
+      { id: 'quantibly', title: 'Quantibly', label: 'Visit the Quantibly Website', url: 'https://quantibly.com/' },
+      { id: 'odin', title: 'ODIN', label: 'Visit the ODIN Product Page', url: 'https://www.istoreisend.com/odin/' },
       { id: 'mideast-fashion', title: 'Mid East Fashion', ...midEastWebsite },
     ]) {
       const { id, title, hasPrototypeScreens } = website;
@@ -595,7 +595,7 @@ test('old field-service section bookmarks open and focus the field notes', async
   for (const { id, title } of fieldServiceCases) {
     const processHash = `#case-${id}-process`;
     const detail = page.getByRole('dialog', { name: title, exact: true });
-    const notes = detail.locator(processHash).getByRole('heading', { level: 3, name: 'Field notes & photos', exact: true });
+    const notes = detail.locator(processHash).getByRole('heading', { level: 3, name: 'Field Notes & Photos', exact: true });
     const oldBookmarks = ['showcase', 'productDetails', 'challenges', 'outcome'].map(suffix => [id, suffix]);
     if (id === 'suzy-store-setup-lime-ridge-mall') {
       oldBookmarks.push(['retail-storage-installation', 'showcase'], ['suzy-store-setup', 'showcase']);
@@ -686,7 +686,7 @@ test('field case bookmarks recover from a different case fragment and preserve v
   const overviewHash = `#case-${airLiquide.id}-brief`;
   await page.goto(siteUrl(baseURL, `${direct}${overviewHash}`));
   await expect(page).toHaveURL(url => url.searchParams.get('project') === airLiquide.id && url.hash === overviewHash);
-  await expect(detail.locator(overviewHash).getByRole('heading', { level: 3, name: 'The brief', exact: true })).toBeFocused();
+  await expect(detail.locator(overviewHash).getByRole('heading', { level: 3, name: 'The Brief', exact: true })).toBeFocused();
 
   await page.goto(siteUrl(baseURL, `${direct}${unrelatedHash}`));
   await expect(detail).toBeVisible();
@@ -766,7 +766,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   await page.goto(baseURL);
   await page.getByRole('button', { name: 'Visit company: 04 Innovibiz Inc. 2023 · Canada', exact: true }).click();
   const innovibiz = page.locator('#company-card[data-stop="innovibiz"]');
-  await expect(innovibiz.locator('.employment-type')).toHaveText('Part-time');
+  await expect(innovibiz.locator('.employment-type')).toHaveText('Part-Time');
   await expect(innovibiz).toContainText(/\btech(?:nology)? company\b/i);
   const midEast = innovibiz.getByRole('button', { name: 'Read Mid East Fashion project story', exact: true });
   await midEast.focus();
@@ -775,7 +775,7 @@ test('Innovibiz and Dynamic Infotech link their case studies from the work histo
   await expect(study).toBeVisible();
   expect(new URL(page.url()).searchParams.get('project')).toBe('mideast-fashion');
   await expect(study).toContainText('Innovibiz Inc.');
-  await expect(study.getByRole('heading', { name: 'My contribution', exact: true })).toBeVisible();
+  await expect(study.getByRole('heading', { name: 'My Contribution', exact: true })).toBeVisible();
   await expect(study).toContainText(/storefront|customer-facing/i);
   await expect(study).toContainText(/admin(?:istrative)?/i);
   await expect(study).toContainText(/hand[- ]?off|implementation/i);

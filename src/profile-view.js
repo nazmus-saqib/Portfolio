@@ -9,9 +9,9 @@ const iconPaths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 
 export function renderCoordinationMetrics() {
-  return `<div class="profile-stat-grid" aria-label="Current coordination experience">
-    <div class="profile-stat"><span class="profile-stat-icon">${icon('plan')}</span><strong>25+</strong><span>Clients supported</span></div>
-    <div class="profile-stat"><span class="profile-stat-icon">${icon('people')}</span><strong>20+</strong><span>External vendors</span></div>
+  return `<div class="profile-stat-grid" aria-label="Current Coordination Experience">
+    <div class="profile-stat"><span class="profile-stat-icon">${icon('plan')}</span><strong>25+</strong><span>Clients Supported</span></div>
+    <div class="profile-stat"><span class="profile-stat-icon">${icon('people')}</span><strong>20+</strong><span>External Vendors</span></div>
   </div>`;
 }
 
@@ -35,6 +35,6 @@ export function renderProfile({ assetUrl = path => path, aboutHtml = '' } = {}) 
     <div class="profile-view profile-view-about" id="profile-view-0">
       ${aboutHtml}
     </div>
-    <a class="button button-dark profile-download" href="${escapeHtml(assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf'))}" download>Download my résumé ${icon('download')}</a>
+    <a class="button button-dark profile-download" href="${escapeHtml(assetUrl('Molla_Nazmus_Saqib_Project_Coordinator_Resume.pdf'))}" download>Download My Résumé ${icon('download')}</a>
   </section>`;
 }

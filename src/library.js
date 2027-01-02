@@ -14,6 +14,16 @@ export const filters = [
     [key, label, projects.filter(item => item.category === key)]),
   ['all', 'All', projects],
 ];
+// A shared study has no selected tab. Use the full catalogue in that case.
+export function nextCaseStudy(id, filter) {
+  const selected = filters.find(([key]) => key === filter)?.[2];
+  const list = selected?.some(item => item.id === id) ? selected : projects;
+  // The Identify overview is linked from the role, outside the card catalogue.
+  if (id === 'identify') return projects.find(item => item.category === 'delivery');
+  const index = list.findIndex(item => item.id === id);
+  return list[(index + 1) % list.length];
+}
+
 export const aliases = new Map([
   ['retail-storage-installation', 'suzy-store-setup-lime-ridge-mall'],
   ['suzy-store-setup', 'suzy-store-setup-lime-ridge-mall'],

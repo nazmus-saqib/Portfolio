@@ -61,13 +61,13 @@ for (const width of [1440, 360]) {
     await expect(dialog.locator('#case-signfy-sketches .study-sketch-layout')).toHaveCount(0);
     await dialog.locator('a[href="#case-signfy-evaluation"]').click();
     const testing = dialog.locator('#case-signfy-evaluation');
-    await expect(testing.getByRole('heading', { name: 'User testing and learnings', exact: true })).toBeFocused();
+    await expect(testing.getByRole('heading', { name: 'User Testing and Learnings', exact: true })).toBeFocused();
     await expect(testing.locator('.study-evaluation > article')).toHaveCount(5);
     await expect(testing).toContainText('qualitative feedback');
     await expect(testing.locator('h5', { hasText: 'Recorded feedback' })).toHaveCount(5);
-    await expect(testing).not.toContainText('Proposed evaluation tasks');
+    await expect(testing).not.toContainText('Proposed Evaluation Tasks');
     const map = dialog.locator('#case-signfy-sitemap');
-    await expect(map.getByRole('heading', { name: 'Site map', exact: true })).toBeVisible();
+    await expect(map.getByRole('heading', { name: 'Site Map', exact: true })).toBeVisible();
     await expect(map.locator('.study-sitemap > ul > li')).toHaveCount(5);
     await map.locator('[data-study-map-select]').last().click();
     await expect(map.locator('[data-study-map-status]')).not.toContainText('Select an area');

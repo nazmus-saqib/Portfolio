@@ -16,16 +16,16 @@ const evidenceIcons = {
 const evidenceIcon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${evidenceIcons[name]}</svg>`;
 
 export function renderProfessionalOverview({ aboutMe, professionalSummary, reading = false }) {
-  return `<section class="professional-overview" aria-label="Quick professional overview">
+  return `<section class="professional-overview" aria-label="Quick Professional Overview">
     <h1 id="about-title">${esc(aboutMe.name)}</h1>
     <p class="professional-position">${esc(professionalSummary.headline)}</p>
     <p class="professional-summary">${esc(workflow.intro)}</p>
     <div id="home-workflow-slot" tabindex="-1">${renderHomeWorkflow({ reading })}</div>
-    <ul class="professional-evidence" aria-label="Professional highlights">
+    <ul class="professional-evidence" aria-label="Professional Highlights">
       ${workflow.stats.map(stat => `<li data-evidence="${esc(stat.id)}"><span class="professional-evidence-icon">${evidenceIcon(stat.id)}</span><strong>${esc(stat.value).replace("–", "–<wbr>")}</strong><span>${esc(stat.label)}</span><small>${esc(stat.detail)}</small></li>`).join('')}
     </ul>
     ${renderEducation(education)}
     ${renderWorkflowDisclosures()}
-    <button class="professional-current" type="button" data-current-experience>Current experience at Identify BDA ${arrow}</button>
+    <button class="professional-current" type="button" data-current-experience>Current Experience at Identify BDA ${arrow}</button>
   </section>`;
 }

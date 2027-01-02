@@ -248,7 +248,7 @@ export function createWorld({ container, canvas = document.createElement('canvas
     labelAnchor.y = side > 0 ? 0 : 2.55;
     const startYear = station.start?.slice(0, 4);
     const endYear = station.end?.slice(0, 4);
-    const period = startYear ? [startYear, endYear === startYear ? '' : endYear || 'present'].filter(Boolean).join('–') : '';
+    const period = startYear ? [startYear, endYear === startYear ? '' : endYear || 'Present'].filter(Boolean).join('–') : '';
     const country = station.location === 'Toronto' ? 'Canada' : station.location?.split(',').at(-1).trim();
     return {
       id,
@@ -303,7 +303,7 @@ export function createWorld({ container, canvas = document.createElement('canvas
     period.textContent = station.period;
     label.append(name);
     if (station.period) label.append(' ', period);
-    label.setAttribute('aria-label', `Visit company: ${label.textContent}`);
+    label.setAttribute('aria-label', `Visit Company: ${label.textContent}`);
     label.style.position = 'absolute'; label.style.zIndex = '2';
     label.style.transform = 'translate(-50%, -50%)';
     label.addEventListener('click', () => onSelect(index));

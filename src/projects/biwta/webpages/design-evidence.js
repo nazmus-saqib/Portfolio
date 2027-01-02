@@ -5,25 +5,25 @@ export const biwtaExpansion = {
     "stories": [
       {
         "role": "Passenger",
-        "need": "Choose the right journey and accommodation",
+        "need": "Choose the Right Journey and Accommodation",
         "soThat": "I can buy, retrieve, and manage my ticket.",
         "source": "Passenger Portal and terminal findings · Portfolio.pdf"
       },
       {
-        "role": "Ticketing agent",
-        "need": "Book for a passenger and retrieve their purchase",
+        "role": "Ticketing Agent",
+        "need": "Book for a Passenger and Retrieve Their Purchase",
         "soThat": "I can print tickets and handle changes or cancellation.",
         "source": "Agent Portal · Portfolio.pdf"
       },
       {
-        "role": "Vessel authority",
-        "need": "Request a timetable and track BIWTA’s response",
+        "role": "Vessel Authority",
+        "need": "Request a Timetable and Track BIWTA’s Response",
         "soThat": "I can coordinate assigned times and berthing.",
         "source": "Vessel Authority Portal · Portfolio.pdf"
       },
       {
-        "role": "Vessel owner",
-        "need": "Review vessel sales and disbursements",
+        "role": "Vessel Owner",
+        "need": "Review Vessel Sales and Disbursements",
         "soThat": "I can understand performance and track money movements.",
         "source": "Vessel Owner Portal · Portfolio.pdf"
       }
@@ -31,32 +31,32 @@ export const biwtaExpansion = {
   },
   "requirements": [
     {
-      "need": "Four distinct portals",
+      "need": "Four Distinct Portals",
       "evidence": "The requirements analysis identifies Passenger, Agent, Vessel Authority, and Vessel Owner.",
       "response": "I gave each group a portal with the information and actions they needed."
     },
     {
-      "need": "Real vessel accommodation",
+      "need": "Real Vessel Accommodation",
       "evidence": "The terminal study distinguishes deck admission, chairs, sofas, beds, and cabin options.",
       "response": "I used passenger quantity for deck admission and separate floor layouts for selectable places."
     },
     {
-      "need": "Direct and assisted booking",
+      "need": "Direct and Assisted Booking",
       "evidence": "Passengers bought their own tickets. Agents collected passenger details, booked the trip, and printed tickets.",
       "response": "I gave passengers a checkout and gave agents a separate way to record payments they received."
     },
     {
-      "need": "Ticket follow-up",
+      "need": "Ticket Follow-Up",
       "evidence": "The project materials documented account history, ticket downloads, lookup, changes, and cancellation.",
       "response": "I kept previous bookings accessible and added the relevant follow-up actions."
     },
     {
-      "need": "Track timetable requests",
+      "need": "Track Timetable Requests",
       "evidence": "Vessel authorities submit expected times and receive assigned times and berthing information from BIWTA.",
       "response": "I put the request, its status, and BIWTA’s response together in the authority portal."
     },
     {
-      "need": "Vessel sales and disbursements",
+      "need": "Vessel Sales and Disbursements",
       "evidence": "Owners needed to review vessel lists, places sold, sales amounts, and disbursement history.",
       "response": "I connected service-level sales with balances, fund transfer, and transaction history."
     }
@@ -65,49 +65,49 @@ export const biwtaExpansion = {
     "intro": "The software requirements called for four portals. I visited a launch terminal to see the vessel layouts and learn how people bought tickets in person.",
     "methods": [
       {
-        "title": "Requirements review",
+        "title": "Requirements Review",
         "body": "Mapped the software requirements to the jobs each portal needed to support.",
         "status": "Documented in Portfolio.pdf"
       },
       {
-        "title": "Desk research",
+        "title": "Desk Research",
         "body": "I looked for local vessel layouts online and still had questions about how the spaces were used.",
         "status": "Documented in Portfolio.pdf"
       },
       {
-        "title": "Terminal visit",
+        "title": "Terminal Visit",
         "body": "Visited a launch terminal to understand accommodation arrangements and physical ticketing.",
-        "status": "Documented field research"
+        "status": "Documented Field Research"
       },
       {
-        "title": "Design artifact review",
+        "title": "Design Artifact Review",
         "body": "Compared preserved portal screens to explain responsibilities and handoffs.",
-        "status": "Retrospective review"
+        "status": "Retrospective Review"
       }
     ],
     "findings": [
       {
-        "title": "Deck admission covered entry without an assigned seat",
+        "title": "Deck Admission Covered Entry Without an Assigned Seat",
         "body": "At the terminal, I found that a ground-deck ticket covered admission without an assigned seat.",
         "evidence": "Portfolio.pdf · Research and Findings"
       },
       {
-        "title": "Accommodation differed by floor",
+        "title": "Accommodation Differed by Floor",
         "body": "Floor 1 included chairs, sofas, and single or double beds with or without AC. Floor 2 included beds and VIP or Semi-VIP options. I observed these options during the terminal study.",
         "evidence": "Portfolio.pdf · Findings; original floor prototypes"
       },
       {
-        "title": "Each role needed different tools",
+        "title": "Each Role Needed Different Tools",
         "body": "Passengers purchased tickets, agents assisted with bookings, vessel authorities requested schedules, and owners reviewed sales and disbursements.",
         "evidence": "Portfolio.pdf · Requirements Analysis and portal descriptions"
       },
       {
-        "title": "Requested and assigned times needed separate fields",
+        "title": "Requested and Assigned Times Needed Separate Fields",
         "body": "Vessel authorities submitted their expected times. BIWTA assigned the schedule and sent back the berthing details.",
         "evidence": "Portfolio.pdf · Vessel Authority; timetable prototypes"
       },
       {
-        "title": "Booking support continued after checkout",
+        "title": "Booking Support Continued After Checkout",
         "body": "Account history, ticket downloads, lookup, changes, and cancellation covered the work after purchase.",
         "evidence": "Portfolio.pdf · Passenger and Agent portals"
       }
@@ -115,62 +115,62 @@ export const biwtaExpansion = {
   },
   "challenges": [
     {
-      "title": "Understand an unfamiliar vessel layout",
+      "title": "Understand an Unfamiliar Vessel Layout",
       "detail": "Familiar bus or train seat patterns could not explain local launch accommodation, and a usable vessel plan was unavailable.",
       "response": "I visited the terminal, then distinguished deck admission from selectable chairs, sofas, beds, and cabin options.",
       "pictures": [
         {
           "image": "/projects/biwta/images/prototype-passenger-deck.webp",
           "fullSize": "/projects/biwta/images/prototype-passenger-deck.jpg",
-          "title": "Deck admission, without assigned seats",
+          "title": "Deck Admission, Without Assigned Seats",
           "alt": "Deck admission, without assigned seats",
           "caption": "The deck-admission design used passenger quantity and trip review in place of a seat grid.",
-          "basis": "Original prototype · Portfolio.pdf"
+          "basis": "Original Prototype · Portfolio.pdf"
         }
       ]
     },
     {
-      "title": "Keep direct and assisted sales distinct",
+      "title": "Keep Direct and Assisted Sales Distinct",
       "detail": "Passengers paid for their own trips. Agents entered passenger details and recorded the payments they received.",
       "response": "I designed role-specific booking actions, with fare review, ticket access, and lookup suited to each role.",
       "pictures": [
         {
           "image": "/projects/biwta/images/prototype-agent-montage.webp",
           "fullSize": "/projects/biwta/images/prototype-agent-montage.png",
-          "title": "The assisted-booking workspace",
+          "title": "The Assisted-Booking Workspace",
           "alt": "The assisted-booking workspace",
           "caption": "The assisted-booking design connected vessel search, passenger entry, fare review, profile management, and history lookup.",
-          "basis": "Privacy-edited original prototype"
+          "basis": "Privacy-Edited Original Prototype"
         }
       ]
     },
     {
-      "title": "Make timetable handoffs traceable",
+      "title": "Make Timetable Handoffs Traceable",
       "detail": "Expected journey times needed to stay separate from the timetable and berthing information assigned by BIWTA.",
       "response": "I made it possible to see the request number, status, submitted details, and assigned schedule together.",
       "pictures": [
         {
           "image": "/projects/biwta/images/prototype-authority-response.webp",
           "fullSize": "/projects/biwta/images/prototype-authority-response.jpg",
-          "title": "Read the assigned timetable",
+          "title": "Read the Assigned Timetable",
           "alt": "Read the assigned timetable",
           "caption": "The response included assigned arrival and departure times, berthing details, and approval status.",
-          "basis": "Original prototype · Portfolio.pdf"
+          "basis": "Original Prototype · Portfolio.pdf"
         }
       ]
     },
     {
-      "title": "Connect capacity, sales, and disbursements",
+      "title": "Connect Capacity, Sales, and Disbursements",
       "detail": "Owners needed to review vessel sales and track payouts for a particular service.",
       "response": "I connected vessel search and accommodation-level sales with balances, fund transfer, and transaction history.",
       "pictures": [
         {
           "image": "/projects/biwta/images/prototype-owner-sales.webp",
           "fullSize": "/projects/biwta/images/prototype-owner-sales.jpg",
-          "title": "Capacity and sales by category",
+          "title": "Capacity and Sales by Category",
           "alt": "Capacity and sales by category",
           "caption": "Owners could compare total capacity, places sold, remaining availability, and sales by accommodation category.",
-          "basis": "Original prototype · Portfolio.pdf"
+          "basis": "Original Prototype · Portfolio.pdf"
         }
       ]
     }
@@ -196,7 +196,7 @@ export const biwtaExpansion = {
       "basis": "Illustrative persona based on Portfolio.pdf: terminal findings and Passenger Portal."
     },
     {
-      "role": "Rafiq · Ticketing agent",
+      "role": "Rafiq · Ticketing Agent",
       "story": "Rafiq helped a customer arrange a booking. He checked the journey, entered the passenger’s details, recorded payment, and printed the ticket. When the customer returned, he needed to find the booking by ticket number or mobile number.",
       "userStory": "As an agent, I need to book on a passenger’s behalf and retrieve the purchase quickly so I can handle changes and cancellation.",
       "goal": "Complete assisted bookings and resolve follow-up requests.",
@@ -214,7 +214,7 @@ export const biwtaExpansion = {
       "basis": "Illustrative persona based on Portfolio.pdf: Agent Portal, plus archived received-payment views."
     },
     {
-      "role": "Nusrat · Vessel authority",
+      "role": "Nusrat · Vessel Authority",
       "story": "Nusrat coordinated a vessel’s next service. She sent its route and expected arrival and departure times to BIWTA, then checked the request status. Before confirming operations, she needed to distinguish her requested times from the assigned timetable and berthing location.",
       "userStory": "As a vessel authority representative, I need to request a timetable and track BIWTA’s response so I can coordinate the vessel’s service.",
       "goal": "Obtain and track assigned timetable and berthing information.",
@@ -232,7 +232,7 @@ export const biwtaExpansion = {
       "basis": "Illustrative persona based on Portfolio.pdf: Vessel Authority. BIWTA is the receiving authority."
     },
     {
-      "role": "Mahmud · Vessel owner",
+      "role": "Mahmud · Vessel Owner",
       "story": "Mahmud oversaw several vessels. He found a service, reviewed places sold and sales, then checked the available balance before requesting a disbursement. He returned to transaction history to see what had already been paid out.",
       "userStory": "As a vessel owner, I need vessel-level sales and disbursement information so I can review performance and track money movements.",
       "goal": "Review each vessel’s sales and track disbursements.",
@@ -276,7 +276,7 @@ export const biwtaExpansion = {
       "basis": "Original design artifacts"
     },
     {
-      "stage": "Review and deliver",
+      "stage": "Review and Deliver",
       "activity": "I demonstrated the prototype to the client and delivered the design.",
       "output": "Role-specific prototypes for client review.",
       "basis": "Documented delivery; detailed test results and production metrics unavailable"
@@ -289,43 +289,43 @@ export const biwtaExpansion = {
       {
         "image": "/projects/biwta/images/sketch-search-matched.webp",
         "fullSize": "/projects/biwta/images/sketch-search-matched.png",
-        "title": "Search and vessel results",
+        "title": "Search and Vessel Results",
         "alt": "Restyled BIWTA notebook sketch showing route/date search and vessel results in blue handwriting",
         "caption": "Route and date search led to a vessel list with departure times, arrival times, and fares to compare.",
-        "basis": "Style-matched reconstruction from original sketch"
+        "basis": "Style-Matched Reconstruction From Original Sketch"
       },
       {
         "image": "/projects/biwta/images/sketch-accommodation-matched.webp",
         "fullSize": "/projects/biwta/images/sketch-accommodation-matched.png",
-        "title": "Deck and floor selection",
+        "title": "Deck and Floor Selection",
         "alt": "Restyled BIWTA notebook sketch showing deck admission and floor selection in blue handwriting",
         "caption": "The early design separated deck passenger quantity from the selectable floor layout. Route, time, and fare values are illustrative.",
-        "basis": "Style-matched reconstruction from original sketch"
+        "basis": "Style-Matched Reconstruction From Original Sketch"
       },
       {
         "image": "/projects/biwta/images/sketch-booking-supplied.webp",
         "fullSize": "/projects/biwta/images/sketch-booking-supplied.png",
-        "title": "Reconstructed: booking and follow-up",
+        "title": "Reconstructed: Booking and Follow-Up",
         "alt": "User-supplied reconstructed BIWTA notebook study of booking and follow-up",
         "caption": "The design connected search, place selection, fare review, payment states, and ticket follow-up.",
-        "basis": "Supplied generated reconstruction · BIWTA Sketches.zip"
+        "basis": "Supplied Generated Reconstruction · BIWTA Sketches.zip"
       }
     ],
     "annotations": [
       {
-        "title": "Start with the journey",
+        "title": "Start With the Journey",
         "body": "Search started with a route and date."
       },
       {
-        "title": "Show the choice in context",
+        "title": "Show the Choice in Context",
         "body": "I separated deck admission from selectable floor accommodation."
       },
       {
-        "title": "Pause before commitment",
+        "title": "Pause Before Commitment",
         "body": "Passengers could review details and fare before paying."
       },
       {
-        "title": "Leave room for follow-up",
+        "title": "Leave Room for Follow-Up",
         "body": "The flow gave changes and cancellation separate paths."
       }
     ]
@@ -335,19 +335,19 @@ export const biwtaExpansion = {
     "variant": "booking",
     "annotations": [
       {
-        "title": "Journey context",
+        "title": "Journey Context",
         "body": "The route and date stayed visible."
       },
       {
-        "title": "Vessel and place choices",
+        "title": "Vessel and Place Choices",
         "body": "Vessel comparison led to layout selection."
       },
       {
-        "title": "Passenger and fare review",
+        "title": "Passenger and Fare Review",
         "body": "Passenger and fare information appeared together."
       },
       {
-        "title": "Ticket follow-up",
+        "title": "Ticket Follow-Up",
         "body": "Recovery, changes, and cancellation had separate paths."
       }
     ]
@@ -359,19 +359,19 @@ export const biwtaExpansion = {
         "label": "Passenger Portal",
         "children": [
           {
-            "label": "Route/date search and vessel results"
+            "label": "Route/Date Search and Vessel Results"
           },
           {
-            "label": "Deck admission or floor accommodation"
+            "label": "Deck Admission or Floor Accommodation"
           },
           {
-            "label": "Passenger, fare, and payment review"
+            "label": "Passenger, Fare, and Payment Review"
           },
           {
-            "label": "Profile and purchase history"
+            "label": "Profile and Purchase History"
           },
           {
-            "label": "Ticket download and cancellation"
+            "label": "Ticket Download and Cancellation"
           }
         ]
       },
@@ -379,19 +379,19 @@ export const biwtaExpansion = {
         "label": "Agent Portal",
         "children": [
           {
-            "label": "Vessel search and assisted booking"
+            "label": "Vessel Search and Assisted Booking"
           },
           {
-            "label": "Passenger details and received payment"
+            "label": "Passenger Details and Received Payment"
           },
           {
-            "label": "Print ticket"
+            "label": "Print Ticket"
           },
           {
-            "label": "Lookup by ticket number or passenger mobile"
+            "label": "Lookup by Ticket Number or Passenger Mobile"
           },
           {
-            "label": "Change and cancel ticket"
+            "label": "Change and Cancel Ticket"
           }
         ]
       },
@@ -399,18 +399,18 @@ export const biwtaExpansion = {
         "label": "Vessel Authority Portal",
         "children": [
           {
-            "label": "Vessel, route, and expected times"
+            "label": "Vessel, Route, and Expected Times"
           },
           {
-            "label": "Send request; track list and status"
+            "label": "Send Request; Track List and Status"
           },
           {
-            "label": "BIWTA timetable review",
+            "label": "BIWTA Timetable Review",
             "external": true,
             "description": "BIWTA received and reviewed the request after the vessel authority submitted it."
           },
           {
-            "label": "Assigned times and berthing information"
+            "label": "Assigned Times and Berthing Information"
           }
         ]
       },
@@ -418,16 +418,16 @@ export const biwtaExpansion = {
         "label": "Vessel Owner Portal",
         "children": [
           {
-            "label": "Vessel search and service list"
+            "label": "Vessel Search and Service List"
           },
           {
-            "label": "Capacity, sold places, and sales amount"
+            "label": "Capacity, Sold Places, and Sales Amount"
           },
           {
-            "label": "Balance and fund transfer"
+            "label": "Balance and Fund Transfer"
           },
           {
-            "label": "Disbursement transaction history"
+            "label": "Disbursement Transaction History"
           }
         ]
       }
@@ -460,16 +460,16 @@ export const biwtaExpansion = {
       {
         "image": "/projects/biwta/images/biwta-payment-flow.svg",
         "alt": "Original generic purchase and payment planning diagram supplied with the BIWTA materials",
-        "title": "Original payment-planning reference",
+        "title": "Original Payment-Planning Reference",
         "caption": "Original purchase-flow reference. Cart and cash-on-delivery labels are not verified BIWTA features.",
-        "basis": "Original supporting artifact"
+        "basis": "Original Supporting Artifact"
       },
       {
         "image": "/projects/biwta/images/biwta-admin.webp",
-        "title": "BIWTA review: the receiving side",
+        "title": "BIWTA Review: The Receiving Side",
         "alt": "Original BIWTA administration timetable request list",
         "caption": "The admin view showed the requests that vessel authorities submitted and tracked through their own portal.",
-        "basis": "Original Adobe XD preview"
+        "basis": "Original Adobe XD Preview"
       }
     ]
   }
