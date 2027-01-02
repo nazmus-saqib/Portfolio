@@ -41,7 +41,7 @@ function projectCard(item) {
   const {id,summary} = item;
   const title = labelFor(item);
   const action = 'Read Case Study';
-  return `<article class="feature" data-case="${id}">
+  return `<article class="feature" data-case="${id}" data-category="${item.category}">
     ${projectVisual(id)}
     <div class="card-body">
       <h2>${title}</h2>

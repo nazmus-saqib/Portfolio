@@ -118,6 +118,30 @@ test('All lists each project once and filter counts match their contents', async
   }
 });
 
+test('project images align with summaries and leave a consistent gap above Read Case Study', async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(new URL('?filter=all#projects', baseURL).href);
+  const cards = page.locator('.project-list [data-case]');
+  await expect(cards).toHaveCount(16);
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height, stacked] of [
+    [320, 568, true], [390, 844, true], [768, 1024, true], [1024, 768, false],
+    [1366, 768, false], [1620, 900, false], [1920, 1080, false], [2560, 1440, false],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => cards.evaluateAll((items, stacked) => items.filter(card => {
+      const box = selector => card.querySelector(selector).getBoundingClientRect();
+      const image = box('.project-image, .art'), title = box('h2'), summary = box('p'), link = box('.read');
+      const near = (a, b) => Math.abs(a - b) < 1;
+      const aligned = stacked
+        ? image.bottom <= title.top && [title, summary].every(r => near(image.left, r.left) && near(image.right, r.right))
+        : title.bottom <= image.top && near(image.top, summary.top) && image.right <= Math.min(summary.left, link.left);
+      return !aligned || title.bottom > summary.top || !near(link.top - summary.bottom, stacked ? 22.4 : 17)
+        || card.scrollWidth > card.clientWidth + 1;
+    }).map(card => card.dataset.case), stacked), { message: `Misaligned cards at ${width} × ${height}` }).toEqual([]);
+  }
+});
+
 test('the Old Navy card leads straight to the original troubleshooting evidence', async ({page, baseURL}) => {
   await page.goto(new URL('?filter=featured#projects',baseURL).href);
   await page.locator('[data-case="retail-health-checks"] .read').click();
